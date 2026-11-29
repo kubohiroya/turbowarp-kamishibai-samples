@@ -464,6 +464,74 @@
           "launch": "web"
         }
       ]
+    },
+    {
+      "id": "lighthouse",
+      "category": "official",
+      "title": "灯台に火をともす",
+      "updatedAt": "2026-11-29",
+      "detailHref": "stories/lighthouse/",
+      "summary": "石段か水辺の道を選ぶDSL 4.0の作例です。日本語・英語・フランス語の選択肢ラベルを、分割した言語稿から切り替えます。",
+      "creator": "TurboWarp紙芝居 Samples",
+      "rightsHolder": "TurboWarp紙芝居 Samples の制作者",
+      "dslSeries": [
+        "4.0"
+      ],
+      "distribution": "hosted",
+      "license": {
+        "label": "MPL-2.0",
+        "href": "stories/lighthouse/LICENSES.md"
+      },
+      "thumbnail": {
+        "src": "stories/lighthouse/card-scenes.gif",
+        "alt": "夕暮れの港と石段、水辺、灯りのついた灯台",
+        "rightsHolder": "TurboWarp紙芝居 Samples の制作者",
+        "licenseHref": "CARD_SCENES.md",
+        "slides": [
+          {
+            "src": "stories/lighthouse/card-scenes/01.webp",
+            "alt": "夕暮れの港に立つ灯りのない灯台",
+            "caption": "港の分かれ道"
+          },
+          {
+            "src": "stories/lighthouse/card-scenes/02.webp",
+            "alt": "石の階段が続く丘と灯台",
+            "caption": "石段をのぼる"
+          },
+          {
+            "src": "stories/lighthouse/card-scenes/03.webp",
+            "alt": "入江に沿う道と向こう側の灯台",
+            "caption": "水辺へ進む"
+          },
+          {
+            "src": "stories/lighthouse/card-scenes/04.webp",
+            "alt": "暗くなった港を照らす灯台の光",
+            "caption": "灯台に火がともる"
+          }
+        ]
+      },
+      "artifacts": {
+        "source-yaml": {
+          "href": "stories/lighthouse/main.k4.yml",
+          "note": "分割した言語稿と素材は作品ページを参照してください。"
+        },
+        "sb3-yaml": {
+          "unavailableReason": "選択肢ラベルに対応するAppの公開版での検証後に提供します。"
+        },
+        "sb3-blocks": {
+          "unavailableReason": "選択肢ラベルに対応するAppの公開版での検証後に提供します。"
+        },
+        "html": {
+          "unavailableReason": "選択肢ラベルに対応するAppの公開版での検証後に提供します。"
+        }
+      },
+      "actions": [
+        {
+          "label": "台本と作り方を見る",
+          "style": "primary",
+          "href": "stories/lighthouse/"
+        }
+      ]
     }
   ]
 }

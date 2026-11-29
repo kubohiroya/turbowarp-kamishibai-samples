@@ -24,6 +24,8 @@ The script, source assets and generation settings for the Urashima Tarō sample 
 
 `stories/tutorial/` holds the four-scene work for the DSL 4.0 tutorial, its starter, its addition kit, a self-contained SB3 and the pinned information for the web build. Taking the published TurboWarp-Kamishibai confirmed in `app-release.json` as its input, it publishes Pages and the work list with `publication.enabled` turned on. The docs repository uses that published URL and its integrity to perform its capture and tutorial publication. Its generation rules and how to roll back are described in [`stories/tutorial/README.md`](stories/tutorial/README.md).
 
+“Light the Lighthouse” demonstrates Japanese, English and French choice labels in DSL 4.0. The story folder includes the source and the build steps for a compatible public App release. [Light the Lighthouse](stories/lighthouse/README.md)
+
 The official Urashima Tarō runtime artifact uses DSL 3.2 SVG Text, and demonstrates named styles, relative font sizes and a multi-line Narration actor. The work library also distributes the DSL4.0 YAML script converted and verified by the official CLI, an SB3 project file and a single-file HTML web build. Compatibility with the deprecated older Text Asset is covered by a test fixture kept separate from the official script.
 
 `pnpm build` uses the fully pinned TurboWarp-Kamishibai 3.2 npm builder, the 3.2 generic base published with app release v3.2.5 (commit `6107ce0`) and pinned by hash, a 4.0 generic base and 4.0 builder pinned by commit and hash, and `@turbowarp/packager` `3.13.0`, to produce:

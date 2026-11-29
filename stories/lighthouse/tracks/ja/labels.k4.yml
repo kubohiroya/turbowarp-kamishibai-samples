@@ -1,0 +1,10 @@
+labels:
+  crossroads:
+    takeStairs: 石段をのぼる
+    followShore: 水辺へ進む
+  chooseStairs:
+    arrived: 石段の先で灯台に着いた
+  chooseShore:
+    arrived: 水辺を回って灯台に着いた
+  light:
+    lit: 灯台に火がともった
