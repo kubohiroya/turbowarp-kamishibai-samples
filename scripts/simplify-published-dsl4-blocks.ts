@@ -83,7 +83,7 @@ async function simplifyNativeAssets(
     if (Object.keys(sources.sources).length === 1) return sources.sources[sources.entryPath];
     const sourceGraph = await createDsl4BlockSourceGraph(sources);
     const parsed = createDsl4SourceGraphFrontend(frontend).parse(sourceGraph, {
-      project, featureFlags: {dsl4Runtime: true, dsl4SourceIncludes: true},
+      project, featureFlags: {dsl4Runtime: true},
       maxComposedSourceBytes: sourceGraph.limits.maxTotalSourceBytes,
     });
     assert(parsed.ok, JSON.stringify(parsed.diagnostics));
@@ -319,7 +319,7 @@ export async function composeDsl4Source(
   const frontend = createDsl4ProductionSourceFrontend(schema, {narrativeControlEnabled: true});
   const parsed = createDsl4SourceGraphFrontend(frontend).parse(graph, {
     project,
-    featureFlags: {dsl4Runtime: true, dsl4SourceIncludes: true},
+    featureFlags: {dsl4Runtime: true},
     maxComposedSourceBytes: graph.limits.maxTotalSourceBytes,
   });
   assert(parsed.ok, JSON.stringify(parsed.diagnostics));
@@ -433,7 +433,7 @@ export async function alignDsl4BlockAssetBundle(
   const graph = extractDsl4BlockSourcesFromProject(project);
   const sourceGraph = await createDsl4BlockSourceGraph(graph);
   const parsed = createDsl4SourceGraphFrontend(frontend).parse(sourceGraph, {
-    project, featureFlags: {dsl4Runtime: true, dsl4SourceIncludes: true},
+    project, featureFlags: {dsl4Runtime: true},
     maxComposedSourceBytes: sourceGraph.limits.maxTotalSourceBytes,
   });
   assert(parsed.ok, JSON.stringify(parsed.diagnostics));
