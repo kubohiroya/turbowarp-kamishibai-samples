@@ -1,0 +1,10 @@
+labels:
+  crossroads:
+    takeStairs: Take the stone steps
+    followShore: Go along the water
+  chooseStairs:
+    arrived: The stone steps led to the lighthouse.
+  chooseShore:
+    arrived: The shore path led to the lighthouse.
+  light:
+    lit: The lighthouse is lit.

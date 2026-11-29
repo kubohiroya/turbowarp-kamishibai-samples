@@ -78,3 +78,8 @@ WebPは480×360、GIFは400×300・4フレーム・各1.6秒・64色・ディザ
 | `stories/tekona/card-scenes.gif` | 48,549 bytes | `5716c540adfbb8a642e420d18d2d9cc550ef3813ddd5e16f01ecbeef249d3c95` |
 | `stories/tekona/card-scenes/02.webp` | 11,652 bytes | `63b97b2a9e0fc2c12d95a82b58a78e7148d70f5f42e35980d8bf627c574fb630` |
 | `stories/tekona/card-scenes/03.webp` | 13,668 bytes | `a507e9ffbdaeeba2b32a9a62f26145d7b62b99611a06001e46ef66f87e47467e` |
+
+
+## 灯台に火をともす
+
+港の分かれ道、石段、水辺、点灯の背景SVGを480×360のWebPに変換し、4フレームのループGIFを生成しました。素材と変換物には[作品のライセンス](stories/lighthouse/LICENSES.md)が適用されます。

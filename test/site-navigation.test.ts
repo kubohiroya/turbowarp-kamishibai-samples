@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {verifyNoPlusHeader} from '../scripts/verify-site.ts';
 import {
   renderAudioPlaybackIndex,
+  renderLighthouseIndex,
   renderMyUrashimaIndex,
   renderRightsIndex,
   renderRootIndex,
@@ -58,6 +59,7 @@ test('all public page renderers retain the native header and footer without Plus
     tutorial: renderTutorialIndex(tutorialConfig.work, tutorialManifest),
     rights: renderRightsIndex(),
     audio: renderAudioPlaybackIndex(work('audio-playback'), '4.0.0-rc.59'),
+    lighthouse: renderLighthouseIndex(work('lighthouse')),
     narrative: renderThreeVisitsIndex(work('three-visits'), '4.0.0-rc.59'),
   };
   for (const [page, html] of Object.entries(pages)) {
@@ -65,6 +67,10 @@ test('all public page renderers retain the native header and footer without Plus
     assert(html.includes('<header class="site-header">'), `${page}: native header missing`);
     assert(html.includes('<footer class="site-footer"'), `${page}: native footer missing`);
   }
+  assert.match(pages.root, /data-work-id="lighthouse"/u);
+  assert.match(pages.lighthouse, /href="tracks\/fr\/labels\.k4\.yml"/u);
+  assert.match(pages.lighthouse, /選択肢ラベルに対応するAppの公開版での検証後に提供します/u);
+  assert.doesNotMatch(pages.lighthouse, /href="[^"]+(?:\.sb3|web(?:-4\.0)?\/)"/u);
   assert(pages.urashima.includes('DSL 3.2'));
   assert(pages.urashima.includes('DSL 4.0'));
 });

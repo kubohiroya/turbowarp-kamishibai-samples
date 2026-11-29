@@ -1,0 +1,76 @@
+kamishibai: "4.0"
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+cover:
+  backdrop: Crossroads
+assets:
+  Crossroads: { kind: backdrop, file: assets/crossroads.svg }
+  Stairs: { kind: backdrop, file: assets/stairs.svg }
+  Shore: { kind: backdrop, file: assets/shore.svg }
+  Beacon: { kind: backdrop, file: assets/beacon.svg }
+  StairsButton: { kind: costume, target: StairsChoice, file: assets/button.svg }
+  ShoreButton: { kind: costume, target: ShoreChoice, file: assets/button.svg }
+  StairsText: { kind: costume, target: StairsLabel, file: assets/label.svg }
+  ShoreText: { kind: costume, target: ShoreLabel, file: assets/label.svg }
+actors:
+  StairsChoice: StairsButton
+  ShoreChoice: ShoreButton
+  StairsLabel: StairsText
+  ShoreLabel: ShoreText
+textStyles:
+  ChoiceLabel:
+    {
+      background: transparent,
+      color: "#ffffff",
+      font: sans-serif,
+      size: 116,
+      align: center,
+    }
+  EndingLabel:
+    {
+      background: "#10263c",
+      color: "#fff3cf",
+      font: sans-serif,
+      size: 116,
+      align: center,
+    }
+localization:
+  default: ja
+  tracks:
+    ja: tracks/ja.k4.yml
+    en: tracks/en.k4.yml
+    fr: tracks/fr.k4.yml
+scenes:
+  crossroads:
+    - stage: Crossroads
+    - StairsChoice.show: { skin: StairsButton, x: 0, y: -46, scale: 100 }
+    - ShoreChoice.show: { skin: ShoreButton, x: 0, y: -111, scale: 100 }
+    - StairsLabel.show: { skin: StairsText, x: 0, y: -46, scale: 100 }
+    - ShoreLabel.show: { skin: ShoreText, x: 0, y: -111, scale: 100 }
+    - StairsLabel.setLayer: front
+    - ShoreLabel.setLayer: front
+    - StairsLabel.setText: { labelId: takeStairs, style: ChoiceLabel }
+    - ShoreLabel.setText: { labelId: followShore, style: ChoiceLabel }
+    - touchInputToChangeScene:
+        routes:
+          StairsChoice: chooseStairs
+          ShoreChoice: chooseShore
+  chooseStairs:
+    - stage: Stairs
+    - StairsLabel.show: { skin: StairsText, x: 0, y: -121, scale: 100 }
+    - StairsLabel.setText: { labelId: arrived, style: EndingLabel }
+    - wait: 6
+    - goto: light
+  chooseShore:
+    - stage: Shore
+    - ShoreLabel.show: { skin: ShoreText, x: 0, y: -121, scale: 100 }
+    - ShoreLabel.setText: { labelId: arrived, style: EndingLabel }
+    - wait: 6
+    - goto: light
+  light:
+    - stage: Beacon
+    - StairsLabel.show: { skin: StairsText, x: 0, y: -121, scale: 100 }
+    - StairsLabel.setText: { labelId: lit, style: EndingLabel }
+    - wait: 6

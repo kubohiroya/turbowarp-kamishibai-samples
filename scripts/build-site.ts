@@ -1272,6 +1272,39 @@ export function verifyConfiguredWebBuild(
   }
 }
 
+export function renderLighthouseIndex(work: WorkEntry): string {
+  return `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(work.title)} | TurboWarp紙芝居</title><link rel="icon" href="../../favicon.png">
+<link rel="stylesheet" href="../../site-shell.css"><style>body{margin:0;font-family:system-ui,sans-serif;background:#f5f7fa;color:#243247}main{max-width:900px;margin:auto;padding:40px 24px}img.scene{max-width:100%;height:auto}li{margin:.5em 0}</style></head><body>
+${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/lighthouse/')}
+<main><h1>${escapeHtml(work.title)}</h1><p>${escapeHtml(work.summary)}</p>
+<img class="scene" src="assets/crossroads.svg" width="480" height="360" alt="日暮れの港に立つ、まだ灯りのない灯台">
+${renderArtifactFormats(work, () => true, '', (href) => href.replace('stories/lighthouse/', ''))}
+<h2>分割した言語稿</h2>
+<ul>
+  <li>日本語 <a href="tracks/ja.k4.yml">入口</a> ／ <a href="tracks/ja/labels.k4.yml">ラベル</a></li>
+  <li>英語 <a href="tracks/en.k4.yml">入口</a> ／ <a href="tracks/en/labels.k4.yml">ラベル</a></li>
+  <li>フランス語 <a href="tracks/fr.k4.yml">入口</a> ／ <a href="tracks/fr/labels.k4.yml">ラベル</a></li>
+</ul>
+<p><a href="README.md">生成手順と必要な素材</a> ／ <a href="LICENSES.md">ライセンス</a></p></main>
+${renderSiteFooter('../../')}</body></html>`;
+}
+
+export async function buildLighthouseSourcePage(work: WorkEntry, directory: string) {
+  const root = path.join(projectRoot, 'stories/lighthouse');
+  await mkdir(directory, {recursive: true});
+  await Promise.all([
+    ...['README.md', 'LICENSES.md', 'main.k4.yml', 'card-scenes.gif'].map((name) =>
+      copyFile(path.join(root, name), path.join(directory, name)),
+    ),
+    ...['assets', 'tracks', 'card-scenes'].map((name) =>
+      cp(path.join(root, name), path.join(directory, name), {recursive: true}),
+    ),
+    writeFile(path.join(directory, 'index.html'), renderLighthouseIndex(work), 'utf8'),
+  ]);
+}
+
 export function renderAudioPlaybackIndex(audioWork: WorkEntry, version: string): string {
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1666,6 +1699,10 @@ export async function buildSite() {
       'utf8',
     );
   }
+
+  const lighthouseWork = worksCatalog.works.find(({id}) => id === 'lighthouse');
+  assert(lighthouseWork, 'lighthouse is missing from the works catalog.');
+  await buildLighthouseSourcePage(lighthouseWork, path.join(outputDirectory, 'stories/lighthouse'));
 
   const audioWork = worksCatalog.works.find(({id}) => id === 'audio-playback');
   assert(audioWork, 'audio-playback is missing from the works catalog.');
