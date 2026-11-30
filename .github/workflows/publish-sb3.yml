@@ -1,0 +1,102 @@
+name: Publish SB3 assets
+
+# Rebuild the SB3 files of a branch with its App pin and publish the ones that changed as a new
+# release (`pnpm sb3:publish`), so that nobody has to upload them by hand.
+#
+# Run it from the Actions tab on the branch of a pull request that regenerated SB3 files (its
+# story locks already record the new bytes; `pnpm update:dsl4-artifacts` was run locally). The
+# build here applies the committed stage layouts and checks every story lock, so a file is
+# published only when it is byte for byte what the lock records. The job then uploads the updated
+# sb3-assets.json as an artifact; commit it to the branch so that the pull request's CI runs on it.
+# Pushes made with this job's token would not start that CI, so the job does not push.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-sb3
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      TZ: Asia/Tokyo
+      TURBOWARP_KAMISHIBAI_APP_ROOT: ${{ github.workspace }}/.tmp/turbowarp-kamishibai-app
+      TURBOWARP_KAMISHIBAI_BLOCK_AUTHORING_ROOT: ${{ github.workspace }}/.tmp/turbowarp-kamishibai-app
+    steps:
+      - uses: actions/checkout@v7
+      # sb3:publish places the release tag on origin/main.
+      - run: git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+      - id: pin
+        run: |
+          commit=$(node -e "process.stdout.write(require('./app-release.json').commit)")
+          printf 'commit=%s\n' "$commit" >> "$GITHUB_OUTPUT"
+          printf 'Pinned builder commit: %s\n' "$commit"
+      - uses: actions/checkout@v7
+        with:
+          repository: kubohiroya/turbowarp-kamishibai-app
+          ref: ${{ steps.pin.outputs.commit }}
+          path: .tmp/turbowarp-kamishibai-app
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            .tmp/turbowarp-kamishibai-app/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      # The recorded files: the build reads some of them, and sb3:publish requires every one.
+      - run: pnpm sb3:fetch
+      - working-directory: .tmp/turbowarp-kamishibai-app
+        run: pnpm install --frozen-lockfile
+      - working-directory: .tmp/turbowarp-kamishibai-app
+        run: pnpm run build:lib
+      # Rebuilds every work into dist/ and fails on any story lock that does not match.
+      - run: pnpm build
+      - name: Take the rebuilt SB3 files from dist/
+        run: |
+          node --input-type=module -e "
+            import {copyFileSync, existsSync} from 'node:fs';
+            import {readSb3Manifest} from './scripts/sb3-assets.ts';
+            const manifest = await readSb3Manifest();
+            const kept = [];
+            let copied = 0;
+            for (const {path} of manifest.files) {
+              const built = 'dist/' + path;
+              if (!existsSync(built)) {
+                kept.push(path);
+                continue;
+              }
+              copyFileSync(built, path);
+              copied += 1;
+            }
+            console.log('Copied ' + copied + ' rebuilt SB3 file(s) from dist/.');
+            for (const path of kept) console.log('  not built here, kept as fetched: ' + path);
+          "
+      - run: pnpm sb3:status
+      - name: Publish the changed files as a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm sb3:publish
+      # The records must agree before anyone commits them.
+      - run: pnpm verify:artifact-records
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sb3-assets
+          path: sb3-assets.json
+          retention-days: 7
+      - name: Summary
+        run: |
+          {
+            printf '## SB3 assets\n\n'
+            printf 'Commit the uploaded `sb3-assets.json` to `%s`.\n\n' "$GITHUB_REF_NAME"
+            printf '```diff\n'
+            git diff -- sb3-assets.json | head -200
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
