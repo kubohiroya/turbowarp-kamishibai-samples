@@ -1,18 +1,18 @@
 {
   "formatVersion": 1,
   "status": "published",
-  "version": "4.0.51",
+  "version": "4.0.53",
   "published": true,
-  "releaseDependency": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.51",
+  "releaseDependency": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.53",
   "sourceIdentity": "07d90109499a0a6b3695b60619468d437b0dfb6baf389d3fc3d056f08e728e0c",
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.51",
-    "commit": "c1e9c019553c65039f566c5ca747bfdca40c3213",
-    "basePath": "app-base/kamishibai-4.0.51.sb3",
-    "baseSourceIdentity": "sha256:cbd0972f2f38d19d1b9d0cab75415b2a3d534b52ac839da4272068909039195e",
-    "baseSize": 1616738,
-    "baseSha256": "7130528f56163e6911e643c372ee21f37bcae12f111328614c76196365ad41a6"
+    "version": "4.0.53",
+    "commit": "9e684c203b251192ac8ba1efafb69a8588da2e72",
+    "basePath": "app-base/kamishibai-4.0.53.sb3",
+    "baseSourceIdentity": "sha256:c21810809c46fa80220e34a3e0e7e4991e436b4eee9c5d7e588922e1d1f68d9a",
+    "baseSize": 1624309,
+    "baseSha256": "e5737131ac4c99b80cb436c0593e3567dd7c25f63e497c0a07a2b20d7ad21446"
   },
   "license": {
     "spdx": "MPL-2.0",
@@ -36,8 +36,8 @@
     },
     "sb3": {
       "path": "tutorial-4.0.sb3",
-      "size": 7442478,
-      "sha256": "f60179af5eec2c8b7a696d1889a68948b70f8655407c57eac3e37c4a4c77463b",
+      "size": 7449348,
+      "sha256": "2619c8e578f16ee245fb50891f79452379c1c3b8f5db16ea9f5d192aaf5ded9e",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",
@@ -46,8 +46,8 @@
     },
     "sb3Blocks": {
       "path": "tutorial-blocks-4.0.sb3",
-      "size": 7621704,
-      "sha256": "18e3e6cf6724b521ddd5dbbaacdea11dba183e0e505ffa06101aaac692730a66",
+      "size": 7628914,
+      "sha256": "31a174c7e86b695cc712a88e47fd910971b5c3e95e52873def1209cda1c3ce22",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",
@@ -57,8 +57,8 @@
     "web": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 15403970,
-      "sha256": "1beefb1977d5164aeb3545a52e58b036325d272a4f005ab45ef8455336f36257"
+      "size": 15427282,
+      "sha256": "928646f9177cca6a0315bf61cba24cb26bc2ae697fa2f13df94e9adb1f7844c5"
     },
     "starter": {
       "path": "tutorial-story-starter-4.0.zip",
