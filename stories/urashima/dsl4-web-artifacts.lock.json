@@ -4,14 +4,14 @@
   "input": {
     "profile": "dsl4-offline",
     "path": "urashima-4.0.sb3",
-    "size": 11051147,
-    "sha256": "943ce030e56858a9ada231f73bafde2dd67c42d302b244ff303b8a5806c1a3ef"
+    "size": 11058210,
+    "sha256": "261b14e2138353a3e438fe3ef74b68447a3b75ec54cd09fa18f18794cd928b8b"
   },
   "output": {
     "path": "web-4.0/index.html",
     "contentType": "text/html",
-    "size": 19818388,
-    "sha256": "22a9a3ebed8c1597b95e2ea7f3088dca66a4b3ebdbec78be5aea55afc4d8f537"
+    "size": 19841876,
+    "sha256": "4748979d2f77f6fdcb00741a9fada7059403dec0435d1ea80402f37688fede1d"
   },
   "packager": {
     "package": "@turbowarp/packager",
@@ -32,7 +32,7 @@
       {
         "id": "kubohiroyakamishibai4",
         "source": "input-sb3-data-url",
-        "sha256": "174d19b33fdc76291b0fc6dea63f25da26d57a2bcefe349a11fb1272478ea043"
+        "sha256": "7878a7998fe259bf0e3c14b110e44e1369ea3c4fc480521a210d5aa828966d22"
       }
     ],
     "scratchRender": {
