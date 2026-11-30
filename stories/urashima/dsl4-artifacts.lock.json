@@ -2,17 +2,17 @@
   "formatVersion": 1,
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.45",
-    "commit": "fac62e6e50401f16e2bcd892a0499d4d8031b6a5",
-    "basePath": "app-base/kamishibai-4.0.45.sb3",
-    "baseSourceIdentity": "sha256:6e13ee503196b4957911cc78bd2e40a199fe3d757a57fb2840acb870b12b305d",
-    "baseSize": 1602925,
-    "baseSha256": "2826aca8dd796f210f69e541e3d60fcd592b4c25806201051708310f8feba978"
+    "version": "4.0.46",
+    "commit": "fbc657052d5c7cace4eb0185b8657cf52e36cf5d",
+    "basePath": "app-base/kamishibai-4.0.46.sb3",
+    "baseSourceIdentity": "sha256:fbd65e3c6b213265d8209b27ebe49f45c59f8714e2622f60af414e9251454aa1",
+    "baseSize": 1603155,
+    "baseSha256": "e034194989f21bb1aeb45fa65b883a483774d66680bcfe8dc8a3812f42b3c6d6"
   },
   "blockAuthoring": {
     "sourceSections": true,
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "commit": "fac62e6e50401f16e2bcd892a0499d4d8031b6a5"
+    "commit": "fbc657052d5c7cace4eb0185b8657cf52e36cf5d"
   },
   "sb3Toolchain": {
     "package": "@kubohiroya/sb3-toolchain",
@@ -27,8 +27,8 @@
   },
   "output": {
     "path": "urashima-4.0.sb3",
-    "size": 11041154,
-    "sha256": "ea1e8221f7ed04dc69f6dc07cef7bc5d093f700a527ab5fd3be2973de317aa6d",
+    "size": 11041313,
+    "sha256": "971d76530bd006e43c0ccba2382bd9ce4351c68db8ed10e51d7b17e6acb9c1e3",
     "archiveEntryCount": 11,
     "targetNames": [
       "Stage",
@@ -41,8 +41,8 @@
   },
   "blocksOutput": {
     "path": "urashima-blocks-4.0.sb3",
-    "size": 10326332,
-    "sha256": "a0d1778dd1405a8337f1c95cccd9b45adc2b629ef74e6d2ced0ef065e9159a85",
+    "size": 10326816,
+    "sha256": "21a1036d427c0799658701f97b2c3833ec1cad61c08b7957303371c83c26a513",
     "archiveEntryCount": 53,
     "targetNames": [
       "Stage",

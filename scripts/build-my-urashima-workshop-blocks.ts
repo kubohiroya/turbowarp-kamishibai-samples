@@ -16,6 +16,7 @@ import type {DependencyRecord, ProjectAssetSpecification} from './story-config.t
 import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {assertSameBytes} from './same-bytes.ts';
+import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 
 export interface WorkshopBlockRecord extends DependencyRecord {
   poseCount: WorkshopPoseCount;
@@ -34,6 +35,8 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
     cli: string; root: string; authorOptions: readonly string[];
     refreshRuntime?: (sourceDirectory: string) => Promise<void>;
   };
+  /** Lay the Stage out in the editor and record it, instead of applying the recorded layout. */
+  writeLock: boolean;
 }): Promise<{record: WorkshopBlockRecord; bytes: Buffer}[]> {
   const outputs: {record: WorkshopBlockRecord; bytes: Buffer}[] = [];
   for (const poseCount of workshopPoseCounts) {
@@ -80,7 +83,10 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
     const editableBytes = await migrateEditableBlockSource(first.archive, {
       appRoot: options.authoring.root, entryFile: `my-urashima-${poseCount}-poses.k4.yml`,
     });
-    const bytes = Buffer.from(cleanUpSb3Archive(editableBytes).archive);
+    const outputName = `my-urashima-${poseCount}-poses-blocks-4.0.sb3`;
+    const bytes = await layOutStageScripts(cleanUpSb3Archive(editableBytes).archive, {
+      layoutPath: stageLayoutPath(options.storyDirectory, outputName), writeLock: options.writeLock,
+    });
     const project = JSON.parse(strFromU8(unzipSync(bytes)['project.json']!)) as ScratchProject;
     verifyStructuredBlockSource(project, source);
     const princess = project.targets.find(({name}) => name === 'Princess');
@@ -93,7 +99,7 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
     assert.deepEqual(steps.map((step: {pose: string}) => step.pose), [...poseNames, ...poseNames]);
     outputs.push({bytes, record: {
       poseCount,
-      path: `my-urashima-${poseCount}-poses-blocks-4.0.sb3`,
+      path: outputName,
       size: bytes.length,
       sha256: sha256(bytes),
       sourceSha256: sha256(source),
