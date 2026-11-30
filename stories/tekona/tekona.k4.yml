@@ -28,6 +28,7 @@ assets:
   # 背景
   TitleCard: backdrop
   MamaWell: backdrop
+  MamaWellDusk: backdrop
   InletSunset: backdrop
   Tsugihashi: backdrop
   Kokubunji: backdrop
@@ -2708,7 +2709,8 @@ scenes:
           y: 0
           scale: 100
       - Farewell.hide: {}
-      - stage: MamaWell
+      # 告白は旅立ちの前の夕暮れ：真間の井の背景に、家族の別れと同じ夕暮れの空を重ねる（MamaWellDusk）。葦は昼と同じ絵を使う
+      - stage: MamaWellDusk
       - Reeds1.show:
           skin: mama-well-reeds-01
           x: 0

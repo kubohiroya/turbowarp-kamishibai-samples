@@ -213,6 +213,13 @@ assets:
     rotationCenterX: 240
     rotationCenterY: 180
     license: "MPL-2.0: LICENSES.md"
+  # 真間の井の背景に、防人の家族の別れ（SakimoriDeparture）と同じ夕暮れの空を重ねたもの。防人の告白だけに使う
+  MamaWellDusk:
+    kind: backdrop
+    file: assets/ambient/mama-well-dusk-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
   InletSunset:
     kind: backdrop
     file: assets/ambient/inlet-sunset-still.svg

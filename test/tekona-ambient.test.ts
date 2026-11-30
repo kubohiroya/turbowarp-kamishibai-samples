@@ -24,7 +24,13 @@ describe('Tekona ambient presentation', () => {
     const story = parse(await read('stories/tekona/tekona.k4.yml'));
     const manifest = parse(await read('stories/tekona/project-assets-dsl4.yml'));
     const actions = story.scenes.sakimori.actions;
-    expect(actions.filter((a: any) => a.stage).map((a: any) => a.stage)).toEqual(['SakimoriDeparture', 'MamaWell']);
+    // The proposal at the well happens at dusk before departure: the well scene under the farewell sky.
+    expect(actions.filter((a: any) => a.stage).map((a: any) => a.stage)).toEqual(['SakimoriDeparture', 'MamaWellDusk']);
+    const dusk = await read('stories/tekona/' + manifest.assets.MamaWellDusk.file);
+    expect(dusk).not.toMatch(/NaN|undefined|Infinity/);
+    expect(dusk).toBe(await read('resources/tekona-workshop/art-versions/v4-detailed-acting/assets/ambient/mama-well-dusk-still.svg'));
+    for (const color of ['#272e43', '#4c465f', '#7e5e69', '#8c716a']) expect(dusk).toContain(color);
+    expect(story.scenes.miyako.actions.filter((a: any) => a.stage).map((a: any) => a.stage)).toContain('MamaWell');
     const svg = await read('stories/tekona/' + manifest.assets.SakimoriDeparture.file);
     expect(svg).not.toMatch(/NaN|undefined|Infinity/);
     expect(svg).toContain('<title>sakimori-departure</title>');

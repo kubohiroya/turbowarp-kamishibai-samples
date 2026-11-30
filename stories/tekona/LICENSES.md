@@ -27,4 +27,6 @@ This Source Code Form is subject to the terms of the Mozilla Public License, v. 
 
 - `assets/sakimori-departure.svg`・`assets/ambient/departure-01.svg`〜`departure-16.svg`：既存の版4人物・住居表現を用いて新規に描いた家族の別れの背景（MPL-2.0）。生成元は `resources/tekona-workshop/art-versions/v4-detailed-acting/generator/sakimori-departure.cjs`。
 
+- `assets/ambient/mama-well-dusk-still.svg`：真間の井の背景（版4）の空を、防人の家族の別れと同じ夕暮れの空に替えたもの（MPL-2.0）。生成元は `resources/tekona-workshop/art-versions/v4-detailed-acting/generator/backdrops.cjs`（`mama-well-dusk`）と `ambient.cjs`。
+
 - `assets/avant-dusk.svg`：アバンタイトル用の夕暮れの入江（MPL-2.0）。生成元は `resources/tekona-workshop/art-versions/v4-detailed-acting/generator/avant-dusk.cjs`。

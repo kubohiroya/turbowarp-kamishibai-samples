@@ -144,10 +144,18 @@ const soften = (svg, t = .3, to = [0xee, 0xf3, 0xef]) => svg.replace(/#([0-9a-f]
   '#' + [0, 2, 4].map(i => { const v = parseInt(h.slice(i, i + 2), 16); return Math.round(v + (to[i / 2] - v) * t).toString(16).padStart(2, '0'); }).join(''));
 const HORIZON = 200;
 // ---------- 真間の井（昼） ----------
-function mamaWell() {
+// 防人の別れ（sakimori-departure.cjs）と同じ夕暮れの空：低い雲が重なり、夕闇が深まる。
+// 昼の背景の淡さ（soften）はかけず、空だけを差し替える。雲は静止画（別れの場面の1枚目と同じ位置）。
+function duskSky() {
+  let s = `<rect width="480" height="360" fill="${grad([[0, '#272e43'], [.38, '#4c465f'], [.58, '#7e5e69'], [1, '#8c716a']])}"/>`;
+  for (const [y, color, opacity] of [[2, '#30364a', 1], [37, '#444458', .95], [78, '#615668', .75], [108, '#75606d', .55]])
+    s += `<path d="M-40 ${y - 36} H520 V${y + 10} Q478 ${y + 27} 434 ${y + 13} Q389 ${y + 31} 348 ${y + 15} Q303 ${y + 34} 253 ${y + 14} Q218 ${y + 27} 169 ${y + 12} Q121 ${y + 32} 73 ${y + 15} Q18 ${y + 26} -40 ${y + 12} Z" fill="${color}" opacity="${opacity}"/>`;
+  return s;
+}
+function mamaWell({dusk = false} = {}) {
   const H = HORIZON;
-  let s = `<rect width="480" height="360" fill="${grad([[0, '#b4dcf2'], [.55, '#d6edf8'], [1, '#f1f9fc']])}"/>`;
-  s += `<path d="M40 52 q10 -10 24 -4 q12 -8 22 2 q10 0 8 8 h-56 q-6 -4 2 -6 z M330 40 q8 -8 18 -2 q10 -6 18 2 q8 0 6 6 h-46 q-4 -4 4 -6z" fill="#ffffff" opacity=".85"/>`;
+  let s = dusk ? '' : `<rect width="480" height="360" fill="${grad([[0, '#b4dcf2'], [.55, '#d6edf8'], [1, '#f1f9fc']])}"/>`;
+  if (!dusk) s += `<path d="M40 52 q10 -10 24 -4 q12 -8 22 2 q10 0 8 8 h-56 q-6 -4 2 -6 z M330 40 q8 -8 18 -2 q10 -6 18 2 q8 0 6 6 h-46 q-4 -4 4 -6z" fill="#ffffff" opacity=".85"/>`;
   // 遠くの海と砂州・松（右）
   s += `<rect x="220" y="${H - 8}" width="260" height="12" fill="${grad([[0, '#a6d4ea'], [1, '#8cc4de']])}"/>`;
   s += `<path d="M230 ${H + 2} Q350 ${H - 6} 480 ${H} V${H + 8} H230 Z" fill="${grad([[0, '#ecdcae'], [1, '#d9c38e']])}"/>`;
@@ -183,7 +191,7 @@ function mamaWell() {
   s += `<path d="M332 288 q40 6 84 2" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".7"/>`;
   // 手前の葦
   s += reeds(0, 50, 360, '#5f8d44', 7, 80) + reeds(436, 480, 360, '#4f7a3a', 11, 86);
-  return soften(s);
+  return dusk ? duskSky() + soften(s) : soften(s);
 }
 
 // ---------- 夕日の入江 ----------
@@ -279,10 +287,10 @@ function titleCard() {
 module.exports = {reeds, pine, grove, fuseya, grebe, tamamo, rnd0, pineTree, pineRow, marukibune, kago, net, grass, ripples, soften, HORIZON};
 if (require.main === module) {
 const out = process.argv[2];
-for (const [n, f] of Object.entries({'mama-well': mamaWell, 'inlet-sunset': inletSunset, tsugihashi, 'title-card': titleCard})) {
+for (const [n, f] of Object.entries({'mama-well': mamaWell, 'mama-well-dusk': () => mamaWell({dusk: true}), 'inlet-sunset': inletSunset, tsugihashi, 'title-card': titleCard})) {
   defs = []; gid = 0;
   const body = f();
   fs.writeFileSync(path.join(out, `${n}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360"><title>${n}</title>${defs.length ? `<defs>${defs.join('')}</defs>` : ''}${body}</svg>\n`);
 }
-console.log('4 files');
+console.log('5 files');
 }
