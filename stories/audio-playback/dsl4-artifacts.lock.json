@@ -2,17 +2,17 @@
   "formatVersion": 1,
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.46",
-    "commit": "fbc657052d5c7cace4eb0185b8657cf52e36cf5d",
-    "basePath": "app-base/kamishibai-4.0.46.sb3",
-    "baseSourceIdentity": "sha256:fbd65e3c6b213265d8209b27ebe49f45c59f8714e2622f60af414e9251454aa1",
-    "baseSize": 1603155,
-    "baseSha256": "e034194989f21bb1aeb45fa65b883a483774d66680bcfe8dc8a3812f42b3c6d6"
+    "version": "4.0.51",
+    "commit": "c1e9c019553c65039f566c5ca747bfdca40c3213",
+    "basePath": "app-base/kamishibai-4.0.51.sb3",
+    "baseSourceIdentity": "sha256:cbd0972f2f38d19d1b9d0cab75415b2a3d534b52ac839da4272068909039195e",
+    "baseSize": 1616738,
+    "baseSha256": "7130528f56163e6911e643c372ee21f37bcae12f111328614c76196365ad41a6"
   },
   "builder": {
     "package": "@kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.46",
-    "commit": "fbc657052d5c7cace4eb0185b8657cf52e36cf5d"
+    "version": "4.0.51",
+    "commit": "c1e9c019553c65039f566c5ca747bfdca40c3213"
   },
   "sources": [
     {
@@ -34,13 +34,13 @@
   "outputs": {
     "yaml": {
       "path": "audio-4.0.sb3",
-      "size": 1429083,
-      "sha256": "2a57f135f55ce9f9685b0717837cbdd50d0f55828c10d2311cb36dba021cac08"
+      "size": 1439176,
+      "sha256": "a1a6c278b127e535a2740a40a468320471771e3dd8f2f73c5d5884bffccf947c"
     },
     "blocks": {
       "path": "audio-blocks-4.0.sb3",
-      "size": 1611126,
-      "sha256": "099f6236aa08a478a7826097e0c3b91a3af31cab232b8e0a061b45d600a81fd3"
+      "size": 1625006,
+      "sha256": "e5829443f8c8b586eda626a32c8fbf0742f2d3dc9ee0c277a5c1b2f3e506c066"
     }
   },
   "web": {
@@ -49,14 +49,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "audio-4.0.sb3",
-      "size": 1429083,
-      "sha256": "2a57f135f55ce9f9685b0717837cbdd50d0f55828c10d2311cb36dba021cac08"
+      "size": 1439176,
+      "sha256": "a1a6c278b127e535a2740a40a468320471771e3dd8f2f73c5d5884bffccf947c"
     },
     "output": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 7976261,
-      "sha256": "ea2856b98a429e4ccead98243508c2a93ea0e047483989b3d97a7afe2e3c07b0"
+      "size": 8022109,
+      "sha256": "7ea3971d393c1523731e6a6b2a0cf84150dc0de9d9b04c834b8993d7ec17bdd6"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -77,7 +77,7 @@
         {
           "id": "kubohiroyakamishibai4",
           "source": "input-sb3-data-url",
-          "sha256": "1f6c47845945c489a9c9e41bbdaf95ad27e4c0a02f1a988923d52a4161a569f1"
+          "sha256": "174d19b33fdc76291b0fc6dea63f25da26d57a2bcefe349a11fb1272478ea043"
         }
       ],
       "scratchRender": {
@@ -127,14 +127,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "audio-blocks-4.0.sb3",
-      "size": 1611126,
-      "sha256": "099f6236aa08a478a7826097e0c3b91a3af31cab232b8e0a061b45d600a81fd3"
+      "size": 1625006,
+      "sha256": "e5829443f8c8b586eda626a32c8fbf0742f2d3dc9ee0c277a5c1b2f3e506c066"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",
       "contentType": "text/html",
-      "size": 8860010,
-      "sha256": "9073a02b2d4de4f4be70fbd7b71904d320f1b790a6ba96b44c4d7f3da1262892"
+      "size": 8944597,
+      "sha256": "7cdc6605c467c0ade748e1039938508a557108d75d8bedceb7334c2c5eca40e7"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -155,7 +155,7 @@
         {
           "id": "kubohiroyakamishibai4",
           "source": "input-sb3-data-url",
-          "sha256": "ca03c85f2c6cd1e3af9c165e4bfd105c8003a3cf1cd3b43a6cb7d0620227071e"
+          "sha256": "1d9e7e7e13bb151e26c72a2dc388c9c49ec1c842eed702e5cd46f012531de76e"
         }
       ],
       "scratchRender": {

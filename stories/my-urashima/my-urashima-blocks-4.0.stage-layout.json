@@ -3,7 +3,7 @@
   "generator": "TurboWarp Plus editor workspace.cleanUp()",
   "scripts": {
     "dsl4SourceHat": {
-      "x": 1246,
+      "x": 1269,
       "y": 64
     },
     "embedded-yaml-root": {
@@ -11,11 +11,11 @@
       "y": 64
     },
     "titleFlag": {
-      "x": 658,
+      "x": 671,
       "y": 64
     },
     "titleStageClick": {
-      "x": 952,
+      "x": 970,
       "y": 64
     }
   },
