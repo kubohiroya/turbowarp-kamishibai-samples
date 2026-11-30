@@ -39,8 +39,8 @@
     },
     "blocks": {
       "path": "three-visits-blocks-4.0.sb3",
-      "size": 1605791,
-      "sha256": "e5e67ccb88b860e4b4d078d15243e36c4f9b75615f4b79d815e021e740f4c76c"
+      "size": 1605792,
+      "sha256": "b57a02ff86122a02f5a27a40f7978d32aa8a3677504cf99f9abece78218d04af"
     }
   },
   "web": {
@@ -108,8 +108,8 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "three-visits-blocks-4.0.sb3",
-      "size": 1605791,
-      "sha256": "e5e67ccb88b860e4b4d078d15243e36c4f9b75615f4b79d815e021e740f4c76c"
+      "size": 1605792,
+      "sha256": "b57a02ff86122a02f5a27a40f7978d32aa8a3677504cf99f9abece78218d04af"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",

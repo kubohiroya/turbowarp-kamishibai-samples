@@ -22,6 +22,7 @@ import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {DependencyRecord, Dsl4StoryConfig, Dsl4Limits} from './story-config.ts';
 import {assertSameBytes} from './same-bytes.ts';
+import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 
 interface SourceStructure {
   assetIds: string[];
@@ -496,14 +497,14 @@ export async function buildTutorialDsl4({
       {cwd: blockAuthoring.root},
     );
     await simplifyPublishedDsl4Blocks(blocksPath, blockAuthoring.root, blockAuthoring.identity.sourceSections ?? false, storyDirectory);
-    const blocksBytes = await buildEditableBlockSource(
+    const blocksBytes = await layOutStageScripts(await buildEditableBlockSource(
       blocksPath,
       path.join(temporaryDirectory, 'editable-block-source'),
       canonicalBytes,
       blockAuthoring.refreshRuntime,
       blockAuthoring.root,
       sourceName,
-    );
+    ), {layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput as string), writeLock});
     const blocksProject = inspectBlockProject(blocksBytes, sourceBytes.toString('utf8'));
     const archives = await buildArchives(config);
     const inputPaths = [

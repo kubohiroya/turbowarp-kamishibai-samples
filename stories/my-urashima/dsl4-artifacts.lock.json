@@ -3,22 +3,22 @@
     {
       "poseCount": 2,
       "path": "my-urashima-2-poses-blocks-4.0.sb3",
-      "size": 10972836,
-      "sha256": "4a16dc2af19ee6fd102e18dd88b364ed230e2616d02428c3c0b0cc3230795f10",
+      "size": 10972832,
+      "sha256": "baaa0e46c4220cdc484331398d005e3f23bf7f38a641d89b3e073cab52091e3e",
       "sourceSha256": "e627cd39e57f7a886a7786b54ebdac5f0880736162258f551ed8c0c0c695a666"
     },
     {
       "poseCount": 3,
       "path": "my-urashima-3-poses-blocks-4.0.sb3",
-      "size": 10972969,
-      "sha256": "aea00f08a17bd510fd6a6ea98eb801d226ac84f9dc24ba86f31d1a50557f60f9",
+      "size": 10972960,
+      "sha256": "92ee062f78baf4c6fddcb55bf9e520e6c2e967b3ea1279ffee1cc44ba8adb727",
       "sourceSha256": "56cc80e9c35769569af2078ba4292fd376ebefd2d559a204afeb94294013f8f8"
     },
     {
       "poseCount": 4,
       "path": "my-urashima-4-poses-blocks-4.0.sb3",
-      "size": 10973064,
-      "sha256": "85fc2353a8154b22f792b20fe0b747c530ac88b94e3522b1d56f515bea8848a4",
+      "size": 10973058,
+      "sha256": "5f3f4aa3669253461e5038fc4a4b86bbf23396df10f7435a2c92d15d0dfe22ef",
       "sourceSha256": "1ebee14ccc9e87200697e257ddbd4c248ca6734fbb0900b8df8e21b49b0e094b"
     }
   ],
@@ -39,8 +39,8 @@
   },
   "blocksOutput": {
     "path": "my-urashima-blocks-4.0.sb3",
-    "size": 10972302,
-    "sha256": "05881749c50362b81760a15f2a10554635184289c3738cd0e982bc6021c21618",
+    "size": 10972299,
+    "sha256": "75d00b7de5d7f67b4ba7541f54f51de1cf8815a0f1eb045447d82bf432112262",
     "archiveEntryCount": 52,
     "targetNames": [
       "Stage",
