@@ -43,6 +43,21 @@ test('the development switch reports the difference instead of failing', () => {
   assert.match(printed[0]!, /is stale; run pnpm update:urashima-dsl4\./u);
 });
 
+test('a lock report includes both byte records when only the digest differs', () => {
+  const record = {path: 'work.sb3', size: 123, sha256: 'a'.repeat(64)};
+  const expected = {outputs: [record], web: {input: record}};
+  const actual = {...expected, outputs: [{...record, sha256: 'b'.repeat(64)}]};
+  const printed: string[] = [];
+  requireFresh(() => assert.deepEqual(actual, expected, 'Story lock is stale.'), {
+    env: {[allowStaleArtifactsVariable]: '1'},
+    write: (text) => printed.push(text),
+  });
+  assert(printed[0]?.includes(
+    `work.sb3\n  expected: 123 bytes, sha256 ${'a'.repeat(64)}\n` +
+    `  actual:   123 bytes, sha256 ${'b'.repeat(64)}`,
+  ));
+});
+
 test('a fresh artifact neither fails nor reports, switch or no switch', () => {
   for (const env of [{}, {[allowStaleArtifactsVariable]: '1'}]) {
     const printed: string[] = [];
@@ -64,6 +79,14 @@ test('the asynchronous form follows the same policy', async () => {
   });
   assert.equal(printed.length, 1);
   assert.match(printed[0]!, /is stale/u);
+});
+
+test('an invalid lock still fails with the switch set', () => {
+  const readLock = () => { JSON.parse('invalid JSON'); };
+  assert.throws(
+    () => requireFresh(readLock, {env: {[allowStaleArtifactsVariable]: '1'}}),
+    SyntaxError,
+  );
 });
 
 test('a reported difference is capped so it stays readable', () => {

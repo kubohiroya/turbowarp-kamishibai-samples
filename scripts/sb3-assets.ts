@@ -264,7 +264,8 @@ const runCommand: RunCommand = async (command, args) =>
 /**
  * Upload every changed or new local SB3 as one new release and record it. The release targets
  * the commit given (default: origin/main), which only names where the tag sits; the files are
- * whatever is on disk now, verified again against the release after the upload.
+ * read from disk. Check them against their story locks before uploading and verify the release
+ * against the local files afterwards.
  */
 export async function publishSb3Assets({
   root = projectRoot,
@@ -284,8 +285,17 @@ export async function publishSb3Assets({
     `Recorded SB3 files are missing locally: ${status.missing.join(', ')}. Run pnpm sb3:fetch, or remove their entries if the works were removed.`,
   );
   if (status.changes.length === 0) return null;
+  const locked = await readStoryArtifactRecords(root);
   const names = new Map<string, string>();
   for (const change of status.changes) {
+    const record = locked.get(change.path);
+    if (record && (change.size !== record.size || change.sha256 !== record.sha256)) {
+      assert.fail(
+        `${change.path} differs from its story lock; rebuild and record the artifact before publishing.\n` +
+        `  expected: ${record.size} bytes, sha256 ${record.sha256}\n` +
+        `  actual:   ${change.size} bytes, sha256 ${change.sha256}`,
+      );
+    }
     const name = path.posix.basename(change.path);
     assert(!names.has(name), `${change.path} and ${names.get(name)} share the asset name ${name}.`);
     names.set(name, change.path);
@@ -311,9 +321,6 @@ export async function publishSb3Assets({
   const published = JSON.parse(
     await run('gh', ['release', 'view', tag, '--repo', repository, '--json', 'assets']),
   ) as {assets: {name: string; size: number; digest?: string}[]};
-  // The provenance comes from the same reader the verification uses, so a published record and
-  // the lock cannot disagree about which release built the file.
-  const locked = await readStoryArtifactRecords(root);
   const files = status.changes.map((change): Sb3Asset => {
     const name = path.posix.basename(change.path);
     const asset = published.assets.find((candidate) => candidate.name === name);
