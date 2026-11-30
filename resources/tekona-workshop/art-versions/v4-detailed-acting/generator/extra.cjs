@@ -122,11 +122,14 @@ function uma() {
   const deck = 298;
   for (const x of [20, 80, 140, 200, 260, 320, 380, 440]) s += `<rect x="${x - 3}" y="${deck + 6}" width="6" height="16" fill="#5a3a20"/><path d="M${x - 8} ${deck + 22} q8 3 16 0" stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".7"/>`;
   s += `<rect x="-10" y="${deck}" width="252" height="8" fill="${grad([[0, '#c4884e'], [1, '#8a5a30']])}"/><rect x="236" y="${deck + 1}" width="260" height="8" fill="${grad([[0, '#c88e54'], [1, '#8f5f34']])}"/>`;
+  // 板の上面：少し見下ろした角度で、人や馬が足をのせる面を見せる（前の面より明るい）
+  s += `<path d="M-10 ${deck} L-6 ${deck - 6} H244 L242 ${deck} Z M236 ${deck + 1} L240 ${deck - 5} H500 L496 ${deck + 1} Z" fill="${grad([[0, '#ddb07a'], [1, '#cf9c62']])}"/>`;
   s += `<path d="M-10 ${deck} H242 M236 ${deck + 1} H496" stroke="#f0c890" stroke-width="1.2"/>`;
   for (let x = -4; x < 490; x += 14) s += `<path d="M${x} ${deck + 1} v6" stroke="#7a4a24" stroke-width="1" opacity=".6"/>`;
   s += `<path d="M0 ${deck + 26} h480" stroke="#2a5a7a" stroke-width="6" opacity=".12"/>`;
   // 馬と、馬に乗った都の貴族（手児奈に求婚しに、都＝平城京からやって来た。浅緋の袍、口ひげ、腰の大刀。左向き）
-  const hx = 330, hy = deck + 2, hs = .9;
+  // ひづめと従者の足は、板の上面（deck - 6 〜 deck）の中ほどに置く
+  const hx = 330, hy = deck - 2, hs = .9;
   s += `<g transform="translate(${hx} ${hy}) scale(${hs})">${horse()}</g>`;
   // 乗り手は鞍にまたがる：骨盤を鞍の上に置き、手前の脚は太ももを前下へ、ひざを曲げてすねを下ろし、足を鐙に入れる
   const rs = .42, seat = [hx - 6 * hs, hy - 106 * hs];
@@ -159,7 +162,7 @@ function uma() {
   // 従者：馬の前を歩き、後ろ手に手綱を引く（左向き）
   const groom = skeleton(MALE, {pelvis: [124, 180], chest: [114, 92], ankleL: [98, 334], ankleR: [148, 326], kneeL: 1, kneeR: 1, liftR: 8,
     wristL: [100, 190], wristR: [176, 168], elbowL: 1, elbowR: 1, headDx: -2, headTilt: 0});
-  const gx = 208, gy = deck + 2, gs = .42;
+  const gx = 208, gy = deck - 2, gs = .42;
   s += place(recolor(satoFigure(groom, 'stand'), {[SATO.cloth]: '#d8d2c0', [SATO.clothDark]: '#b6ae96'}), gx, gy, gs);
   const gh = [gx + (176 - 120) * gs, gy + (168 - 334) * gs];
   s += `<path d="M${P(bit)} Q${r1((bit[0] + gh[0]) / 2)} ${r1((bit[1] + gh[1]) / 2 + 14)} ${P(gh)}" stroke="#4a2a1a" stroke-width="1.6" fill="none"/>`;
