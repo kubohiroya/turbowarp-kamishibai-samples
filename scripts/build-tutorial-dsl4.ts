@@ -602,22 +602,22 @@ export async function buildTutorialDsl4({
           readFile(committed.starter),
           readFile(committed.additionKit),
         ]);
-        requireFresh(() => assertSameBytes(sb3, canonicalBytes, 'Tutorial SB3 is stale.'));
+        requireFresh(() => assertSameBytes(canonicalBytes, sb3, `${config.output} is stale.`));
         requireFresh(() =>
-          assertSameBytes(blocksSb3, blocksBytes, 'Tutorial block source SB3 is stale.'),
+          assertSameBytes(blocksBytes, blocksSb3, `${config.blocksOutput} is stale.`),
         );
         requireFresh(() =>
           assertSameBytes(
-            starterArchive,
             archives.starter.bytes,
-            'Tutorial starter ZIP is stale.',
+            starterArchive,
+            `${archiveNames.starter} is stale.`,
           ),
         );
         requireFresh(() =>
           assertSameBytes(
-            additionArchive,
             archives.additionKit.bytes,
-            'Tutorial addition kit ZIP is stale.',
+            additionArchive,
+            `${archiveNames.additionKit} is stale.`,
           ),
         );
       }

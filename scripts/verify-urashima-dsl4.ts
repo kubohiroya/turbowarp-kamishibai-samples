@@ -9,6 +9,7 @@ import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
+import {requireFresh} from './artifact-freshness.ts';
 import {readBlockProjectExtensions} from './block-project-extensions.ts';
 import type {Dsl4ArtifactLock, Dsl4Story} from './dsl4.ts';
 import type {ScratchProject} from './scratch.ts';
@@ -33,8 +34,14 @@ export async function verifyUrashimaDsl4(): Promise<Dsl4ArtifactLock> {
   ]);
   assert.equal(artifactLock.formatVersion, 1);
   assert.equal(artifactLock.sb3Toolchain.version, '0.28.0');
-  assert.equal(sourceBytes.length, artifactLock.source.size);
-  assert.equal(sha256(sourceBytes), artifactLock.source.sha256);
+  const {path: sourcePath, size, sha256: sourceSha256} = artifactLock.source;
+  requireFresh(() =>
+    assert.deepEqual(
+      {path: sourcePath, size: sourceBytes.length, sha256: sha256(sourceBytes)},
+      {path: sourcePath, size, sha256: sourceSha256},
+      `${sourcePath} is stale in the Urashima artifact lock.`,
+    ),
+  );
 
   const story = parse(sourceBytes.toString('utf8'), {uniqueKeys: true}) as Dsl4Story;
   const assetEntries = Object.entries(story.assets ?? {});

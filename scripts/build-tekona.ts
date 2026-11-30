@@ -371,8 +371,12 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
         ),
       );
       await requireFresh(async () =>
-        assert.equal(await readFile(path.join(projectRoot, composePage), 'utf8'), page,
-          'The assistant compose page is stale; run update:tekona.'));
+        assertSameBytes(
+          Buffer.from(page),
+          await readFile(path.join(projectRoot, composePage)),
+          `${composePage} is stale; run update:tekona.`,
+        ),
+      );
       // The lock comparison above covers what this build produced. The files beside the story are
       // a separate thing: they are what sb3:publish uploads and what the site and the checks read,
       // and only --write-lock ever wrote them. They went two App generations stale without anything
@@ -380,8 +384,8 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       for (const name of outputNames) {
         await requireFresh(async () =>
           assertSameBytes(
-            await readFile(path.join(storyRoot, name)),
             await readFile(path.join(temporary, name)),
+            await readFile(path.join(storyRoot, name)),
             `${name} is stale; run pnpm update:tekona.`,
           ),
         );

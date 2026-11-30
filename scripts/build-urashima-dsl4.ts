@@ -394,15 +394,15 @@ export async function buildUrashimaDsl4({
       if (verifyCommittedOutput) {
         await requireFresh(async () =>
           assertSameBytes(
-            await readFile(outputPath),
             canonicalBytes,
+            await readFile(outputPath),
             'urashima-4.0.sb3 is stale; run pnpm update:urashima-dsl4.',
           ),
         );
         await requireFresh(async () =>
           assertSameBytes(
-            await readFile(blocksOutputPath),
             blocksBytes,
+            await readFile(blocksOutputPath),
             `${config.blocksOutput} is stale; run pnpm update:urashima-dsl4.`,
           ),
         );
