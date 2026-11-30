@@ -118,21 +118,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: pnpm sb3:publish
-      # The records must agree before anyone commits them.
-      - run: pnpm verify:artifact-records
+      # verify:artifact-records compares with the sb3-assets.json of HEAD, so it can only pass once
+      # the uploaded files are committed; the pull request's CI runs it then.
       # sb3-assets.json and, after an update, the regenerated locks, layouts and other tracked files.
       - name: Collect the files to commit
+        if: always()
         run: |
           mkdir -p .tmp/commit
           git ls-files --modified --others --exclude-standard -z \
             | xargs -0 -I{} cp --parents {} .tmp/commit/
           (cd .tmp/commit && find . -type f | sort)
-      - uses: actions/upload-artifact@v7
+      - if: always()
+        uses: actions/upload-artifact@v7
         with:
           name: sb3-assets
           path: .tmp/commit/
           retention-days: 7
       - name: Summary
+        if: always()
         run: |
           {
             printf '## SB3 assets\n\n'
