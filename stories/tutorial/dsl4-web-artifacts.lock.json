@@ -4,14 +4,14 @@
   "input": {
     "profile": "dsl4-offline",
     "path": "tutorial-4.0.sb3",
-    "size": 7432293,
-    "sha256": "21ab611718fa52ac90d4711d99272ab5fd3ae9802b6cfa46825d61401969949b"
+    "size": 7442478,
+    "sha256": "f60179af5eec2c8b7a696d1889a68948b70f8655407c57eac3e37c4a4c77463b"
   },
   "output": {
     "path": "web-4.0/index.html",
     "contentType": "text/html",
-    "size": 15357347,
-    "sha256": "0afdd9fa8b9c606e53eb6f1dfc0fd868e32997a2513b12d97372ab7c4e165236"
+    "size": 15403970,
+    "sha256": "1beefb1977d5164aeb3545a52e58b036325d272a4f005ab45ef8455336f36257"
   },
   "packager": {
     "package": "@turbowarp/packager",
@@ -32,7 +32,7 @@
       {
         "id": "kubohiroyakamishibai4",
         "source": "input-sb3-data-url",
-        "sha256": "1f6c47845945c489a9c9e41bbdaf95ad27e4c0a02f1a988923d52a4161a569f1"
+        "sha256": "174d19b33fdc76291b0fc6dea63f25da26d57a2bcefe349a11fb1272478ea043"
       }
     ],
     "scratchRender": {

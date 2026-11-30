@@ -23,7 +23,6 @@ import {strFromU8, unzipSync} from 'fflate';
 import {
   checkSubmission,
   composeParticipants,
-  composeSlots,
   costumeNames,
   parseSubmission,
   placeholderModelUrl,
@@ -52,13 +51,15 @@ export const tekonaWorkshopOutput = 'tekona-workshop-4.0.sb3';
 export const tekonaYamlOutput = 'tekona-4.0.sb3';
 /** The half-finished story as script blocks, for reading and editing the existing scenes. */
 export const tekonaBlocksOutput = 'tekona-blocks-4.0.sb3';
-/** Block-script workshop SB3: participant slots with placeholder assets, replaced in the editor. */
+/**
+ * Block-script workshop SB3. Participants bring back a sleeping suitor: they set its model URL and
+ * turn its story constant (useRyoshi, ...) on. It is the block story itself, kept under its own
+ * name for the workshop handouts.
+ */
 export const tekonaBlockWorkshopOutput = 'tekona-workshop-blocks-4.0.sb3';
 const workshopConfigName = 'workshop.config.json';
 /** The prepared suitors in story order; participants precede the final defender. */
 export const preparedScenes = ['ryoshi', 'sato', 'utabito', 'hataori', 'gunji', 'kokufu', 'miyako', 'sakimori'];
-const lastPreparedScene = preparedScenes.at(-1)!;
-const participantPredecessor = preparedScenes.at(-2)!;
 
 interface WorkshopConfig {
   formatVersion: 1;
@@ -69,6 +70,8 @@ interface WorkshopConfig {
     slotModelUrls?: Record<string, string>;
     slotCostumes: {stand: string; kime: string; rejected: string};
   };
+  /** Scenes kept behind "use this part" switched by a boolean story constant of tekona.k4.yml. */
+  sceneSwitches?: Record<string, string>;
 }
 
 /** Seat numbers 01…NN of the block-script workshop slots. */
@@ -143,6 +146,8 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       '--source', sourceName,
       '--output', output,
       '--control-profile', 'production',
+      // The keymap rewinds with history.previousAction/previousScene (App 4.0.40+).
+      '--history-navigation-available',
       '--channel', 'bundled',
       '--replace-existing',
     ]);
@@ -164,7 +169,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     // Workshop base: one sprite SuitorNN per seat, with placeholder costumes stand/kime/rejected.
     const config = JSON.parse(await readFile(path.join(storyRoot, workshopConfigName), 'utf8')) as WorkshopConfig;
     assert.equal(config.formatVersion, 1);
-    const {slots, sampleModelUrl, slotCostumes} = config.blockWorkshop;
+    const {slots, slotCostumes} = config.blockWorkshop;
     const manifest = parse(await readFile(path.join(storyRoot, projectAssetsName), 'utf8'));
     // The slot manifest is written elsewhere, so resolve every file from the story directory.
     const fromSlotManifest = (file: string) => path.relative(temporary, path.resolve(storyRoot, file));
@@ -198,7 +203,8 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     const source = await readFile(sourcePath, 'utf8');
     run(['validate-dsl4', '--input', sourcePath]);
     const authoringRoot = path.join(temporary, 'authoring');
-    await writeTekonaSourceModules(authoringRoot, source);
+    const switches = config.sceneSwitches ?? {};
+    await writeTekonaSourceModules(authoringRoot, source, switches);
     const yamlPath = path.join(temporary, tekonaYamlOutput);
     build(authoringRoot, storyBasePath, yamlPath);
 
@@ -233,55 +239,18 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     ), {layoutPath: stageLayoutPath(destination, tekonaBlocksOutput), writeLock}));
     const exported = path.join(temporary, 'exported');
     const exportResult = run(['export-block-dsl', '--input', blocksPath, '--output-dir', exported, '--name', 'tekona', '--format', 'json']);
+    // A switched scene whose constant is off stays in the SB3 but is not composed.
+    const story = parse(source);
     assert.deepEqual(
       Object.keys(parse(await readExportedDsl4Source(exportResult, builder.root,
         JSON.parse(strFromU8(unzipSync(await readFile(blocksPath))['project.json']!)))).scenes),
-      Object.keys(parse(source).scenes),
+      Object.keys(story.scenes).filter((scene) =>
+        switches[scene] === undefined || story.constants?.[switches[scene]] === true),
       'The block scenes must match the half-finished source.',
     );
 
-    // Block-script workshop: pre-registered slots whose placeholder assets are replaced later.
-    const slotBasePath = workshopPath;
-    const slotRoot = path.join(temporary, 'slots');
-    const slotSource = composeSlots(source, slots, {
-      modelUrl: sampleModelUrl,
-      modelUrls: config.blockWorkshop.slotModelUrls ?? {},
-    });
-    await writeTekonaSourceModules(slotRoot, slotSource);
-    const slotValidationPath = path.join(temporary, 'slot-validation.k4.yml');
-    await writeFile(slotValidationPath, slotSource);
-    run(['validate-dsl4', '--input', slotValidationPath]);
-    const slotYamlPath = path.join(temporary, 'slot-story.sb3');
-    build(slotRoot, slotBasePath, slotYamlPath);
-    const slotAuthoredPath = path.join(temporary, 'slot-authored.sb3');
-    run([
-      'author-block-dsl',
-      '--base', slotYamlPath,
-      '--input', path.join(slotRoot, sourceName),
-      '--output', slotAuthoredPath,
-      ...builder.authorOptions,
-    ]);
-    await simplifyPublishedDsl4Blocks(
-      slotAuthoredPath, builder.root, builder.identity.sourceSections ?? false, storyRoot,
-    );
-    const blockWorkshopPath = path.join(temporary, tekonaBlockWorkshopOutput);
-    await writeFile(blockWorkshopPath, await layOutStageScripts(await buildEditableBlockSource(
-      slotAuthoredPath,
-      path.join(temporary, 'slot-block-source'),
-      await readFile(slotYamlPath),
-      builder.refreshRuntime,
-      builder.root,
-      sourceName,
-    ), {layoutPath: stageLayoutPath(destination, tekonaBlockWorkshopOutput), writeLock}));
-    const slotExported = path.join(temporary, 'slot-exported');
-    const slotExportResult = run(['export-block-dsl', '--input', blockWorkshopPath, '--output-dir', slotExported, '--name', 'tekona', '--format', 'json']);
-    const slotScenes = Object.keys(parse(await readExportedDsl4Source(slotExportResult, builder.root,
-      JSON.parse(strFromU8(unzipSync(await readFile(blockWorkshopPath))['project.json']!)))).scenes);
-    assert.deepEqual(
-      slotScenes.slice(slotScenes.indexOf(participantPredecessor), slotScenes.indexOf('quarrel') + 1),
-      [participantPredecessor, ...slotSeats(slots).map((nn) => `suitor-${nn}`), lastPreparedScene, 'quarrel'],
-      'The defender must remain the final suitor after the workshop slots.',
-    );
+    // Block-script workshop: the block story itself (see tekonaBlockWorkshopOutput).
+    await copyFile(blocksPath, path.join(temporary, tekonaBlockWorkshopOutput));
 
     const lock = {
       formatVersion: 1,

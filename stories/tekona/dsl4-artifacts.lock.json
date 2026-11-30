@@ -2,23 +2,23 @@
   "formatVersion": 1,
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.46",
-    "commit": "fbc657052d5c7cace4eb0185b8657cf52e36cf5d",
-    "basePath": "app-base/kamishibai-4.0.46.sb3",
-    "baseSourceIdentity": "sha256:fbd65e3c6b213265d8209b27ebe49f45c59f8714e2622f60af414e9251454aa1",
-    "baseSize": 1603155,
-    "baseSha256": "e034194989f21bb1aeb45fa65b883a483774d66680bcfe8dc8a3812f42b3c6d6"
+    "version": "4.0.51",
+    "commit": "c1e9c019553c65039f566c5ca747bfdca40c3213",
+    "basePath": "app-base/kamishibai-4.0.51.sb3",
+    "baseSourceIdentity": "sha256:cbd0972f2f38d19d1b9d0cab75415b2a3d534b52ac839da4272068909039195e",
+    "baseSize": 1616738,
+    "baseSha256": "7130528f56163e6911e643c372ee21f37bcae12f111328614c76196365ad41a6"
   },
   "builder": {
     "package": "@kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.46",
-    "commit": "fbc657052d5c7cace4eb0185b8657cf52e36cf5d"
+    "version": "4.0.51",
+    "commit": "c1e9c019553c65039f566c5ca747bfdca40c3213"
   },
   "sources": [
     {
       "path": "tekona.k4.yml",
-      "size": 105654,
-      "sha256": "8961c0fb2792ec6a7d5cb782f97124795dcee9b520e8d39e502e956c161d65d8"
+      "size": 106636,
+      "sha256": "13a53fff7223e15096609770f69c09f00c146ce51f15b0a3ebe071f629bdf5b3"
     },
     {
       "path": "project-assets-dsl4.yml",
@@ -37,35 +37,35 @@
     },
     {
       "path": "workshop.config.json",
-      "size": 335,
-      "sha256": "c4488af5d107e0925f9f4139761206d598193e8047e34621b97d779386280e33"
+      "size": 501,
+      "sha256": "d9df6ae9146c19bd81e38eefce482ae0ad6fd642b5f9516afae074a0e6b1731e"
     },
     {
       "path": "scripts/tekona-source-modules.ts",
-      "size": 1859,
-      "sha256": "11e68fc2a94a2464292d14b95524dfff55db248a511cb16bd8ab9bb7448bdc9f"
+      "size": 3166,
+      "sha256": "fdb69335a2dab5caff93866aad5234738fab200acdf30bd5a1f207173ef4ce86"
     }
   ],
   "outputs": {
     "workshop": {
       "path": "tekona-workshop-4.0.sb3",
-      "size": 2304824,
-      "sha256": "ef7ab80cd251f031ba2e3b48624178950f9e554095e08ae3dfa76f1a583ce693"
+      "size": 2317305,
+      "sha256": "0bd7fb627048fce65b1200516c89871cd860a9ae2c1b580183ce2c3716b2d909"
     },
     "yaml": {
       "path": "tekona-4.0.sb3",
-      "size": 2179555,
-      "sha256": "5e54cc205982b531ef2a865fd7f52844e61d8a533781132ac2474fcffb8d0489"
+      "size": 2181057,
+      "sha256": "d982cabb7983837922c3df9f5b32f1586070342e7e83c94aca44b40cf322e335"
     },
     "blocks": {
       "path": "tekona-blocks-4.0.sb3",
-      "size": 2383604,
-      "sha256": "319de9c0c7a12a8a4f3d14107b7e4e70e3798ff954bba6e52742b1754ca80ce5"
+      "size": 2398268,
+      "sha256": "7a20c4dfc9ee6163ddcdbac61bb0b911e1c13acdef1d61b4ef0fb21c1e84f8ae"
     },
     "blockWorkshop": {
       "path": "tekona-workshop-blocks-4.0.sb3",
-      "size": 2429179,
-      "sha256": "b32b20783b2c7e87c7e74215e0a39a58fc3143c06403f2f39813966e07d2b3ce"
+      "size": 2398268,
+      "sha256": "7a20c4dfc9ee6163ddcdbac61bb0b911e1c13acdef1d61b4ef0fb21c1e84f8ae"
     }
   },
   "web": {
@@ -74,14 +74,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "tekona-4.0.sb3",
-      "size": 2179555,
-      "sha256": "5e54cc205982b531ef2a865fd7f52844e61d8a533781132ac2474fcffb8d0489"
+      "size": 2181057,
+      "sha256": "d982cabb7983837922c3df9f5b32f1586070342e7e83c94aca44b40cf322e335"
     },
     "output": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 8913721,
-      "sha256": "5265f51af8b2362737d929779c312480abce0d8af36829277c249715a40f860f"
+      "size": 8948098,
+      "sha256": "4207ca0eeb02105a0431fcb194db95c0b5fe5704d7aff2e887b12ab3dadfa688"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -102,7 +102,7 @@
         {
           "id": "kubohiroyakamishibai4",
           "source": "input-sb3-data-url",
-          "sha256": "1f6c47845945c489a9c9e41bbdaf95ad27e4c0a02f1a988923d52a4161a569f1"
+          "sha256": "174d19b33fdc76291b0fc6dea63f25da26d57a2bcefe349a11fb1272478ea043"
         }
       ],
       "scratchRender": {

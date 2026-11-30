@@ -84,8 +84,12 @@ jobs:
             printf '::endgroup::\n'
           done
           git status --short
-      # Rebuilds every work into dist/ and fails on any story lock that does not match.
-      - run: pnpm build
+      # Rebuilds every work into dist/; each builder fails on a story lock that does not match.
+      # The site check at the very end compares dist/ with stories/, which still holds the files
+      # fetched from the previous release, so this first build is expected to stop there. Only the
+      # rebuilt files are taken from it; the second build below verifies everything again.
+      - name: Build once to produce the rebuilt files
+        run: pnpm build || echo 'The first build stopped; the second build decides.'
       - name: Take the rebuilt SB3 files from dist/
         run: |
           node --input-type=module -e "
@@ -107,25 +111,33 @@ jobs:
             for (const path of kept) console.log('  not built here, kept as fetched: ' + path);
           "
       - run: pnpm sb3:status
+      # Every lock and the site check against the files that are about to be published.
+      - name: Build again and verify
+        run: pnpm build
       - name: Publish the changed files as a new release
         env:
           GH_TOKEN: ${{ github.token }}
         run: pnpm sb3:publish
-      # The records must agree before anyone commits them.
-      - run: pnpm verify:artifact-records
+      # verify:artifact-records compares with the sb3-assets.json of HEAD, so it can only pass once
+      # the uploaded files are committed; the pull request's CI runs it then.
       # sb3-assets.json and, after an update, the regenerated locks, layouts and other tracked files.
       - name: Collect the files to commit
+        if: always()
         run: |
           mkdir -p .tmp/commit
           git ls-files --modified --others --exclude-standard -z \
             | xargs -0 -I{} cp --parents {} .tmp/commit/
           (cd .tmp/commit && find . -type f | sort)
-      - uses: actions/upload-artifact@v7
+          # The text records also go to the log, which can be read where the artifact cannot.
+          git diff --no-color -- '*.json' '*.yml' ':!sb3-assets.json'
+      - if: always()
+        uses: actions/upload-artifact@v7
         with:
           name: sb3-assets
           path: .tmp/commit/
           retention-days: 7
       - name: Summary
+        if: always()
         run: |
           {
             printf '## SB3 assets\n\n'

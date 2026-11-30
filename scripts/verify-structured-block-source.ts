@@ -21,8 +21,12 @@ const definitionOpcodes = [
   'cover',
   'loading',
   'recognition',
+  // App 4.0.47: story constants (`constants`) have their own definition form.
+  'constant',
 ];
-const configDefinitionOpcodes = definitionOpcodes.filter((opcode) => opcode !== 'actor');
+const configDefinitionOpcodes = definitionOpcodes.filter(
+  (opcode) => opcode !== 'actor' && opcode !== 'constant',
+);
 const configSourceKeys = [
   'controls',
   'assets',
@@ -144,7 +148,7 @@ export function verifyStructuredBlockSource(
       ...definitionOpcodes.map((opcode) => authoringPrefix + opcode),
       ...expectedArguments.keys(),
     ].sort(),
-    'The embedded authoring extension must register all eight definition forms and the scene/pose/say/think/animate forms.',
+    'The embedded authoring extension must register all nine definition forms and the scene/pose/say/think/animate forms.',
   );
   assert(
     editors.every(
@@ -170,10 +174,16 @@ export function verifyStructuredBlockSource(
   assert.equal(section.blockType, 'command');
   assert.equal(section.branchCount, 1);
   assert.equal(info?.menus?.sectionEnabled?.acceptReporters, false);
-  assert.deepEqual(
-    Array.from(info!.menus!.sectionEnabled!.items, (item) => String(item.value)),
-    ['on', 'off'],
-  );
+  // App 4.0.47 lists the story's boolean constants after on/off, so the menu is dynamic.
+  const sectionItems = info!.menus!.sectionEnabled!.items as unknown;
+  if (typeof sectionItems === 'string')
+    // The Standard bundle exposes the menu function under its component prefix.
+    assert.match(sectionItems, /^(?:sectionEnabledMenu|kubohiroyakamishibairuntime4__menu__sectionEnabled)$/u);
+  else
+    assert.deepEqual(
+      Array.from(sectionItems as {value: unknown}[], (item) => String(item.value)),
+      ['on', 'off'],
+    );
 
   const blocks = stage.blocks;
   for (const target of project.targets) {
