@@ -59,13 +59,13 @@
     },
     "blocks": {
       "path": "tekona-blocks-4.0.sb3",
-      "size": 2398271,
-      "sha256": "e18335f831c51b091536c4c602e5cd68836fe5fa2757f15c85bbb8715ccae886"
+      "size": 2398268,
+      "sha256": "7a20c4dfc9ee6163ddcdbac61bb0b911e1c13acdef1d61b4ef0fb21c1e84f8ae"
     },
     "blockWorkshop": {
       "path": "tekona-workshop-blocks-4.0.sb3",
-      "size": 2398271,
-      "sha256": "e18335f831c51b091536c4c602e5cd68836fe5fa2757f15c85bbb8715ccae886"
+      "size": 2398268,
+      "sha256": "7a20c4dfc9ee6163ddcdbac61bb0b911e1c13acdef1d61b4ef0fb21c1e84f8ae"
     }
   },
   "web": {
