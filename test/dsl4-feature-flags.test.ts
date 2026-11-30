@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import {test} from 'vitest';
+import {test, vi} from 'vitest';
 import {fileURLToPath} from 'node:url';
 
+import {allowStaleArtifactsVariable} from '../scripts/artifact-freshness.ts';
 import {
   renderMyUrashimaIndex,
   renderRootIndex,
@@ -96,22 +97,27 @@ test('keeps disabled DSL 4.0 Web locks reusable without publishing active links'
   assert(!myIndex.includes('preserved-enabled-lock'));
 });
 
-test('requires an enabled DSL 4.0 Web build to match its artifact lock', () => {
+test('applies the development freshness switch to an enabled DSL 4.0 Web lock', () => {
   const enabledWeb = {
     enabled: true,
     output: {sha256: 'current'},
   };
-  assert.doesNotThrow(() =>
-    verifyConfiguredWebBuild(enabledWeb, {enabled: true}, enabledWeb, 'enabled fixture'),
-  );
-  assert.throws(
-    () =>
-      verifyConfiguredWebBuild(
-        enabledWeb,
-        {enabled: true},
-        {...enabledWeb, output: {sha256: 'stale'}},
-        'enabled fixture',
-      ),
-    /lock is stale/u,
-  );
+  const staleLock = {...enabledWeb, output: {sha256: 'stale'}};
+  const compare = () =>
+    verifyConfiguredWebBuild(enabledWeb, {enabled: true}, staleLock, 'enabled fixture');
+  try {
+    vi.stubEnv(allowStaleArtifactsVariable, undefined);
+    assert.doesNotThrow(() =>
+      verifyConfiguredWebBuild(enabledWeb, {enabled: true}, enabledWeb, 'enabled fixture'),
+    );
+    assert.throws(compare, /lock is stale/u);
+    vi.stubEnv(allowStaleArtifactsVariable, '1');
+    assert.doesNotThrow(compare);
+    assert.throws(
+      () => verifyConfiguredWebBuild({enabled: false}, {enabled: true}, enabledWeb, 'enabled fixture'),
+      /enabled state differs/u,
+    );
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });

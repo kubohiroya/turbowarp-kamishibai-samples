@@ -18,6 +18,7 @@ describe('Tekona internal scene documents', () => {
       expect(Object.keys(files)).toHaveLength(23 + slots);
       expect(root.scenes).toBeUndefined();
       expect(root.include).toEqual(Object.keys(original.scenes).map((scene) => `${scene}.k4.yml`));
+      expect(root.invalidate).toBeUndefined();
       const scenes = Object.fromEntries(root.include.flatMap((file: string) => {
         const module = parse(files[file]);
         expect(Object.keys(module)).toEqual(['scenes']);
@@ -31,4 +32,39 @@ describe('Tekona internal scene documents', () => {
         .toEqual([false, false]);
     });
   }
+});
+
+const config = JSON.parse(
+  await readFile(new URL('../stories/tekona/workshop.config.json', import.meta.url), 'utf8'),
+) as {sceneSwitches: Record<string, string>};
+
+describe('Tekona suitors switched by story constants', () => {
+  it('keeps each switched scene behind an invalidate on its constant, placed after the scene before it', () => {
+    const original = parse(source);
+    const files = tekonaSourceModules(source, 'tekona.k4.yml', config.sceneSwitches);
+    const root = parse(files['tekona.k4.yml']);
+    const order = Object.keys(original.scenes);
+    const switched = Object.keys(config.sceneSwitches);
+    expect(root.include).toEqual(
+      order.filter((scene) => !switched.includes(scene)).map((scene) => `${scene}.k4.yml`),
+    );
+    expect(root.invalidate).toEqual(
+      switched
+        .sort((a, b) => order.indexOf(a) - order.indexOf(b))
+        .map((scene) => {
+          const before = order.slice(0, order.indexOf(scene)).filter((s) => !switched.includes(s)).at(-1);
+          return {
+            condition: {constant: config.sceneSwitches[scene]},
+            after: `${before}.k4.yml`,
+            then: {include: [`${scene}.k4.yml`]},
+          };
+        }),
+    );
+    for (const [scene, constant] of Object.entries(config.sceneSwitches)) {
+      expect(original.constants[constant]).toBe(false);
+      expect(Object.keys(files)).toContain(`${scene}.k4.yml`);
+      const guards = JSON.stringify(original.scenes[scene]);
+      expect(guards.split(`{"constant":"${constant}"}`).length - 1).toBe(2);
+    }
+  });
 });

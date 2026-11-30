@@ -23,6 +23,7 @@ import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {Dsl4Limits} from './story-config.ts';
 import {ensureUrashimaDsl4Inputs} from './update-urashima-dsl4-inputs.ts';
 import {assertSameBytes} from './same-bytes.ts';
+import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import {requireFresh} from './artifact-freshness.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -333,7 +334,9 @@ export async function buildUrashimaDsl4({
       migratedBlocks,
       config.runtime.version as string,
     );
-    const blocksBytes = Buffer.from(cleanUpSb3Archive(embeddedBlocks).archive);
+    const blocksBytes = await layOutStageScripts(cleanUpSb3Archive(embeddedBlocks).archive, {
+      layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput as string), writeLock,
+    });
     const composed = await composeDsl4Source(sourceBytes.toString('utf8'), kamishibaiRoot, storyDirectory);
     const blocksProject = inspectBlockProject(blocksBytes, composed);
     const blocksOutputPath = path.join(storyDirectory, config.blocksOutput as string);
@@ -391,15 +394,15 @@ export async function buildUrashimaDsl4({
       if (verifyCommittedOutput) {
         await requireFresh(async () =>
           assertSameBytes(
-            await readFile(outputPath),
             canonicalBytes,
+            await readFile(outputPath),
             'urashima-4.0.sb3 is stale; run pnpm update:urashima-dsl4.',
           ),
         );
         await requireFresh(async () =>
           assertSameBytes(
-            await readFile(blocksOutputPath),
             blocksBytes,
+            await readFile(blocksOutputPath),
             `${config.blocksOutput} is stale; run pnpm update:urashima-dsl4.`,
           ),
         );

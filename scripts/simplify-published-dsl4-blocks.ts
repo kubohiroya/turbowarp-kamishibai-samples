@@ -100,6 +100,26 @@ async function simplifyNativeAssets(
     return result.storyDocument;
   };
   const original = parse(text);
+  // Scene modules kept only behind an OFF "use this part" around their include are not composed.
+  // They stay as written, and the declarations they use must survive simplification so that
+  // turning the section on composes them again.
+  const retainedScenes: Record<string, unknown> = {};
+  const retainedModules = new Set<string>();
+  if (hasModules)
+    for (const [sourcePath, moduleText] of Object.entries(graph.sources)) {
+      if (sourcePath === graph.entryPath) continue;
+      const moduleScenes = record(parse(moduleText as string).scenes);
+      if (Object.keys(moduleScenes).some((scene) => Object.hasOwn(record(original.scenes), scene)))
+        continue;
+      retainedModules.add(sourcePath);
+      Object.assign(retainedScenes, moduleScenes);
+    }
+  const withRetained = (value: unknown) => {
+    if (!retainedModules.size || !value || typeof value !== 'object' || Array.isArray(value))
+      return value;
+    const story = value as Record<string, unknown>;
+    return {...story, scenes: {...record(story.scenes), ...retainedScenes}};
+  };
   const mediaKinds = new Set(['costume', 'backdrop', 'sound']);
   const files = new Map<string, Buffer>();
   for (const [id, raw] of Object.entries(record(original.assets))) {
@@ -189,7 +209,7 @@ async function simplifyNativeAssets(
   );
   const simplified = simplifyDsl4Source(source, {
     normalize,
-    references: (value) => collectDsl4DefinitionReferences(value, schema),
+    references: (value) => collectDsl4DefinitionReferences(withRetained(value), schema),
   });
   if (materialized === 0 && simplified.removed.length === 0) return;
   assert.equal(executable(simplified.source), expected);
@@ -206,6 +226,10 @@ async function simplifyNativeAssets(
       const filename = target.blocks[blockId].inputs.LABEL[1][1];
       assert(typeof filename === 'string' && !Object.hasOwn(sources, filename));
       filenames.set(sourcePath, filename);
+      if (retainedModules.has(sourcePath)) {
+        sources[filename] = text as string;
+        continue;
+      }
       // Root asset aliases can be inlined during simplification; carry those rewrites into
       // each scene module rather than retaining references to declarations already removed.
       sources[filename] = stringify({
@@ -216,14 +240,25 @@ async function simplifyNativeAssets(
       }, {lineWidth: 0});
     }
     const {scenes: _scenes, ...definitions} = simplified.source;
-    const include = parse(entry).include as string | string[];
+    const entrySource = parse(entry);
+    const include = entrySource.include as string | string[];
+    const filenameOf = (sourcePath: string) => {
+      const filename = filenames.get(sourcePath);
+      assert(filename, `The included scene ${sourcePath} needs its original filename.`);
+      return filename;
+    };
+    // Keep the top-level invalidate (includes behind "use this part") with the same filenames.
+    const invalidate = Array.isArray(entrySource.invalidate)
+      ? entrySource.invalidate.map((item: Record<string, unknown>) => ({
+          ...item,
+          ...(typeof item.after === 'string' ? {after: filenameOf(item.after)} : {}),
+          then: {include: [record(item.then).include].flat().map((p) => filenameOf(p as string))},
+        }))
+      : undefined;
     sources[graph.entryPath] = stringify({
       ...definitions,
-      include: [include].flat().map((sourcePath) => {
-        const filename = filenames.get(sourcePath);
-        assert(filename, `The included scene ${sourcePath} needs its original filename.`);
-        return filename;
-      }),
+      include: [include].flat().map(filenameOf),
+      ...(invalidate ? {invalidate} : {}),
     });
     sourceGraph = await createDsl4BlockSourceGraph({...graph, sources});
   }

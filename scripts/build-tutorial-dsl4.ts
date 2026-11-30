@@ -22,6 +22,7 @@ import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {DependencyRecord, Dsl4StoryConfig, Dsl4Limits} from './story-config.ts';
 import {assertSameBytes} from './same-bytes.ts';
+import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 
 interface SourceStructure {
   assetIds: string[];
@@ -496,14 +497,14 @@ export async function buildTutorialDsl4({
       {cwd: blockAuthoring.root},
     );
     await simplifyPublishedDsl4Blocks(blocksPath, blockAuthoring.root, blockAuthoring.identity.sourceSections ?? false, storyDirectory);
-    const blocksBytes = await buildEditableBlockSource(
+    const blocksBytes = await layOutStageScripts(await buildEditableBlockSource(
       blocksPath,
       path.join(temporaryDirectory, 'editable-block-source'),
       canonicalBytes,
       blockAuthoring.refreshRuntime,
       blockAuthoring.root,
       sourceName,
-    );
+    ), {layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput as string), writeLock});
     const blocksProject = inspectBlockProject(blocksBytes, sourceBytes.toString('utf8'));
     const archives = await buildArchives(config);
     const inputPaths = [
@@ -601,22 +602,22 @@ export async function buildTutorialDsl4({
           readFile(committed.starter),
           readFile(committed.additionKit),
         ]);
-        requireFresh(() => assertSameBytes(sb3, canonicalBytes, 'Tutorial SB3 is stale.'));
+        requireFresh(() => assertSameBytes(canonicalBytes, sb3, `${config.output} is stale.`));
         requireFresh(() =>
-          assertSameBytes(blocksSb3, blocksBytes, 'Tutorial block source SB3 is stale.'),
+          assertSameBytes(blocksBytes, blocksSb3, `${config.blocksOutput} is stale.`),
         );
         requireFresh(() =>
           assertSameBytes(
-            starterArchive,
             archives.starter.bytes,
-            'Tutorial starter ZIP is stale.',
+            starterArchive,
+            `${archiveNames.starter} is stale.`,
           ),
         );
         requireFresh(() =>
           assertSameBytes(
-            additionArchive,
             archives.additionKit.bytes,
-            'Tutorial addition kit ZIP is stale.',
+            additionArchive,
+            `${archiveNames.additionKit} is stale.`,
           ),
         );
       }

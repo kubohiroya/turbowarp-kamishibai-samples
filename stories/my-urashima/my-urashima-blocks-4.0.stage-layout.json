@@ -1,0 +1,23 @@
+{
+  "formatVersion": 1,
+  "generator": "TurboWarp Plus editor workspace.cleanUp()",
+  "scripts": {
+    "dsl4SourceHat": {
+      "x": 1221,
+      "y": 64
+    },
+    "embedded-yaml-root": {
+      "x": 48,
+      "y": 64
+    },
+    "titleFlag": {
+      "x": 645,
+      "y": 64
+    },
+    "titleStageClick": {
+      "x": 933,
+      "y": 64
+    }
+  },
+  "comments": {}
+}

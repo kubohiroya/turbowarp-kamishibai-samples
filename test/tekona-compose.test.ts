@@ -29,7 +29,13 @@ describe('tekona participant composition', () => {
       expect(actions.some((action: Record<string, unknown>) => `${actor}.pose` in action)).toBe(false);
       const guards = actions.filter((action: any) => action.invalidate);
       expect(guards).toHaveLength(2);
-      expect(guards.map((action: any) => action.invalidate.condition)).toEqual([false, false]);
+      // The three demonstration suitors stay off until their models exist; the five a participant
+      // brings back follow their story constant, which is false in the half-finished story.
+      const constant = story.constants?.[`use${actor}`] === undefined ? undefined : {constant: `use${actor}`};
+      expect(guards.map((action: any) => action.invalidate.condition)).toEqual(
+        constant ? [constant, constant] : [false, false],
+      );
+      if (constant) expect(story.constants[constant.constant]).toBe(false);
       expect(guards.map((action: any) => action.invalidate.then[0][`${actor}.pose`].steps[0].pose))
         .toEqual(['kime', 'rejected']);
       for (const costume of ['kime', 'rejected'])

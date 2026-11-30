@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "generator": "TurboWarp Plus editor workspace.cleanUp()",
+  "scripts": {
+    "dsl4SourceHat": {
+      "x": 600,
+      "y": 64
+    },
+    "dsl4SourceHat1": {
+      "x": 1279,
+      "y": 64
+    },
+    "dsl4SourceHat10": {
+      "x": 10585,
+      "y": 64
+    },
+    "dsl4SourceHat11": {
+      "x": 11612,
+      "y": 64
+    },
+    "dsl4SourceHat12": {
+      "x": 12647,
+      "y": 64
+    },
+    "dsl4SourceHat13": {
+      "x": 13681,
+      "y": 64
+    },
+    "dsl4SourceHat14": {
+      "x": 14703,
+      "y": 64
+    },
+    "dsl4SourceHat15": {
+      "x": 15758,
+      "y": 64
+    },
+    "dsl4SourceHat16": {
+      "x": 16787,
+      "y": 64
+    },
+    "dsl4SourceHat17": {
+      "x": 17809,
+      "y": 64
+    },
+    "dsl4SourceHat18": {
+      "x": 18827,
+      "y": 64
+    },
+    "dsl4SourceHat19": {
+      "x": 19849,
+      "y": 64
+    },
+    "dsl4SourceHat2": {
+      "x": 2273,
+      "y": 64
+    },
+    "dsl4SourceHat20": {
+      "x": 20904,
+      "y": 64
+    },
+    "dsl4SourceHat21": {
+      "x": 21939,
+      "y": 64
+    },
+    "dsl4SourceHat22": {
+      "x": 22973,
+      "y": 64
+    },
+    "dsl4SourceHat3": {
+      "x": 3369,
+      "y": 64
+    },
+    "dsl4SourceHat4": {
+      "x": 4392,
+      "y": 64
+    },
+    "dsl4SourceHat5": {
+      "x": 5426,
+      "y": 64
+    },
+    "dsl4SourceHat6": {
+      "x": 6461,
+      "y": 64
+    },
+    "dsl4SourceHat7": {
+      "x": 7495,
+      "y": 64
+    },
+    "dsl4SourceHat8": {
+      "x": 8517,
+      "y": 64
+    },
+    "dsl4SourceHat9": {
+      "x": 9551,
+      "y": 64
+    },
+    "embedded-yaml-root": {
+      "x": 48,
+      "y": 64
+    },
+    "titleFlag": {
+      "x": 48,
+      "y": 184
+    },
+    "titleStageClick": {
+      "x": 48,
+      "y": 368
+    }
+  },
+  "comments": {}
+}

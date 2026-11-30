@@ -1,0 +1,148 @@
+name: Publish SB3 assets
+
+# Rebuild the SB3 files of a branch with its App pin and publish the ones that changed as a new
+# release (`pnpm sb3:publish`), so that nobody has to upload them by hand.
+#
+# Run it from the Actions tab on the branch of a pull request that regenerated SB3 files (its
+# story locks already record the new bytes; `pnpm update:dsl4-artifacts` was run locally). The
+# build here applies the committed stage layouts and checks every story lock, so a file is
+# published only when it is byte for byte what the lock records. The job then uploads the updated
+# sb3-assets.json as an artifact; commit it to the branch so that the pull request's CI runs on it.
+# Pushes made with this job's token would not start that CI, so the job does not push.
+
+on:
+  workflow_dispatch:
+    inputs:
+      update:
+        description: >-
+          Optional `pnpm` update scripts to run here first, separated by spaces (for example
+          `update:tekona`). They regenerate those works with this runner's Node.js and fonts and
+          rewrite their story locks and stage layouts; the changed files are uploaded with
+          sb3-assets.json for you to commit. Leave empty to publish what the locks already record.
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-sb3
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      TZ: Asia/Tokyo
+      TURBOWARP_KAMISHIBAI_APP_ROOT: ${{ github.workspace }}/.tmp/turbowarp-kamishibai-app
+      TURBOWARP_KAMISHIBAI_BLOCK_AUTHORING_ROOT: ${{ github.workspace }}/.tmp/turbowarp-kamishibai-app
+    steps:
+      - uses: actions/checkout@v7
+      # sb3:publish places the release tag on origin/main.
+      - run: git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+      - id: pin
+        run: |
+          commit=$(node -e "process.stdout.write(require('./app-release.json').commit)")
+          printf 'commit=%s\n' "$commit" >> "$GITHUB_OUTPUT"
+          printf 'Pinned builder commit: %s\n' "$commit"
+      - uses: actions/checkout@v7
+        with:
+          repository: kubohiroya/turbowarp-kamishibai-app
+          ref: ${{ steps.pin.outputs.commit }}
+          path: .tmp/turbowarp-kamishibai-app
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            .tmp/turbowarp-kamishibai-app/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      # The recorded files: the build reads some of them, and sb3:publish requires every one.
+      - run: pnpm sb3:fetch
+      - working-directory: .tmp/turbowarp-kamishibai-app
+        run: pnpm install --frozen-lockfile
+      - working-directory: .tmp/turbowarp-kamishibai-app
+        run: pnpm run build:lib
+      # Updating lays out the Stage scripts in the published Plus Editor, which needs a browser.
+      - if: inputs.update != ''
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Regenerate the requested works here
+        if: inputs.update != ''
+        env:
+          UPDATES: ${{ inputs.update }}
+        run: |
+          for script in $UPDATES; do
+            case "$script" in
+              update:*) ;;
+              *) printf 'Not an update script: %s\n' "$script" >&2; exit 1 ;;
+            esac
+            printf '::group::pnpm %s\n' "$script"
+            pnpm "$script"
+            printf '::endgroup::\n'
+          done
+          git status --short
+      # Rebuilds every work into dist/; each builder fails on a story lock that does not match.
+      # The site check at the very end compares dist/ with stories/, which still holds the files
+      # fetched from the previous release, so this first build is expected to stop there. Only the
+      # rebuilt files are taken from it; the second build below verifies everything again.
+      - name: Build once to produce the rebuilt files
+        run: pnpm build || echo 'The first build stopped; the second build decides.'
+      - name: Take the rebuilt SB3 files from dist/
+        run: |
+          node --input-type=module -e "
+            import {copyFileSync, existsSync} from 'node:fs';
+            import {readSb3Manifest} from './scripts/sb3-assets.ts';
+            const manifest = await readSb3Manifest();
+            const kept = [];
+            let copied = 0;
+            for (const {path} of manifest.files) {
+              const built = 'dist/' + path;
+              if (!existsSync(built)) {
+                kept.push(path);
+                continue;
+              }
+              copyFileSync(built, path);
+              copied += 1;
+            }
+            console.log('Copied ' + copied + ' rebuilt SB3 file(s) from dist/.');
+            for (const path of kept) console.log('  not built here, kept as fetched: ' + path);
+          "
+      - run: pnpm sb3:status
+      # Every lock and the site check against the files that are about to be published.
+      - name: Build again and verify
+        run: pnpm build
+      - name: Publish the changed files as a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm sb3:publish
+      # verify:artifact-records compares with the sb3-assets.json of HEAD, so it can only pass once
+      # the uploaded files are committed; the pull request's CI runs it then.
+      # sb3-assets.json and, after an update, the regenerated locks, layouts and other tracked files.
+      - name: Collect the files to commit
+        if: always()
+        run: |
+          mkdir -p .tmp/commit
+          git ls-files --modified --others --exclude-standard -z \
+            | xargs -0 -I{} cp --parents {} .tmp/commit/
+          (cd .tmp/commit && find . -type f | sort)
+          # The text records also go to the log, which can be read where the artifact cannot.
+          git diff --no-color -- '*.json' '*.yml' ':!sb3-assets.json'
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sb3-assets
+          path: .tmp/commit/
+          retention-days: 7
+      - name: Summary
+        if: always()
+        run: |
+          {
+            printf '## SB3 assets\n\n'
+            printf 'Commit the files of the `sb3-assets` artifact to `%s`.\n\n' "$GITHUB_REF_NAME"
+            printf '```\n'
+            git status --short
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"

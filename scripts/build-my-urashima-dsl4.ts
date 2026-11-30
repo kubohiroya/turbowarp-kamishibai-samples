@@ -22,6 +22,7 @@ import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord} from './build-my-urashima-workshop-blocks.ts';
 import type {ScratchProject, ScratchTarget} from './scratch.ts';
 import {assertSameBytes} from './same-bytes.ts';
+import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import type {
   DependencyRecord,
@@ -258,7 +259,9 @@ export async function buildMyUrashimaDsl4({
     const editableBytes = await migrateEditableBlockSource(legacyBlocksBytes, {
       appRoot: blockAuthoring.root, entryFile: path.basename(sourcePath),
     });
-    const blocksBytes = Buffer.from(cleanUpSb3Archive(editableBytes).archive);
+    const blocksBytes = await layOutStageScripts(cleanUpSb3Archive(editableBytes).archive, {
+      layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput), writeLock,
+    });
     const blocksArchive = unzipSync(new Uint8Array(blocksBytes));
     const blocksProject = JSON.parse(strFromU8(blocksArchive['project.json']!)) as ScratchProject;
     verifyStructuredBlockSource(blocksProject, await readFile(sourcePath, 'utf8'));
@@ -276,6 +279,7 @@ export async function buildMyUrashimaDsl4({
       temporaryDirectory,
       princess,
       authoring: blockAuthoring,
+      writeLock,
     });
     const artifactLock: MyUrashimaDsl4ArtifactLock = {
       workshopBlocks: workshopBlocks.map(({record}) => record),
@@ -311,8 +315,8 @@ export async function buildMyUrashimaDsl4({
       else if (verifyCommittedOutput) {
         await requireFresh(async () =>
           assertSameBytes(
-            await readFile(outputPath),
             bytes,
+            await readFile(outputPath),
             `${record.path} is stale; run pnpm update:my-urashima-dsl4.`,
           ),
         );
@@ -339,15 +343,15 @@ export async function buildMyUrashimaDsl4({
       if (verifyCommittedOutput) {
         await requireFresh(async () =>
           assertSameBytes(
-            await readFile(committedOutputPath),
             canonicalBytes,
+            await readFile(committedOutputPath),
             'my-urashima-4.0.sb3 is stale; run pnpm update:my-urashima-dsl4.',
           ),
         );
         await requireFresh(async () =>
           assertSameBytes(
-            await readFile(blocksOutputPath),
             blocksBytes,
+            await readFile(blocksOutputPath),
             'my-urashima-blocks-4.0.sb3 is stale; run pnpm update:my-urashima-dsl4.',
           ),
         );

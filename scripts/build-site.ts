@@ -1380,10 +1380,8 @@ export async function buildSite() {
     worksCatalog,
     images,
     sounds,
-    dsl4ArtifactLock,
     dsl4Config,
     dsl4WebLock,
-    myDsl4ArtifactLock,
     myDsl4Config,
     myDsl4WebLock,
     tutorialArtifactLock,
@@ -1394,12 +1392,10 @@ export async function buildSite() {
     readWorksCatalog(worksCatalogPath),
     assetRecords(path.join(sourceDirectory, 'assets/images'), 'images'),
     assetRecords(path.join(sourceDirectory, 'assets/sounds'), 'sounds'),
-    readFile(path.join(sourceDirectory, 'dsl4-artifacts.lock.json'), 'utf8').then(JSON.parse),
     readDsl4StoryConfig(sourceDirectory),
     readFile(path.join(sourceDirectory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
       JSON.parse,
     ),
-    readFile(path.join(mySourceDirectory, 'dsl4-artifacts.lock.json'), 'utf8').then(JSON.parse),
     readDsl4StoryConfig(mySourceDirectory),
     readFile(path.join(mySourceDirectory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
       JSON.parse,
@@ -1517,8 +1513,6 @@ export async function buildSite() {
     inputSb3Path: dsl4Build.outputPath,
     outputSampleDirectory,
     rawWebConfig: dsl4Config.web,
-    expectedInput: dsl4WebLock.input,
-    expectedOutput: dsl4WebLock.output,
   });
   verifyConfiguredWebBuild(
     dsl4Web,
@@ -1530,8 +1524,6 @@ export async function buildSite() {
     inputSb3Path: myDsl4Build.outputPath,
     outputSampleDirectory: myOutputSampleDirectory,
     rawWebConfig: myDsl4Config.web,
-    expectedInput: myDsl4WebLock.input,
-    expectedOutput: myDsl4WebLock.output,
   });
   verifyConfiguredWebBuild(
     myDsl4Web,
@@ -1543,8 +1535,6 @@ export async function buildSite() {
     inputSb3Path: tutorialBuild.outputPath,
     outputSampleDirectory: tutorialCandidateOutputDirectory,
     rawWebConfig: tutorialConfig.web,
-    expectedInput: tutorialWebLock.input,
-    expectedOutput: tutorialWebLock.output,
   });
   verifyConfiguredWebBuild(
     tutorialWeb,
@@ -1592,12 +1582,12 @@ export async function buildSite() {
       .map((asset) => asset.path),
     assets,
   };
-  assert.deepEqual(dsl4Build.artifactLock, dsl4ArtifactLock);
-  assert.deepEqual(myDsl4Build.artifactLock, myDsl4ArtifactLock);
-  assert.deepEqual(tutorialBuild.artifactLock, tutorialArtifactLock);
-  assert.deepEqual(
-    createTutorialPublicSurfaces(tutorialConfig, tutorialArtifactLock, tutorialWebLock),
-    tutorialPublicSurfaces,
+  requireFresh(() =>
+    assert.deepEqual(
+      createTutorialPublicSurfaces(tutorialConfig, tutorialArtifactLock, tutorialWebLock),
+      tutorialPublicSurfaces,
+      'Tutorial public-surfaces.json is stale; run pnpm update:tutorial-dsl4.',
+    ),
   );
   const myDsl4Manifest = {
     ...myDsl4Build.artifactLock,

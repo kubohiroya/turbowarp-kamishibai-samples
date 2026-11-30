@@ -1,3 +1,4 @@
+import {AssertionError} from 'node:assert';
 import process from 'node:process';
 
 /**
@@ -48,23 +49,49 @@ export function staleArtifactsAllowed(
   return env[allowStaleArtifactsVariable] === '1';
 }
 
-/**
- * The printed form of an allowed difference.
- *
- * The assertion's own message carries the detail, and for a lock comparison that is a diff of two
- * JSON documents. It is capped because this runs in place of a failure: a report nobody can read
- * is no better than silence, and this repository has already lost CI logs to one oversized
- * comparison message (see scripts/same-bytes.ts).
- */
-function reportAllowedStaleness(error: unknown, write: (text: string) => void): void {
-  const message = error instanceof Error ? error.message : String(error);
+function collectDigestDifferences(actual: unknown, expected: unknown, differences: string[]): void {
+  if (
+    actual === null || typeof actual !== 'object' ||
+    expected === null || typeof expected !== 'object'
+  ) return;
+  const measured = actual as Record<string, unknown>;
+  const locked = expected as Record<string, unknown>;
+  const file = measured.path ?? measured.filename;
+  if (
+    typeof file === 'string' && file === (locked.path ?? locked.filename) &&
+    typeof measured.size === 'number' && typeof locked.size === 'number' &&
+    typeof measured.sha256 === 'string' && typeof locked.sha256 === 'string' &&
+    (locked.size !== measured.size || locked.sha256 !== measured.sha256)
+  ) {
+    differences.push(
+      `${file}\n  expected: ${locked.size} bytes, sha256 ${locked.sha256}\n` +
+      `  actual:   ${measured.size} bytes, sha256 ${measured.sha256}`,
+    );
+  }
+  for (const [key, value] of Object.entries(measured)) {
+    if (Object.hasOwn(locked, key)) collectDigestDifferences(value, locked[key], differences);
+  }
+}
+
+/** Put byte records ahead of the lock diff, which can omit fields with equal values. */
+function reportAllowedStaleness(error: AssertionError, write: (text: string) => void): void {
+  const {message} = error;
   const limit = 4_000;
   const shown =
     message.length > limit
       ? `${message.slice(0, limit)}\n… ${message.length - limit} more characters`
       : message;
+  const [headline, ...details] = shown.split('\n');
+  const digests: string[] = [];
+  collectDigestDifferences(error.actual, error.expected, digests);
   write(
-    `${allowStaleArtifactsVariable}=1: allowing a stale artifact instead of failing.\n${shown}\n`,
+    [
+      `${allowStaleArtifactsVariable}=1: allowing a stale artifact instead of failing.`,
+      headline,
+      ...digests,
+      ...details,
+      '',
+    ].join('\n'),
   );
 }
 
@@ -78,8 +105,8 @@ export interface RequireFreshOptions {
 /**
  * Run one freshness comparison under that policy.
  *
- * `compare` throws when the artifact is stale, exactly as it does today. This rethrows unless the
- * switch is set, in which case the difference is printed and the build goes on. Wrap each
+ * `compare` asserts that the build matches the lock. With the switch set, assertion failures
+ * are printed and the build goes on. File and parsing errors still fail the build. Wrap each
  * comparison separately rather than a whole verify branch, so one allowed difference does not hide
  * the ones after it.
  */
@@ -97,7 +124,7 @@ export function requireFresh(
   {env, write = (text: string) => process.stderr.write(text)}: RequireFreshOptions = {},
 ): void | Promise<void> {
   const handle = (error: unknown) => {
-    if (!staleArtifactsAllowed(env)) throw error;
+    if (!(error instanceof AssertionError) || !staleArtifactsAllowed(env)) throw error;
     reportAllowedStaleness(error, write);
   };
   let result: void | Promise<void>;

@@ -3,8 +3,9 @@ import {createHash} from 'node:crypto';
 import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {afterEach, test} from 'vitest';
+import {afterEach, test, vi} from 'vitest';
 
+import {allowStaleArtifactsVariable} from '../scripts/artifact-freshness.ts';
 import {
   fetchSb3Assets,
   publishSb3Assets,
@@ -245,6 +246,33 @@ test('publish refuses a release whose uploaded asset differs from the local file
     args[1] === 'view' ? JSON.stringify({assets: [{name: 'added.sb3', size: 4}]}) : '';
   await assert.rejects(publishSb3Assets({root, run, target: 'c'.repeat(40)}), /uploaded size differs/u);
   assert.deepEqual((await readSb3Manifest(root)).files, []);
+});
+
+test('publish checks local SB3 digests against the story lock before running GitHub commands', async () => {
+  const root = await project([]);
+  const work = path.join(root, 'stories/a');
+  const expected = Buffer.from('built');
+  const actual = Buffer.from('draft');
+  await mkdir(work, {recursive: true});
+  await writeFile(path.join(work, 'work.sb3'), actual);
+  await writeFile(path.join(work, 'dsl4-artifacts.lock.json'), JSON.stringify({
+    runtime: {repository: 'upstream', version: '4.0.1', commit: 'a'.repeat(40)},
+    output: {path: 'work.sb3', size: expected.length, sha256: sha256(expected)},
+  }));
+  vi.stubEnv(allowStaleArtifactsVariable, '1');
+  try {
+    await assert.rejects(
+      publishSb3Assets({root, run: async () => assert.fail('Publishing must stop before GitHub commands.')}),
+      {
+        message: 'stories/a/work.sb3 differs from its story lock; rebuild and record the artifact before publishing.\n' +
+          `  expected: ${expected.length} bytes, sha256 ${sha256(expected)}\n` +
+          `  actual:   ${actual.length} bytes, sha256 ${sha256(actual)}`,
+      },
+    );
+    assert.deepEqual((await readSb3Manifest(root)).files, []);
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
 
 test('two works may not upload files with the same name in one release', async () => {
