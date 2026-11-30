@@ -407,13 +407,14 @@ try {
     const tutorial = await openDsl4Page(browser, origin, '/tutorial', {
       withoutUserMediaElement: true,
     });
-    const tutorialProject = await tutorial.page.evaluate(() => {
+    const {storyId, ...tutorialProject} = await tutorial.page.evaluate(() => {
       const vm = globalThis.Scratch?.vm ?? globalThis.scaffolding?.vm;
       const project = JSON.parse(vm.toJSON());
+      const {application, source} = project.extensionStorage.kubohiroyakamishibai4.components
+        .kubohiroyakamishibairuntime4;
       return {
-        applicationMode:
-          project.extensionStorage.kubohiroyakamishibai4.components
-            .kubohiroyakamishibairuntime4.application.mode,
+        applicationMode: application.mode,
+        storyId: source.cacheIdentity?.id ?? source.sourceId,
         targets: project.targets.map(({name}: any) => name),
       };
     });
@@ -421,6 +422,32 @@ try {
       applicationMode: 'story',
       targets: ['Stage', 'Student'],
     });
+    assert.equal(typeof storyId, 'string');
+    // The skip control is available after a scene has been completed. Seed a replay of the pose.
+    await tutorial.page.evaluate(async (id: string) => {
+      const database = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open('kamishibai-save-data-v1', 1);
+        request.onupgradeneeded = () => {
+          const store = request.result.createObjectStore('saveSlots', {keyPath: 'key'});
+          store.createIndex('storyId', 'storyId');
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      try {
+        await new Promise<void>((resolve, reject) => {
+          const transaction = database.transaction('saveSlots', 'readwrite');
+          transaction.oncomplete = () => resolve();
+          transaction.onabort = () => reject(transaction.error);
+          transaction.objectStore('saveSlots').put({
+            key: JSON.stringify([id, 'default', 'completedSceneIds']),
+            completedSceneIds: ['protect'],
+          });
+        });
+      } finally {
+        database.close();
+      }
+    }, storyId);
     await tutorial.page.locator('[data-dsl4-title-action=close]').click();
     await tutorial.page.waitForFunction(
       () => {
@@ -464,19 +491,21 @@ try {
         return keydown.defaultPrevented;
       }, key);
 
-    let acceptedSkips = 0;
-    for (let index = 0; index < 12 && acceptedSkips < 2; index += 1) {
-      if (await dispatchTutorialKey('ArrowDown')) acceptedSkips += 1;
-      await tutorial.page.waitForTimeout(1_000);
-    }
-    assert.equal(acceptedSkips, 2, 'The tutorial stage must enter the pose scene.');
     await tutorial.page.waitForFunction(
       () => {
         const vm = globalThis.Scratch?.vm ?? globalThis.scaffolding?.vm;
-        const student = vm?.runtime?.targets?.find(
-          (target: any) => !target.isStage && target.getName() === 'Student',
+        const report = vm?.runtime?._primitives?.[
+          'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__runtimeDiagnosticsReporter'
+        ];
+        if (typeof report !== 'function') return false;
+        const {runtime} = JSON.parse(report({}, {}));
+        // The third action in protect waits for the pose.
+        return (
+          runtime?.sceneId === 'protect' &&
+          runtime.status === 'running' &&
+          runtime.actionIndex === 2 &&
+          globalThis.__dsl4SpeechText() === ''
         );
-        return student?.visible === true && globalThis.__dsl4SpeechText() === '';
       },
       undefined,
       {timeout: 120_000},
@@ -496,13 +525,6 @@ try {
       menuVisible: false,
       visible: true,
     });
-
-    let poseSkipAccepted = false;
-    for (let index = 0; index < 60 && !poseSkipAccepted; index += 1) {
-      poseSkipAccepted = await dispatchTutorialKey('Space');
-      if (!poseSkipAccepted) await tutorial.page.waitForTimeout(1_000);
-    }
-    assert.equal(poseSkipAccepted, true, 'The active tutorial pose must accept the skip control.');
 
     // Explicitly exercise the unsupported-browser fallback, independent of Chromium's version.
     // The absent permission element must leave pose playback, skipping and the Dock available.
@@ -559,9 +581,16 @@ try {
     await cameraPanel.getByRole('button', {name: /^(閉じる|Close)$/u}).click();
     assert.equal(await cameraPanel.isVisible(), false);
     assert.equal(await cameraButton.getAttribute('aria-expanded'), 'false');
-    // Closing the settings resumes the story from the action where it paused.
+    // Closing settings replays the interrupted pose. Send the skip after playback resumes.
     await playbackSettings.locator('[data-dsl4-settings-close]').click();
     await playbackSettings.waitFor({state: 'hidden'});
+    let poseSkipAccepted = false;
+    for (let index = 0; index < 60 && !poseSkipAccepted; index += 1) {
+      poseSkipAccepted = await dispatchTutorialKey('Space');
+      if (!poseSkipAccepted) await tutorial.page.waitForTimeout(1_000);
+    }
+    assert.equal(poseSkipAccepted, true, 'The resumed tutorial pose must accept the skip control.');
+
     try {
       await tutorial.page.waitForFunction(
         () => {
@@ -618,7 +647,7 @@ try {
       });
       throw new Error(
         `${(error as Error).message}\n${JSON.stringify(
-          {acceptedSkips, state, failures: tutorial.failures},
+          {state, failures: tutorial.failures},
           null,
           2,
         )}`,
