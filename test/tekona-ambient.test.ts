@@ -55,6 +55,21 @@ describe('Tekona ambient presentation', () => {
     for (const frame of frames) expect(frame).not.toMatch(/NaN|undefined|Infinity/);
   });
 
+  it('shows only Tekona and the fisherman on the beach in the fisherman scene', async () => {
+    const story = parse(await read('stories/tekona/tekona.k4.yml'));
+    const manifest = parse(await read('stories/tekona/project-assets-dsl4.yml'));
+    const stages = (scene: string) => story.scenes[scene].actions.filter((a: any) => a.stage).map((a: any) => a.stage);
+    expect(stages('ryoshi')).toEqual(['HamaEmpty']);
+    expect(JSON.stringify(story.scenes)).toContain('"stage":"Hama"');
+    const empty = await read('stories/tekona/' + manifest.assets.HamaEmpty.file);
+    const full = await read('stories/tekona/' + manifest.assets.Hama.file);
+    expect(empty).toBe(await read('resources/tekona-workshop/art-versions/v4-detailed-acting/assets/ambient/hama-empty-still.svg'));
+    // The full beach has five people; the empty one keeps the scenery and drops every figure.
+    const figures = (svg: string) => (svg.match(/translate\(-120 -334\)/g) ?? []).length;
+    expect(figures(full)).toBe(5);
+    expect(figures(empty)).toBe(0);
+  });
+
   it('extracts complete nested layers without taking their neighbouring scenery', () => {
     const svg = '<g><path/><g data-ambient="reeds" data-pivot-x="20" data-pivot-y="360"><g><path/></g></g><circle/></g>';
     const result = layers(svg);

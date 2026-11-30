@@ -37,6 +37,7 @@ assets:
   Kame: backdrop
   Ryo: backdrop
   Hama: backdrop
+  HamaEmpty: backdrop
   IdoBata: backdrop
   AvantBlank: backdrop
   AvantDusk: backdrop
@@ -1195,7 +1196,8 @@ scenes:
           y: 0
           scale: 100
       - Farewell.hide: {}
-      - stage: Hama
+      # 漁師の求婚では、浜で働く女や子どもを描かない浜（HamaEmpty）を使う。かごや貝、かもめは同じ
+      - stage: HamaEmpty
       - AmbientBirds.show:
           skin: hama-birds
           x: -18

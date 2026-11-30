@@ -246,6 +246,13 @@ assets:
     rotationCenterX: 240
     rotationCenterY: 180
     license: "MPL-2.0: LICENSES.md"
+  # 遠浅の浜から人物（女と子ども）を除いたもの。漁師の求婚の場面だけに使う
+  HamaEmpty:
+    kind: backdrop
+    file: assets/ambient/hama-empty-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
   # 真間の井で水をくみ、話して笑い合う女たち・老女・子どもたち
   IdoBata:
     kind: backdrop
