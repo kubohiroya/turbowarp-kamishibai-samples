@@ -63,7 +63,7 @@
     "starter": {
       "path": "tutorial-story-starter-4.0.zip",
       "size": 5914755,
-      "sha256": "78b5ec479241684dc61e3a8e431b02c465062cbc98cc2edad7ba772b29724c24",
+      "sha256": "10702462bd20c4f913d326a4cef658c77cffb117f7394423009ae9a684bd7bbe",
       "entries": [
         "tutorial-story/LICENSES.md",
         "tutorial-story/README.md",
@@ -87,7 +87,7 @@
     "additionKit": {
       "path": "tutorial-story-addition-kit-4.0.zip",
       "size": 5716,
-      "sha256": "2ae75f362d25b559dc5d78ef4c67dc8e0ff830432f1bb2809e534fef3237d507",
+      "sha256": "0d5a958e1ecf32aeab526441b141a424459c40dad567837dd55f94c81b2b292b",
       "entries": [
         "tutorial-story-addition-kit/LICENSES.md",
         "tutorial-story-addition-kit/README.md",
