@@ -56,10 +56,14 @@ function hand(w, dir, skin, {kind = 'relaxed', size = 1, side = 1} = {}) {
   return g + `</g>`;
 }
 // 足。f=-1 で画面の左向き。lift で、かかとを上げる（後ろ足）
+// lift：かかとを上げる量。足の形はつぶさず、足首を中心に足全体を傾けて、つま先を下げる（かかとが浮いた形）
 function foot(a, f, skin, {lift = 0, shoe = null, size = 1} = {}) {
   const c = shoe || skin, s = size;
-  const toe = [a[0] + f * 20 * s, a[1] + 10 - lift * 0.2], heel = [a[0] - f * 5 * s, a[1] + 9 - lift];
-  return `<path d="M${P([a[0] - f * 5 * s, a[1] - 2])} Q${P([a[0] + f * 10 * s, a[1] - 1])} ${P([toe[0] - f * 2, toe[1] - 5])} Q${P([toe[0] + f * 2, toe[1] - 1])} ${P(toe)} L${P(heel)} Q${P([heel[0] - f * 2, heel[1] - 4])} ${P([a[0] - f * 5 * s, a[1] - 2])} Z" fill="${c}"/>`;
+  const toe = [a[0] + f * 20 * s, a[1] + 10], heel = [a[0] - f * 5 * s, a[1] + 9];
+  const shape = `<path d="M${P([a[0] - f * 5 * s, a[1] - 2])} Q${P([a[0] + f * 10 * s, a[1] - 1])} ${P([toe[0] - f * 2, toe[1] - 5])} Q${P([toe[0] + f * 2, toe[1] - 1])} ${P(toe)} L${P(heel)} Q${P([heel[0] - f * 2, heel[1] - 4])} ${P([a[0] - f * 5 * s, a[1] - 2])} Z" fill="${c}"/>`;
+  if (!lift) return shape;
+  const angle = f * Math.atan2(lift, 25 * s) * 180 / Math.PI;
+  return `<g transform="rotate(${r1(angle)} ${P(a).replace(',', ' ')})">${shape}</g>`;
 }
 
 // ---------------- 顔（右向きの3/4で描き、左向きは左右反転） ----------------
