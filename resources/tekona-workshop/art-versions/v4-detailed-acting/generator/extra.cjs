@@ -39,7 +39,7 @@ function hall(x, y, w, h, {roof = .5} = {}) {
   for (const py of [y - h * .5, ey, ry]) s += `<path d="M${x + w - 8} ${py} H${x + w + 22}" stroke="#9a7444" stroke-width="1.3"/>`;
   return s;
 }
-const tinyWorker = (x, y, c = '#d8c49a') => `<path d="M${x} ${y} v-5 M${x} ${y - 5} l-2 5 M${x} ${y - 5} l2 5" stroke="#c99a74" stroke-width="1.2"/><rect x="${x - 1.6}" y="${y - 10}" width="3.2" height="5" fill="${c}"/><circle cx="${x}" cy="${y - 11.6}" r="1.6" fill="#c99a74"/>`;
+const tinyWorker = (x, y, c = '#d8c49a') => `<ellipse cx="${x}" cy="${y + .4}" rx="3.4" ry="1" fill="#2e2620" opacity=".2"/><path d="M${x} ${y} v-5 M${x} ${y - 5} l-2 5 M${x} ${y - 5} l2 5" stroke="#c99a74" stroke-width="1.2"/><rect x="${x - 1.6}" y="${y - 10}" width="3.2" height="5" fill="${c}"/><circle cx="${x}" cy="${y - 11.6}" r="1.6" fill="#c99a74"/>`;
 
 // ---- 馬（左向き・歩く）。原点はひづめの接地点の中ほど。在来の小柄な馬。
 // 体は「肩」「胴」「腰（尻）」の3つのかたまりで組み、脚の上の部分（前脚の前腕・後脚のもも）は胴側が太く関節側が細い台形にする。

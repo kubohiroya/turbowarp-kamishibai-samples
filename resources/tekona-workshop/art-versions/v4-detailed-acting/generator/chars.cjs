@@ -264,10 +264,17 @@ const COMMON_HAIR = {
     `<ellipse cx="-23" cy="-5" rx="7" ry="6.5" fill="${h}"/><path d="M-27 -9 L-16 -11" stroke="#d8cdb4" stroke-width="4" stroke-linecap="round"/>`,
 };
 // o：人物ごとの色・顔立ち・髪型・衣の丈（省略すると里の若者）
+// 足もとの影：両足の下の地面に、横長の淡い楕円を落とす（全編の人物に共通）。k.noShadow で描かない
+function footShadow(k) {
+  if (k.noShadow || !k.legL || !k.legR) return '';
+  const a = k.legL.end, b = k.legR.end;
+  const cx = (a[0] + b[0]) / 2, cy = Math.max(a[1], b[1]) + 9, rx = Math.abs(a[0] - b[0]) / 2 + 30;
+  return `<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(rx)}" ry="7" fill="#2e2620" opacity=".2"/>`;
+}
 function satoFigure(k, mood, extra = '', o = {}) {
   const c = {...SATO, ...o}, f = -1;
   // k.back：体より後ろに描く持ち物（背に負った矢筒など）
-  let s = k.back || '';
+  let s = footShadow(k) + (k.back || '');
   // 後ろの腕
   const knee = (leg, a) => lerp(leg.mid, leg.end, a);
   // 脚：はかま（ひざ下で足結）とすね・はだし
@@ -322,7 +329,7 @@ function satoFigure(k, mood, extra = '', o = {}) {
 // ---------------- 官人（国府の役人・都の貴族） ----------------
 function officialFigure(k, o, mood, {seated = false} = {}) {
   const f = -1;
-  let s = '';
+  let s = footShadow(k);
   // 大刀（腰の後ろ側）
   if (o.sword) {
     const a = add(k.pelvis, [16, -14]), b = add(k.pelvis, [56, 70]);
@@ -675,7 +682,7 @@ function tekonaFigure(k, mood, {jar = false, sway = 0, palm = false} = {}) {
     hl: add(k.hl, [-2, 0]), hr: add(k.hr, [2, 0]),
     armL: ik(sl, add(k.wristL, [0, armDrop]), upperArm, FEMALE.fa, k.elbowL),
     armR: ik(sr, add(k.wristR, [0, armDrop]), upperArm, FEMALE.fa, k.elbowR)};
-  let s = '';
+  let s = footShadow(k);
   // Share the crown and side outline, including head rotation, with the long back hair.
   const hairCrown = 'M-20 0 C-21 -18 -13 -28 0 -28 C13 -28 22 -19 22 -5 C22 10 22 21 23 31 C24 40 21 48 23 56';
   const hairReturn = 'C-20 49 -23 42 -21 32 C-19 21 -22 12 -20 0 Z';
@@ -754,7 +761,7 @@ function newcomer(pose) {
 const svg = (name, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="380" viewBox="0 -20 240 380"><title>${name}</title>${body}</svg>\n`;
 // ほかの生成スクリプト（kokubunji.cjs など）から人物の部品を使えるようにする
-module.exports = {face, placeHead, limb, hand, foot, ik, lerp, add, seg, ang, len, P, r1, MALE, FEMALE, SATO, skeleton, satoFigure, officialFigure, shaku, KOKUFU, MIYAKO};
+module.exports = {footShadow, face, placeHead, limb, hand, foot, ik, lerp, add, seg, ang, len, P, r1, MALE, FEMALE, SATO, skeleton, satoFigure, officialFigure, shaku, KOKUFU, MIYAKO};
 if (require.main === module) {
   const out = process.argv[2];
   const files = {};

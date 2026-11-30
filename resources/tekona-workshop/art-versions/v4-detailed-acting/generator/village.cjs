@@ -7,7 +7,7 @@
 // 人物は chars.cjs の骨格・顔・手足の部品で描く（腕と脚は長さを固定した2関節）。
 const fs = require('fs');
 const path = require('path');
-const {face, placeHead, limb, hand, foot, lerp, add, seg, ang, P, r1, FEMALE, skeleton} = require('./chars.cjs');
+const {footShadow, face, placeHead, limb, hand, foot, lerp, add, seg, ang, P, r1, FEMALE, skeleton} = require('./chars.cjs');
 
 let defs = [], gid = 0;
 const grad = (stops, x2 = 0, y2 = 1) => {
@@ -47,7 +47,7 @@ function person(k, o) {
   const profile = child ? 'child' : o.old ? 'elder' : o.hair === 'bun' ? 'village-bun' : c === C.ochre ? 'village-wide' : 'village-narrow';
   const dirty = !child && !o.old;
   const mud = (q, sc = 1) => `<g transform="translate(${P(q)}) scale(${sc})"><path d="M-3 -1 q4 -2 7 .4 q-.4 3 -5 2 Z" fill="#806344" opacity=".27"/><circle cx="5" cy="1" r=".9" fill="#806344" opacity=".22"/></g>`;
-  let s = '';
+  let s = footShadow(k);
   const neckBase = lerp(k.sl, k.sr, .5);
   // 奥の腕（体の後ろ）
   const arm = (a, sh, side, kind) => limb(sh, a.mid, child ? 10 : 13, child ? 9 : 12, side > 0 ? c.cloth : c.clothDark) + limb(a.mid, a.end, child ? 9 : 12, child ? 8 : 10, side > 0 ? c.cloth : c.clothDark) +

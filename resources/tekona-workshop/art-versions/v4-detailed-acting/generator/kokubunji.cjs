@@ -20,6 +20,8 @@ const haze = (svg, t, to = [0xdc, 0xe9, 0xee]) => svg.replace(/#([0-9a-f]{6})/gi
 // ---- 遠景の小さな労務者（10〜16px）。pose: carry（肩に荷）/ pull（綱を引く）/ lift（両手で上へ渡す）/ hammer（たたく）/ walk
 function worker(x, y, s, pose, {flip = 1, cloth = '#c9b184', skin = '#d9a074', load = null} = {}) {
   let g = `<g transform="translate(${x} ${y}) scale(${s * flip} ${s})">`;
+  // 足もとの影
+  g += `<ellipse cx="0" cy="0.6" rx="7" ry="1.6" fill="#2e2620" opacity=".2"/>`;
   const arm = (a, b, c) => `<path d="M${a} L${b} L${c}" stroke="${skin}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   const legs = pose === 'pull' ? 'M0 -12 L-5 0 M0 -12 L5 -1' : pose === 'walk' ? 'M0 -12 L-4 0 M0 -12 L4 0' : 'M0 -12 L-2 0 M0 -12 L3 0';
   g += `<path d="${legs}" stroke="${skin}" stroke-width="2.4" stroke-linecap="round"/>`;
@@ -93,7 +95,8 @@ function sculptor() {
   // 右を向いているので、手前に見えるのは左腕（ノミを仏像に当てる）、奥は右腕（木槌を頭の後ろへ振り上げる）
   const armFar = ik(sl, [112, 86], b.ua, b.fa, -1);   // 木槌を振り上げる
   const armNear = ik(sr, [206, 184], b.ua, b.fa, 1);  // ノミを仏像に当てる
-  let s = '';
+  // 足もとの影：地面についたひざと立てたひざの足先のあいだ
+  let s = `<ellipse cx="132" cy="340" rx="62" ry="8" fill="#2e2620" opacity=".2"/>`;
   // 敷いたむしろ
   s += `<path d="M30 334 L230 334 L240 346 L22 346 Z" fill="#c9b07a"/>`;
   for (let x = 34; x < 236; x += 8) s += `<path d="M${x} 335 L${x - 2} 345" stroke="#a88f58" stroke-width="1"/>`;
