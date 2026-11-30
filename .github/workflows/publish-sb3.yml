@@ -12,6 +12,15 @@ name: Publish SB3 assets
 
 on:
   workflow_dispatch:
+    inputs:
+      update:
+        description: >-
+          Optional `pnpm` update scripts to run here first, separated by spaces (for example
+          `update:tekona`). They regenerate those works with this runner's Node.js and fonts and
+          rewrite their story locks and stage layouts; the changed files are uploaded with
+          sb3-assets.json for you to commit. Leave empty to publish what the locks already record.
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -57,6 +66,24 @@ jobs:
         run: pnpm install --frozen-lockfile
       - working-directory: .tmp/turbowarp-kamishibai-app
         run: pnpm run build:lib
+      # Updating lays out the Stage scripts in the published Plus Editor, which needs a browser.
+      - if: inputs.update != ''
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Regenerate the requested works here
+        if: inputs.update != ''
+        env:
+          UPDATES: ${{ inputs.update }}
+        run: |
+          for script in $UPDATES; do
+            case "$script" in
+              update:*) ;;
+              *) printf 'Not an update script: %s\n' "$script" >&2; exit 1 ;;
+            esac
+            printf '::group::pnpm %s\n' "$script"
+            pnpm "$script"
+            printf '::endgroup::\n'
+          done
+          git status --short
       # Rebuilds every work into dist/ and fails on any story lock that does not match.
       - run: pnpm build
       - name: Take the rebuilt SB3 files from dist/
@@ -86,17 +113,24 @@ jobs:
         run: pnpm sb3:publish
       # The records must agree before anyone commits them.
       - run: pnpm verify:artifact-records
+      # sb3-assets.json and, after an update, the regenerated locks, layouts and other tracked files.
+      - name: Collect the files to commit
+        run: |
+          mkdir -p .tmp/commit
+          git ls-files --modified --others --exclude-standard -z \
+            | xargs -0 -I{} cp --parents {} .tmp/commit/
+          (cd .tmp/commit && find . -type f | sort)
       - uses: actions/upload-artifact@v7
         with:
           name: sb3-assets
-          path: sb3-assets.json
+          path: .tmp/commit/
           retention-days: 7
       - name: Summary
         run: |
           {
             printf '## SB3 assets\n\n'
-            printf 'Commit the uploaded `sb3-assets.json` to `%s`.\n\n' "$GITHUB_REF_NAME"
-            printf '```diff\n'
-            git diff -- sb3-assets.json | head -200
+            printf 'Commit the files of the `sb3-assets` artifact to `%s`.\n\n' "$GITHUB_REF_NAME"
+            printf '```\n'
+            git status --short
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
