@@ -41,6 +41,7 @@ assets:
   # 背景
   TitleCard: backdrop
   MamaWell: backdrop
+  MamaWellDusk: backdrop
   InletSunset: backdrop
   Tsugihashi: backdrop
   Kokubunji: backdrop
@@ -49,6 +50,7 @@ assets:
   Kame: backdrop
   Ryo: backdrop
   Hama: backdrop
+  HamaEmpty: backdrop
   IdoBata: backdrop
   AvantBlank: backdrop
   AvantDusk: backdrop
@@ -183,6 +185,22 @@ assets:
   mama-well-reeds-14: costume:Reeds1
   mama-well-reeds-15: costume:Reeds1
   mama-well-reeds-16: costume:Reeds1
+  mama-well-dusk-reeds-01: costume:Reeds1
+  mama-well-dusk-reeds-02: costume:Reeds1
+  mama-well-dusk-reeds-03: costume:Reeds1
+  mama-well-dusk-reeds-04: costume:Reeds1
+  mama-well-dusk-reeds-05: costume:Reeds1
+  mama-well-dusk-reeds-06: costume:Reeds1
+  mama-well-dusk-reeds-07: costume:Reeds1
+  mama-well-dusk-reeds-08: costume:Reeds1
+  mama-well-dusk-reeds-09: costume:Reeds1
+  mama-well-dusk-reeds-10: costume:Reeds1
+  mama-well-dusk-reeds-11: costume:Reeds1
+  mama-well-dusk-reeds-12: costume:Reeds1
+  mama-well-dusk-reeds-13: costume:Reeds1
+  mama-well-dusk-reeds-14: costume:Reeds1
+  mama-well-dusk-reeds-15: costume:Reeds1
+  mama-well-dusk-reeds-16: costume:Reeds1
   natsu-reeds-01: costume:Reeds1
   natsu-reeds-02: costume:Reeds1
   natsu-reeds-03: costume:Reeds1
@@ -1191,7 +1209,8 @@ scenes:
           y: 0
           scale: 100
       - Farewell.hide: {}
-      - stage: Hama
+      # 漁師の求婚では、浜で働く女や子どもを描かない浜（HamaEmpty）を使う。かごや貝、かもめは同じ
+      - stage: HamaEmpty
       - AmbientBirds.show:
           skin: hama-birds
           x: -18
@@ -2721,9 +2740,10 @@ scenes:
           y: 0
           scale: 100
       - Farewell.hide: {}
-      - stage: MamaWell
+      # 告白は旅立ちの前の夕暮れ：真間の井の背景に、家族の別れと同じ夕暮れの空を重ねる（MamaWellDusk）。地上と葦も夕闇の色にする
+      - stage: MamaWellDusk
       - Reeds1.show:
-          skin: mama-well-reeds-01
+          skin: mama-well-dusk-reeds-01
           x: 0
           y: 0
           scale: 100
@@ -2731,37 +2751,37 @@ scenes:
       - Reeds1.setLayer: back
       - Reeds1.loop:
           steps:
-            - skin: mama-well-reeds-01
+            - skin: mama-well-dusk-reeds-01
               seconds: 0.2
-            - skin: mama-well-reeds-02
+            - skin: mama-well-dusk-reeds-02
               seconds: 0.2
-            - skin: mama-well-reeds-03
+            - skin: mama-well-dusk-reeds-03
               seconds: 0.2
-            - skin: mama-well-reeds-04
+            - skin: mama-well-dusk-reeds-04
               seconds: 0.2
-            - skin: mama-well-reeds-05
+            - skin: mama-well-dusk-reeds-05
               seconds: 0.2
-            - skin: mama-well-reeds-06
+            - skin: mama-well-dusk-reeds-06
               seconds: 0.2
-            - skin: mama-well-reeds-07
+            - skin: mama-well-dusk-reeds-07
               seconds: 0.2
-            - skin: mama-well-reeds-08
+            - skin: mama-well-dusk-reeds-08
               seconds: 0.2
-            - skin: mama-well-reeds-09
+            - skin: mama-well-dusk-reeds-09
               seconds: 0.2
-            - skin: mama-well-reeds-10
+            - skin: mama-well-dusk-reeds-10
               seconds: 0.2
-            - skin: mama-well-reeds-11
+            - skin: mama-well-dusk-reeds-11
               seconds: 0.2
-            - skin: mama-well-reeds-12
+            - skin: mama-well-dusk-reeds-12
               seconds: 0.2
-            - skin: mama-well-reeds-13
+            - skin: mama-well-dusk-reeds-13
               seconds: 0.2
-            - skin: mama-well-reeds-14
+            - skin: mama-well-dusk-reeds-14
               seconds: 0.2
-            - skin: mama-well-reeds-15
+            - skin: mama-well-dusk-reeds-15
               seconds: 0.2
-            - skin: mama-well-reeds-16
+            - skin: mama-well-dusk-reeds-16
               seconds: 0.2
       - Tekona.show: {skin: tekona-stand, x: -150, y: -75, scale: 60}
       - transition: {effect: fadeUp, seconds: 1}

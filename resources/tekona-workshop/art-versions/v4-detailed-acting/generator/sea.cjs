@@ -155,7 +155,8 @@ function ryo() {
 }
 
 // ---------- 遠浅の浜の貝・海藻とり ----------
-function hama() {
+// people=false：人物を描かない浜（漁師の求婚の場面用）。干潟・貝・海藻・かご・かもめは同じ
+function hama({people = true} = {}) {
   let s = sky();
   const H = 176;
   s += farShore(330, 480, H);
@@ -174,38 +175,38 @@ function hama() {
     wristL: [186, 318], wristR: [170, 312], elbowL: 1, elbowR: 1});
   W1.neckTop = [174, 150]; W1.head = [194, 156]; W1.headTilt = 50;
   s += kago(150, 322, 1, 'shell');
-  s += place(person(W1, {colors: C.indigo, hair: 'tied', mood: 'smile', skirt: 'long', handL: 'grip', handR: 'open'}), 86, 324, .5);
+  if (people) s += place(person(W1, {colors: C.indigo, hair: 'tied', mood: 'smile', skirt: 'long', handL: 'grip', handR: 'open'}), 86, 324, .5);
   // 子1：拾った貝を高くかかげて見せる（右向き）
   const K1 = skeleton(CHILD, {pelvis: [118, 252], chest: [120, 204], ankleL: [108, 334], ankleR: [130, 334], kneeL: -1, kneeR: -1,
     wristL: [150, 150], wristR: [104, 270], elbowL: 1, elbowR: -1, headDx: 2, headTilt: -8});
   let k1 = person(K1, {child: true, colors: C.childA, hair: 'bob', mood: 'laugh', handL: 'grip'});
   k1 += `<path d="M146 142 q6 -8 12 0 q-6 4 -12 0 z" fill="#e6c2c0"/>`;
-  s += place(k1, 196, 316, .56);
+  if (people) s += place(k1, 196, 316, .56);
   // 子2：しゃがんで砂をほり、貝をさがす（左向き）
   const K2 = skeleton(CHILD, {pelvis: [116, 294], chest: [128, 244], ankleL: [110, 334], ankleR: [126, 334], kneeL: -1, kneeR: -1,
     wristL: [162, 318], wristR: [150, 310], elbowL: 1, elbowR: 1, headDx: 4, headTilt: 16});
   let k2 = person(K2, {child: true, colors: C.childB, hair: 'tufts', mood: 'smile', handL: 'grip', handR: 'open'});
   k2 += `<path d="M162 318 L176 336" stroke="#8a6a3a" stroke-width="2.4" stroke-linecap="round"/>`;
   s += kago(262, 336, .8, 'shell');
-  s += place(k2, 300, 346, .5, -1);
+  if (people) s += place(k2, 300, 346, .5, -1);
   // 女2：しゃがんで海藻をつみとる（左向き）
   const W2 = skeleton(FEMALE, {pelvis: [116, 262], chest: [138, 174], shoulderTilt: .12, ankleL: [118, 334], ankleR: [140, 334], kneeL: -1, kneeR: -1,
     wristL: [172, 318], wristR: [160, 308], elbowL: 1, elbowR: 1, headDx: 8, headTilt: 22});
   s += kago(330, 312, .9, 'weed');
-  s += place(person(W2, {colors: C.brown, hair: 'bun', mood: 'talk', skirt: 'long', handL: 'grip', handR: 'grip'}), 372, 312, .48, -1);
+  if (people) s += place(person(W2, {colors: C.brown, hair: 'bun', mood: 'talk', skirt: 'long', handL: 'grip', handR: 'grip'}), 372, 312, .48, -1);
   // 女3：かごを腰にかかえて立ち、子どもたちに声をかける（左向き）
   const W3 = skeleton(FEMALE, {pelvis: [118, 180], hipTilt: 4, chest: [122, 88], ankleL: [106, 334], ankleR: [134, 332], kneeL: -1, kneeR: -1,
     wristL: [108, 176], wristR: [150, 110], elbowL: 1, elbowR: 1, headDx: 2, headTilt: -4});
   let w3 = person(W3, {colors: C.ochre, hair: 'tied', mood: 'laugh', skirt: 'long', handR: 'open', handL: 'grip'});
   w3 += kago(106, 190, 1.2, 'weed');
-  s += place(w3, 440, 300, .44, -1);
+  if (people) s += place(w3, 440, 300, .44, -1);
   return s;
 }
 
 const out = process.argv[2];
-for (const [n, f] of Object.entries({ryo, hama})) {
+for (const [n, f] of Object.entries({ryo, hama, 'hama-empty': () => hama({people: false})})) {
   defs = []; gid = 0;
   const body = f();
   fs.writeFileSync(path.join(out, `${n}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360"><title>${n}</title><defs>${defs.join('')}</defs>${body}</svg>\n`);
 }
-console.log('2 files');
+console.log('3 files');

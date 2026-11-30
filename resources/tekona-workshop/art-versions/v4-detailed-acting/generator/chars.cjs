@@ -56,10 +56,14 @@ function hand(w, dir, skin, {kind = 'relaxed', size = 1, side = 1} = {}) {
   return g + `</g>`;
 }
 // 足。f=-1 で画面の左向き。lift で、かかとを上げる（後ろ足）
+// lift：かかとを上げる量。足の形はつぶさず、足首を中心に足全体を傾けて、つま先を下げる（かかとが浮いた形）
 function foot(a, f, skin, {lift = 0, shoe = null, size = 1} = {}) {
   const c = shoe || skin, s = size;
-  const toe = [a[0] + f * 20 * s, a[1] + 10 - lift * 0.2], heel = [a[0] - f * 5 * s, a[1] + 9 - lift];
-  return `<path d="M${P([a[0] - f * 5 * s, a[1] - 2])} Q${P([a[0] + f * 10 * s, a[1] - 1])} ${P([toe[0] - f * 2, toe[1] - 5])} Q${P([toe[0] + f * 2, toe[1] - 1])} ${P(toe)} L${P(heel)} Q${P([heel[0] - f * 2, heel[1] - 4])} ${P([a[0] - f * 5 * s, a[1] - 2])} Z" fill="${c}"/>`;
+  const toe = [a[0] + f * 20 * s, a[1] + 10], heel = [a[0] - f * 5 * s, a[1] + 9];
+  const shape = `<path d="M${P([a[0] - f * 5 * s, a[1] - 2])} Q${P([a[0] + f * 10 * s, a[1] - 1])} ${P([toe[0] - f * 2, toe[1] - 5])} Q${P([toe[0] + f * 2, toe[1] - 1])} ${P(toe)} L${P(heel)} Q${P([heel[0] - f * 2, heel[1] - 4])} ${P([a[0] - f * 5 * s, a[1] - 2])} Z" fill="${c}"/>`;
+  if (!lift) return shape;
+  const angle = f * Math.atan2(lift, 25 * s) * 180 / Math.PI;
+  return `<g transform="rotate(${r1(angle)} ${P(a).replace(',', ' ')})">${shape}</g>`;
 }
 
 // ---------------- 顔（右向きの3/4で描き、左向きは左右反転） ----------------
@@ -264,10 +268,17 @@ const COMMON_HAIR = {
     `<ellipse cx="-23" cy="-5" rx="7" ry="6.5" fill="${h}"/><path d="M-27 -9 L-16 -11" stroke="#d8cdb4" stroke-width="4" stroke-linecap="round"/>`,
 };
 // o：人物ごとの色・顔立ち・髪型・衣の丈（省略すると里の若者）
+// 足もとの影：両足の下の地面に、横長の淡い楕円を落とす（全編の人物に共通）。k.noShadow で描かない
+function footShadow(k) {
+  if (k.noShadow || !k.legL || !k.legR) return '';
+  const a = k.legL.end, b = k.legR.end;
+  const cx = (a[0] + b[0]) / 2, cy = Math.max(a[1], b[1]) + 9, rx = Math.abs(a[0] - b[0]) / 2 + 30;
+  return `<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(rx)}" ry="7" fill="#2e2620" opacity=".2"/>`;
+}
 function satoFigure(k, mood, extra = '', o = {}) {
   const c = {...SATO, ...o}, f = -1;
   // k.back：体より後ろに描く持ち物（背に負った矢筒など）
-  let s = k.back || '';
+  let s = footShadow(k) + (k.back || '');
   // 後ろの腕
   const knee = (leg, a) => lerp(leg.mid, leg.end, a);
   // 脚：はかま（ひざ下で足結）とすね・はだし
@@ -322,7 +333,7 @@ function satoFigure(k, mood, extra = '', o = {}) {
 // ---------------- 官人（国府の役人・都の貴族） ----------------
 function officialFigure(k, o, mood, {seated = false} = {}) {
   const f = -1;
-  let s = '';
+  let s = footShadow(k);
   // 大刀（腰の後ろ側）
   if (o.sword) {
     const a = add(k.pelvis, [16, -14]), b = add(k.pelvis, [56, 70]);
@@ -675,7 +686,7 @@ function tekonaFigure(k, mood, {jar = false, sway = 0, palm = false} = {}) {
     hl: add(k.hl, [-2, 0]), hr: add(k.hr, [2, 0]),
     armL: ik(sl, add(k.wristL, [0, armDrop]), upperArm, FEMALE.fa, k.elbowL),
     armR: ik(sr, add(k.wristR, [0, armDrop]), upperArm, FEMALE.fa, k.elbowR)};
-  let s = '';
+  let s = footShadow(k);
   // Share the crown and side outline, including head rotation, with the long back hair.
   const hairCrown = 'M-20 0 C-21 -18 -13 -28 0 -28 C13 -28 22 -19 22 -5 C22 10 22 21 23 31 C24 40 21 48 23 56';
   const hairReturn = 'C-20 49 -23 42 -21 32 C-19 21 -22 12 -20 0 Z';
@@ -754,7 +765,7 @@ function newcomer(pose) {
 const svg = (name, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="380" viewBox="0 -20 240 380"><title>${name}</title>${body}</svg>\n`;
 // ほかの生成スクリプト（kokubunji.cjs など）から人物の部品を使えるようにする
-module.exports = {face, placeHead, limb, hand, foot, ik, lerp, add, seg, ang, len, P, r1, MALE, FEMALE, SATO, skeleton, satoFigure, officialFigure, shaku, KOKUFU, MIYAKO};
+module.exports = {footShadow, face, placeHead, limb, hand, foot, ik, lerp, add, seg, ang, len, P, r1, MALE, FEMALE, SATO, skeleton, satoFigure, officialFigure, shaku, KOKUFU, MIYAKO};
 if (require.main === module) {
   const out = process.argv[2];
   const files = {};
