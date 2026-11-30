@@ -157,16 +157,17 @@ function mamaWell({dusk = false} = {}) {
   let s = dusk ? '' : `<rect width="480" height="360" fill="${grad([[0, '#b4dcf2'], [.55, '#d6edf8'], [1, '#f1f9fc']])}"/>`;
   if (!dusk) s += `<path d="M40 52 q10 -10 24 -4 q12 -8 22 2 q10 0 8 8 h-56 q-6 -4 2 -6 z M330 40 q8 -8 18 -2 q10 -6 18 2 q8 0 6 6 h-46 q-4 -4 4 -6z" fill="#ffffff" opacity=".85"/>`;
   // 遠くの海と砂州・松（右）
-  s += `<rect x="220" y="${H - 8}" width="260" height="12" fill="${grad([[0, '#a6d4ea'], [1, '#8cc4de']])}"/>`;
+  // 夕暮れ（dusk）の海は、暗い空を映した青暗い色にする。グラデーションは soften の対象外なので、そのまま暗い色で塗る
+  s += `<rect x="220" y="${H - 8}" width="260" height="12" fill="${grad(dusk ? [[0, '#46506c'], [1, '#36425e']] : [[0, '#a6d4ea'], [1, '#8cc4de']])}"/>`;
   s += `<path d="M230 ${H + 2} Q350 ${H - 6} 480 ${H} V${H + 8} H230 Z" fill="${grad([[0, '#ecdcae'], [1, '#d9c38e']])}"/>`;
   s += pineRow([300, 318, 340, 362, 384, 408, 432, 454, 474], H + 1, .34, ['#4f7a52', '#6a9466'], 21);
   // 国府台：左手に低くのびる台地のすそ（上は y≈190、木の頭でも 182 まで。人物の顔より下）
   s += `<path d="M0 ${H - 9} Q70 ${H - 12} 150 ${H - 9} Q200 ${H - 6} 236 ${H + 4} H0 Z" fill="${grad([[0, '#8fbf72'], [1, '#6f9f5c']])}"/>`;
   s += grove(0, 200, H - 8, '#5f8f4f', '#6f9f58', 4).replace(/r="([\d.]+)"/g, (m, r) => `r="${(r * .4).toFixed(1)}"`);
   // 真間の入江（右手前に広がる）
-  s += `<path d="M236 ${H + 4} H480 V318 Q430 290 372 284 Q318 276 290 252 Q268 224 236 ${H + 4} Z" fill="${grad([[0, '#8ac6e0'], [.6, '#72b4d6'], [1, '#62a8cc']])}"/>`;
-  s += `<path d="M290 252 Q318 276 372 284 Q430 290 480 318 V306 Q430 280 374 274 Q322 268 298 248 Z" fill="#a8d8ec" opacity=".6"/>`;
-  s += ripples([[300, 218, 30], [372, 230, 40], [430, 214, 34], [340, 256, 26], [420, 262, 40]], '#ffffff', .5);
+  s += `<path d="M236 ${H + 4} H480 V318 Q430 290 372 284 Q318 276 290 252 Q268 224 236 ${H + 4} Z" fill="${grad(dusk ? [[0, '#3c4d6c'], [.6, '#2f4062'], [1, '#273656']] : [[0, '#8ac6e0'], [.6, '#72b4d6'], [1, '#62a8cc']])}"/>`;
+  s += `<path d="M290 252 Q318 276 372 284 Q430 290 480 318 V306 Q430 280 374 274 Q322 268 298 248 Z" fill="${dusk ? 'DUSK_SHALLOW' : '#a8d8ec'}" opacity=".6"/>`;
+  s += ripples([[300, 218, 30], [372, 230, 40], [430, 214, 34], [340, 256, 26], [420, 262, 40]], dusk ? 'DUSK_RIPPLE' : '#ffffff', dusk ? .45 : .5);
   s += tamamo(300, 232, '#3f7f5a') + tamamo(452, 252, '#3f7f5a', 2);
   // 里の地面
   s += `<path d="M0 ${H} H236 Q268 224 290 252 Q318 276 372 284 Q430 290 480 318 V360 H0 Z" fill="${grad([[0, '#e6d3a2'], [.5, '#dcc492'], [1, '#cdb07a']])}"/>`;
@@ -191,7 +192,8 @@ function mamaWell({dusk = false} = {}) {
   s += `<path d="M332 288 q40 6 84 2" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".7"/>`;
   // 手前の葦
   s += reeds(0, 50, 360, '#5f8d44', 7, 80) + reeds(436, 480, 360, '#4f7a3a', 11, 86);
-  return dusk ? duskSky() + soften(s) : soften(s);
+  // 夕暮れの海の浅瀬と波頭は、soften で明るくならないよう、soften のあとで色を入れる
+  return dusk ? duskSky() + soften(s).replaceAll('DUSK_SHALLOW', '#55607e').replaceAll('DUSK_RIPPLE', '#b49aa8') : soften(s);
 }
 
 // ---------- 夕日の入江 ----------
