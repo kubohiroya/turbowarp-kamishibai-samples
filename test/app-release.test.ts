@@ -434,6 +434,7 @@ test("no workflow follows a published app release as a side effect", async () =>
     ".github/actions/verify/action.yml",
     ".github/workflows/ci.yml",
     ".github/workflows/deploy.yml",
+    ".github/workflows/publish-sb3.yml",
     ".github/workflows/scheduled-verify.yml",
   ]) {
     for (const line of (await readFile(path.join(repoRoot, file), "utf8")).split("\n")) {
