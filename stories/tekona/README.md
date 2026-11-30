@@ -239,6 +239,6 @@ node scripts/build-tekona.ts --write-lock \
 
 防人の父は頭・胴体・腕を右へ向けてうなだれ、苦しげに眉を寄せた表情と涙を描く。背景は低い雲に覆われ、夕闇が深まった暗い夕暮れとし、雲と風に揺れる草を `Farewell` の16枚・0.25秒間隔のループで見せる。全ての背景切替で透明な絵へ切り替えて停止し、ほかの場面へ残さない。
 
-防人が手児奈に求婚する真間の井の場面は、旅立ちの前の夕暮れとする。背景は `MamaWellDusk`（`assets/ambient/mama-well-dusk-still.svg`）で、昼の `MamaWell` の空を、家族の別れと同じ低い雲の夕暮れの空（静止画）に替え、遠くの海と入江も暗い空を映す青暗い色にした。地面・家・井戸・松と手前で揺れる葦も夕闇の青紫へ寄せて暗くし、葦はこの場面だけ夕暮れの絵（`mama-well-dusk-reeds-01`〜`16`）を使う。ほかの求婚者は昼の `MamaWell` のまま。生成元は `backdrops.cjs` の `mama-well-dusk` と `ambient.cjs`。
+防人が手児奈に求婚する真間の井の場面は、旅立ちの前の夕暮れとする。背景は `MamaWellDusk`（`assets/ambient/mama-well-dusk-still.svg`）で、昼の `MamaWell` の空を、家族の別れと同じ低い雲の夕暮れの空（静止画）に替え、遠くの海と入江も暗い空を映す青暗い色にした。地面・家・井戸・松と手前で揺れる葦も夕闇の青紫へ寄せて暗くし、葦はこの場面だけ夕暮れの絵（`mama-well-dusk-reeds-01`〜`16`）を使う。伏屋から立ちのぼる煙は、この場面だけ描かない。ほかの求婚者は昼の `MamaWell` のまま。生成元は `backdrops.cjs` の `mama-well-dusk` と `ambient.cjs`。
 
 アバンタイトルは `AvantDusk` を背景に、白いコウノトリが夕暮れの水面から飛び立つ。人物や家を入れず、既存9枚の鳥の絵と飛行の速度・高度変化を維持する。背景の生成元は `avant-dusk.cjs`。

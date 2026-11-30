@@ -179,7 +179,8 @@ function mamaWell({dusk = false} = {}) {
   s += `<path d="M0 258 Q120 250 230 262" stroke="#c9ae78" stroke-width="3" fill="none" opacity=".5"/>`;
   // 左：伏屋（手児奈の後ろ）と、木を井の字に組んだ真間の井
   s += fuseya(26, 232, 62, '#b89a5e', '#8a6c3c', '#4a3720') + fuseya(116, 226, 52, '#c2a66a', '#8a6c3c', '#4a3720');
-  s += `<path d="M116 192 q-4 -8 2 -14 q6 -6 0 -12" stroke="#ffffff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  // 伏屋から立ちのぼる煙（夕暮れの防人の場面では描かない）
+  if (!dusk) s += `<path d="M116 192 q-4 -8 2 -14 q6 -6 0 -12" stroke="#ffffff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`;
   const wx = 150, wy = 266;
   s += `<ellipse cx="${wx}" cy="${wy + 26}" rx="60" ry="9" fill="#c2a46f"/>`;
   s += `<path d="M${wx - 42} ${wy - 6} h84 l10 14 h-104 z" fill="${grad([[0, '#2c4d63'], [1, '#4f7e98']])}"/>`;
