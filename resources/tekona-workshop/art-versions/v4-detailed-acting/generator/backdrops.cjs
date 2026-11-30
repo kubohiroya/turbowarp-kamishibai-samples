@@ -152,8 +152,12 @@ function duskSky() {
     s += `<path d="M-40 ${y - 36} H520 V${y + 10} Q478 ${y + 27} 434 ${y + 13} Q389 ${y + 31} 348 ${y + 15} Q303 ${y + 34} 253 ${y + 14} Q218 ${y + 27} 169 ${y + 12} Q121 ${y + 32} 73 ${y + 15} Q18 ${y + 26} -40 ${y + 12} Z" fill="${color}" opacity="${opacity}"/>`;
   return s;
 }
+// 夕暮れの地上：昼の色を、夕闇の青紫へ寄せて暗くする（地面・家・井戸・葦・松など。空は duskSky で別に塗る）
+const duskTint = (svg, t = .45, to = [0x2c, 0x2a, 0x43]) => svg.replace(/#([0-9a-f]{6})/gi, (_, h) =>
+  '#' + [0, 2, 4].map(i => { const v = parseInt(h.slice(i, i + 2), 16); return Math.round(v + (to[i / 2] - v) * t).toString(16).padStart(2, '0'); }).join(''));
 function mamaWell({dusk = false} = {}) {
   const H = HORIZON;
+  const d0 = defs.length;
   let s = dusk ? '' : `<rect width="480" height="360" fill="${grad([[0, '#b4dcf2'], [.55, '#d6edf8'], [1, '#f1f9fc']])}"/>`;
   if (!dusk) s += `<path d="M40 52 q10 -10 24 -4 q12 -8 22 2 q10 0 8 8 h-56 q-6 -4 2 -6 z M330 40 q8 -8 18 -2 q10 -6 18 2 q8 0 6 6 h-46 q-4 -4 4 -6z" fill="#ffffff" opacity=".85"/>`;
   // 遠くの海と砂州・松（右）
@@ -192,8 +196,11 @@ function mamaWell({dusk = false} = {}) {
   s += `<path d="M332 288 q40 6 84 2" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".7"/>`;
   // 手前の葦
   s += reeds(0, 50, 360, '#5f8d44', 7, 80) + reeds(436, 480, 360, '#4f7a3a', 11, 86);
-  // 夕暮れの海の浅瀬と波頭は、soften で明るくならないよう、soften のあとで色を入れる
-  return dusk ? duskSky() + soften(s).replaceAll('DUSK_SHALLOW', '#55607e').replaceAll('DUSK_RIPPLE', '#b49aa8') : soften(s);
+  // 夕暮れの海の浅瀬と波頭は、soften と duskTint で色が変わらないよう、最後に色を入れる
+  if (!dusk) return soften(s);
+  // 地上のグラデーション（defs）と塗りをまとめて夕闇の色へ寄せる。浅瀬と波頭はそのあとで色を入れる
+  for (let i = d0; i < defs.length; i++) defs[i] = duskTint(defs[i]);
+  return duskSky() + duskTint(soften(s)).replaceAll('DUSK_SHALLOW', '#55607e').replaceAll('DUSK_RIPPLE', '#b49aa8');
 }
 
 // ---------- 夕日の入江 ----------

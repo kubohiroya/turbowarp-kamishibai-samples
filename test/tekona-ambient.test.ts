@@ -31,6 +31,12 @@ describe('Tekona ambient presentation', () => {
     expect(dusk).toBe(await read('resources/tekona-workshop/art-versions/v4-detailed-acting/assets/ambient/mama-well-dusk-still.svg'));
     for (const color of ['#272e43', '#4c465f', '#7e5e69', '#8c716a']) expect(dusk).toContain(color);
     expect(story.scenes.miyako.actions.filter((a: any) => a.stage).map((a: any) => a.stage)).toContain('MamaWell');
+    // The reeds in front of the dusk well are dusk-coloured too; the other suitors keep the daytime reeds.
+    const reeds = actions.find((a: any) => a['Reeds1.loop'])['Reeds1.loop'].steps.map((a: any) => a.skin);
+    expect(reeds).toEqual(Array.from({length: 16}, (_, i) => `mama-well-dusk-reeds-${String(i + 1).padStart(2, '0')}`));
+    for (const skin of reeds) expect(await read('stories/tekona/' + manifest.assets[skin].file)).toBe(
+      await read('resources/tekona-workshop/art-versions/v4-detailed-acting/assets/' + manifest.assets[skin].file.replace('assets/', '')));
+    expect(JSON.stringify(story.scenes.miyako.actions)).toContain('mama-well-reeds-01');
     const svg = await read('stories/tekona/' + manifest.assets.SakimoriDeparture.file);
     expect(svg).not.toMatch(/NaN|undefined|Infinity/);
     expect(svg).toContain('<title>sakimori-departure</title>');

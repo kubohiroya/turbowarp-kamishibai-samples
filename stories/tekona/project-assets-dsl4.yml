@@ -1428,6 +1428,119 @@ assets:
     rotationCenterX: 240
     rotationCenterY: 180
     license: "MPL-2.0: LICENSES.md"
+  # 夕暮れの真間の井（MamaWellDusk）の葦。防人の告白の場面だけで使う
+  mama-well-dusk-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
   natsu-reeds-01:
     kind: costume
     target: Reeds1
