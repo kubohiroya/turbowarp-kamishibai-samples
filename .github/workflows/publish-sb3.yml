@@ -128,6 +128,8 @@ jobs:
           git ls-files --modified --others --exclude-standard -z \
             | xargs -0 -I{} cp --parents {} .tmp/commit/
           (cd .tmp/commit && find . -type f | sort)
+          # The text records also go to the log, which can be read where the artifact cannot.
+          git diff --no-color -- '*.json' '*.yml' ':!sb3-assets.json'
       - if: always()
         uses: actions/upload-artifact@v7
         with:
