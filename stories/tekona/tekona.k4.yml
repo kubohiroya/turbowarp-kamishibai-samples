@@ -19,10 +19,14 @@ controls:
       Space: rehearsal.skipPose
       ArrowRight: rehearsal.skipAction
       ArrowDown: rehearsal.skipScene
+      ArrowLeft: history.previousAction
+      ArrowUp: history.previousScene
     rehearsal:
       Space: rehearsal.skipPose
       ArrowRight: rehearsal.skipAction
       ArrowDown: rehearsal.skipScene
+      ArrowLeft: history.previousAction
+      ArrowUp: history.previousScene
 # 画像と音はSB3に登録済みの背景・コスチューム・音を名前で参照します（project-assets-dsl4.yml で登録）。
 assets:
   # 背景

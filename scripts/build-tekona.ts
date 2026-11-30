@@ -142,6 +142,8 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       '--source', sourceName,
       '--output', output,
       '--control-profile', 'production',
+      // The keymap rewinds with history.previousAction/previousScene (App 4.0.40+).
+      '--history-navigation-available',
       '--channel', 'bundled',
       '--replace-existing',
     ]);

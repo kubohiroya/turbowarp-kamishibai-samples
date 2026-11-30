@@ -1,18 +1,18 @@
 {
   "formatVersion": 1,
   "status": "published",
-  "version": "4.0.36",
+  "version": "4.0.45",
   "published": true,
-  "releaseDependency": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.36",
+  "releaseDependency": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.45",
   "sourceIdentity": "07d90109499a0a6b3695b60619468d437b0dfb6baf389d3fc3d056f08e728e0c",
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.36",
-    "commit": "a4e4f9075f2349316970ef63ffba89ae5f19b529",
-    "basePath": "app-base/kamishibai-4.0.36.sb3",
-    "baseSourceIdentity": "sha256:8fc4c84ebac78dec694aa7045a63319a29e9fa18d6e6b0aaf539bf2607b2788a",
-    "baseSize": 1557524,
-    "baseSha256": "b62585bce3c75051f6e6786b14aeb009d5758d42ba1d06847d7d57098d94255a"
+    "version": "4.0.45",
+    "commit": "fac62e6e50401f16e2bcd892a0499d4d8031b6a5",
+    "basePath": "app-base/kamishibai-4.0.45.sb3",
+    "baseSourceIdentity": "sha256:6e13ee503196b4957911cc78bd2e40a199fe3d757a57fb2840acb870b12b305d",
+    "baseSize": 1602925,
+    "baseSha256": "2826aca8dd796f210f69e541e3d60fcd592b4c25806201051708310f8feba978"
   },
   "license": {
     "spdx": "MPL-2.0",
@@ -36,8 +36,8 @@
     },
     "sb3": {
       "path": "tutorial-4.0.sb3",
-      "size": 7389964,
-      "sha256": "b819c00fa689e0bee934c138059c8e36eb59462aedde69eec0a345aeb44bda79",
+      "size": 7432136,
+      "sha256": "a96e5ff115b62c0019ddc2845c12d2fef4345629542162852259f9d4f22c73f7",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",
@@ -46,8 +46,8 @@
     },
     "sb3Blocks": {
       "path": "tutorial-blocks-4.0.sb3",
-      "size": 7562756,
-      "sha256": "1471ff8200cac21d0c5c170536cff4c2717faf810a51fda4d03db3e893b0106b",
+      "size": 7606270,
+      "sha256": "863d2e5d3bc2bf35989892da432aace875100d589905ee731f4d50b0d5d214dd",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",
@@ -57,13 +57,13 @@
     "web": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 15181708,
-      "sha256": "353f8c61f4f8cea21a14dae709e5e6a95437b533cf642946666e925a3419e580"
+      "size": 15356164,
+      "sha256": "d5d81c719aade58c4ed9ca1ad364dac634190501d497916e747712d026eda4c9"
     },
     "starter": {
       "path": "tutorial-story-starter-4.0.zip",
       "size": 5914755,
-      "sha256": "10702462bd20c4f913d326a4cef658c77cffb117f7394423009ae9a684bd7bbe",
+      "sha256": "78b5ec479241684dc61e3a8e431b02c465062cbc98cc2edad7ba772b29724c24",
       "entries": [
         "tutorial-story/LICENSES.md",
         "tutorial-story/README.md",
@@ -87,7 +87,7 @@
     "additionKit": {
       "path": "tutorial-story-addition-kit-4.0.zip",
       "size": 5716,
-      "sha256": "0d5a958e1ecf32aeab526441b141a424459c40dad567837dd55f94c81b2b292b",
+      "sha256": "2ae75f362d25b559dc5d78ef4c67dc8e0ff830432f1bb2809e534fef3237d507",
       "entries": [
         "tutorial-story-addition-kit/LICENSES.md",
         "tutorial-story-addition-kit/README.md",

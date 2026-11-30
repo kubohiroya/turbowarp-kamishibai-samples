@@ -2,17 +2,17 @@
   "formatVersion": 1,
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.36",
-    "commit": "a4e4f9075f2349316970ef63ffba89ae5f19b529",
-    "basePath": "app-base/kamishibai-4.0.36.sb3",
-    "baseSourceIdentity": "sha256:8fc4c84ebac78dec694aa7045a63319a29e9fa18d6e6b0aaf539bf2607b2788a",
-    "baseSize": 1557524,
-    "baseSha256": "b62585bce3c75051f6e6786b14aeb009d5758d42ba1d06847d7d57098d94255a"
+    "version": "4.0.45",
+    "commit": "fac62e6e50401f16e2bcd892a0499d4d8031b6a5",
+    "basePath": "app-base/kamishibai-4.0.45.sb3",
+    "baseSourceIdentity": "sha256:6e13ee503196b4957911cc78bd2e40a199fe3d757a57fb2840acb870b12b305d",
+    "baseSize": 1602925,
+    "baseSha256": "2826aca8dd796f210f69e541e3d60fcd592b4c25806201051708310f8feba978"
   },
   "builder": {
     "package": "@kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.36",
-    "commit": "a4e4f9075f2349316970ef63ffba89ae5f19b529"
+    "version": "4.0.45",
+    "commit": "fac62e6e50401f16e2bcd892a0499d4d8031b6a5"
   },
   "sources": [
     {
@@ -44,13 +44,13 @@
   "outputs": {
     "lesson-01": {
       "path": "editor-guide-01-4.0.sb3",
-      "size": 1384131,
-      "sha256": "064c8aa1725bfa2bba3bd2cfdea70f00d601b680e8269530bdb801668fc0fb3c"
+      "size": 1426023,
+      "sha256": "e74006a940dedd442d3e9ca3d8db251c63d5aa7c93aa9c3ca0430adffe095fc5"
     },
     "lesson-02": {
       "path": "editor-guide-02-4.0.sb3",
-      "size": 1383765,
-      "sha256": "49b862eb5b0e9c004fe36bc51d54c9938096274ef7311cf14f6a6fbea68ba04a"
+      "size": 1425665,
+      "sha256": "caf4e0a13056ce93ea711ebd1c196406f0c7519d469b56db2dfc1cf24a2174bd"
     }
   }
 }
