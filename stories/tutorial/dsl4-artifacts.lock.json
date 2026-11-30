@@ -1,22 +1,22 @@
 {
   "formatVersion": 1,
   "status": "published",
-  "version": "4.0.53",
-  "releaseDependency": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.53",
+  "version": "4.0.54",
+  "releaseDependency": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.54",
   "sourceIdentity": "07d90109499a0a6b3695b60619468d437b0dfb6baf389d3fc3d056f08e728e0c",
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.53",
-    "commit": "9e684c203b251192ac8ba1efafb69a8588da2e72",
-    "basePath": "app-base/kamishibai-4.0.53.sb3",
-    "baseSourceIdentity": "sha256:c21810809c46fa80220e34a3e0e7e4991e436b4eee9c5d7e588922e1d1f68d9a",
-    "baseSize": 1624309,
-    "baseSha256": "e5737131ac4c99b80cb436c0593e3567dd7c25f63e497c0a07a2b20d7ad21446"
+    "version": "4.0.54",
+    "commit": "536fa6ae71cf087e61a2072f653ec0bf25fc8536",
+    "basePath": "app-base/kamishibai-4.0.54.sb3",
+    "baseSourceIdentity": "sha256:3427e3ab67da06027f2bd387ceea0f5d3b958b4f1d7fac1b1f7443467ce4da61",
+    "baseSize": 1625684,
+    "baseSha256": "59ebe8be0973efaa967f7117637a6f0327cf7303cf07cd1ca19f61bffbecec31"
   },
   "blockAuthoring": {
     "sourceSections": true,
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "commit": "9e684c203b251192ac8ba1efafb69a8588da2e72"
+    "commit": "536fa6ae71cf087e61a2072f653ec0bf25fc8536"
   },
   "sb3Toolchain": {
     "package": "@kubohiroya/sb3-toolchain",
@@ -177,8 +177,8 @@
   "outputs": {
     "sb3": {
       "path": "tutorial-4.0.sb3",
-      "size": 7449348,
-      "sha256": "2619c8e578f16ee245fb50891f79452379c1c3b8f5db16ea9f5d192aaf5ded9e",
+      "size": 7450744,
+      "sha256": "a479a61899d49d9c0ba6f8f931dff4c74f43fb3145fce17b01a6286d2ca528e8",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",
@@ -187,8 +187,8 @@
     },
     "sb3Blocks": {
       "path": "tutorial-blocks-4.0.sb3",
-      "size": 7628914,
-      "sha256": "31a174c7e86b695cc712a88e47fd910971b5c3e95e52873def1209cda1c3ce22",
+      "size": 7630176,
+      "sha256": "c6ce34e755051181664f3998b5cc68617b2c6d23f2b37766f222773c3d60f833",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",
@@ -240,7 +240,7 @@
   },
   "publication": {
     "enabled": true,
-    "reason": "TurboWarp-Kamishibai 4.0.53 release artifacts are published and integrity-verified",
+    "reason": "TurboWarp-Kamishibai 4.0.54 release artifacts are published and integrity-verified",
     "issue": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/issues/125"
   }
 }
