@@ -13,6 +13,7 @@ import {appBasePath, appRuntimeIdentity, readAppRelease} from './app-dependency.
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
 import {buildPackagedWeb} from './build-packaged-web.ts';
+import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import type {WebConfig} from './story-config.ts';
 import {assertSameBytes} from './same-bytes.ts';
 import {requireFresh} from './artifact-freshness.ts';
@@ -222,14 +223,14 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       authoredPath, builder.root, builder.identity.sourceSections ?? false, storyRoot,
     );
     const blocksPath = path.join(temporary, tekonaBlocksOutput);
-    await writeFile(blocksPath, await buildEditableBlockSource(
+    await writeFile(blocksPath, await layOutStageScripts(await buildEditableBlockSource(
       authoredPath,
       path.join(temporary, 'block-source'),
       await readFile(authoringBasePath),
       builder.refreshRuntime,
       builder.root,
       sourceName,
-    ));
+    ), {layoutPath: stageLayoutPath(destination, tekonaBlocksOutput), writeLock}));
     const exported = path.join(temporary, 'exported');
     const exportResult = run(['export-block-dsl', '--input', blocksPath, '--output-dir', exported, '--name', 'tekona', '--format', 'json']);
     assert.deepEqual(
@@ -264,14 +265,14 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       slotAuthoredPath, builder.root, builder.identity.sourceSections ?? false, storyRoot,
     );
     const blockWorkshopPath = path.join(temporary, tekonaBlockWorkshopOutput);
-    await writeFile(blockWorkshopPath, await buildEditableBlockSource(
+    await writeFile(blockWorkshopPath, await layOutStageScripts(await buildEditableBlockSource(
       slotAuthoredPath,
       path.join(temporary, 'slot-block-source'),
       await readFile(slotYamlPath),
       builder.refreshRuntime,
       builder.root,
       sourceName,
-    ));
+    ), {layoutPath: stageLayoutPath(destination, tekonaBlockWorkshopOutput), writeLock}));
     const slotExported = path.join(temporary, 'slot-exported');
     const slotExportResult = run(['export-block-dsl', '--input', blockWorkshopPath, '--output-dir', slotExported, '--name', 'tekona', '--format', 'json']);
     const slotScenes = Object.keys(parse(await readExportedDsl4Source(slotExportResult, builder.root,

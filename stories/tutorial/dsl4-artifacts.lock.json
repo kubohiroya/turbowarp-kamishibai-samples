@@ -187,8 +187,8 @@
     },
     "sb3Blocks": {
       "path": "tutorial-blocks-4.0.sb3",
-      "size": 7606838,
-      "sha256": "12edd6b058585ee7eacbbb448f31350f1c6d5a46afd9dee31e3fb2d2eb1044a3",
+      "size": 7606843,
+      "sha256": "8c65d9ad7762bc4f1e5b1d39cc1cff6d6d40fa49d77a7ebdf18ea78979314ab7",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",

@@ -41,8 +41,8 @@
   },
   "blocksOutput": {
     "path": "urashima-blocks-4.0.sb3",
-    "size": 10326811,
-    "sha256": "262de5a77a5d9f899ade62f2c18926a45c74419697fca7ebc91fd8fdda389a95",
+    "size": 10326816,
+    "sha256": "21a1036d427c0799658701f97b2c3833ec1cad61c08b7957303371c83c26a513",
     "archiveEntryCount": 53,
     "targetNames": [
       "Stage",

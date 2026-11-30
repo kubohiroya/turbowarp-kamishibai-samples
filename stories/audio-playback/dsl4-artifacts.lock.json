@@ -39,8 +39,8 @@
     },
     "blocks": {
       "path": "audio-blocks-4.0.sb3",
-      "size": 1611123,
-      "sha256": "983aa00e0220b4b1db5f902424254584c906af0c0dd9b61920fddabed8969407"
+      "size": 1611126,
+      "sha256": "099f6236aa08a478a7826097e0c3b91a3af31cab232b8e0a061b45d600a81fd3"
     }
   },
   "web": {
@@ -127,8 +127,8 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "audio-blocks-4.0.sb3",
-      "size": 1611123,
-      "sha256": "983aa00e0220b4b1db5f902424254584c906af0c0dd9b61920fddabed8969407"
+      "size": 1611126,
+      "sha256": "099f6236aa08a478a7826097e0c3b91a3af31cab232b8e0a061b45d600a81fd3"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",

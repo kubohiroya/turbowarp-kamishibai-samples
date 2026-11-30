@@ -12,6 +12,7 @@ import {appBasePath, appRuntimeIdentity, readAppRelease} from './app-dependency.
 import {requireFresh} from './artifact-freshness.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {buildPackagedWeb} from './build-packaged-web.ts';
+import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import type {WebConfig} from './story-config.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -90,10 +91,10 @@ export async function buildAudioPlayback({
       ...builder.authorOptions,
     ]);
     await simplifyPublishedDsl4Blocks(path.join(temporary, blocksName), builder.root, builder.identity.sourceSections ?? false, storyRoot);
-    await writeFile(path.join(temporary, blocksName), await migrateEditableBlockSource(
+    await writeFile(path.join(temporary, blocksName), await layOutStageScripts(await migrateEditableBlockSource(
       await readFile(path.join(temporary, blocksName)),
       {appRoot: builder.root, entryFile: 'main.k4.yml'},
-    ));
+    ), {layoutPath: stageLayoutPath(storyRoot, blocksName), writeLock}));
     const webConfig: WebConfig = {
       enabled: true,
       inputProfile: 'dsl4-offline',

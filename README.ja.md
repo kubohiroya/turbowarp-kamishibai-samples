@@ -121,6 +121,8 @@ gh workflow run deploy.yml --repo kubohiroya/turbowarp-kamishibai-samples --ref 
 
 DSL 4.0のSB3とWebロックを意図的に一括更新する正規コマンドは`pnpm update:dsl4-artifacts`です。tutorialだけを更新する場合は`pnpm update:tutorial-dsl4`を使います。
 
+ブロック台本SB3のステージのスクリプトは、エディタの「きれいにする」で配置します。エディタが決める位置は実行環境のフォントで変わるため、TurboWarp-Plus-Editorを開いて整列するのは上記の更新コマンドだけです（Playwrightとネットワークを使います）。結果はSB3の隣に`<名前>.stage-layout.json`として記録します。通常のビルドとCIは記録済みの配置を適用するので、ブラウザなしで再生成したSB3も公開物とバイト単位で一致します。Appがステージのスクリプトを変えると記録した配置は適用できなくなり、更新コマンドで配置を記録し直すまで、そのSB3は古いものとして報告されます。
+
 浦島太郎とmy-urashimaのDSL 4.0 Web版は、各`sample.config.json`の`dsl4.web.enabled`を起動時固定のfeature flagとして使います。未指定または`false`ではPackager生成とWeb lock更新をスキップし、チェックイン済みの有効版lockを保持したまま公開導線をdisabledの「準備中」へ戻します。再公開時は`true`へ戻すだけで、保持したlockとの一致を再検証します。
 
 台本の`# date:`は手動更新しません。`pnpm build`は日付行を除いた台本内容のSHA-256をartifact lockと比較し、実質内容が変わった台本だけ、ビルド実行環境のローカル年月日へ更新します。内容が同じなら翌日の再ビルドでも既存日付と成果物ハッシュを維持します。台本変更に伴う公開台本、SB3、artifact lockは同じビルドで更新されます。ローカル実行ではOSのタイムゾーンを使い、GitHub ActionsのCI／Pagesリリースでは`Asia/Tokyo`を明示します。
