@@ -9,5 +9,12 @@
       "kime": "assets/newcomer-kime.svg",
       "rejected": "assets/newcomer-rejected.svg"
     }
+  },
+  "sceneSwitches": {
+    "ryoshi": "useRyoshi",
+    "utabito": "useUtabito",
+    "hataori": "useHataori",
+    "gunji": "useGunji",
+    "sakimori": "useSakimori"
   }
 }

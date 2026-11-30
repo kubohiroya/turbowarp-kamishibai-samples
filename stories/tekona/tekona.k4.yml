@@ -13,6 +13,15 @@
 # 参加者がつくった求婚者の場面を席番号ごとに1つずつ加えて完成させます。
 # 追加する場所と雛形は「★参加者」の箇所に示します。
 kamishibai: "4.0"
+# 台本定数：入江の漁師から防人に出る若者までの5人は、ワークショップで参加者が呼び戻す求婚者です。
+# true にすると、その人の場面の取り込み（SB3生成時に分割した共通の文書の invalidate）、場面の中の
+# kime・rejected のポーズ認識、継橋の場面の1行がまとめてオンになります。実モデルのURLを入れてから true にします。
+constants:
+  useRyoshi: false
+  useUtabito: false
+  useHataori: false
+  useGunji: false
+  useSakimori: false
 controls:
   keymaps:
     production:
@@ -1220,7 +1229,7 @@ scenes:
       - Narration.setText: {text: カメラの前で、求婚のポーズを決めよう！, style: narration}
       - Ryoshi.think: {text: 両うでを斜め上へ！ 網を投げるぞ！, seconds: 2.5}
       - invalidate:
-          condition: false
+          condition: {constant: useRyoshi}
           then:
             - Ryoshi.pose:
                 steps:
@@ -1237,7 +1246,7 @@ scenes:
       - Narration.setText: {text: 断られた……。がっかりのポーズ！, style: narration}
       - Ryoshi.think: {text: 両手で頭をかかえて、うなだれる……。, seconds: 2}
       - invalidate:
-          condition: false
+          condition: {constant: useRyoshi}
           then:
             - Ryoshi.pose:
                 steps:
@@ -1647,7 +1656,7 @@ scenes:
       - Narration.setText: {text: カメラの前で、求婚のポーズを決めよう！, style: narration}
       - Utabito.think: {text: 片手を耳に当てて、片手は高く！ 歌うぞ！, seconds: 2.5}
       - invalidate:
-          condition: false
+          condition: {constant: useUtabito}
           then:
             - Utabito.pose:
                 steps:
@@ -1664,7 +1673,7 @@ scenes:
       - Narration.setText: {text: 断られた……。がっかりのポーズ！, style: narration}
       - Utabito.think: {text: 片手を額に当てて、天をあおぐ……。, seconds: 2}
       - invalidate:
-          condition: false
+          condition: {constant: useUtabito}
           then:
             - Utabito.pose:
                 steps:
@@ -1764,7 +1773,7 @@ scenes:
       - Narration.setText: {text: カメラの前で、求婚のポーズを決めよう！, style: narration}
       - Hataori.think: {text: 両手を胸の前で、左右へひらいて！, seconds: 2.5}
       - invalidate:
-          condition: false
+          condition: {constant: useHataori}
           then:
             - Hataori.pose:
                 steps:
@@ -1781,7 +1790,7 @@ scenes:
       - Narration.setText: {text: 断られた……。がっかりのポーズ！, style: narration}
       - Hataori.think: {text: 布を胸に抱きしめて、うつむく……。, seconds: 2}
       - invalidate:
-          condition: false
+          condition: {constant: useHataori}
           then:
             - Hataori.pose:
                 steps:
@@ -1976,7 +1985,7 @@ scenes:
       - Narration.setText: {text: カメラの前で、求婚のポーズを決めよう！, style: narration}
       - Gunji.think: {text: 両手を腰に当てて、胸を張って！, seconds: 2.5}
       - invalidate:
-          condition: false
+          condition: {constant: useGunji}
           then:
             - Gunji.pose:
                 steps:
@@ -1993,7 +2002,7 @@ scenes:
       - Narration.setText: {text: 断られた……。がっかりのポーズ！, style: narration}
       - Gunji.think: {text: むちを取り落として、腕を組む……。, seconds: 2}
       - invalidate:
-          condition: false
+          condition: {constant: useGunji}
           then:
             - Gunji.pose:
                 steps:
@@ -2769,7 +2778,7 @@ scenes:
       - Narration.setText: {text: カメラの前で、求婚のポーズを決めよう！, style: narration}
       - Sakimori.think: {text: 足を広げて、手児奈のほうの手を胸に。弓矢は下げたまま！, seconds: 2.5}
       - invalidate:
-          condition: false
+          condition: {constant: useSakimori}
           then:
             - Sakimori.pose:
                 steps:
@@ -2786,7 +2795,7 @@ scenes:
       - Narration.setText: {text: 断られた……。がっかりのポーズ！, style: narration}
       - Sakimori.think: {text: 弓の先を地につけ、まっすぐ立ったまま……。, seconds: 2}
       - invalidate:
-          condition: false
+          condition: {constant: useSakimori}
           then:
             - Sakimori.pose:
                 steps:
@@ -3201,27 +3210,27 @@ scenes:
         style: narration
     - wait: 3.5
     # 方式C（終盤の回収）：求婚した男たちの技が橋づくりでどう生きたかを一行ずつ（考証メモ4.2〜4.6、4.8）。
-    # 上演でその人を出さないときは shown を false にする。登場する求婚者の場面と順番・人数をそろえる。
+    # 各行の shown は、その人の台本定数（constants の useRyoshi など）。場面の取り込みと同じ定数で、出す・出さないがそろう。
     - forEach:
         as: man
         items:
-          - shown: true
+          - shown: {constant: useRyoshi}
             text: |-
               入江の漁師は丸木舟を出し、
               橋の杭を運びました。
-          - shown: true
+          - shown: {constant: useHataori}
             text: |-
               機織りの名人は、橋板を結ぶ綱を
               より合わせました。
-          - shown: true
+          - shown: {constant: useUtabito}
             text: |-
               歌の上手な若者は、みんなの手が
               そろうように歌で音頭をとりました。
-          - shown: true
+          - shown: {constant: useGunji}
             text: |-
               郡司の息子は、わが家の人手と
               木材を出しました。
-          - shown: true
+          - shown: {constant: useSakimori}
             text: |-
               九州の守りに出た若者は、できた橋を
               わたって旅立っていきました。
