@@ -126,6 +126,7 @@ textStyles:
     background: "#FFF7E6"
     font: sans-serif
     size: 120
+    align: left
   ChoiceLabel:
     background: transparent
     color: "#ffffff"
