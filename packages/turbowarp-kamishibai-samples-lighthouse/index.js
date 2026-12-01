@@ -14,16 +14,13 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
-import {parse, parseDocument, stringify} from 'yaml';
+import {parse, stringify} from 'yaml';
 export const storyRoot = fileURLToPath(new URL('./story', import.meta.url));
 const capability = '// Kamishibai capabilities: localized-labels-v1';
 const title = '灯台に火をともす | TurboWarp紙芝居';
 const blockProjectFilename = 'lighthouse-blocks-4.0.sb3';
-export const lighthousePlaybackLanguages = [
-  {locale: 'ja', label: '日本語版', filename: 'lighthouse-ja.sb3'},
-  {locale: 'en', label: '英語版', filename: 'lighthouse-en.sb3'},
-  {locale: 'fr', label: 'フランス語版', filename: 'lighthouse-fr.sb3'},
-];
+export const lighthousePlaybackLanguages = ['ja', 'en', 'fr'];
+export const lighthousePlaybackFilename = 'lighthouse.sb3';
 const spriteSpecs = [
   {
     name: 'StairsChoice',
@@ -274,7 +271,6 @@ export async function buildLighthouseFromBase({
   builder,
   services,
   outputDirectory,
-  siteOnly = false,
 }) {
   const actorBase = await createActorBase(base);
   const temporary = await mkdtemp(
@@ -289,38 +285,17 @@ export async function buildLighthouseFromBase({
       ...lighthouseBuildArgs(basePath, storyRoot),
       '--localized-story',
     ];
-    const editable = 'lighthouse-editor.sb3';
-    const player = 'lighthouse.sb3';
     run([
       'validate-dsl4',
       '--localized-story',
       '--input',
       path.join(storyRoot, 'main.k4.yml'),
     ]);
-    if (!siteOnly) {
-      run([
-        ...buildArgs,
-        '--embedded-source-documents',
-        '--output',
-        path.join(temporary, editable),
-      ]);
-    }
-    run([
-      ...buildArgs,
-      '--distribution-profile',
-      'compiled',
-      '--output',
-      path.join(temporary, player),
-    ]);
-    const web = await services.packageWeb(
-      path.join(temporary, player),
-      temporary,
-      title,
-    );
+    const player = path.join(temporary, lighthousePlaybackFilename);
+    run([...buildArgs, '--embedded-source-documents', '--output', player]);
+    const web = await services.packageWeb(player, temporary, title);
     await buildLighthouseBlocks(basePath, temporary, builder, services, run);
-    const results = siteOnly
-      ? [blockProjectFilename, web]
-      : [editable, player, blockProjectFilename, web];
+    const results = [lighthousePlaybackFilename, blockProjectFilename, web];
     await mkdir(path.join(outputDirectory, 'web'), {recursive: true});
     return await Promise.all(
       results.map(async (filename) => {
@@ -344,92 +319,19 @@ async function copyStoryInputs(destination) {
     ),
   );
 }
-function selectLanguage(source, locale) {
-  const document = parseDocument(source);
-  assert.equal(document.errors.length, 0);
-  const track = document.getIn(['localization', 'tracks', locale]);
-  assert(typeof track === 'string');
-  // Ship one track in each fixed-language edition, regardless of browser preference.
-  document.setIn(
-    ['localization', 'tracks'],
-    document.createNode({[locale]: track}),
+export async function buildLighthousePlayback({runtime, ...options}) {
+  const [playback, blocks, web] = await buildLighthouseFromBase(options);
+  assert(playback && blocks && web);
+  const manifest = {
+    runtime,
+    playback,
+    locales: lighthousePlaybackLanguages,
+    blocks,
+    web,
+  };
+  await writeFile(
+    path.join(options.outputDirectory, 'playback-manifest.json'),
+    `${JSON.stringify(manifest, null, 2)}\n`,
   );
-  document.setIn(['localization', 'default'], locale);
-  return document.toString();
-}
-export async function buildLighthousePlayback({
-  base,
-  builder,
-  services,
-  outputDirectory,
-  runtime,
-}) {
-  const actorBase = await createActorBase(base);
-  const temporary = await mkdtemp(
-    path.join(tmpdir(), 'kamishibai-lighthouse-playback-'),
-  );
-  try {
-    const basePath = path.join(temporary, 'actor-base.sb3');
-    const source = await readFile(path.join(storyRoot, 'main.k4.yml'), 'utf8');
-    await Promise.all([
-      writeFile(basePath, actorBase),
-      copyStoryInputs(temporary),
-    ]);
-    const outputs = [];
-    const buildArgs = [
-      ...lighthouseBuildArgs(basePath, temporary),
-      '--localized-story',
-    ];
-    for (const {locale, filename} of lighthousePlaybackLanguages) {
-      await writeFile(
-        path.join(temporary, 'main.k4.yml'),
-        selectLanguage(source, locale),
-      );
-      const output = path.join(temporary, filename);
-      execFileSync(
-        process.execPath,
-        [
-          builder.cli,
-          ...buildArgs,
-          '--distribution-profile',
-          'compiled',
-          '--output',
-          output,
-        ],
-        {stdio: 'inherit'},
-      );
-      const bytes = await readFile(output);
-      outputs.push({
-        locale,
-        path: filename,
-        size: bytes.length,
-        sha256: digest(bytes),
-      });
-    }
-    const [blocks, web] = await buildLighthouseFromBase({
-      base,
-      builder,
-      services,
-      outputDirectory,
-      siteOnly: true,
-    });
-    assert(blocks && web);
-    const manifest = {runtime, outputs, blocks, web};
-    await mkdir(outputDirectory, {recursive: true});
-    await Promise.all(
-      outputs.map(({path: filename}) =>
-        copyFile(
-          path.join(temporary, filename),
-          path.join(outputDirectory, filename),
-        ),
-      ),
-    );
-    await writeFile(
-      path.join(outputDirectory, 'playback-manifest.json'),
-      `${JSON.stringify(manifest, null, 2)}\n`,
-    );
-    return manifest;
-  } finally {
-    await rm(temporary, {recursive: true, force: true});
-  }
+  return manifest;
 }

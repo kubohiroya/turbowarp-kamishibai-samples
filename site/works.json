@@ -516,7 +516,8 @@
           "note": "分割した言語稿と素材は作品ページを参照してください。"
         },
         "sb3-yaml": {
-          "unavailableReason": "作品ページで日・英・仏の再生用SB3を配布しています。"
+          "href": "stories/lighthouse/lighthouse.sb3",
+          "note": "日・英・仏の台詞と選択肢を、作品の設定で切り替えられます。"
         },
         "sb3-blocks": {
           "href": "stories/lighthouse/lighthouse-blocks-4.0.sb3",

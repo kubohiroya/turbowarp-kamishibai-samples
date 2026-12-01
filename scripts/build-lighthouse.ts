@@ -23,6 +23,7 @@ import {
 } from './simplify-published-dsl4-blocks.ts';
 
 export {
+  lighthousePlaybackFilename,
   lighthousePlaybackLanguages,
   storyRoot as lighthouseSourceRoot,
   type LighthousePlaybackManifest,

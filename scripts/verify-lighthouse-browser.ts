@@ -106,7 +106,7 @@ async function capture(page: Page, name: string) {
 
 try {
   browser = await chromium.launch({headless: true});
-  for (const {locale} of lighthousePlaybackLanguages) {
+  for (const locale of lighthousePlaybackLanguages) {
     const langDirectory = path.join(lighthouseSourceRoot, 'tracks', locale);
     const {lines} = parse(
       await readFile(path.join(langDirectory, 'lines.k4.yml'), 'utf8'),

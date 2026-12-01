@@ -73,9 +73,7 @@ test('all public page renderers retain the native header and footer without Plus
     [...pages.lighthouse.matchAll(/href="([^"]+\.sb3)" download>([^<]+)/gu)]
       .map(([, href, label]) => [href, label]),
     [
-      ['lighthouse-ja.sb3', '日本語版をダウンロード（SB3）'],
-      ['lighthouse-en.sb3', '英語版をダウンロード（SB3）'],
-      ['lighthouse-fr.sb3', 'フランス語版をダウンロード（SB3）'],
+      ['lighthouse.sb3', '3言語版をダウンロード（SB3）'],
       ['lighthouse-blocks-4.0.sb3', '日本語ブロック台本SB3をダウンロード'],
     ],
   );
@@ -89,9 +87,7 @@ test('all public page renderers retain the native header and footer without Plus
     return [filename, label];
   });
   assert.deepEqual(lighthouseEditorActions, [
-    ['lighthouse-ja.sb3', '日本語版をTurboWarp Plus Editorで開く'],
-    ['lighthouse-en.sb3', '英語版をTurboWarp Plus Editorで開く'],
-    ['lighthouse-fr.sb3', 'フランス語版をTurboWarp Plus Editorで開く'],
+    ['lighthouse.sb3', '3言語版をTurboWarp Plus Editorで開く'],
   ]);
   assert.match(pages.lighthouse, /App 4\.0\.54/u);
   assert(pages.urashima.includes('DSL 3.2'));
