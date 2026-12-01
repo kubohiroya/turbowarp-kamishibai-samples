@@ -8,7 +8,7 @@ Work library: <https://kubohiroya.github.io/turbowarp-kamishibai-samples/>
 
 Each work's listing category, rights information and distribution form are kept in [`site/works.json`](site/works.json), whose format is defined by [`site/works.schema.json`](site/works.schema.json). For how official samples, community works and external works are treated, see [`WORKS_POLICY.md`](WORKS_POLICY.md). External works are listed as links only; this site does not redistribute their data.
 
-The script, source assets and generation settings for the Urashima Tarō sample live in `stories/urashima/`:
+Urashima Tarō is maintained in two workspace packages: [DSL 3.2](packages/turbowarp-kamishibai-samples-urashima-3/) and [DSL 4.0](packages/turbowarp-kamishibai-samples-urashima-4/). The site assembles both under the unchanged [work URL](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/).
 
 - `source.txt`: the build-time script, which refers to source assets with `file:`
 - `urashima.txt`: the converted public script shared by editor and player
@@ -42,7 +42,7 @@ A leading `_` marks a file for a story author's own use. `player` means "for pla
 
 ## License
 
-The source code in this repository, and any content without its own license notice, is provided under the [Mozilla Public License 2.0](LICENSE) (SPDX: `MPL-2.0`). What that covers for the Urashima Tarō sample is stated in [`stories/urashima/LICENSES.md`](stories/urashima/LICENSES.md).
+The source code in this repository, and any content without its own license notice, is provided under the [Mozilla Public License 2.0](LICENSE) (SPDX: `MPL-2.0`). What that covers for the Urashima Tarō sample is stated in [`LICENSES.md`](packages/turbowarp-kamishibai-samples-urashima-4/LICENSES.md).
 
 The images and the Teachable Machine project under `resources/20260801/` are licensed CC BY-SA 4.0. The teaching PDF added to the workshop distribution at build time is All rights reserved, Hiroya Kubo. For the exact boundaries, see [`resources/20260801/LICENSES.md`](resources/20260801/LICENSES.md).
 
@@ -115,7 +115,7 @@ The DSL 4.0 web builds of Urashima Tarō and my-urashima use `dsl4.web.enabled` 
 
 The `# date:` line in a script is not updated by hand. `pnpm build` compares the SHA-256 of the script content excluding the date line against the artifact lock, and updates the date to the local date of the build environment only for scripts whose substance changed. If the content is the same, rebuilding the next day keeps the existing date and artifact hashes. The published script, SB3 and artifact lock that follow from a script change are all updated in the same build. A local run uses the OS time zone; CI and Pages releases on GitHub Actions state `Asia/Tokyo` explicitly.
 
-When an artifact input other than a script — an asset, a generation setting — is changed deliberately, regenerate `stories/urashima/artifacts.lock.json` with `pnpm update:artifacts-lock` before running `pnpm build`. The update command actually generates the SB3 and web builds, and replaces the lock file only after two generations of the web build match. An ordinary build continues to report unintended differences in the generation environment, other than the date, as errors.
+When an artifact input other than a script — an asset, a generation setting — is changed deliberately, regenerate `packages/turbowarp-kamishibai-samples-urashima-3/artifacts.lock.json` with `pnpm update:artifacts-lock` before running `pnpm build`. The update command actually generates the SB3 and web builds, and replaces the lock file only after two generations of the web build match. An ordinary build continues to report unintended differences in the generation environment, other than the date, as errors.
 
 On a pull request, `.github/workflows/ci.yml` only generates and verifies. After a merge to `main`, `.github/workflows/deploy.yml` runs the same verification again and publishes only a `dist/` that passed to GitHub Pages.
 
@@ -158,7 +158,7 @@ The implementation plan is tracked in these issues:
 
 In a published block-script SB3, the purple "Kamishibai Block Script" palette offers "use this section [on/off]". Wrap a definition, or a run of instructions inside a scene; turning it off leaves the inside in place but takes it out of what runs. Save, then start the story again to see the effect. See the [illustrated instructions](https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/block-author-guides/dsl-4.0-block-author-guide/#use-section).
 
-The app's own default stays OFF; here, `dsl4.blockAuthoring.sourceSections: true` in `stories/urashima/sample.config.json` passes `--block-sections true` at generation time. The 2-, 3- and 4-pose builds of my-urashima use the same setting. To back it out, revert that setting, the generation and verification changes, and the block SB3 files and locks together, then publish Pages again.
+The app's own default stays OFF; here, `dsl4.blockAuthoring.sourceSections: true` in `packages/turbowarp-kamishibai-samples-urashima-4/sample.config.json` passes `--block-sections true` at generation time. The 2-, 3- and 4-pose builds of my-urashima use the same setting. To back it out, revert that setting, the generation and verification changes, and the block SB3 files and locks together, then publish Pages again.
 
 New distributed SB3 files do not emit the retired `kamishibai`, `kamishibaiConfig`, or `includeBlocks` declarations. Configuration and scenes share the named document, and the independent root names the entry document. The App retains compatibility when loading older SB3 files.
 

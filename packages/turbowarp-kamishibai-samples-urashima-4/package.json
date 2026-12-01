@@ -1,0 +1,21 @@
+{
+  "name": "turbowarp-kamishibai-samples-urashima-4",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MPL-2.0",
+  "description": "浦島太郎（TurboWarp紙芝居 DSL 4.0）の台本と素材",
+  "files": [
+    "sample.config.json",
+    "assets",
+    "licenses",
+    "LICENSES.md",
+    "card-scenes",
+    "card-scenes.gif",
+    "*.yml",
+    "*.json",
+    "pose-models"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build-urashima-workspace.ts 4"
+  }
+}

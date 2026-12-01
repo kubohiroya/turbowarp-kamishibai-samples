@@ -1,3 +1,4 @@
+import {urashima3Directory, urashima3Package, urashima4Directory, urashimaReleaseDirectory} from '../scripts/urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile, readdir} from 'node:fs/promises';
@@ -23,7 +24,7 @@ import {
   DEFAULT_WEB_CONFIGURATION,
 } from '../scripts/build-packaged-web.ts';
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const sampleDirectory = path.join(projectRoot, 'stories/urashima');
+const sampleDirectory = urashima3Directory;
 const require = createRequire(import.meta.url);
 
 function sha256(contents: Uint8Array | string): string {
@@ -154,7 +155,7 @@ test('keeps the migrated Scratch assets complete and content-addressed', async (
     ['sounds', 22],
   ];
   for (const [directory, expectedCount] of directories) {
-    const assetDirectory = path.join(sampleDirectory, 'assets', directory);
+    const assetDirectory = path.join(urashima4Directory, 'assets', directory);
     const filenames = await readdir(assetDirectory);
     assert.equal(filenames.length, expectedCount);
     for (const filename of filenames) {
@@ -243,7 +244,7 @@ test('pins the generic, editor, and player profile contract', async () => {
     readFile(path.join(projectRoot, 'package.json'), 'utf8').then(JSON.parse),
     readFile(path.join(sampleDirectory, 'sample.config.json'), 'utf8').then(JSON.parse),
     readFile(path.join(sampleDirectory, 'artifacts.lock.json'), 'utf8').then(JSON.parse),
-    readFile(path.join(sampleDirectory, 'base/kamishibai.sb3')),
+    readFile(path.join(urashimaReleaseDirectory, 'base/kamishibai.sb3')),
   ]);
   assert.equal(
     packageJson.dependencies['@kubohiroya/turbowarp-kamishibai-app'],
@@ -537,8 +538,8 @@ test('keeps my-urashima external-script-only and publishes its DSL 4.0 workshop 
     version: '0.28.0',
     source: '^0.28.0',
   });
-  assert.equal(artifactsLock.parentStory.sourceScript.path, '../urashima/source.txt');
-  assert.equal(artifactsLock.parentStory.assetManifest.path, '../urashima/assets.lock.json');
+  assert.equal(artifactsLock.parentStory.sourceScript.path, '../../' + urashima3Package + '/source.txt');
+  assert.equal(artifactsLock.parentStory.assetManifest.path, '../../' + urashima3Package + '/assets.lock.json');
   assert.equal(artifactsLock.output.sb3.sha256, sha256(myUrashima));
   assert.equal(artifactsLock.output.script.sha256, sha256(script));
   assert.deepEqual(artifactsLock.projectAssets.files, [
@@ -728,7 +729,7 @@ test('locks every external script asset and publishes DSL 3.2 and DSL 4.0 script
   const [source, published, dsl4, rawAssetManifest] = await Promise.all([
     readFile(path.join(sampleDirectory, 'source.txt'), 'utf8'),
     readFile(path.join(sampleDirectory, 'urashima.txt'), 'utf8'),
-    readFile(path.join(sampleDirectory, 'urashima.k4.yml'), 'utf8'),
+    readFile(path.join(urashima4Directory, 'urashima.k4.yml'), 'utf8'),
     readFile(path.join(sampleDirectory, 'assets.lock.json'), 'utf8').then(JSON.parse),
   ]);
   const assetManifest = validateAssetManifest(rawAssetManifest) as {
@@ -789,7 +790,7 @@ test('locks every external script asset and publishes DSL 3.2 and DSL 4.0 script
   ];
   assert.deepEqual(dsl4Document.include, sceneNames.map((name) => name.replaceAll(' ', '-') + '.k4.yml'));
   for (const [index, filename] of dsl4Document.include.entries()) {
-    const module = parseYaml(await readFile(path.join(sampleDirectory, filename), 'utf8'));
+    const module = parseYaml(await readFile(path.join(urashima4Directory, filename), 'utf8'));
     assert.deepEqual(Object.keys(module), ['scenes']);
     assert.deepEqual(Object.keys(module.scenes), [sceneNames[index]]);
     if (sceneNames[index] === 'beach') {

@@ -1,3 +1,4 @@
+import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, rename, writeFile} from 'node:fs/promises';
@@ -20,21 +21,20 @@ interface SizedDigest {
   sha256: string;
 }
 
-const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const storyDirectory = path.join(projectRoot, 'stories/urashima');
+const storyDirectory = urashima4Directory;
 const lockPath = path.join(storyDirectory, 'dsl4-inputs.lock.json');
 
 function sha256(contents: Uint8Array | string): string {
   return createHash('sha256').update(contents).digest('hex');
 }
 
-function resolveStoryPath(relativePath: string): string {
+function resolveStoryPath(relativePath: string, root = storyDirectory): string {
   assert.equal(typeof relativePath, 'string');
   assert(!relativePath.includes('\\'));
   assert(!path.posix.isAbsolute(relativePath));
   assert.equal(path.posix.normalize(relativePath), relativePath);
   assert(!relativePath.split('/').includes('..'));
-  return path.join(storyDirectory, ...relativePath.split('/'));
+  return path.join(root, ...relativePath.split('/'));
 }
 
 function verifyContents(contents: Uint8Array, record: SizedDigest, label: string): void {
@@ -72,7 +72,7 @@ async function materializeArchiveAsset(
   const existing = await readVerifiedIfPresent(outputPath, record, record.name);
   if (existing) return {path: outputPath, written: false};
   assert(writeMissing, `${record.name} is missing; run pnpm update:urashima-dsl4-inputs.`);
-  const archive = unzipSync(new Uint8Array(await readFile(resolveStoryPath(record.source))));
+  const archive = unzipSync(new Uint8Array(await readFile(resolveStoryPath(record.source, urashimaReleaseDirectory))));
   const contents = archive[record.entry] as Uint8Array | undefined;
   assert(contents, `${record.name} source archive entry is missing: ${record.entry}`);
   verifyContents(contents, record, record.name);

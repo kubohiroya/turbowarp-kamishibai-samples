@@ -1,3 +1,4 @@
+import {urashima4Directory} from '../scripts/urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -53,7 +54,7 @@ test('published Urashima blocks use exact source image/audio bytes as native slo
   );
   const exported = graph.sources[graph.entryPath];
   assert.equal(typeof exported, 'string');
-  const sourcePath = path.join(root, 'stories/urashima/urashima.k4.yml');
+  const sourcePath = path.join(urashima4Directory, 'urashima.k4.yml');
   const source = await readFile(sourcePath, 'utf8');
   const original = parse(source);
   const simplified = parse(exported);

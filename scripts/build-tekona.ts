@@ -18,7 +18,8 @@ import type {WebConfig} from './story-config.ts';
 import {assertSameBytes} from './same-bytes.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import {readExportedDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
-import {writeTekonaSourceModules} from './tekona-source-modules.ts';
+import {tekonaPackageRoot, tekonaSoundRoot, tekonaStoryRoot as storyRoot} from 'turbowarp-kamishibai-samples-tekona';
+import {writeTekonaSourceModules} from 'turbowarp-kamishibai-samples-tekona/source-modules';
 import {strFromU8, unzipSync} from 'fflate';
 import {
   checkSubmission,
@@ -26,20 +27,20 @@ import {
   costumeNames,
   parseSubmission,
   placeholderModelUrl,
-} from '../resources/tekona-workshop/assistant/compose-participants.js';
+} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const storyRoot = path.join(projectRoot, 'stories/tekona');
+const artifactRoot = path.join(projectRoot, 'stories/tekona');
 const composeModule = 'resources/tekona-workshop/assistant/compose-participants.js';
 const composeTemplate = 'resources/tekona-workshop/assistant/compose.template.html';
 /** The assistant page, opened directly from a folder, so the module is inlined as a classic script. */
 export const composePage = 'resources/tekona-workshop/assistant/compose.html';
 
 export async function renderComposePage(): Promise<string> {
-  const module = await readFile(path.join(projectRoot, composeModule), 'utf8');
+  const module = await readFile(path.join(tekonaPackageRoot, composeModule), 'utf8');
   const classic = module.replace(/^export (?=(?:async )?function |const )/gmu, '');
   assert(!/^\s*(?:export|import)\b/mu.test(classic), 'The compose module must inline as a classic script.');
-  const template = await readFile(path.join(projectRoot, composeTemplate), 'utf8');
+  const template = await readFile(path.join(tekonaPackageRoot, composeTemplate), 'utf8');
   assert.equal(template.split('/*COMPOSE_PARTICIPANTS*/').length, 2);
   return template.replace('/*COMPOSE_PARTICIPANTS*/', () => classic.trimEnd());
 }
@@ -121,7 +122,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
   const packageJson = JSON.parse(await readFile(path.join(builder.root, 'package.json'), 'utf8'));
   if (!preview) assert.equal(packageJson.version, release.version);
   const basePath = preview ? path.resolve(preview.basePath) : appBasePath(release.version);
-  const destination = preview ? path.resolve(preview.outputDirectory) : storyRoot;
+  const destination = preview ? path.resolve(preview.outputDirectory) : artifactRoot;
   if (preview) {
     assert(destination.startsWith(path.join(projectRoot, '.tmp') + path.sep), 'Preview output must stay under .tmp.');
     assert(writeLock, 'A local preview must explicitly write its separate outputs.');
@@ -156,7 +157,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     await importSb3({inputPath: basePath, outputDirectory: imported});
     const allowedAssetRoots = [
       path.join(storyRoot, 'assets'),
-      path.join(projectRoot, 'stories/urashima/assets'),
+      tekonaSoundRoot,
     ];
     // The story without participants: Tekona, the prepared suitors and the narration.
     const storyBase = await createDeterministicSb3(imported, {
@@ -236,7 +237,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       builder.refreshRuntime,
       builder.root,
       sourceName,
-    ), {layoutPath: stageLayoutPath(destination, tekonaBlocksOutput), writeLock}));
+    ), {layoutPath: stageLayoutPath(preview ? destination : storyRoot, tekonaBlocksOutput), writeLock}));
     const exported = path.join(temporary, 'exported');
     const exportResult = run(['export-block-dsl', '--input', blocksPath, '--output-dir', exported, '--name', 'tekona', '--format', 'json']);
     // A switched scene whose constant is off stays in the SB3 but is not composed.
@@ -273,10 +274,10 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       },
       sources: [
         ...(await Promise.all([sourceName, projectAssetsName].map((name) => record(storyRoot, name)))),
-        await record(projectRoot, composeModule),
-        await record(projectRoot, composeTemplate),
+        await record(tekonaPackageRoot, composeModule),
+        await record(tekonaPackageRoot, composeTemplate),
         await record(storyRoot, workshopConfigName),
-        await record(projectRoot, 'scripts/tekona-source-modules.ts'),
+        await record(tekonaPackageRoot, 'source-modules.js'),
       ],
       outputs: {
         workshop: await record(temporary, tekonaWorkshopOutput),
@@ -322,10 +323,11 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       tekonaBlocksOutput,
       tekonaBlockWorkshopOutput,
     ];
-    const lockPath = path.join(destination, 'dsl4-artifacts.lock.json');
+    const lockPath = path.join(preview ? destination : storyRoot, 'dsl4-artifacts.lock.json');
     const page = await renderComposePage();
     if (writeLock) {
-      await writeFile(preview ? path.join(destination, 'compose.html') : path.join(projectRoot, composePage), page);
+      await mkdir(destination, {recursive: true});
+      await writeFile(preview ? path.join(destination, 'compose.html') : path.join(tekonaPackageRoot, composePage), page);
       for (const name of outputNames)
         await copyFile(path.join(temporary, name), path.join(destination, name));
       await mkdir(path.join(destination, 'web-4.0'), {recursive: true});
@@ -342,7 +344,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       await requireFresh(async () =>
         assertSameBytes(
           Buffer.from(page),
-          await readFile(path.join(projectRoot, composePage)),
+          await readFile(path.join(tekonaPackageRoot, composePage)),
           `${composePage} is stale; run update:tekona.`,
         ),
       );
@@ -354,7 +356,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
         await requireFresh(async () =>
           assertSameBytes(
             await readFile(path.join(temporary, name)),
-            await readFile(path.join(storyRoot, name)),
+            await readFile(path.join(artifactRoot, name)),
             `${name} is stale; run pnpm update:tekona.`,
           ),
         );
@@ -401,6 +403,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } : undefined;
   if (preview) for (const name of ['--preview-app', '--preview-base', '--output-dir'])
     assert(process.argv.includes(name) && value(name) && !value(name).startsWith('--'), `Missing ${name}.`);
-  const lock = await buildTekona({writeLock: process.argv.includes('--write-lock'), preview});
+  const outputDirectory = process.argv.includes('--work-package')
+    ? path.join(projectRoot, '.tmp/work-packages/tekona')
+    : undefined;
+  const lock = await buildTekona({
+    writeLock: process.argv.includes('--write-lock'), outputDirectory, preview,
+  });
   console.log(`Built tekona ${preview ? 'unpublished local preview' : 'workshop artifacts'} with ${lock.builder.version}.`);
 }

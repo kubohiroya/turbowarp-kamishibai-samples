@@ -1,3 +1,4 @@
+import {urashima3Directory, urashimaReleaseDirectory} from '../scripts/urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -12,7 +13,7 @@ import type {ScratchProject} from '../scripts/scratch.ts';
 import type {AssetManifest} from '../scripts/story-config.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const sampleDirectory = path.join(projectRoot, 'stories/urashima');
+const sampleDirectory = urashima3Directory;
 const fixturePath = fileURLToPath(new URL('./fixtures/legacy-text-3.2.txt', import.meta.url));
 
 test('keeps the deprecated Text Asset fixture buildable with 3.1 and 3.2 headers', async () => {
@@ -38,7 +39,7 @@ test('keeps the deprecated Text Asset fixture buildable with 3.1 and 3.2 headers
 
       await buildSb3Bundle({
         assetManifest: {formatVersion: 1, assets: [turtleAsset]},
-        baseSb3: path.join(sampleDirectory, 'base/kamishibai.sb3'),
+        baseSb3: path.join(urashimaReleaseDirectory, 'base/kamishibai.sb3'),
         manifestBaseDirectory: sampleDirectory,
         outputDirectory,
         outputName,

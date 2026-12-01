@@ -31,11 +31,23 @@ function readRuntime(lock: unknown, lockFile: string): ArtifactRuntime {
 }
 
 /** The glob every caller uses to find the story locks. */
-export const storyArtifactLockGlob = 'stories/*/dsl4-artifacts.lock.json';
+const storyArtifactLockGlobs = [
+  'stories/*/dsl4-artifacts.lock.json',
+  'packages/turbowarp-kamishibai-samples-*/stories/*/dsl4-artifacts.lock.json',
+  'packages/turbowarp-kamishibai-samples-urashima-4/dsl4-artifacts.lock.json',
+];
+const storyArtifactLockPattern =
+  /^(?:packages\/turbowarp-kamishibai-samples-[^/]+\/)?(stories\/[^/]+)\/dsl4-artifacts\.lock\.json$/u;
+
+function storyArtifactDirectory(file: string): string | undefined {
+  // The 4.0 package uses a flat source tree but retains the shared Urashima release URL.
+  if (file === storyArtifactLockGlobs[2]) return 'stories/urashima';
+  return storyArtifactLockPattern.exec(file)?.[1];
+}
 
 /** Whether a repository-relative path is one of those locks. */
 export function isStoryArtifactLockPath(file: string): boolean {
-  return /^stories\/[^/]+\/dsl4-artifacts\.lock\.json$/u.test(file);
+  return storyArtifactDirectory(file) !== undefined;
 }
 
 /**
@@ -49,7 +61,8 @@ export function collectStoryArtifactRecords(
   lock: unknown,
   into = new Map<string, StoryArtifactRecord>(),
 ): Map<string, StoryArtifactRecord> {
-  const storyDirectory = path.posix.dirname(lockFile.split(path.sep).join('/'));
+  const storyDirectory = storyArtifactDirectory(lockFile.split(path.sep).join('/'));
+  assert(storyDirectory, `Not a story artifact lock: ${lockFile}`);
   const runtime = readRuntime(lock, lockFile);
   const walk = (node: unknown) => {
     if (Array.isArray(node)) {
@@ -65,7 +78,9 @@ export function collectStoryArtifactRecords(
       typeof record.size === 'number'
     ) {
       const file = `${storyDirectory}/${record.path}`;
-      into.set(file, {path: file, size: record.size, sha256: record.sha256, runtime});
+      const built = {path: file, size: record.size, sha256: record.sha256, runtime};
+      if (into.has(file)) assert.deepEqual(into.get(file), built, `Conflicting artifact records for ${file}`);
+      into.set(file, built);
     }
     for (const value of Object.values(node)) walk(value);
   };
@@ -85,7 +100,7 @@ export async function readStoryArtifactRecords(
   root = projectRoot,
 ): Promise<Map<string, StoryArtifactRecord>> {
   const found = new Map<string, StoryArtifactRecord>();
-  for (const lockFile of globSync(storyArtifactLockGlob, {cwd: root}).sort()) {
+  for (const lockFile of globSync(storyArtifactLockGlobs, {cwd: root}).sort()) {
     const lock = JSON.parse(await readFile(path.join(root, lockFile), 'utf8')) as unknown;
     collectStoryArtifactRecords(lockFile, lock, found);
   }

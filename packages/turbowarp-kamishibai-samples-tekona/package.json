@@ -1,0 +1,17 @@
+{
+  "name": "turbowarp-kamishibai-samples-tekona",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "node ../../scripts/build-tekona.ts --work-package"},
+  "description": "TurboWarp紙芝居「真間の手児奈」の台本・素材・ワークショップ教材",
+  "license": "MPL-2.0",
+  "engines": {"node": ">=24"},
+  "exports": {
+    ".": "./index.js",
+    "./source-modules": "./source-modules.js",
+    "./compose-participants": "./resources/tekona-workshop/assistant/compose-participants.js"
+  },
+  "files": ["index.js", "index.d.ts", "source-modules.js", "source-modules.d.ts", "stories", "resources"],
+  "dependencies": {"yaml": "2.9.1"}
+}

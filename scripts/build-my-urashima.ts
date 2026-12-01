@@ -14,6 +14,7 @@ import {
 import {strFromU8, unzipSync} from 'fflate';
 import {parse as parseYaml} from 'yaml';
 
+import {urashima3Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import type {ScratchProject} from './scratch.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import type {
@@ -186,7 +187,7 @@ async function createArtifactLock({
         storyDirectory,
       ),
       baseSb3: await dependencyRecord(
-        path.join(parentDirectory, parentConfig.baseSb3.path),
+        path.join(parentDirectory === urashima3Directory ? urashimaReleaseDirectory : parentDirectory, parentConfig.baseSb3.path),
         storyDirectory,
       ),
     },
@@ -229,7 +230,10 @@ async function deriveMyUrashimaSourceContext() {
   assert.equal(config.profile.script, 'external');
   assert.equal(config.profile.assets, 'embedded');
 
-  const parentConfigPath = path.resolve(storyDirectory, config.parentStory.config);
+  const parentConfigPath = path.resolve(storyDirectory, config.parentStory.config) ===
+    path.join(urashimaReleaseDirectory, 'sample.config.json')
+    ? path.join(urashima3Directory, 'sample.config.json')
+    : path.resolve(storyDirectory, config.parentStory.config);
   const parentDirectory = path.dirname(parentConfigPath);
   const parentConfig = await readJson<StoryConfig>(parentConfigPath);
   const parentManifest = await readJson<AssetManifest>(
@@ -351,7 +355,7 @@ export async function buildMyUrashima(
     ...parentManifest,
     assets: parentManifest.assets.filter(({name}) => !derivedAssetNames.has(name)),
   };
-  const baseSb3Path = path.join(parentDirectory, parentConfig.baseSb3.path);
+  const baseSb3Path = path.join(parentDirectory === urashima3Directory ? urashimaReleaseDirectory : parentDirectory, parentConfig.baseSb3.path);
   const derivedBase = await createDerivedBase(
     baseSb3Path,
     projectAssetsPath,

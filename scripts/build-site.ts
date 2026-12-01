@@ -1,3 +1,4 @@
+import {copyUrashimaPublication, urashima3Directory, urashima4Directory} from './urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {copyFile, cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
@@ -14,6 +15,7 @@ import {buildThreeVisits} from './build-three-visits.ts';
 import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
 import {buildTekona} from './build-tekona.ts';
+import {tekonaWorkshopRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {buildMyUrashima} from './build-my-urashima.ts';
 import {buildMyUrashimaDsl4} from './build-my-urashima-dsl4.ts';
 import {buildUrashima} from './build-urashima.ts';
@@ -57,7 +59,7 @@ import type {
 import type {ArtifactsLock, ProfileLock} from './story-config.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const sourceDirectory = path.join(projectRoot, 'stories/urashima');
+const sourceDirectory = urashima3Directory;
 const mySourceDirectory = path.join(projectRoot, 'stories/my-urashima');
 const tutorialSourceDirectory = path.join(projectRoot, 'stories/tutorial');
 const siteDirectory = path.join(projectRoot, 'site');
@@ -1350,9 +1352,28 @@ ${renderArtifactFormats(tekonaWork, () => true, '', (href) => href.replace('stor
 <li>ワークショップ用： <a href="tekona-workshop-blocks-4.0.sb3" download>ブロック台本版</a>（参加者の枠を登録済み） / <a href="tekona-workshop-4.0.sb3" download>外部YAML版</a></li></ul>
 <p>ポーズ認識モデルは運営側で撮影・学習したものに差し替えて使います。差し替え前は、求婚者の場面がポーズ認識の段階で止まります（Spaceキーでとばせます）。</p>
 <p>ソース: <a href="tekona.k4.yml" download>台本</a>・<a href="project-assets-dsl4.yml" download>素材の宣言</a>・<a href="workshop.config.json" download>ワークショップ設定</a>。生成元は<a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}">${version}のRelease</a>と<a href="dsl4-artifacts.lock.json">生成記録</a>で確認できます。</p>
-<p><a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/dsl-author-guides/dsl-4.0-author-guide/">作者ガイド</a> / <a href="README.md">使い方・ワークショップの手順</a> / <a href="dsl4-artifacts.lock.json">生成記録</a> / <a href="LICENSES.md">ライセンス</a></p></main>
+<p><a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/dsl-author-guides/dsl-4.0-author-guide/">作者ガイド</a> / <a href="README.md">使い方・ワークショップの手順</a> / <a href="../../resources/tekona-workshop/README.md">ワークショップ資料</a> / <a href="dsl4-artifacts.lock.json">生成記録</a> / <a href="LICENSES.md">ライセンス</a></p></main>
 ${renderSiteFooter('../../')}</body></html>`;
 }
+
+export async function buildTekonaPage(work: WorkEntry, siteRoot: string) {
+  const storyDirectory = path.join(siteRoot, 'stories/tekona');
+  const {builder} = await buildTekona({outputDirectory: storyDirectory});
+  const workshopDirectory = path.join(siteRoot, 'resources/tekona-workshop');
+  await mkdir(path.join(workshopDirectory, 'assistant'), {recursive: true});
+  // Publish only reviewed handouts and the offline assistant. Do not sweep local seat submissions
+  // or Teachable Machine files into Pages.
+  await Promise.all([
+    ...['README.md', 'pose-dataset-plan.md', 'research-notes.md', 'research-worksheet.md',
+      'tekona-workshop.md', 'tekona-workshop-staff.md', 'assistant/compose.html'].map(async (file) => {
+      const source = await readFile(path.join(tekonaWorkshopRoot, file), 'utf8');
+      const archive = 'https://github.com/kubohiroya/turbowarp-kamishibai-samples/blob/main/packages/turbowarp-kamishibai-samples-tekona/resources/tekona-workshop/art-versions/README.md';
+      await writeFile(path.join(workshopDirectory, file), source.replaceAll('](art-versions/README.md)', `](${archive})`), 'utf8');
+    }),
+    writeFile(path.join(storyDirectory, 'index.html'), renderTekonaIndex(work, builder.version), 'utf8'),
+  ]);
+}
+
 
 export async function buildSite() {
   await refreshChangedStoryArtifacts();
@@ -1370,10 +1391,10 @@ export async function buildSite() {
     tutorialPublicSurfaces,
   ] = await Promise.all([
     readWorksCatalog(worksCatalogPath),
-    assetRecords(path.join(sourceDirectory, 'assets/images'), 'images'),
-    assetRecords(path.join(sourceDirectory, 'assets/sounds'), 'sounds'),
-    readDsl4StoryConfig(sourceDirectory),
-    readFile(path.join(sourceDirectory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
+    assetRecords(path.join(urashima4Directory, 'assets/images'), 'images'),
+    assetRecords(path.join(urashima4Directory, 'assets/sounds'), 'sounds'),
+    readDsl4StoryConfig(urashima4Directory),
+    readFile(path.join(urashima4Directory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
       JSON.parse,
     ),
     readDsl4StoryConfig(mySourceDirectory),
@@ -1429,7 +1450,7 @@ export async function buildSite() {
     ),
     copyFile(path.join(projectRoot, 'WORKS_POLICY.md'), path.join(outputDirectory, 'WORKS_POLICY.md')),
   ]);
-  await cp(sourceDirectory, outputSampleDirectory, {recursive: true});
+  await copyUrashimaPublication(outputSampleDirectory);
   await cp(mySourceDirectory, myOutputSampleDirectory, {recursive: true});
   const {artifactsLock, config, results} = await buildUrashima(outputSampleDirectory);
   // verifyArtifacts の既定値が true なので、ロックは必ず読み込まれている。
@@ -1474,7 +1495,7 @@ export async function buildSite() {
     readFile(path.join(sourceDirectory, config.assetManifest), 'utf8').then(JSON.parse),
     fileRecord(path.join(sourceDirectory, config.assetManifest), config.assetManifest),
     fileRecord(path.join(sourceDirectory, config.sourceScript), config.sourceScript),
-    fileRecord(path.join(sourceDirectory, 'urashima.k4.yml'), 'urashima.k4.yml'),
+    fileRecord(path.join(urashima4Directory, 'urashima.k4.yml'), 'urashima.k4.yml'),
   ]);
   const embeddedPaths = new Set(
     assetManifest.assets.map((asset: {uri: string}) => asset.uri.replace(/^file:/u, '')),
@@ -1710,13 +1731,7 @@ export async function buildSite() {
 
   const tekonaWork = worksCatalog.works.find(({id}) => id === 'tekona');
   assert(tekonaWork, 'tekona is missing from the works catalog.');
-  const tekonaDirectory = path.join(outputDirectory, 'stories/tekona');
-  const tekona = await buildTekona({outputDirectory: tekonaDirectory});
-  await writeFile(
-    path.join(tekonaDirectory, 'index.html'),
-    renderTekonaIndex(tekonaWork, tekona.builder.version),
-    'utf8',
-  );
+  await buildTekonaPage(tekonaWork, outputDirectory);
 
   await verifyTutorialCandidate({
     candidateOutputDirectory: tutorialCandidateOutputDirectory,
@@ -1727,7 +1742,6 @@ export async function buildSite() {
   const verification = await verifyPublishedSite({
     projectRoot,
     outputDirectory,
-    sourceDirectory,
   });
   console.log(
     `Built ${verification.fileCount} published files with ${verification.assetCount} source assets in dist/.`,

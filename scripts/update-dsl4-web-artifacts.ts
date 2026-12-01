@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+import {urashima4Directory} from './urashima-packages.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 import {buildPackagedWeb, type PackagedWeb} from './build-packaged-web.ts';
 
@@ -16,14 +17,15 @@ async function writeJsonAtomically(filePath: string, value: unknown): Promise<vo
 }
 
 export async function buildWebLock(storyName: string): Promise<PackagedWeb> {
-  const storyDirectory = path.join(projectRoot, 'stories', storyName);
+  const releaseDirectory = path.join(projectRoot, 'stories', storyName);
+  const storyDirectory = storyName === 'urashima' ? urashima4Directory : releaseDirectory;
   const config = await readDsl4StoryConfig(storyDirectory);
   assert.equal(config.formatVersion, 1);
   if (config.web?.enabled !== true) return {enabled: false};
   const temporaryOutput = await mkdtemp(path.join(tmpdir(), `${storyName}-dsl4-web-`));
   try {
     const web = await buildPackagedWeb({
-      inputSb3Path: path.join(storyDirectory, config.output),
+      inputSb3Path: path.join(releaseDirectory, config.output),
       outputSampleDirectory: temporaryOutput,
       rawWebConfig: config.web,
     });

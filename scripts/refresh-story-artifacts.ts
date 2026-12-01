@@ -2,6 +2,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+import {urashima3Directory} from './urashima-packages.ts';
 import {deriveMyUrashimaSource} from './build-my-urashima.ts';
 import {planStoryDate, type StoryDatePlan} from './story-date.ts';
 import {updateMyUrashimaArtifacts} from './update-my-urashima-artifacts.ts';
@@ -9,7 +10,7 @@ import {updateUrashimaArtifactsLock} from './update-urashima-artifacts-lock.ts';
 import type {ArtifactsLock} from './story-config.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const urashimaDirectory = path.join(projectRoot, 'stories/urashima');
+const urashimaDirectory = urashima3Directory;
 const myUrashimaDirectory = path.join(projectRoot, 'stories/my-urashima');
 
 export interface StoryDatePlans {

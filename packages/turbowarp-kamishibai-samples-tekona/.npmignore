@@ -1,0 +1,5 @@
+# Never distribute local participant submissions, Teachable Machine projects or generated players.
+seat-*
+*.tm
+*.sb3
+.DS_Store

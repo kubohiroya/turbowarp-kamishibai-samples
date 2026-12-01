@@ -1,3 +1,4 @@
+import {tekonaStoryRoot} from 'turbowarp-kamishibai-samples-tekona';
 /**
  * Rehearse the assistant's block-script workshop integration in TurboWarp Plus Editor:
  * replace a pre-registered slot sprite's placeholder costumes (stand, kime, rejected), fill its texts, turn its
@@ -19,10 +20,10 @@ import {strFromU8, unzipSync} from 'fflate';
 import {editorControlClick, loadVerifiedBlockProject, openBlockEditor} from './block-diagnostic-fixture.ts';
 import {sampleSubmission} from './build-tekona.ts';
 import {readExportedDsl4Source} from './simplify-published-dsl4-blocks.ts';
-import {countDisabledPoseBlocks} from './tekona-source-modules.ts';
+import {countDisabledPoseBlocks} from 'turbowarp-kamishibai-samples-tekona/source-modules';
 import type {ScratchProject} from './scratch.ts';
 import {participantPictures, replaceCostumes, routeSubstituteModels} from './tekona-rehearsal-shared.ts';
-import {blockEdits, parseSubmission, placeholderModelUrl, type BlockEdit} from '../resources/tekona-workshop/assistant/compose-participants.js';
+import {blockEdits, parseSubmission, placeholderModelUrl, type BlockEdit} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const editorUrl = process.env.TURBOWARP_PLUS_EDITOR_URL ??
@@ -159,7 +160,7 @@ async function main() {
   const nn = submission.nn;
   const pictures = await participantPictures(outputDirectory, images);
   // The rehearsed participant's heart was not moved, so the sheet also removes the Tekona.think block.
-  const edits = blockEdits(await readFile(path.join(projectRoot, 'stories/tekona/tekona.k4.yml'), 'utf8'), submission);
+  const edits = blockEdits(await readFile(path.join(tekonaStoryRoot, 'tekona.k4.yml'), 'utf8'), submission);
   assert(edits.some((edit) => edit.kind === 'remove'), 'The rehearsal must remove the Tekona.think block.');
   const project = JSON.parse(strFromU8(unzipSync(await readFile(input))['project.json']!)) as ScratchProject;
   const browser = await chromium.launch({

@@ -1,3 +1,4 @@
+import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import {migrateEditableBlockSource} from './migrate-embedded-yaml.ts';
 import {simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
@@ -194,6 +195,14 @@ export async function buildMyUrashimaDsl4({
     uniqueKeys: true,
   }) as ProjectAssetsManifest;
   assert.equal(projectAssets.formatVersion, 1);
+  const storyAssetFile = (file: string) => path.resolve(storyDirectory, file);
+  const sourceAssetFile = (file: string) => {
+    const pathname = storyAssetFile(file);
+    if (pathname.startsWith(`${urashimaReleaseDirectory}${path.sep}`)) {
+      return path.join(urashima4Directory, path.relative(urashimaReleaseDirectory, pathname));
+    }
+    return pathname;
+  };
   const assetEntries = Object.entries(projectAssets.assets ?? {}).sort(([left], [right]) =>
     left.localeCompare(right, 'en'),
   );
@@ -204,7 +213,11 @@ export async function buildMyUrashimaDsl4({
       kind: specification.kind,
       ...(specification.target ? {target: specification.target} : {}),
       ...(specification.name ? {name: specification.name} : {}),
-      source: await fileRecord(path.resolve(storyDirectory, specification.file)),
+      source: {
+        ...await fileRecord(sourceAssetFile(specification.file)),
+        // Keep the relative source path in the published companion manifest.
+        path: path.relative(storyDirectory, storyAssetFile(specification.file)).split(path.sep).join('/'),
+      },
     })),
   );
 
@@ -214,13 +227,22 @@ export async function buildMyUrashimaDsl4({
   try {
     const importedBase = path.join(temporaryDirectory, 'base-source');
     await importSb3({inputPath: basePath, outputDirectory: importedBase});
+    // Rebase the build-only manifest without changing the published source links.
+    const buildManifest = path.join(temporaryDirectory, 'project-assets.json');
+    await writeFile(buildManifest, JSON.stringify({
+      ...projectAssets,
+      assets: Object.fromEntries(Object.entries(projectAssets.assets).map(([id, specification]) => [id, {
+        ...specification,
+        file: path.relative(temporaryDirectory, sourceAssetFile(specification.file)),
+      }])),
+    }));
     const withAssets = await createDeterministicSb3(importedBase, {
       allowedAssetRoots: [
-        path.join(projectRoot, 'stories/urashima'),
+        urashima4Directory,
         path.join(storyDirectory, 'assets'),
         path.join(projectRoot, 'resources/20260801/master'),
       ],
-      projectAssetsPath,
+      projectAssetsPath: buildManifest,
     });
     const intermediatePath = path.join(temporaryDirectory, 'with-assets.sb3');
     await writeFile(intermediatePath, withAssets.archive);

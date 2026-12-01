@@ -7,6 +7,7 @@ import {pathToFileURL} from 'node:url';
 
 import {strFromU8, unzipSync} from 'fflate';
 
+import {urashima4Directory} from './urashima-packages.ts';
 import {appBasePath} from './app-dependency.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 
@@ -63,7 +64,7 @@ export function replaceBlockSourceRuntime(
 /** Use the same published release for the base, playback CLI and authoring CLI. */
 export async function resolveBlockAuthoringBuilder(rootOverride?: string) {
   const projectRoot = path.resolve(import.meta.dirname, '..');
-  const config = await readDsl4StoryConfig(path.join(projectRoot, 'stories/urashima'));
+  const config = await readDsl4StoryConfig(urashima4Directory);
   const identity: BlockAuthoringIdentity = {
     ...config.blockAuthoring,
     repository: config.runtime.repository,

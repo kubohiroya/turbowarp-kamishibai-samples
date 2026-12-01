@@ -1,3 +1,4 @@
+import {tekonaStoryRoot} from 'turbowarp-kamishibai-samples-tekona';
 /**
  * Prepare the per-seat Teachable Machine models of the block-script tekona workshop.
  *
@@ -19,10 +20,10 @@ import {fileURLToPath} from 'node:url';
 
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 
-import {costumeNames} from '../resources/tekona-workshop/assistant/compose-participants.js';
+import {costumeNames} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const configPath = path.join(projectRoot, 'stories/tekona/workshop.config.json');
+const configPath = path.join(tekonaStoryRoot, 'workshop.config.json');
 /** Class names of every seat model; the same names as the suitor's costumes. */
 export const seatLabels: readonly string[] = costumeNames;
 

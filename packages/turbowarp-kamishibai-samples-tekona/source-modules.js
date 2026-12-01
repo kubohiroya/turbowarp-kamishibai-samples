@@ -4,8 +4,6 @@ import path from 'node:path';
 
 import {parse, stringify} from 'yaml';
 
-import type {ScratchProject} from './scratch.ts';
-
 /**
  * Keep the editable source graph identical to the published include format used by Urashima.
  *
@@ -14,10 +12,10 @@ import type {ScratchProject} from './scratch.ts';
  * before it), so turning the constant on composes the scene back in its story position.
  */
 export function tekonaSourceModules(
-  source: string,
+  source,
   entryPath = 'tekona.k4.yml',
-  switches: Readonly<Record<string, string>> = {},
-): Record<string, string> {
+  switches = {},
+) {
   const document = parse(source);
   assert(document.scenes && !document.include && !document.invalidate,
     'Tekona input must be the composed authoring source.');
@@ -25,8 +23,8 @@ export function tekonaSourceModules(
   const entries = Object.entries(scenes);
   assert(entries.length > 0);
   for (const [scene] of entries) assert(/^[a-z][a-z0-9-]*$/u.test(scene), 'Unsafe scene filename.');
-  const include: string[] = [];
-  const invalidate: Record<string, unknown>[] = [];
+  const include = [];
+  const invalidate = [];
   for (const [scene] of entries) {
     const file = `${scene}.k4.yml`;
     const constant = switches[scene];
@@ -54,17 +52,17 @@ export function tekonaSourceModules(
 }
 
 export async function writeTekonaSourceModules(
-  directory: string,
-  source: string,
-  switches: Readonly<Record<string, string>> = {},
-): Promise<void> {
+  directory,
+  source,
+  switches = {},
+) {
   await mkdir(directory, {recursive: true});
   for (const [filename, text] of Object.entries(tekonaSourceModules(source, 'tekona.k4.yml', switches)))
     await writeFile(path.join(directory, filename), text);
 }
 
 /** Count dedicated OFF sections that retain a pose block as their body. */
-export function countDisabledPoseBlocks(project: ScratchProject): number {
+export function countDisabledPoseBlocks(project) {
   let count = 0;
   for (const target of project.targets) {
     for (const block of Object.values(target.blocks)) {

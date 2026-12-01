@@ -12,6 +12,7 @@ import {
   renderSiteNavigation,
 } from '@kubohiroya/turbowarp-kamishibai-site-navigation';
 
+import {urashima4Package, urashimaPublicationSources, urashimaPublicConfig} from './urashima-packages.ts';
 import {appRuntimeIdentity, readAppRelease} from './app-dependency.ts';
 import {lighthousePlaybackLanguages, type LighthousePlaybackManifest} from './build-lighthouse.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
@@ -28,7 +29,6 @@ import {validateWorksCatalog, type WorksCatalog} from './works-catalog.ts';
 export interface VerifyPublishedSiteOptions {
   projectRoot?: string;
   outputDirectory?: string;
-  sourceDirectory?: string;
 }
 
 /** ビルダーが SB3 と一緒に書き出す manifest。ここで参照する部分だけを型にする。 */
@@ -259,7 +259,6 @@ function verifySiteFooter(html: string, assetPrefix: string): void {
 export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = {}) {
   const projectRoot = options.projectRoot ?? fileURLToPath(new URL('../', import.meta.url));
   const outputDirectory = options.outputDirectory ?? path.join(projectRoot, 'dist');
-  const sourceDirectory = options.sourceDirectory ?? path.join(projectRoot, 'stories/urashima');
   const outputSampleDirectory = path.join(outputDirectory, 'stories/urashima');
   const myUrashimaSourceDirectory = path.join(projectRoot, 'stories/my-urashima');
   const myUrashimaOutputDirectory = path.join(outputDirectory, 'stories/my-urashima');
@@ -290,7 +289,7 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
     lighthouseIndex,
   ] =
     await Promise.all([
-      listFiles(sourceDirectory),
+      urashimaPublicationSources(projectRoot),
       listFiles(outputDirectory),
       listFiles(path.join(outputSampleDirectory, 'web')),
       listFilesIfPresent(path.join(outputSampleDirectory, 'web-4.0')),
@@ -306,7 +305,7 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
       readFile(path.join(myUrashimaOutputDirectory, 'dsl4-manifest.json'), 'utf8').then(
         (contents) => JSON.parse(contents) as MyUrashimaDsl4Manifest,
       ),
-      readDsl4StoryConfig(sourceDirectory),
+      readDsl4StoryConfig(path.join(projectRoot, urashima4Package)),
       readDsl4StoryConfig(myUrashimaSourceDirectory),
       readFile(path.join(projectRoot, 'package.json'), 'utf8').then(
         (contents) => JSON.parse(contents) as {devDependencies: Record<string, string>},
@@ -371,13 +370,14 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   assert(worksPolicy.includes('## コミュニティ作品'));
   assert(worksPolicy.includes('## 外部作品'));
 
-  for (const relativePath of sourceFiles) {
+  for (const [relativePath, sourcePath] of sourceFiles) {
     const [source, published] = await Promise.all([
-      readFile(path.join(sourceDirectory, relativePath)),
+      readFile(sourcePath),
       readFile(path.join(outputSampleDirectory, relativePath)),
     ]);
     assert(source.equals(published), `Published file differs from source: ${relativePath}`);
   }
+  assert.equal(await readFile(path.join(outputSampleDirectory, 'sample.config.json'), 'utf8'), await urashimaPublicConfig(projectRoot));
   const [myUrashimaDsl4Source, myUrashimaDsl4Published] = await Promise.all([
     readFile(path.join(myUrashimaSourceDirectory, 'my-urashima.k4.yml')),
     readFile(path.join(myUrashimaOutputDirectory, 'my-urashima.k4.yml')),

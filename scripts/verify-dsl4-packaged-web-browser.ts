@@ -7,11 +7,12 @@ import {fileURLToPath} from 'node:url';
 import {chromium, type Browser, type ConsoleMessage} from 'playwright';
 import {parse} from 'yaml';
 
+import {urashima4Directory} from './urashima-packages.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const [urashimaConfig, myUrashimaConfig, tutorialConfig] = await Promise.all([
-  readDsl4StoryConfig(path.join(projectRoot, 'stories/urashima')),
+  readDsl4StoryConfig(urashima4Directory),
   readDsl4StoryConfig(path.join(projectRoot, 'stories/my-urashima')),
   readDsl4StoryConfig(path.join(projectRoot, 'stories/tutorial')),
 ]);
@@ -55,7 +56,7 @@ const workshopSource = await readFile(
   'utf8',
 );
 const urashimaSource = await readFile(
-  path.join(projectRoot, 'stories/urashima/urashima.k4.yml'),
+  path.join(urashima4Directory, 'urashima.k4.yml'),
   'utf8',
 );
 // Both stories name their recognition models by address (`delivery: remote`). From App 4.0.5 the

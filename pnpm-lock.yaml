@@ -41,6 +41,9 @@ importers:
       turbowarp-kamishibai-samples-lighthouse:
         specifier: workspace:*
         version: link:packages/turbowarp-kamishibai-samples-lighthouse
+      turbowarp-kamishibai-samples-tekona:
+        specifier: workspace:*
+        version: link:packages/turbowarp-kamishibai-samples-tekona
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -62,6 +65,16 @@ importers:
       yaml:
         specifier: 2.9.1
         version: 2.9.1
+
+  packages/turbowarp-kamishibai-samples-tekona:
+    dependencies:
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
+
+  packages/turbowarp-kamishibai-samples-urashima-3: {}
+
+  packages/turbowarp-kamishibai-samples-urashima-4: {}
 
   stories/manju-kowai:
     dependencies:

@@ -9,6 +9,7 @@ import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
+import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import {readBlockProjectExtensions} from './block-project-extensions.ts';
 import type {Dsl4ArtifactLock, Dsl4Story} from './dsl4.ts';
@@ -17,8 +18,7 @@ import {ensureUrashimaDsl4Inputs} from './update-urashima-dsl4-inputs.ts';
 import {verifyEndCreditCheerDelay} from './verify-end-credit.ts';
 import {assertSameBytes} from './same-bytes.ts';
 
-const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const storyDirectory = path.join(projectRoot, 'stories/urashima');
+const storyDirectory = urashima4Directory;
 
 function sha256(contents: Uint8Array | string): string {
   return createHash('sha256').update(contents).digest('hex');
@@ -103,7 +103,7 @@ export async function verifyUrashimaDsl4(): Promise<Dsl4ArtifactLock> {
     ),
   );
 
-  const outputPath = path.join(storyDirectory, artifactLock.output.path);
+  const outputPath = path.join(urashimaReleaseDirectory, artifactLock.output.path);
   const outputBytes = await readFile(outputPath);
   assert.equal(outputBytes.length, artifactLock.output.size);
   assert.equal(sha256(outputBytes), artifactLock.output.sha256);
@@ -130,7 +130,7 @@ export async function verifyUrashimaDsl4(): Promise<Dsl4ArtifactLock> {
 
   const blocks = artifactLock.blocksOutput;
   assert(blocks);
-  const blockBytes = await readFile(path.join(storyDirectory, blocks.path));
+  const blockBytes = await readFile(path.join(urashimaReleaseDirectory, blocks.path));
   assert.equal(blockBytes.length, blocks.size);
   assert.equal(sha256(blockBytes), blocks.sha256);
   const blockArchive = unzipSync(blockBytes);

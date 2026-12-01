@@ -14,6 +14,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 import {strFromU8, unzipSync} from 'fflate';
 
+import {urashima4Directory, urashimaPublicDirectory} from './urashima-packages.ts';
 import {canonicalDsl4ProjectStory, composeDsl4Source, readExportedDsl4Source} from './simplify-published-dsl4-blocks.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 import type {ScratchProject} from './scratch.ts';
@@ -54,7 +55,9 @@ function roundTrippableWorks(works: readonly WorkEntry[]) {
 }
 
 async function readAuthoredSource(href: string): Promise<{text: string; directory: string}> {
-  const filename = path.join(projectRoot, href);
+  const filename = href.startsWith(`${urashimaPublicDirectory}/`)
+    ? path.join(urashima4Directory, href.slice(urashimaPublicDirectory.length + 1))
+    : path.join(projectRoot, href);
   const directory = path.dirname(filename);
   try {
     return {text: await readFile(filename, 'utf8'), directory};
@@ -100,7 +103,7 @@ export async function verifyDsl4BlockSourceRoundTrip({
       const archive = unzipSync(new Uint8Array(await readFile(path.join(projectRoot, blocksHref))));
       const yamlHref = work.artifacts?.['sb3-yaml']?.href ?? path.posix.join(
         path.posix.dirname(sourceHref),
-        (await readDsl4StoryConfig(path.dirname(path.join(projectRoot, sourceHref)))).output,
+        (await readDsl4StoryConfig(source.directory)).output,
       );
       const yamlArchive = unzipSync(await readFile(path.join(projectRoot, yamlHref)));
       // Defaults must use each original project, before and after native media materialization.

@@ -1,12 +1,12 @@
+import {tekonaPackageRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {describe, expect, it} from 'vitest';
 import {parse} from 'yaml';
 
-const root = new URL('../', import.meta.url);
-const read = (name: string) => readFile(new URL(name, root), 'utf8');
+const read = (name: string) => readFile(tekonaPackageRoot + name, 'utf8');
 const require = createRequire(import.meta.url);
-const {layers} = require('../resources/tekona-workshop/art-versions/v4-detailed-acting/generator/ambient.cjs');
+const {layers} = require(tekonaPackageRoot + 'resources/tekona-workshop/art-versions/v4-detailed-acting/generator/ambient.cjs');
 
 describe('Tekona ambient presentation', () => {
   it('uses an evening inlet for the stork while preserving all nine takeoff frames', async () => {
@@ -14,7 +14,7 @@ describe('Tekona ambient presentation', () => {
     const manifest = parse(await read('stories/tekona/project-assets-dsl4.yml'));
     expect(story.scenes.avant.find((a: any) => a.stage).stage).toBe('AvantDusk');
     const image = await read('stories/tekona/' + manifest.assets.AvantDusk.file);
-    expect(image).toBe(require('../resources/tekona-workshop/art-versions/v4-detailed-acting/generator/avant-dusk.cjs').scene());
+    expect(image).toBe(require(tekonaPackageRoot + 'resources/tekona-workshop/art-versions/v4-detailed-acting/generator/avant-dusk.cjs').scene());
     expect(image).toBe(await read('resources/tekona-workshop/art-versions/v4-detailed-acting/assets/avant-dusk.svg'));
     expect(image).not.toMatch(/NaN|undefined|Infinity/);
     expect(story.scenes.avant.filter((a: any) => a['Stork.show'] || a['Stork.setSkin'])).toHaveLength(9);
@@ -41,7 +41,7 @@ describe('Tekona ambient presentation', () => {
     expect(svg).not.toMatch(/NaN|undefined|Infinity/);
     expect(svg).toContain('<title>sakimori-departure</title>');
     expect(svg).toContain('data-character-face="elder"');
-    const module = require('../resources/tekona-workshop/art-versions/v4-detailed-acting/generator/sakimori-departure.cjs');
+    const module = require(tekonaPackageRoot + 'resources/tekona-workshop/art-versions/v4-detailed-acting/generator/sakimori-departure.cjs');
     expect(svg).toBe(module.scene());
     expect(svg).toBe(await read('resources/tekona-workshop/art-versions/v4-detailed-acting/assets/sakimori-departure.svg'));
     const text = actions.filter((a: any) => a['Narration.setText']).map((a: any) => a['Narration.setText'].text).join('\n');

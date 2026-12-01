@@ -1,3 +1,4 @@
+import {urashima4Directory} from './urashima-packages.ts';
 import {
   createLegacyBlockDiagnosticFixture,
   editorControlClick,
@@ -281,7 +282,7 @@ try {
   const legacyFixture = options.skipLegacyDiagnostics ? null :
     await createLegacyBlockDiagnosticFixture(options.input, outputDirectory);
   report.legacyDiagnosticFixture = legacyFixture;
-  const sourceDirectory = path.join(projectRoot, 'stories/urashima');
+  const sourceDirectory = urashima4Directory;
   const story = parse(await composeDsl4Source(
     await readFile(path.join(sourceDirectory, 'urashima.k4.yml'), 'utf8'),
     builderRoot, sourceDirectory,

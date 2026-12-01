@@ -8,6 +8,7 @@ const dsl4Only: readonly RegExp[] = [
   /^packages\/turbowarp-kamishibai-samples-lighthouse\//u,
   /^scripts\/(?:build-lighthouse|verify-lighthouse-browser)\.ts$/u,
   /^stories\/(?:tutorial|audio-playback|three-visits)\//u,
+  /^packages\/turbowarp-kamishibai-samples-urashima-4\//u,
   /^stories\/(?:urashima|my-urashima)\/[^/]*(?:dsl4|4\.0|\.k4\.yml)/u,
   /^scripts\/(?:build-(?:urashima-dsl4|my-urashima-dsl4|tutorial-dsl4|audio-playback|three-visits)|verify-(?:urashima-dsl4|dsl4-packaged-web-browser|dsl4-block-source-round-trip|tutorial-dsl4))\.ts$/u,
 ];

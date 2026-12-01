@@ -1,3 +1,4 @@
+import {urashima4Directory} from '../scripts/urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
@@ -114,7 +115,7 @@ test('turns the starter into the final four-scene story with visible pose feedba
 });
 
 test('reuses the kneeling hands-on-head pose model with an explicit safety label', async () => {
-  const sourceModelDirectory = path.join(storyDirectory, '../urashima/pose-models/6and7');
+  const sourceModelDirectory = path.join(urashima4Directory, 'pose-models/6and7');
   const tutorialModelDirectory = path.join(storyDirectory, 'safety-pose');
   const [sourceMetadata, tutorialMetadata, sourceModel, tutorialModel, sourceWeights, tutorialWeights] =
     await Promise.all([

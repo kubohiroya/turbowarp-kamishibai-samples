@@ -1,3 +1,4 @@
+import {tekonaStoryRoot, tekonaWorkshopRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 
@@ -9,10 +10,10 @@ import {
   composeParticipants,
   parseSubmission,
   placeholderModelUrl,
-} from '../resources/tekona-workshop/assistant/compose-participants.js';
+} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 import {sampleSubmission} from '../scripts/build-tekona.ts';
 
-const sourcePath = path.join(import.meta.dirname, '../stories/tekona/tekona.k4.yml');
+const sourcePath = path.join(tekonaStoryRoot, 'tekona.k4.yml');
 
 function submission(changes: Record<string, string>) {
   let text = sampleSubmission;
@@ -75,7 +76,7 @@ describe('tekona participant composition', () => {
   });
 
   it('reads every field of the board template in the participant handout', async () => {
-    const handout = await readFile(path.join(import.meta.dirname, '../resources/tekona-workshop/tekona-workshop.md'), 'utf8');
+    const handout = await readFile(path.join(tekonaWorkshopRoot, 'tekona-workshop.md'), 'utf8');
     const template = /```text\n(席番号：NN\n[\s\S]*?)```/u.exec(handout)?.[1];
     expect(template).toBeDefined();
     const filled = template!.split('\n').filter(Boolean).map((line, index) =>
@@ -136,7 +137,7 @@ describe('tekona participant composition', () => {
 
 describe('tekona block workshop slots', () => {
   it('keeps dummy poses disabled independently of the participant scene switch', async () => {
-    const {composeSlots} = await import('../resources/tekona-workshop/assistant/compose-participants.js');
+    const {composeSlots} = await import('turbowarp-kamishibai-samples-tekona/compose-participants');
     const source = await readFile(sourcePath, 'utf8');
     const real = 'https://teachablemachine.withgoogle.com/models/REAL-SUITOR/';
     const story = parse(composeSlots(source, 20, {modelUrl: placeholderModelUrl, modelUrls: {'02': real}}));
@@ -153,7 +154,7 @@ describe('tekona block workshop slots', () => {
     }
   });
   it('lists the edits of a slot with the texts the slot shows', async () => {
-    const {blockEdits, composeSlots} = await import('../resources/tekona-workshop/assistant/compose-participants.js');
+    const {blockEdits, composeSlots} = await import('turbowarp-kamishibai-samples-tekona/compose-participants');
     const source = await readFile(sourcePath, 'utf8');
     const unmoved = submission({'席番号：01': '席番号：03', '：揺れた': '：揺れなかった'});
     const edits = blockEdits(source, unmoved);
@@ -176,7 +177,7 @@ describe('tekona block workshop slots', () => {
   });
 
   it('pre-registers disabled slots in seat order with per-seat model links', async () => {
-    const {composeSlots} = await import('../resources/tekona-workshop/assistant/compose-participants.js');
+    const {composeSlots} = await import('turbowarp-kamishibai-samples-tekona/compose-participants');
     const source = await readFile(sourcePath, 'utf8');
     const sample = 'https://teachablemachine.withgoogle.com/models/SAMPLE/';
     const own = 'https://teachablemachine.withgoogle.com/models/SEAT-02/';

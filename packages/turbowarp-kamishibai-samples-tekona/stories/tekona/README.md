@@ -192,7 +192,7 @@ node scripts/build-tekona.ts --write-lock \
 
 空の鳥は背景から分離し、正式App 4.0.33の `animate` で速度と高度を滑らかに変える。雁と冒頭のコウノトリにも上下の動きを加える。葦は根元の高さを固定した16枚のSVGを0.2秒間隔でループし、風に揺れる。嵐は雨・雲・波・しぶき・葦と控えめな稲光を16枚、0.15秒間隔でループする。場面変更時は透明なコスチュームへ切り替えて旧ループを停止し、次の背景に合わせて開始する。BGMは追加しない。
 
-動く素材の再生成は `node resources/tekona-workshop/art-versions/v4-detailed-acting/generator/ambient.cjs stories/tekona/assets/ambient`。同じ出力を版4の素材アーカイブにも保存する。静止画とカード画像には従来の背景を使い、作品では鳥・葦を除いた背景と動くレイヤーを組み合わせる。
+動く素材の再生成は `cd packages/turbowarp-kamishibai-samples-tekona && node resources/tekona-workshop/art-versions/v4-detailed-acting/generator/ambient.cjs stories/tekona/assets/ambient`。同じ出力を版4の素材アーカイブにも保存する。静止画とカード画像には従来の背景を使い、作品では鳥・葦を除いた背景と動くレイヤーを組み合わせる。
 
 求婚者自身の決めポーズ・落胆ポーズの説明は `think`、求婚と返答は `say`。参加者用の台本・ブロック雛形も同じ区別とする。
 

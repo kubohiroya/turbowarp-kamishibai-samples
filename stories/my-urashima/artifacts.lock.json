@@ -18,17 +18,17 @@
   "parentStory": {
     "name": "urashima",
     "config": {
-      "path": "../urashima/sample.config.json",
-      "size": 3890,
-      "sha256": "b05736d79f7f9086b3685af3daf6a7c5f061970072138ae4693934c42add0f7c"
+      "path": "../../packages/turbowarp-kamishibai-samples-urashima-3/sample.config.json",
+      "size": 2421,
+      "sha256": "f0a4f1317cf5a866aa1fa9b1eab118a39fa5448218d07f1c123b3474ffdf78c3"
     },
     "sourceScript": {
-      "path": "../urashima/source.txt",
+      "path": "../../packages/turbowarp-kamishibai-samples-urashima-3/source.txt",
       "size": 10379,
       "sha256": "69fe790ef79233822d5b7d5ea023ffcf8c19bbbc8c4a8664b47af6b6837f9f6d"
     },
     "assetManifest": {
-      "path": "../urashima/assets.lock.json",
+      "path": "../../packages/turbowarp-kamishibai-samples-urashima-3/assets.lock.json",
       "size": 22861,
       "sha256": "6d4f3f246c6b8591baed457afa596d2bcf9cf06e0642e370180ac581bb1fc14e"
     },
