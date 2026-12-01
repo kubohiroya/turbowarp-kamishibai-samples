@@ -24,7 +24,7 @@
 
 `stories/tutorial/`にはDSL 4.0チュートリアル用の4場面作品、starter、addition kit、自己完結SB3、Web版の固定情報があります。`app-release.json`で確認した公開済みTurboWarp-Kamishibaiを入力として、`publication.enabled`をONにしたPagesと作品一覧を公開します。docs側はその公開URLとintegrityを使ってcaptureとチュートリアルpublicationを行います。生成規約とロールバック方法は[`stories/tutorial/README.md`](stories/tutorial/README.md)に記載しています。
 
-「灯台に火をともす」は、日英仏の選択肢ラベルを切り替えるDSL 4.0の作例です。台本・素材と、対応する公開App版での生成手順を掲載しています。[灯台に火をともす](stories/lighthouse/README.md)
+「灯台に火をともす」は、ミオとレンが登場するDSL 4.0の短編です。台本・素材・生成処理は [turbowarp-kamishibai-samples-lighthouse](packages/turbowarp-kamishibai-samples-lighthouse/) で管理します。
 
 正式な浦島太郎の実行用成果物はDSL 3.2のSVG Textを使い、名前付きstyle、相対font size、複数行のNarration actorを実演します。作品ライブラリでは、公式CLIで変換・検証したDSL4.0 YAML台本、作品ファイル（SB3）、単一HTML Web版も併せて配布します。deprecatedな旧Text Assetは正式台本から分離したテストfixtureで互換性を確認します。
 

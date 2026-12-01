@@ -75,6 +75,7 @@
     "@types/node": "26.6.11",
     "playwright": "1.65.1",
     "prettier": "3.10.1",
+    "turbowarp-kamishibai-samples-lighthouse": "workspace:*",
     "turbowarp-kamishibai-samples-manju-kowai": "workspace:*",
     "typescript": "6.0.3",
     "vite": "8.4.0",

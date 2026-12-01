@@ -129,21 +129,43 @@ export async function verifyLighthousePlaybackPage(outputDirectory: string): Pro
   assert(html.includes(`href="${manifest.blocks.path}" download`));
   assert(html.includes('href="web/"'));
   const blockProject = JSON.parse(strFromU8(unzipSync(blockBytes)['project.json']!)) as ScratchProject;
+  function verifyCast(project: ScratchProject) {
+    const costumes = (name: string) => {
+      const actor = project.targets.find((target) => target.name === name);
+      assert(actor, `Lighthouse actor missing: ${name}`);
+      return actor.costumes.map((costume) => costume.name);
+    };
+    assert.deepEqual(costumes('Mio'), ['mio-base']);
+    assert.deepEqual(costumes('Ren'), ['ren-base']);
+    for (const actor of ['MioEyes', 'RenEyes']) {
+      assert.deepEqual(costumes(actor), ['eyes-open', 'eyes-closed']);
+    }
+    assert.deepEqual(costumes('MioArm'), ['灯台を指差す', '胸の前で握り拳']);
+    assert.deepEqual(costumes('RenArm'), ['手のひらを上に向ける', '人差し指を掲げる']);
+  }
+  verifyCast(blockProject);
   const stage = blockProject.targets.find(({isStage}) => isStage);
   const opcodes = Object.values(stage?.blocks ?? {}).map(({opcode}) => opcode);
-  assert.equal(opcodes.filter((opcode) => opcode.endsWith('__scene')).length, 4);
+  assert.equal(opcodes.filter((opcode) => opcode.endsWith('__scene')).length, 7);
   assert(opcodes.some((opcode) => opcode.endsWith('__touchInputToChangeScene')));
   await Promise.all(manifest.outputs.map(async (record) => {
     assert(html.includes(`href="${record.path}" download`));
     const bytes = await verifyFile(directory, record, `Lighthouse ${record.locale} SB3`);
     const project = JSON.parse(strFromU8(unzipSync(bytes)['project.json']!)) as ScratchProject;
+    verifyCast(project);
     const compiled = project.extensionStorage?.kubohiroyakamishibai4?.components
       ?.kubohiroyakamishibairuntime4?.compiled as {
-        story?: {localization?: {default: string; tracks: Record<string, unknown>}};
+        story?: {localization?: {default: string; tracks: Record<string, {
+          lines: Record<string, Record<string, unknown>>;
+          labels: Record<string, Record<string, string>>;
+        }>}};
       } | undefined;
     const localization = compiled?.story?.localization;
     assert.equal(localization?.default, record.locale, `${record.path} has the wrong default language.`);
     assert.deepEqual(Object.keys(localization.tracks), [record.locale], `${record.path} must contain one language.`);
+    const track = localization.tracks[record.locale]!;
+    assert.deepEqual(Object.keys(track.labels.crossroads!).sort(), ['followShore', 'takeStairs']);
+    assert.equal(Object.values(track.lines).reduce((sum, lines) => sum + Object.keys(lines).length, 0), 5);
   }));
   return html;
 }

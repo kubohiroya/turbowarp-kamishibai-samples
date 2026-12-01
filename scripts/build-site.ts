@@ -9,7 +9,7 @@ import {assetModeLabels, scriptFormatLabels, workDelivery, type WorkDelivery} fr
 import {readDsl4StoryConfig, readTutorialStoryConfig} from './story-config.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import {buildAudioPlayback} from './build-audio-playback.ts';
-import {buildLighthousePlayback, lighthousePlaybackLanguages} from './build-lighthouse.ts';
+import {buildLighthousePlayback, lighthousePlaybackLanguages, lighthouseSourceRoot} from './build-lighthouse.ts';
 import {buildThreeVisits} from './build-three-visits.ts';
 import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
@@ -1236,26 +1236,26 @@ ${actions}
 <p><a href="lighthouse-blocks-4.0.sb3" download>日本語ブロック台本SB3をダウンロード</a></p>
 <p>生成元はApp ${escapeHtml(appVersion)}です。<a href="playback-manifest.json">生成記録</a></p>
 </section>
-<img class="scene" src="assets/crossroads.svg" width="480" height="360" alt="日暮れの港に立つ、まだ灯りのない灯台">
+<img class="scene" src="card-scenes/01.webp" width="480" height="360" alt="港でミオが灯台を指差し、レンが見守る">
 ${renderArtifactFormats(work, () => true, '', (href) => href.replace('stories/lighthouse/', ''), ['source-yaml', 'sb3-blocks', 'html'])}
 <h2>分割した言語稿</h2>
 <ul>
-  <li>日本語 <a href="tracks/ja.k4.yml">入口</a> ／ <a href="tracks/ja/labels.k4.yml">ラベル</a></li>
-  <li>英語 <a href="tracks/en.k4.yml">入口</a> ／ <a href="tracks/en/labels.k4.yml">ラベル</a></li>
-  <li>フランス語 <a href="tracks/fr.k4.yml">入口</a> ／ <a href="tracks/fr/labels.k4.yml">ラベル</a></li>
+  <li>日本語 <a href="tracks/ja.k4.yml">入口</a> ／ <a href="tracks/ja/lines.k4.yml">台詞</a> ／ <a href="tracks/ja/labels.k4.yml">選択肢</a></li>
+  <li>英語 <a href="tracks/en.k4.yml">入口</a> ／ <a href="tracks/en/lines.k4.yml">台詞</a> ／ <a href="tracks/en/labels.k4.yml">選択肢</a></li>
+  <li>フランス語 <a href="tracks/fr.k4.yml">入口</a> ／ <a href="tracks/fr/lines.k4.yml">台詞</a> ／ <a href="tracks/fr/labels.k4.yml">選択肢</a></li>
 </ul>
 <p><a href="README.md">生成手順と必要な素材</a> ／ <a href="LICENSES.md">ライセンス</a></p></main>
 ${renderSiteFooter('../../')}</body></html>`;
 }
 
 export async function buildLighthousePage(work: WorkEntry, directory: string) {
-  const root = path.join(projectRoot, 'stories/lighthouse');
+  const root = lighthouseSourceRoot;
   const {runtime} = await buildLighthousePlayback(directory);
   await Promise.all([
-    ...['README.md', 'LICENSES.md', 'main.k4.yml', 'card-scenes.gif'].map((name) =>
+    ...['README.md', 'LICENSES.md', 'main.k4.yml', 'actors.source.json', 'card-scenes.gif'].map((name) =>
       copyFile(path.join(root, name), path.join(directory, name)),
     ),
-    ...['assets', 'tracks', 'card-scenes'].map((name) =>
+    ...['assets', 'art', 'tracks', 'card-scenes'].map((name) =>
       cp(path.join(root, name), path.join(directory, name), {recursive: true}),
     ),
     writeFile(path.join(directory, 'index.html'), renderLighthouseIndex(work, runtime.version), 'utf8'),

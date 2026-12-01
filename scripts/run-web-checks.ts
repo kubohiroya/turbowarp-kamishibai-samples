@@ -20,6 +20,7 @@ const checks = [
   {script: 'scripts/verify-packaged-web-browser.ts', line: 'dsl32'},
   {script: 'scripts/verify-packaged-web-webkit-audio.ts', line: 'dsl32'},
   {script: 'scripts/verify-dsl4-packaged-web-browser.ts', line: 'dsl4'},
+  {script: 'scripts/verify-lighthouse-browser.ts', line: 'dsl4'},
   {script: 'scripts/verify-dsl4-block-editor-browser.ts', line: 'editor'},
   {
     script: 'scripts/verify-published-block-diagnostics.ts',

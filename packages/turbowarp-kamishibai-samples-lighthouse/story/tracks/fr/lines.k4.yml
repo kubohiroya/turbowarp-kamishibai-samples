@@ -1,0 +1,20 @@
+lines:
+  crossroads:
+    lightOut:
+      subtitle: "Mio : Regarde, le phare s'est éteint ! Il faut le rallumer avant le retour des bateaux, ce soir."
+      voiceAsset: null
+    chooseRoute:
+      subtitle: "Ren : L'escalier de pierre est plus rapide. Par le bord de l'eau, on trouvera peut-être la barque du gardien. On passe par où ?"
+      voiceAsset: null
+  stoneSteps:
+    spareLantern:
+      subtitle: "Mio : Une lanterne de secours en haut de l'escalier ! On peut faire signe aux bateaux au large."
+      voiceAsset: null
+  waterside:
+    keeperBoat:
+      subtitle: "Ren : La cloche de la barque tinte. C'est le gardien du phare ! Il dit qu'il va nous y emmener."
+      voiceAsset: null
+  ending:
+    answeringLight:
+      subtitle: "Mio : Le phare est rallumé. Regarde, les bateaux nous répondent par des éclats de lumière !"
+      voiceAsset: null
