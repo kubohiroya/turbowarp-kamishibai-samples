@@ -7,11 +7,12 @@ import {fileURLToPath} from 'node:url';
 
 import type {BrowserContext, Page} from 'playwright';
 
+import {urashima4Directory} from './urashima-packages.ts';
 import {editorControlClick} from './block-diagnostic-fixture.ts';
 import {costumeNames, placeholderModelUrl} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const substituteModel = path.join(projectRoot, 'stories/urashima/pose-models/3and4');
+const substituteModel = path.join(urashima4Directory, 'pose-models/3and4');
 
 /**
  * Serve a local four-class model for every Teachable Machine model URL, with the labels of the
@@ -30,7 +31,7 @@ export async function routeSubstituteModels(context: BrowserContext) {
       // Dummy models deliberately keep their original labels: a stray suitor pose must fail.
       const dummy = route.request().url().startsWith(placeholderModelUrl);
       const body = dummy
-        ? await readFile(path.join(projectRoot, 'stories/urashima/pose-models/6and7', name))
+        ? await readFile(path.join(urashima4Directory, 'pose-models/6and7', name))
         : name === 'metadata.json' ? JSON.stringify({...metadata, labels})
           : await readFile(path.join(substituteModel, name));
       await route.fulfill({body, contentType: name.endsWith('.bin') ? 'application/octet-stream' : 'application/json',

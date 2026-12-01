@@ -4,12 +4,13 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+import {urashima3Directory} from './urashima-packages.ts';
 import {buildPackagedWeb} from './build-packaged-web.ts';
 import {buildUrashima} from './build-urashima.ts';
 import {storyDateMetadata} from './story-date.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const sampleDirectory = path.join(projectRoot, 'stories/urashima');
+const sampleDirectory = urashima3Directory;
 
 export async function updateUrashimaArtifactsLock() {
   const outputDirectory = await mkdtemp(path.join(tmpdir(), 'tmpose-kamishibai-lock-'));

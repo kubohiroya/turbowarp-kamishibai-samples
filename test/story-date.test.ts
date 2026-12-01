@@ -1,3 +1,4 @@
+import {urashima3Directory} from '../scripts/urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -75,10 +76,10 @@ test('keeps checked-in story dates and content fingerprints aligned', async () =
     ciWorkflow,
     deployWorkflow,
   ] = await Promise.all([
-      readFile(path.join(projectRoot, 'stories/urashima/source.txt'), 'utf8'),
-      readFile(path.join(projectRoot, 'stories/urashima/urashima.txt'), 'utf8'),
+      readFile(path.join(urashima3Directory, 'source.txt'), 'utf8'),
+      readFile(path.join(urashima3Directory, 'urashima.txt'), 'utf8'),
       readFile(path.join(projectRoot, 'stories/my-urashima/my-urashima.txt'), 'utf8'),
-      readFile(path.join(projectRoot, 'stories/urashima/artifacts.lock.json'), 'utf8').then(
+      readFile(path.join(urashima3Directory, 'artifacts.lock.json'), 'utf8').then(
         JSON.parse,
       ),
       readFile(path.join(projectRoot, 'stories/my-urashima/artifacts.lock.json'), 'utf8').then(

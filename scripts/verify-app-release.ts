@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, unzipSync} from 'fflate';
+import {urashima4Directory} from './urashima-packages.ts';
 import {appBaseRelativePath} from './app-dependency.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 import type {AppRelease} from './app-release.ts';
@@ -12,7 +13,7 @@ import type {ScratchProject} from './scratch.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const readJson = async (name: string) => JSON.parse(await readFile(path.join(root, name), 'utf8'));
 const release = (await readJson('app-release.json')) as AppRelease;
-const config = await readDsl4StoryConfig(path.join(root, 'stories/urashima'));
+const config = await readDsl4StoryConfig(urashima4Directory);
 assert.equal(config.runtime.commit, release.commit);
 assert.equal(config.runtime.version, release.version);
 // The recorded path is relative to the repository, not to the work: the base is a shared input

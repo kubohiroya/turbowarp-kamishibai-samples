@@ -1,3 +1,4 @@
+import {urashima4Directory} from '../scripts/urashima-packages.ts';
 import {createLegacyBlockDiagnosticFixture} from '../scripts/block-diagnostic-fixture.ts';
 import {canonicalDsl4ProjectStory, composeDsl4Source, readExportedDsl4Source} from '../scripts/simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ import {verifyStructuredBlockSource} from '../scripts/verify-structured-block-so
 import {readBlockProjectExtensions} from '../scripts/block-project-extensions.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const storyPath = path.join(projectRoot, 'stories/urashima/urashima.k4.yml');
+const storyPath = path.join(urashima4Directory, 'urashima.k4.yml');
 const blocksPath = path.join(projectRoot, 'stories/urashima/urashima-blocks-4.0.sb3');
 const builderRoot = path.resolve(
   process.env.TURBOWARP_KAMISHIBAI_BLOCK_AUTHORING_ROOT ??

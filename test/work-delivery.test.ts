@@ -1,3 +1,4 @@
+import {urashima4Directory} from '../scripts/urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'vitest';
@@ -42,7 +43,7 @@ test('keeps external workshop YAML distinct from the embedded story Web build', 
   const catalog = await readWorksCatalog('site/works.json');
   for (const id of ['urashima', 'my-urashima']) {
     const work = catalog.works.find((entry) => entry.id === id)!;
-    const config = JSON.parse(await readFile(`stories/${id}/sample.config.json`, 'utf8'));
+    const config = JSON.parse(await readFile(id === 'urashima' ? `${urashima4Directory}/sample.config.json` : `stories/${id}/sample.config.json`, 'utf8'));
     const rows = workDelivery(work)!;
     const yaml = rows.find(({script}) => script.format === 'dsl4-yaml')!;
     assert.equal(yaml.script.mode, config.dsl4.web.scriptMode);

@@ -3,7 +3,6 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createRequire} from 'node:module';
-import {fileURLToPath} from 'node:url';
 
 import {buildSb3Bundle, type Sb3BundleResult} from '@kubohiroya/turbowarp-kamishibai-app/builder';
 
@@ -13,12 +12,12 @@ import type {
   ProfileLock,
   StoryConfig,
   StoryProfileConfig,
+import {urashima3Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 } from './story-config.ts';
 
 export type {ProfileLock};
 
-const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const sampleDirectory = path.join(projectRoot, 'stories/urashima');
+const sampleDirectory = urashima3Directory;
 const require = createRequire(import.meta.url);
 const installedPackage = JSON.parse(
   await readFile(require.resolve('@kubohiroya/turbowarp-kamishibai-app/package.json'), 'utf8'),
@@ -124,7 +123,7 @@ export async function buildUrashima(
     assert.equal(config.builder.version, artifactsLock.builder?.version);
     assert.equal(config.builder.commit, artifactsLock.builder?.commit);
   }
-  const baseSb3Path = path.join(sampleDirectory, config.baseSb3.path);
+  const baseSb3Path = path.join(urashimaReleaseDirectory, config.baseSb3.path);
   await verifyLockedFile(baseSb3Path, config.baseSb3, 'generic base SB3');
   const results: Record<string, Sb3BundleResult> = Object.fromEntries(
     await Promise.all(

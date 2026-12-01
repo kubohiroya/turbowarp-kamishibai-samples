@@ -5,6 +5,7 @@ import {
   loadVerifiedBlockProject,
   openBlockEditor,
   selectBlockEditorStage,
+import {urashima4Directory} from './urashima-packages.ts';
 } from './block-diagnostic-fixture.ts';
 import {canonicalDsl4ProjectStory, composeDsl4Source, readExportedDsl4Source} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
@@ -281,7 +282,7 @@ try {
   const legacyFixture = options.skipLegacyDiagnostics ? null :
     await createLegacyBlockDiagnosticFixture(options.input, outputDirectory);
   report.legacyDiagnosticFixture = legacyFixture;
-  const sourceDirectory = path.join(projectRoot, 'stories/urashima');
+  const sourceDirectory = urashima4Directory;
   const story = parse(await composeDsl4Source(
     await readFile(path.join(sourceDirectory, 'urashima.k4.yml'), 'utf8'),
     builderRoot, sourceDirectory,

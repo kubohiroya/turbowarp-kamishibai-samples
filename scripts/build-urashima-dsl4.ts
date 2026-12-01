@@ -1,3 +1,4 @@
+import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import {composeDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -27,7 +28,7 @@ import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import {requireFresh} from './artifact-freshness.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const storyDirectory = path.join(projectRoot, 'stories/urashima');
+const storyDirectory = urashima4Directory;
 const artifactLockPath = path.join(storyDirectory, 'dsl4-artifacts.lock.json');
 const defaultKamishibaiRoot = path.resolve(projectRoot, '../turbowarp-kamishibai-app');
 const kamishibaiRootEnvironmentName = 'TURBOWARP_KAMISHIBAI_APP_ROOT';
@@ -252,7 +253,7 @@ export async function buildUrashimaDsl4({
   const sourcePath = path.join(storyDirectory, 'urashima.k4.yml');
   const sourceBytes = await readFile(sourcePath);
   const story = inspectStory(sourceBytes.toString('utf8'));
-  const outputPath = path.join(storyDirectory, config.output);
+  const outputPath = path.join(urashimaReleaseDirectory, config.output);
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'urashima-dsl4-'));
   try {
     const baseSourceDirectory = path.join(temporaryDirectory, 'base-source');
@@ -339,7 +340,7 @@ export async function buildUrashimaDsl4({
     });
     const composed = await composeDsl4Source(sourceBytes.toString('utf8'), kamishibaiRoot, storyDirectory);
     const blocksProject = inspectBlockProject(blocksBytes, composed);
-    const blocksOutputPath = path.join(storyDirectory, config.blocksOutput as string);
+    const blocksOutputPath = path.join(urashimaReleaseDirectory, config.blocksOutput as string);
     const toolchainPackage = JSON.parse(
       await readFile(
         path.join(projectRoot, 'node_modules/@kubohiroya/sb3-toolchain/package.json'),

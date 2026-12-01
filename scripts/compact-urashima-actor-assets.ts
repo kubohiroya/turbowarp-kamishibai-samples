@@ -1,3 +1,4 @@
+import {urashima4Directory} from './urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -14,7 +15,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const storyDirectory = path.join(projectRoot, 'stories/urashima');
+const storyDirectory = urashima4Directory;
 const assetManifestPath = path.join(storyDirectory, 'assets.lock.json');
 const actorTarget = 'Actor';
 const paletteSize = 64;

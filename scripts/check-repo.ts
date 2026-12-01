@@ -131,7 +131,7 @@ async function assertPackage(policy: RepoPolicy): Promise<void> {
 }
 
 async function assertStoryContracts(policy: RepoPolicy): Promise<void> {
-  const sampleConfig = await readJson<StoryConfig>("stories/urashima/sample.config.json");
+  const sampleConfig = await readJson<StoryConfig>("packages/turbowarp-kamishibai-samples-urashima-3/sample.config.json");
   assert.equal(sampleConfig.builder.package, policy.dependencies.builderPackage);
   assert.equal(sampleConfig.builder.version, policy.dependencies.builderVersion);
   assert.equal(sampleConfig.builder.commit, policy.dependencies.builderGitHead);
@@ -157,7 +157,7 @@ async function assertStoryContracts(policy: RepoPolicy): Promise<void> {
   assert(resourceFiles.includes("tm-samples/project.tm"));
   assert(!resourceFiles.some((file) => file.startsWith("tmpose")));
 
-  await assertFile("stories/urashima/licenses/tm-kamishibai-MPL-2.0.txt");
+  await assertFile("packages/turbowarp-kamishibai-samples-urashima-3/licenses/tm-kamishibai-MPL-2.0.txt");
 }
 
 async function assertHumanFacingText(): Promise<void> {
@@ -167,8 +167,8 @@ async function assertHumanFacingText(): Promise<void> {
     "resources/20260801/README.md",
     "resources/20260801/LICENSES.md",
     "site/CARD_SCENES.md",
-    "stories/urashima/LICENSES.md",
-    "stories/urashima/README.md",
+    "packages/turbowarp-kamishibai-samples-urashima-3/LICENSES.md",
+    "packages/turbowarp-kamishibai-samples-urashima-3/README.md",
     "stories/my-urashima/README.md",
     "stories/tutorial/README.md",
   ];
@@ -213,7 +213,7 @@ async function assertLockAlignment(policy: RepoPolicy): Promise<void> {
   assert(lock.includes(`@kubohiroya/sb3-toolchain@${policy.dependencies.sb3Toolchain}`));
 
   const runtimeLicense = await readFile(
-    path.join(projectRoot, "stories/urashima/licenses/tm-kamishibai-MPL-2.0.txt"),
+    path.join(projectRoot, "packages/turbowarp-kamishibai-samples-urashima-3/licenses/tm-kamishibai-MPL-2.0.txt"),
   );
   const rootLicense = await readFile(path.join(projectRoot, "LICENSE"));
   assert.equal(sha256(runtimeLicense), sha256(rootLicense));

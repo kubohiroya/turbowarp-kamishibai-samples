@@ -4,7 +4,7 @@ import {runInNewContext} from 'node:vm';
 import {strFromU8} from 'fflate';
 import {parse} from 'yaml';
 
-import sampleConfig from '../stories/urashima/sample.config.json' with {type: 'json'};
+import sampleConfig from '../packages/turbowarp-kamishibai-samples-urashima-4/sample.config.json' with {type: 'json'};
 
 import {readBlockProjectExtensions} from './block-project-extensions.ts';
 import {assertEmbeddedYamlBlockSource} from './migrate-embedded-yaml.ts';

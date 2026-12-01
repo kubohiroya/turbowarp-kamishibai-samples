@@ -4,6 +4,7 @@ import {copyFile, cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/pro
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+import {copyUrashimaPublication, urashima3Directory, urashima4Directory} from './urashima-packages.ts';
 import {editorProjectUrl, renderEditorButton} from './editor-button.ts';
 import {assetModeLabels, scriptFormatLabels, workDelivery, type WorkDelivery} from './work-delivery.ts';
 import {readDsl4StoryConfig, readTutorialStoryConfig} from './story-config.ts';
@@ -58,7 +59,7 @@ import type {
 import type {ArtifactsLock, ProfileLock} from './story-config.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const sourceDirectory = path.join(projectRoot, 'stories/urashima');
+const sourceDirectory = urashima3Directory;
 const mySourceDirectory = path.join(projectRoot, 'stories/my-urashima');
 const tutorialSourceDirectory = path.join(projectRoot, 'stories/tutorial');
 const siteDirectory = path.join(projectRoot, 'site');
@@ -1390,10 +1391,10 @@ export async function buildSite() {
     tutorialPublicSurfaces,
   ] = await Promise.all([
     readWorksCatalog(worksCatalogPath),
-    assetRecords(path.join(sourceDirectory, 'assets/images'), 'images'),
-    assetRecords(path.join(sourceDirectory, 'assets/sounds'), 'sounds'),
-    readDsl4StoryConfig(sourceDirectory),
-    readFile(path.join(sourceDirectory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
+    assetRecords(path.join(urashima4Directory, 'assets/images'), 'images'),
+    assetRecords(path.join(urashima4Directory, 'assets/sounds'), 'sounds'),
+    readDsl4StoryConfig(urashima4Directory),
+    readFile(path.join(urashima4Directory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
       JSON.parse,
     ),
     readDsl4StoryConfig(mySourceDirectory),
@@ -1449,7 +1450,7 @@ export async function buildSite() {
     ),
     copyFile(path.join(projectRoot, 'WORKS_POLICY.md'), path.join(outputDirectory, 'WORKS_POLICY.md')),
   ]);
-  await cp(sourceDirectory, outputSampleDirectory, {recursive: true});
+  await copyUrashimaPublication(outputSampleDirectory);
   await cp(mySourceDirectory, myOutputSampleDirectory, {recursive: true});
   const {artifactsLock, config, results} = await buildUrashima(outputSampleDirectory);
   // verifyArtifacts の既定値が true なので、ロックは必ず読み込まれている。
@@ -1494,7 +1495,7 @@ export async function buildSite() {
     readFile(path.join(sourceDirectory, config.assetManifest), 'utf8').then(JSON.parse),
     fileRecord(path.join(sourceDirectory, config.assetManifest), config.assetManifest),
     fileRecord(path.join(sourceDirectory, config.sourceScript), config.sourceScript),
-    fileRecord(path.join(sourceDirectory, 'urashima.k4.yml'), 'urashima.k4.yml'),
+    fileRecord(path.join(urashima4Directory, 'urashima.k4.yml'), 'urashima.k4.yml'),
   ]);
   const embeddedPaths = new Set(
     assetManifest.assets.map((asset: {uri: string}) => asset.uri.replace(/^file:/u, '')),
@@ -1741,7 +1742,6 @@ export async function buildSite() {
   const verification = await verifyPublishedSite({
     projectRoot,
     outputDirectory,
-    sourceDirectory,
   });
   console.log(
     `Built ${verification.fileCount} published files with ${verification.assetCount} source assets in dist/.`,
