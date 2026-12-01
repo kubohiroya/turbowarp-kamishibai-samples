@@ -7,12 +7,12 @@
   },
   "output": {
     "path": "manju-kowai-4.0.sb3",
-    "size": 28277420,
-    "sha256": "16a76895ed129b60508146e17575508138f508d19da389c93b5072c388d7f89d"
+    "size": 28277877,
+    "sha256": "10e58de113d0427f5485b3e70f862aabba79b24fe9099ce63cfc3f688ad419d7"
   },
   "web": {
     "path": "web-4.0/index.html",
-    "size": 44011732,
-    "sha256": "d935f143de3c4c670ee4aac32d75e3de6750efaef30102ca5cd9f3e91b008d4c"
+    "size": 44012402,
+    "sha256": "e31a63eeafd1d31ec695b48f9ee429ba74b57140fa9636072db82f560a9b17fb"
   }
 }

@@ -1,0 +1,457 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  prank:
+    - stage: Blackout
+    - wait: 0.8
+    - TransitionOverlay.setTransparency: 100
+    - TransitionOverlay.show:
+        skin: FadeWhite
+        x: 0
+        y: 0
+        scale: 100
+    - TransitionOverlay.setLayer: front
+    - TransitionOverlay.setTransparency:
+        from: 100
+        to: 0
+        seconds: 0.6
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - stage: PrankBottom
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Left
+              then:
+                - stage: PrankLeft
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Bubble
+                    then:
+                      - stage: PrankLayered
+                      - Andon.show:
+                          skin: AndonPrank
+                          x: 207.5
+                          y: -56.394250513347025
+                          scale: 20.944558521560573
+                      - Andon.setLayer: front
+                      - Hachi.show:
+                          skin: HachiPrank
+                          x: -137.5
+                          y: -4
+                          scale: 44.11764705882353
+                      - Hachi.setLayer: front
+                      - Kuma.show:
+                          skin: KumaPrank
+                          x: -58.5
+                          y: -28.201005025125625
+                          scale: 35.175879396984925
+                      - Kuma.setLayer: front
+                      - Pillow.show:
+                          skin: PillowPrank
+                          x: -176
+                          y: -116
+                          scale: 19.047619047619047
+                      - Pillow.setLayer: front
+                      - Kichi.show:
+                          skin: KichiPrank
+                          x: 118.5
+                          y: -53.819852941176464
+                          scale: 49.705882352941174
+                      - Kichi.setLayer: front
+                      - Matsu.show:
+                          skin: MatsuPrank
+                          x: -73
+                          y: -109.12058823529412
+                          scale: 85.88235294117646
+                      - Matsu.setLayer: front
+                      - Quilt.show:
+                          skin: QuiltPrank
+                          x: 3
+                          y: -131.75294117647059
+                          scale: 78.23529411764706
+                      - Quilt.setLayer: front
+                      - BunTray.show:
+                          skin: BunTrayPrank
+                          x: 153
+                          y: -104.5
+                          scale: 23.444976076555022
+                      - BunTray.setLayer: front
+                    else:
+                      - stage: Prank
+    - TransitionOverlay.setLayer: front
+    - TransitionOverlay.setTransparency:
+        from: 0
+        to: 100
+        seconds: 1.4
+    - TransitionOverlay.hide: {}
+    - wait: 1.2
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                三人は小銭を出し合い、表通りで
+                蒸したてのまんじゅうを買いました。
+              style: narration
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      三人は小銭を出し合い、表通りで
+                      蒸したてのまんじゅうを買いました。
+                    style: narration
+                - wait: 7
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical4Line2
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  三人は小銭を出し合い、表通りで
+                                  蒸したてのまんじゅうを買いました。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Prank
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                八「戸はそっと。畳も鳴らすなよ」
+                熊「おい、おまえの腹が鳴ったぞ」
+              style: dialogue
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: -121
+                    y: 76
+                    scale: 100
+                - Voice.say:
+                    text: 戸はそっと。畳も鳴らすなよ
+                    seconds: 3.5
+                    styles:
+                      - prankHachi
+                - Voice.hide: {}
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: -54
+                    y: 37
+                    scale: 100
+                - Voice.say:
+                    text: おい、おまえの腹が鳴ったぞ
+                    seconds: 3.5
+                    styles:
+                      - prankKuma
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical4Line3
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  八「戸はそっと。畳も鳴らすなよ」
+                                  熊「おい、おまえの腹が鳴ったぞ」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Prank
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                吉が、枕もとにお盆をすべらせます。
+                まんじゅうは、くずれそうなほど山盛り。
+              style: narration
+          - wait: 8
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      吉が、枕もとにお盆をすべらせます。
+                      まんじゅうは、くずれそうなほど山盛り。
+                    style: narration
+                - wait: 8
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical4Line4
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 8
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  吉が、枕もとにお盆をすべらせます。
+                                  まんじゅうは、くずれそうなほど山盛り。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Prank
+                            - wait: 4.6
+                          else:
+                            - wait: 8
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                吉「しめしめ。どんな顔をするかな」
+                熊「しっ。起きるぞ、耳をすませ」
+              style: dialogue
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 142
+                    y: 28
+                    scale: 100
+                - Voice.say:
+                    text: しめしめ。どんな顔をするかな
+                    seconds: 3.5
+                    styles:
+                      - prankKichi
+                - Voice.hide: {}
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: -54
+                    y: 37
+                    scale: 100
+                - Voice.say:
+                    text: しっ。起きるぞ、耳をすませ
+                    seconds: 3.5
+                    styles:
+                      - prankKuma
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical4Line5
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  吉「しめしめ。どんな顔をするかな」
+                                  熊「しっ。起きるぞ、耳をすませ」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Prank
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - wait: 3

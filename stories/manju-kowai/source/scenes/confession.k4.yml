@@ -1,0 +1,816 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  confession:
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - stage: ConfessionBottom
+          - Andon.show:
+              skin: AndonConfession
+              x: 65.33333333333333
+              y: -22.947535934291587
+              scale: 19.45242984257358
+          - Andon.setLayer: front
+          - Hachi.show:
+              skin: HachiConfession
+              x: -77.58333333333333
+              y: -4.1127914303717645
+              scale: 35.81600504095778
+          - Hachi.setLayer: front
+          - Kuma.show:
+              skin: KumaConfession
+              x: -16.333333333333332
+              y: -31.632290114257316
+              scale: 31.15747640337804
+          - Kuma.setLayer: front
+          - Kichi.show:
+              skin: KichiConfession
+              x: -122.09166666666667
+              y: -26.727172717271728
+              scale: 36.92519251925192
+          - Kichi.setLayer: front
+          - Matsu.show:
+              skin: MatsuConfession
+              x: 122.90833333333333
+              y: -3.75
+              scale: 52.843137254901954
+          - Matsu.setLayer: front
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Left
+              then:
+                - stage: ConfessionLeft
+                - Andon.show:
+                    skin: AndonConfession
+                    x: 112
+                    y: -54.805749486652985
+                    scale: 19.055441478439427
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiConfession
+                    x: -28
+                    y: -36.35538752362949
+                    scale: 35.08506616257089
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaConfession
+                    x: 32
+                    y: -63.31326378539493
+                    scale: 30.52160953800298
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiConfession
+                    x: -71.60000000000001
+                    y: -58.50825082508251
+                    scale: 36.17161716171617
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuConfession
+                    x: 168.4
+                    y: -36
+                    scale: 51.76470588235294
+                - Matsu.setLayer: front
+              else:
+                - stage: ConfessionLayered
+                - Andon.show:
+                    skin: AndonConfession
+                    x: 80
+                    y: -68.50718685831623
+                    scale: 23.81930184804928
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiConfession
+                    x: -95
+                    y: -45.44423440453686
+                    scale: 43.85633270321361
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaConfession
+                    x: -20
+                    y: -79.14157973174366
+                    scale: 38.152011922503725
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiConfession
+                    x: -149.5
+                    y: -73.13531353135313
+                    scale: 45.21452145214521
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuConfession
+                    x: 150.5
+                    y: -45
+                    scale: 64.70588235294117
+                - Matsu.setLayer: front
+    - wait: 1
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                吉「じゃあ、松つぁんは何がこわい？」
+                松「ここだけの話だよ。おれは……」
+              style: dialogue
+          - wait: 6
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: -118
+                    y: 11
+                    scale: 100
+                - Voice.say:
+                    text: じゃあ、松つぁんは何がこわい？
+                    seconds: 3
+                    styles:
+                      - confessionKichi
+                - Voice.hide: {}
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 169
+                    y: 70
+                    scale: 100
+                - Voice.say:
+                    text: ここだけの話だよ。おれは……
+                    seconds: 3
+                    styles:
+                      - confessionMatsu
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical3Line2
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 6
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  吉「じゃあ、松つぁんは何がこわい？」
+                                  松「ここだけの話だよ。おれは……」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: ConfessionLayered
+                            - Andon.show:
+                                skin: AndonConfession
+                                x: 80
+                                y: -68.50718685831623
+                                scale: 23.81930184804928
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiConfession
+                                x: -95
+                                y: -45.44423440453686
+                                scale: 43.85633270321361
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaConfession
+                                x: -20
+                                y: -79.14157973174366
+                                scale: 38.152011922503725
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiConfession
+                                x: -149.5
+                                y: -73.13531353135313
+                                scale: 45.21452145214521
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuConfession
+                                x: 150.5
+                                y: -45
+                                scale: 64.70588235294117
+                            - Matsu.setLayer: front
+                            - wait: 2.6
+                          else:
+                            - wait: 6
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                松「ま、ま、ま……
+                まんじゅうが、こわい！」
+              style: dialogue
+          - Matsu.animate:
+              to:
+                x: 118.825
+              seconds: 0.135
+              easing: easeInOut
+              repeat: 5
+              alternate: true
+              background: true
+          - Matsu.animate:
+              to:
+                y: -7.016666666666667
+                scale: 51.522058823529406
+              seconds: 0.17
+              easing: easeInOut
+              repeat: 5
+              alternate: true
+              background: true
+              delaySeconds: 0.07
+          - wait: 6
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 169
+                    y: 70
+                    scale: 100
+                - Matsu.animate:
+                    to:
+                      x: 145.5
+                    seconds: 0.135
+                    easing: easeInOut
+                    repeat: 5
+                    alternate: true
+                    background: true
+                - Matsu.animate:
+                    to:
+                      y: -49
+                      scale: 63.088235294117645
+                    seconds: 0.17
+                    easing: easeInOut
+                    repeat: 5
+                    alternate: true
+                    background: true
+                    delaySeconds: 0.07
+                - Voice.say:
+                    text: ま、ま、ま……まんじゅうが、こわい！
+                    seconds: 6
+                    styles:
+                      - confessionMatsu
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical3Line3
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - Matsu.animate:
+                          to:
+                            x: 164.4
+                          seconds: 0.135
+                          easing: easeInOut
+                          repeat: 5
+                          alternate: true
+                          background: true
+                      - Matsu.animate:
+                          to:
+                            y: -39.2
+                            scale: 50.470588235294116
+                          seconds: 0.17
+                          easing: easeInOut
+                          repeat: 5
+                          alternate: true
+                          background: true
+                          delaySeconds: 0.07
+                      - wait: 6
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  松「ま、ま、ま……
+                                  まんじゅうが、こわい！」
+                                style: intertitle
+                            - wait: 2.4
+                            - Caption.hide: {}
+                            - stage: ConfessionLayered
+                            - Andon.show:
+                                skin: AndonConfession
+                                x: 80
+                                y: -68.50718685831623
+                                scale: 23.81930184804928
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiConfession
+                                x: -95
+                                y: -45.44423440453686
+                                scale: 43.85633270321361
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaConfession
+                                x: -20
+                                y: -79.14157973174366
+                                scale: 38.152011922503725
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiConfession
+                                x: -149.5
+                                y: -73.13531353135313
+                                scale: 45.21452145214521
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuConfession
+                                x: 150.5
+                                y: -45
+                                scale: 64.70588235294117
+                            - Matsu.setLayer: front
+                            - Matsu.animate:
+                                to:
+                                  x: 145.5
+                                seconds: 0.135
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                            - Matsu.animate:
+                                to:
+                                  y: -49
+                                  scale: 63.088235294117645
+                                seconds: 0.17
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                                delaySeconds: 0.07
+                            - wait: 3.6
+                          else:
+                            - Matsu.animate:
+                                to:
+                                  x: 145.5
+                                seconds: 0.135
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                            - Matsu.animate:
+                                to:
+                                  y: -49
+                                  scale: 63.088235294117645
+                                seconds: 0.17
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                                delaySeconds: 0.07
+                            - wait: 6
+    - broadcastMessageAndWait: manjuPoseMatsu
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                熊「まんじゅう？　あの、丸くて、
+                中にあんこの入ったやつかい？」
+              style: dialogue
+          - wait: 6
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 0
+                    y: -8
+                    scale: 100
+                - Voice.say:
+                    text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？
+                    seconds: 6
+                    styles:
+                      - confessionKuma
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical3Line4
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 6
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  熊「まんじゅう？　あの、丸くて、
+                                  中にあんこの入ったやつかい？」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: ConfessionLayered
+                            - Andon.show:
+                                skin: AndonConfession
+                                x: 80
+                                y: -68.50718685831623
+                                scale: 23.81930184804928
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiConfession
+                                x: -95
+                                y: -45.44423440453686
+                                scale: 43.85633270321361
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaConfession
+                                x: -20
+                                y: -79.14157973174366
+                                scale: 38.152011922503725
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiConfession
+                                x: -149.5
+                                y: -73.13531353135313
+                                scale: 45.21452145214521
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuConfession
+                                x: 150.5
+                                y: -45
+                                scale: 64.70588235294117
+                            - Matsu.setLayer: front
+                            - wait: 2.6
+                          else:
+                            - wait: 6
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                松「丸いって言うな！　思い出しちまう。
+                ああ、膝までがくがくしてきた」
+              style: dialogue
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 169
+                    y: 70
+                    scale: 100
+                - Voice.say:
+                    text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた
+                    seconds: 7
+                    styles:
+                      - confessionMatsu
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical3Line5
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  松「丸いって言うな！　思い出しちまう。
+                                  ああ、膝までがくがくしてきた」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: ConfessionLayered
+                            - Andon.show:
+                                skin: AndonConfession
+                                x: 80
+                                y: -68.50718685831623
+                                scale: 23.81930184804928
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiConfession
+                                x: -95
+                                y: -45.44423440453686
+                                scale: 43.85633270321361
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaConfession
+                                x: -20
+                                y: -79.14157973174366
+                                scale: 38.152011922503725
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiConfession
+                                x: -149.5
+                                y: -73.13531353135313
+                                scale: 45.21452145214521
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuConfession
+                                x: 150.5
+                                y: -45
+                                scale: 64.70588235294117
+                            - Matsu.setLayer: front
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                松つぁんは袖で顔をかくして立ち上がり、
+                隣の自分の家へ帰ってしまいました。
+              style: narration
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      松つぁんは袖で顔をかくして立ち上がり、
+                      隣の自分の家へ帰ってしまいました。
+                    style: narration
+                - wait: 7
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical3Line6
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  松つぁんは袖で顔をかくして立ち上がり、
+                                  隣の自分の家へ帰ってしまいました。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: ConfessionLayered
+                            - Andon.show:
+                                skin: AndonConfession
+                                x: 80
+                                y: -68.50718685831623
+                                scale: 23.81930184804928
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiConfession
+                                x: -95
+                                y: -45.44423440453686
+                                scale: 43.85633270321361
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaConfession
+                                x: -20
+                                y: -79.14157973174366
+                                scale: 38.152011922503725
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiConfession
+                                x: -149.5
+                                y: -73.13531353135313
+                                scale: 45.21452145214521
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuConfession
+                                x: 150.5
+                                y: -45
+                                scale: 64.70588235294117
+                            - Matsu.setLayer: front
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - TransitionOverlay.setTransparency: 100
+    - TransitionOverlay.show:
+        skin: FadeBlack
+        x: 0
+        y: 0
+        scale: 100
+    - TransitionOverlay.setLayer: front
+    - TransitionOverlay.setTransparency:
+        from: 100
+        to: 0
+        seconds: 1.4
+    - stage: Blackout

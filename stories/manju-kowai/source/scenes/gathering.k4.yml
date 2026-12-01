@@ -1,0 +1,403 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  gathering:
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - stage: GatheringBottom
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Left
+              then:
+                - stage: GatheringLeft
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Bubble
+                    then:
+                      - stage: GatheringLayered
+                      - Hachi.show:
+                          skin: HachiGathering
+                          x: 30
+                          y: 8.5
+                          scale: 38.529411764705884
+                      - Hachi.setLayer: front
+                      - Kichi.show:
+                          skin: KichiGathering
+                          x: -5
+                          y: -2.5
+                          scale: 33.82352941176471
+                      - Kichi.setLayer: front
+                      - Kuma.show:
+                          skin: KumaGathering
+                          x: 90.5
+                          y: -16.28129829984544
+                          scale: 26.89335394126739
+                      - Kuma.setLayer: front
+                      - Matsu.show:
+                          skin: MatsuGathering
+                          x: 163.5
+                          y: -23.5
+                          scale: 58.529411764705884
+                      - Matsu.setLayer: front
+                      - Sandal.show:
+                          skin: SandalGathering
+                          x: 132
+                          y: -124.15
+                          scale: 10
+                      - Sandal.setLayer: front
+                      - HeldSandal.show:
+                          skin: HeldSandalGathering
+                          x: 165.5
+                          y: -56.8014705882353
+                          scale: 10.294117647058822
+                      - HeldSandal.setLayer: front
+                    else:
+                      - stage: Gathering
+    - wait: 2
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                江戸、深川。仕事あがりの夕暮れ。
+                裏長屋の井戸ばたに、涼しい風が通ります。
+              style: narration
+          - wait: 8
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      江戸、深川。仕事あがりの夕暮れ。
+                      裏長屋の井戸ばたに、涼しい風が通ります。
+                    style: narration
+                - wait: 8
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical1Line2
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 8
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  江戸、深川。仕事あがりの夕暮れ。
+                                  裏長屋の井戸ばたに、涼しい風が通ります。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Gathering
+                            - wait: 4.6
+                          else:
+                            - wait: 8
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                吉「松つぁん、こっちへお上がりよ。
+                四畳半でも、膝を寄せりゃ座れるさ」
+              style: dialogue
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: -7
+                    y: 59
+                    scale: 100
+                - Voice.say:
+                    text: 松つぁん、こっちへお上がりよ。四畳半でも、膝を寄せりゃ座れるさ
+                    seconds: 7
+                    styles:
+                      - gatheringKichi
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical1Line3
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  吉「松つぁん、こっちへお上がりよ。
+                                  四畳半でも、膝を寄せりゃ座れるさ」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Gathering
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                松つぁんは土間で草履をぬぎ、
+                三人の輪に、するりと入りました。
+              style: narration
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      松つぁんは土間で草履をぬぎ、
+                      三人の輪に、するりと入りました。
+                    style: narration
+                - wait: 7
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical1Line4
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  松つぁんは土間で草履をぬぎ、
+                                  三人の輪に、するりと入りました。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Gathering
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                八「今日は井戸の桶を引いたらさ、
+                縄の先から、するするっと蛇が……」
+              style: dialogue
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 25
+                    y: 79
+                    scale: 100
+                - Voice.say:
+                    text: 今日は井戸の桶を引いたらさ、縄の先から、するするっと蛇が……
+                    seconds: 7
+                    styles:
+                      - gatheringHachi
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical1Line5
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  八「今日は井戸の桶を引いたらさ、
+                                  縄の先から、するするっと蛇が……」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Gathering
+                            - wait: 3.6
+                          else:
+                            - wait: 7

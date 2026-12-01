@@ -1,0 +1,33 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  settings:
+    - stage: SubtitleSettings
+    - ModeBottom.show:
+        skin: ModeBottomSkin
+        x: 123
+        y: 73
+        scale: 100
+    - ModeBubble.show:
+        skin: ModeBubbleSkin
+        x: 123
+        y: 27
+        scale: 100
+    - ModeLeft.show:
+        skin: ModeLeftSkin
+        x: 123
+        y: -19
+        scale: 100
+    - ModeIntertitle.show:
+        skin: ModeIntertitleSkin
+        x: 123
+        y: -65
+        scale: 100
+    - ModeHidden.show:
+        skin: ModeHiddenSkin
+        x: 123
+        y: -111
+        scale: 100
+    - broadcastMessageAndWait: manjuPoseOffer
+    - broadcastMessageAndWait: manjuSubtitleSettings
+    - broadcastMessageAndWait: manjuPoseCloseOffer
+    - goto: opening

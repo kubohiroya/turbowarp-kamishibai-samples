@@ -45,6 +45,7 @@ export async function buildManjuKowai(outputDirectory: string): Promise<string> 
     ),
     copyFile(path.join(sourceDirectory, 'pose/THIRD_PARTY_NOTICES.md'), path.join(outputDirectory, 'THIRD_PARTY_NOTICES.md')),
     cp(path.join(storyDirectory, 'card-scenes'), path.join(outputDirectory, 'card-scenes'), {recursive: true}),
+    cp(path.join(sourceDirectory, 'scenes'), path.join(outputDirectory, 'scenes'), {recursive: true}),
   ]);
 
   const archive: Record<string, Uint8Array> = {};

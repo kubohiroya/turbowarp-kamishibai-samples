@@ -1,0 +1,403 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  tea:
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - stage: TeaBottom
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Left
+              then:
+                - stage: TeaLeft
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Bubble
+                    then:
+                      - stage: TeaLayered
+                      - Andon.show:
+                          skin: AndonTea
+                          x: -32
+                          y: -68.29979466119096
+                          scale: 22.176591375770023
+                      - Andon.setLayer: front
+                      - Hachi.show:
+                          skin: HachiTea
+                          x: -81.5
+                          y: -25.41414141414141
+                          scale: 55.05050505050505
+                      - Hachi.setLayer: front
+                      - Kichi.show:
+                          skin: KichiTea
+                          x: -152
+                          y: -50.10247349823321
+                          scale: 48.76325088339223
+                      - Kichi.setLayer: front
+                      - Matsu.show:
+                          skin: MatsuTea
+                          x: 34.5
+                          y: -37
+                          scale: 57.05882352941176
+                      - Matsu.setLayer: front
+                      - Kuma.show:
+                          skin: KumaTea
+                          x: 162
+                          y: -43.999999999999986
+                          scale: 54.70588235294118
+                      - Kuma.setLayer: front
+                      - Tea.show:
+                          skin: TeaTea
+                          x: 14
+                          y: -132.5
+                          scale: 16.76470588235294
+                      - Tea.setLayer: front
+                      - EmptyTray.show:
+                          skin: EmptyTrayTea
+                          x: 116.5
+                          y: -159.5
+                          scale: 30.701754385964914
+                      - EmptyTray.setLayer: front
+                    else:
+                      - stage: Tea
+    - wait: 2
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                松つぁんは、口のはしのあんこをぬぐい、
+                いかにも困った顔で、両手を広げます。
+              style: narration
+          - wait: 8
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      松つぁんは、口のはしのあんこをぬぐい、
+                      いかにも困った顔で、両手を広げます。
+                    style: narration
+                - wait: 8
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical6Line2
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 8
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  松つぁんは、口のはしのあんこをぬぐい、
+                                  いかにも困った顔で、両手を広げます。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Tea
+                            - wait: 4.6
+                          else:
+                            - wait: 8
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: 松「そうさなあ。今はここらで……」
+              style: dialogue
+          - wait: 5
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 52
+                    y: 66
+                    scale: 100
+                - Voice.say:
+                    text: そうさなあ。今はここらで……
+                    seconds: 5
+                    styles:
+                      - teaMatsu
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical6Line3
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 5
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: 松「そうさなあ。今はここらで……」
+                                style: intertitle
+                            - wait: 2.4
+                            - Caption.hide: {}
+                            - stage: Tea
+                            - wait: 2.6
+                          else:
+                            - wait: 5
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: 松「熱いお茶が、一杯こわい」
+              style: dialogue
+          - wait: 8
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 52
+                    y: 66
+                    scale: 100
+                - Voice.say:
+                    text: 熱いお茶が、一杯こわい
+                    seconds: 8
+                    styles:
+                      - teaMatsu
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical6Line4
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 8
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: 松「熱いお茶が、一杯こわい」
+                                style: intertitle
+                            - wait: 2.4
+                            - Caption.hide: {}
+                            - stage: Tea
+                            - wait: 5.6
+                          else:
+                            - wait: 8
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                長屋に笑い声がひびいて、
+                湯のみの湯気が、ほそくのぼりました。
+              style: narration
+          - wait: 8
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      長屋に笑い声がひびいて、
+                      湯のみの湯気が、ほそくのぼりました。
+                    style: narration
+                - wait: 8
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical6Line5
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 8
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  長屋に笑い声がひびいて、
+                                  湯のみの湯気が、ほそくのぼりました。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: Tea
+                            - wait: 4.6
+                          else:
+                            - wait: 8
+    - wait: 3
+    - broadcastMessageAndWait: manjuPoseFinish
