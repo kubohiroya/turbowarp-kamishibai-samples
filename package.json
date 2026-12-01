@@ -65,6 +65,7 @@
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "3.2.5",
+    "@kubohiroya/turbowarp-kamishibai-samples-lighthouse": "workspace:*",
     "fflate": "0.8.3"
   },
   "devDependencies": {
@@ -77,6 +78,7 @@
     "prettier": "3.10.1",
     "turbowarp-kamishibai-samples-lighthouse": "workspace:*",
     "turbowarp-kamishibai-samples-manju-kowai": "workspace:*",
+    "turbowarp-kamishibai-samples-tekona": "workspace:*",
     "typescript": "6.0.3",
     "vite": "8.4.0",
     "vitest": "5.1.2",
