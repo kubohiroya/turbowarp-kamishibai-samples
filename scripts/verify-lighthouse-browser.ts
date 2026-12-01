@@ -56,8 +56,8 @@ async function stageTap(page: Page, x: number, y: number) {
   }
 }
 
-function caption(page: Page, text: string, prefixOnly = false) {
-  return page.waitForFunction(
+async function caption(page: Page, text: string, prefixOnly = false) {
+  await page.waitForFunction(
     ({text, prefixOnly}) => {
       const normalize = (value: string) => value.replace(/\s/gu, '');
       const current = normalize(
@@ -75,6 +75,25 @@ function caption(page: Page, text: string, prefixOnly = false) {
     },
     {text, prefixOnly},
     {timeout: 12_000},
+  );
+  if (prefixOnly) return;
+
+  const lines = await page
+    .locator('[data-bubble-render-backend="svg-overlay"] text > tspan')
+    .evaluateAll((nodes) =>
+      nodes
+        .filter((node) => node.textContent?.trim())
+        .map((node) => ({
+          anchor: node.parentElement?.getAttribute('text-anchor'),
+          x: node.getAttribute('x'),
+        })),
+    );
+  assert(lines.length > 0, 'The caption should have at least one SVG line.');
+  const left = lines[0]!.x;
+  assert(
+    left !== null &&
+      lines.every(({anchor, x}) => anchor === 'start' && x === left),
+    'Every caption line should start at the same left edge.',
   );
 }
 
