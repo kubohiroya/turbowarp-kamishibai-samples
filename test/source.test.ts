@@ -747,8 +747,8 @@ test('locks every external script asset and publishes DSL 3.2 and DSL 4.0 script
   const dsl4Document = parseYaml(dsl4) as Dsl4Story & Record<string, any>;
   assert.ok(dsl4Document.assets, 'urashima.k4.yml must declare assets');
   const dsl4Assets = Object.values(dsl4Document.assets);
-  assert.equal(dsl4Assets.length, 49);
-  // The 46 images and sounds travel in the SB3. The three pose models are named by address
+  assert.equal(dsl4Assets.length, 51);
+  // The 48 images and sounds travel in the SB3. The three pose models are named by address
   // instead, because their weights alone were 17.7 MB of a 28 MB file; the bytes stay in
   // stories/urashima/pose-models and are published with the story directory, so the addresses
   // below resolve to the files dsl4-inputs.lock.json pins. scripts/verify-urashima-dsl4.ts
