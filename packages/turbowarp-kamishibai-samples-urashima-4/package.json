@@ -1,5 +1,5 @@
 {
-  "name": "@kubohiroya/turbowarp-kamishibai-samples-urashima-4",
+  "name": "turbowarp-kamishibai-samples-urashima-4",
   "version": "0.1.0",
   "private": true,
   "license": "MPL-2.0",
@@ -14,5 +14,8 @@
     "*.yml",
     "*.json",
     "pose-models"
-  ]
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build-urashima-workspace.ts 4"
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@kubohiroya/turbowarp-kamishibai-samples-urashima-3",
+  "name": "turbowarp-kamishibai-samples-urashima-3",
   "version": "0.1.0",
   "private": true,
   "license": "MPL-2.0",
@@ -15,5 +15,8 @@
     "urashima.txt",
     "assets.lock.json",
     "artifacts.lock.json"
-  ]
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build-urashima-workspace.ts 3"
+  }
 }
