@@ -189,6 +189,137 @@ function waitForCameraFrames(video, signal) {
   });
 }
 
+const packedPoseLayout = `
+  [data-manju-pose-layout] {
+    box-sizing: border-box;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) clamp(285px, 30vw, 420px);
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(8px, 1.5vw, 22px);
+    padding: clamp(8px, 1.5vw, 22px);
+  }
+  [data-manju-pose-layout] > .sc-root {
+    min-height: 0;
+    min-width: 0;
+  }
+  [data-manju-pose-layout] > [data-manju-pose-panel] {
+    position: relative !important;
+    inset: auto !important;
+    align-self: center;
+    min-height: 0;
+    max-height: 100%;
+    font-size: clamp(14px, 1.7vw, 23px);
+  }
+  [data-manju-pose-layout] [data-manju-pose-main] {
+    display: grid !important;
+  }
+  [data-manju-pose-layout] video[data-manju-pose-preview] {
+    width: 100% !important;
+    max-width: min(205px, 32vh) !important;
+    justify-self: center;
+  }
+  @media (max-width: 760px) and (min-height: 460px) {
+    [data-manju-pose-layout] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, min(75vw, 52vh)) auto;
+      align-content: center;
+    }
+    [data-manju-pose-layout] > [data-manju-pose-panel] {
+      max-height: min(44vh, 290px);
+    }
+    [data-manju-pose-layout] [data-manju-pose-main] {
+      display: flex !important;
+    }
+    [data-manju-pose-layout] video[data-manju-pose-preview] {
+      width: 34% !important;
+      max-width: 145px !important;
+    }
+  }
+`;
+
+function mountPosePanel(panel, stage, runtime) {
+  const player = window.scaffolding;
+  const root = stage.closest('.sc-root');
+  const shell = root?.parentElement;
+  if (shell && player?.vm?.runtime === runtime && typeof player.relayout === 'function') {
+    const rules = element('style', packedPoseLayout, '');
+    shell.append(rules, panel);
+    const resize = new ResizeObserver(() => player.relayout());
+    return {
+      show(visible) {
+        shell.toggleAttribute('data-manju-pose-layout', visible);
+        if (visible) resize.observe(root);
+        else resize.disconnect();
+        player.relayout();
+      },
+      dispose() {
+        this.show(false);
+        rules.remove();
+      },
+    };
+  }
+
+  // In the editor, dock to the space beside or below the current stage.
+  (document.fullscreenElement ?? document.body).append(panel);
+  panel.style.position = 'fixed';
+  panel.style.inset = 'auto';
+  panel.style.zIndex = '100';
+  let restoreStage;
+  const resetStage = () => {
+    restoreStage?.();
+    restoreStage = undefined;
+  };
+  const place = () => {
+    resetStage();
+    const box = stage.getBoundingClientRect();
+    const gap = 12;
+    const leftWidth = box.left - gap * 2;
+    const rightWidth = window.innerWidth - box.right - gap * 2;
+    const useRight = rightWidth >= leftWidth;
+    const sideWidth = Math.max(leftWidth, rightWidth);
+    const below = window.innerHeight - box.bottom - gap * 2;
+    const above = box.top - gap * 2;
+    const useSide = sideWidth >= 250;
+    if (!useSide && below < 170 && above < 170 && box.height > 0) {
+      const savedScale = stage.style.scale;
+      const savedOrigin = stage.style.transformOrigin;
+      restoreStage = () => {
+        stage.style.scale = savedScale;
+        stage.style.transformOrigin = savedOrigin;
+      };
+      const room = Math.max(64, window.innerHeight - box.top - Math.min(280, window.innerHeight * .45) - gap * 3);
+      stage.style.transformOrigin = 'top left';
+      stage.style.scale = String(Math.min(1, room / box.height));
+      const scaled = stage.getBoundingClientRect();
+      panel.style.width = `${Math.min(410, window.innerWidth - 2 * gap)}px`;
+      panel.style.left = `${gap}px`;
+      panel.style.top = `${scaled.bottom + gap}px`;
+      panel.style.maxHeight = `${Math.max(1, window.innerHeight - scaled.bottom - 2 * gap)}px`;
+      return;
+    }
+    const width = Math.max(1, Math.min(410, useSide ? sideWidth : window.innerWidth - 2 * gap));
+    panel.style.width = `${width}px`;
+    panel.style.left = `${useSide ? (useRight ? box.right + gap : box.left - gap - width) : gap}px`;
+    panel.style.maxHeight = `${Math.max(1, useSide ? window.innerHeight - gap * 2 : Math.max(below, above))}px`;
+    panel.style.top = `${useSide ? gap : below >= above ? box.bottom + gap : Math.max(gap, box.top - gap - panel.offsetHeight)}px`;
+  };
+  const resize = new ResizeObserver(place);
+  return {
+    show(visible) {
+      if (visible) {
+        place();
+        window.addEventListener('resize', place);
+        resize.observe(stage);
+      } else {
+        window.removeEventListener('resize', place);
+        resize.disconnect();
+        resetStage();
+      }
+    },
+    dispose() { this.show(false); },
+  };
+}
+
 class ManjuPose {
   constructor(Scratch) {
     this.Scratch = Scratch;
@@ -231,6 +362,7 @@ class ManjuPose {
     video.playsInline = true;
     video.style.cssText = 'flex:none;width:36%;max-width:clamp(120px,min(24vw,36vh),204px);aspect-ratio:1;object-fit:cover;transform:scaleX(-1);border-radius:.35em;';
     const main = element('div', '', 'display:flex;align-items:center;gap:.65em;');
+    main.dataset.manjuPoseMain = 'true';
     const text = element('div', '', 'flex:1;min-width:0;');
     const title = element('strong', '', 'display:block;margin-bottom:.25em;font-size:1.12em;');
     const status = element('div', '', 'line-height:1.45;');
@@ -244,15 +376,16 @@ class ManjuPose {
     text.append(title, status);
     main.append(video, text);
     panel.append(main, controls, feedback.scores);
-    this.preview = {panel, video, title, status, feedback};
+    const layout = mountPosePanel(panel, parent, this.runtime);
+    this.preview = {panel, video, title, status, feedback, layout};
     this.showPreviewPanel(false);
-    parent.append(panel);
     return video;
   }
 
   showPreviewPanel(visible) {
     if (!this.preview) return;
-    const {panel, video} = this.preview;
+    const {panel, video, layout} = this.preview;
+    layout.show(visible);
     // Keep the muted video attached and playing while the prompt is hidden.
     panel.style.opacity = visible ? '1' : '0';
     panel.style.pointerEvents = visible ? 'auto' : 'none';
@@ -276,7 +409,8 @@ class ManjuPose {
     this.stream?.getTracks().forEach(track => track.stop());
     this.stream = null;
     if (this.preview) {
-      const {panel, video} = this.preview;
+      const {panel, video, layout} = this.preview;
+      layout.dispose();
       video.pause();
       video.srcObject = null;
       panel.remove();

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {copyFile, cp, glob, mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {zipSync} from 'fflate';
 
 import {projectRoot} from './app-dependency.ts';
@@ -97,4 +98,8 @@ export async function buildManjuKowai(outputDirectory: string): Promise<string> 
   assert.equal(web.output.size, lock.web.size);
   assert.equal(web.output.sha256, lock.web.sha256);
   return lock.runtime.version;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await buildManjuKowai(path.join(projectRoot, 'dist/stories/manju-kowai'));
 }

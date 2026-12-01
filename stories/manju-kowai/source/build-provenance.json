@@ -29,13 +29,13 @@
   "outputs": [
     {
       "path": "manju-kowai-4.0.sb3",
-      "size": 28277384,
-      "sha256": "5acb84d42685b2601e6542703dd019fda0632eeeef418a7a16acf63945978d7d"
+      "size": 28279126,
+      "sha256": "12e84d9fe52b1ff997d420a5977a980bdc4c7e6bd5ef30ca42833ea2d04c2954"
     },
     {
       "path": "web/index.html",
-      "size": 44011627,
-      "sha256": "f67606f35cbcb7d7f9933f8837947f04d1c0e2aaf26e8fe220cd4caea7dbc242"
+      "size": 44017506,
+      "sha256": "1abf91b563ef303fdba0eb841b8fed2870e9c14adf19ad73cc111bd06bf02503"
     }
   ],
   "layeredArtwork": {
@@ -56,7 +56,7 @@
   },
   "poseParticipation": {
     "extensionId": "manjupose",
-    "sha256": "4f28f0f5afe741ed7f2b1ce50d3eec0094f4ad587aec81c5b1e480b63f3ec535",
+    "sha256": "1148b8137cc5328ee2031badf0345d0d89d6ced7efafdac20f551f65e17d6d69",
     "estimator": "PoseNet MobileNetV1 0.75 stride 16",
     "modelSource": "GitHub Pages",
     "enabledByDefault": false,

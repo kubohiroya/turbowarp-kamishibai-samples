@@ -1320,7 +1320,7 @@ ${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/manju-kowai/
 <p>${escapeHtml(work.summary)} 上演時間は約3分35秒です。</p>
 <img src="card-scenes/03.webp" alt="松つぁんが袖で顔を隠して身をすくめる告白の場面" width="480" height="360">
 <p><a href="web-4.0/">Web版でプレイ</a> ／ <a href="manju-kowai-source.zip" download>編集素材ZIP</a></p>
-<p>字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、4回のポーズ案内に認識スコアが表示されます。</p>
+<p>字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、認識パネルはPCでは場面の右、縦長の画面では下に表示されます。場面全体と5クラスの認識スコアを同時に確認できます。</p>
 ${renderArtifactFormats(work, () => true, '', resolveHref)}
 <p>対応App <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}">${version}</a> ／ <a href="build-provenance.json">生成記録</a> ／ <a href="LICENSES.md">ライセンス</a></p>
 </main>
