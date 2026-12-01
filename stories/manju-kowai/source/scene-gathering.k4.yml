@@ -408,6 +408,22 @@ scenes:
               repeat: 3
               alternate: true
               background: true
+          - Sandal.animate:
+              to:
+                y: -63.48916666666667
+              seconds: 0.16
+              easing: easeInOut
+              repeat: 3
+              alternate: true
+              background: true
+          - HeldSandal.animate:
+              to:
+                y: -8.487867647058826
+              seconds: 0.16
+              easing: easeInOut
+              repeat: 3
+              alternate: true
+              background: true
           - wait: 7
           - Caption.hide: {}
         else:
@@ -438,6 +454,22 @@ scenes:
                     repeat: 3
                     alternate: true
                     background: true
+                - Sandal.animate:
+                    to:
+                      y: -118.15
+                    seconds: 0.16
+                    easing: easeInOut
+                    repeat: 3
+                    alternate: true
+                    background: true
+                - HeldSandal.animate:
+                    to:
+                      y: -50.8014705882353
+                    seconds: 0.16
+                    easing: easeInOut
+                    repeat: 3
+                    alternate: true
+                    background: true
                 - wait: 7
                 - Caption.hide: {}
               else:
@@ -457,6 +489,22 @@ scenes:
                       - Matsu.animate:
                           to:
                             y: -14
+                          seconds: 0.16
+                          easing: easeInOut
+                          repeat: 3
+                          alternate: true
+                          background: true
+                      - Sandal.animate:
+                          to:
+                            y: -94.52000000000001
+                          seconds: 0.16
+                          easing: easeInOut
+                          repeat: 3
+                          alternate: true
+                          background: true
+                      - HeldSandal.animate:
+                          to:
+                            y: -40.641176470588235
                           seconds: 0.16
                           easing: easeInOut
                           repeat: 3
@@ -537,11 +585,43 @@ scenes:
                                 repeat: 3
                                 alternate: true
                                 background: true
+                            - Sandal.animate:
+                                to:
+                                  y: -118.15
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                            - HeldSandal.animate:
+                                to:
+                                  y: -50.8014705882353
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
                             - wait: 3.6
                           else:
                             - Matsu.animate:
                                 to:
                                   y: -17.5
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                            - Sandal.animate:
+                                to:
+                                  y: -118.15
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                            - HeldSandal.animate:
+                                to:
+                                  y: -50.8014705882353
                                 seconds: 0.16
                                 easing: easeInOut
                                 repeat: 3

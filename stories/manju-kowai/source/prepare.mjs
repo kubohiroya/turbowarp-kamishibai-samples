@@ -277,25 +277,26 @@ function showClosingPicture(scene, pictures) {
 }
 
 function reactionActions(cue, layers, mode) {
-  const actor = cue.sandalHop ? 'Matsu' : cue.reaction;
-  if (!actor) return [];
-  const layer = layers.find(layer => layer.actor === actor);
-  const tracks = cue.sandalHop ? [{dy: 6, seconds: 0.16, repeat: 3}] : fearMotions[actor];
-  if (!layer || !tracks) throw new Error(`Unknown reaction actor: ${actor}`);
-  const {x, y, scale} = artworkPose(layer, mode);
+  const actors = cue.sandalHop ? ['Matsu', 'Sandal', 'HeldSandal'] : [cue.reaction].filter(Boolean);
   const ratio = (captionArtwork[mode]?.width ?? 960) / 960;
   // Independent axes with a short phase offset produce an oval; alternating tracks finish at rest.
-  return tracks.map(({dx, dy, magnify, seconds, delaySeconds, repeat = 5}) => ({
-    [`${actor}.animate`]: {
-      to: {
-        ...(dx === undefined ? {} : {x: x + dx * ratio}),
-        ...(dy === undefined ? {} : {y: y + dy * ratio}),
-        ...(magnify === undefined ? {} : {scale: scale * magnify}),
+  return actors.flatMap(actor => {
+    const layer = layers.find(layer => layer.actor === actor);
+    const tracks = cue.sandalHop ? [{dy: 6, seconds: 0.16, repeat: 3}] : fearMotions[actor];
+    if (!layer || !tracks) throw new Error(`Unknown reaction actor: ${actor}`);
+    const {x, y, scale} = artworkPose(layer, mode);
+    return tracks.map(({dx, dy, magnify, seconds, delaySeconds, repeat = 5}) => ({
+      [`${actor}.animate`]: {
+        to: {
+          ...(dx === undefined ? {} : {x: x + dx * ratio}),
+          ...(dy === undefined ? {} : {y: y + dy * ratio}),
+          ...(magnify === undefined ? {} : {scale: scale * magnify}),
+        },
+        seconds, easing: 'easeInOut', repeat, alternate: true, background: true,
+        ...(delaySeconds === undefined ? {} : {delaySeconds}),
       },
-      seconds, easing: 'easeInOut', repeat, alternate: true, background: true,
-      ...(delaySeconds === undefined ? {} : {delaySeconds}),
-    },
-  }));
+    }));
+  });
 }
 
 for (const [mode,,,y] of modes) {

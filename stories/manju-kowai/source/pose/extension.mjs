@@ -1,7 +1,7 @@
 import * as tf from '@tensorflow/tfjs';
 import {MobileNet, PoseNet} from '@tensorflow-models/posenet';
 import {CustomPoseNet} from '@teachablemachine/pose';
-import {bestPosePrediction, createGestureRecognizer, createPoseHold, poseHoldMs, poseScoreThreshold, prompts} from './gestures.mjs';
+import {bestPosePrediction, createGestureRecognizer, createPoseAttempt, poseHoldMs, poseKeypointConfidence, poseScoreThreshold, prompts} from './gestures.mjs';
 
 const modelAssets = __MANJU_POSENET_ASSETS__;
 const guideImages = __MANJU_POSE_GUIDE_IMAGES__;
@@ -139,6 +139,55 @@ function updateCheck(node, text, state) {
   Object.assign(node.style, stateColors[state]);
 }
 
+const previewSurface = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);';
+const poseBones = [
+  ['leftEar', 'leftEye'], ['leftEye', 'nose'], ['nose', 'rightEye'], ['rightEye', 'rightEar'],
+  ['leftShoulder', 'rightShoulder'], ['leftHip', 'rightHip'],
+  ...['left', 'right'].flatMap(side => [
+    ['Shoulder', 'Elbow'], ['Elbow', 'Wrist'], ['Shoulder', 'Hip'], ['Hip', 'Knee'], ['Knee', 'Ankle'],
+  ].map(parts => parts.map(part => side + part))),
+];
+
+function drawPoseBones(canvas, video, pose) {
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const {videoWidth, videoHeight} = video;
+  if (videoWidth && videoHeight && (canvas.width !== videoWidth || canvas.height !== videoHeight)) {
+    // The canvas and video use the same crop and mirror. PoseNet returns
+    // source-pixel coordinates when estimatePose is called without flipping.
+    canvas.width = videoWidth;
+    canvas.height = videoHeight;
+  }
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  const points = new Map((pose?.keypoints ?? [])
+    .filter(({score, position}) => score >= poseKeypointConfidence &&
+      Number.isFinite(position.x) && Number.isFinite(position.y))
+    .map(({part, position}) => [part, position]));
+  if (!points.size) return;
+
+  const weight = Math.max(2, canvas.height / 165);
+  context.lineWidth = weight;
+  context.lineCap = 'round';
+  context.strokeStyle = '#72ffe3';
+  context.fillStyle = '#fff8dc';
+  context.shadowColor = '#15261f';
+  context.shadowBlur = weight * 1.5;
+  context.beginPath();
+  for (const [start, end] of poseBones) {
+    const a = points.get(start);
+    const b = points.get(end);
+    if (!a || !b) continue;
+    context.moveTo(a.x, a.y);
+    context.lineTo(b.x, b.y);
+  }
+  context.stroke();
+  for (const {x, y} of points.values()) {
+    context.beginPath();
+    context.arc(x, y, weight * 1.35, 0, 2 * Math.PI);
+    context.fill();
+  }
+}
+
 function updatePoseFeedback(feedback, target, predictions, motion, held = false) {
   const probabilities = new Map(predictions?.map(({className, probability}) => [className, probability]));
   const best = predictions && bestPosePrediction(predictions);
@@ -260,7 +309,11 @@ class ManjuPose {
     video.setAttribute('aria-hidden', 'true');
     video.muted = true;
     video.playsInline = true;
-    video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);';
+    video.style.cssText = previewSurface;
+    const bones = document.createElement('canvas');
+    bones.dataset.manjuPoseBones = 'true';
+    bones.setAttribute('aria-hidden', 'true');
+    bones.style.cssText = previewSurface;
 
     const guide = element('div', '', 'position:absolute;top:3%;left:50%;transform:translateX(-50%);width:min(94%,620px);max-height:70%;box-sizing:border-box;container-type:inline-size;display:grid;gap:.28em;overflow:auto;overscroll-behavior:contain;pointer-events:auto;padding:.38em .6em;color:#fff1dd;background:rgba(34,23,17,.83);border:1px solid #c5a67e;border-radius:.6em;font:500 clamp(12px,2vw,19px) system-ui,sans-serif;');
     guide.dataset.manjuPoseGuide = 'true';
@@ -280,8 +333,8 @@ class ManjuPose {
     const controls = element('div', '', 'display:flex;align-items:center;justify-content:space-between;gap:.5em;');
     controls.append(feedback.checks, skip);
     guide.append(example, feedback.result, controls, feedback.scores);
-    panel.append(video, guide);
-    this.preview = {panel, video, picture, title, steps, feedback};
+    panel.append(video, bones, guide);
+    this.preview = {panel, video, bones, picture, title, steps, feedback};
     this.showPreviewPanel(false);
     parent.append(panel);
     return video;
@@ -289,12 +342,13 @@ class ManjuPose {
 
   showPreviewPanel(visible) {
     if (!this.preview) return;
-    const {panel, video} = this.preview;
+    const {panel, video, bones} = this.preview;
     // Keep the muted video attached and playing while the prompt is hidden.
     panel.style.opacity = visible ? '1' : '0';
     panel.inert = !visible;
     if (!visible) {
       video.style.opacity = '0';
+      drawPoseBones(bones, video);
       delete panel.dataset.manjuPoseGate;
       delete panel.dataset.manjuPoseRecognized;
     }
@@ -422,13 +476,13 @@ class ManjuPose {
     });
     const duringStartup = pending => Promise.race([pending, stopped, startupDeadline]);
     const tryGesture = createGestureRecognizer(actor);
-    const holdPose = createPoseHold(expectedClass);
+    const poseAttempt = createPoseAttempt(expectedClass);
     const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
     try {
       if (!await duringStartup(this.ready) || signal.aborted) return;
       preview = this.preview;
       if (!preview) return;
-      const {panel, video, picture, title, steps, feedback} = preview;
+      const {panel, video, bones, picture, title, steps, feedback} = preview;
       panel.dataset.manjuPoseGate = actor;
       title.textContent = prompt.title;
       picture.src = guideImages[actor];
@@ -450,10 +504,12 @@ class ManjuPose {
       while (!signal.aborted) {
         const frame = await Promise.race([model.estimatePose(video, false), stopped]);
         if (!frame || signal.aborted) break;
-        const motion = tryGesture(frame.pose, performance.now());
+        drawPoseBones(bones, video, frame.pose);
+        const now = performance.now();
+        const detectedMotion = tryGesture(frame.pose, now);
         const predictions = await Promise.race([model.predict(frame.posenetOutput), stopped]);
         if (!predictions || signal.aborted) break;
-        const held = holdPose(predictions, performance.now());
+        const {held, motion} = poseAttempt(predictions, detectedMotion, now);
         updatePoseFeedback(feedback, expectedClass, predictions, motion, held);
         if (motion && held) {
           panel.dataset.manjuPoseRecognized = 'true';
