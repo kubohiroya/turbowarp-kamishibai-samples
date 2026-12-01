@@ -71,8 +71,9 @@ test('publishes the approved works-library categories and rights metadata', asyn
   assert.deepEqual(myUrashima.dslSeries, ['3.2', '4.0']);
   assert.deepEqual(
     [...new Set(myUrashima.actions.map(({group}) => group))],
-    ['DSL 3.2 作業版', 'DSL 4.0 作業版'],
+    ['DSL 3.2 作業版', 'DSL 4.0 再生版', 'DSL 4.0 作業版'],
   );
+  assert.equal(myUrashima.artifacts?.html.href, 'stories/my-urashima/web-blocks-4.0/');
   assert.equal(
     myUrashima.actions.find(({href}) => href === 'stories/my-urashima/web-4.0/')?.requires,
     'myUrashimaDsl4Web',
@@ -83,7 +84,7 @@ test('publishes the approved works-library categories and rights metadata', asyn
       .filter(({group}) => group === 'DSL 4.0 作業版')
       .map(({label, disabled = false}) => [label, disabled]),
     [
-      ['Web版を開く', false],
+      ['YAMLを開くWeb版', false],
       ['DSL 4.0 YAMLをダウンロード', false],
       ['作業用SB3をダウンロード', false],
     ],

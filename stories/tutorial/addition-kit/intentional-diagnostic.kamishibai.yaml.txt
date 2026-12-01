@@ -8,6 +8,8 @@ controls:
       ArrowDown: rehearsal.skipScene
 
 assets:
+  DialogueNextA: {kind: image, file: next-a.svg}
+  DialogueNextB: {kind: image, file: next-b.svg}
   Classroom:
     kind: backdrop
     file: classroom.svg
@@ -26,6 +28,19 @@ recognition:
   navigation:
     allowSkip: true
 
+bubbleStyles:
+  Dialogue:
+    textStyle: default
+    visualStyle: NORMAL
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
+
 scenes:
   earthquake:
     - stage: Classroom
@@ -37,3 +52,5 @@ scenes:
     - Student.sya:
         text: なにがおきたの？
         seconds: 2
+        styles: [Dialogue]
+        waitFor: advance

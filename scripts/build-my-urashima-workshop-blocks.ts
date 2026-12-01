@@ -10,7 +10,7 @@ import {cleanUpSb3Archive, createDeterministicSb3, importSb3} from '@kubohiroya/
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
-import {createMyUrashimaPoseVariant, workshopPoseCounts} from './my-urashima-workshop.ts';
+import {createMyUrashimaDialogueSource, createMyUrashimaPoseVariant, workshopPoseCounts} from './my-urashima-workshop.ts';
 import type {WorkshopPoseCount} from './my-urashima-workshop.ts';
 import type {DependencyRecord, ProjectAssetSpecification} from './story-config.ts';
 import type {ScratchProject} from './scratch.ts';
@@ -23,6 +23,18 @@ export interface WorkshopBlockRecord extends DependencyRecord {
   sourceSha256: string;
 }
 const sha256 = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
+
+/** Build the bundled image payloads with the same release that authors the blocks. */
+export function buildMyUrashimaDialogueBase(cli: string, sourcePath: string, basePath: string, output: string) {
+  const result = spawnSync(process.execPath, [
+    cli, 'build-dsl4', '--embedded-source-documents', '--base', basePath,
+    '--project-root', path.dirname(sourcePath), '--source', path.basename(sourcePath),
+    '--output', output, '--control-profile', 'production', '--channel', 'bundled',
+    '--replace-existing',
+  ], {encoding: 'utf8'});
+  if (result.error) throw result.error;
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+}
 
 /** Prepare complete pose choices while leaving the YAML workshop and its runner unchanged. */
 export async function buildMyUrashimaWorkshopBlocks(options: {
@@ -40,7 +52,7 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
 }): Promise<{record: WorkshopBlockRecord; bytes: Buffer}[]> {
   const outputs: {record: WorkshopBlockRecord; bytes: Buffer}[] = [];
   for (const poseCount of workshopPoseCounts) {
-    const source = createMyUrashimaPoseVariant(options.source, poseCount);
+    const source = createMyUrashimaDialogueSource(createMyUrashimaPoseVariant(options.source, poseCount));
     const prefix = path.join(options.temporaryDirectory, `poses-${poseCount}`);
     const sourcePath = prefix + '.k4.yml';
     await writeFile(sourcePath, source);
@@ -62,10 +74,12 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
     });
     const basePath = prefix + '-base.sb3';
     await writeFile(basePath, base.archive);
+    const dialogueBase = prefix + '-dialogue.sb3';
+    buildMyUrashimaDialogueBase(options.authoring.cli, sourcePath, basePath, dialogueBase);
     const authoredPath = prefix + '-authored.sb3';
     const authored = spawnSync(process.execPath, [
       options.authoring.cli, 'author-block-dsl', ...options.authoring.authorOptions, '--input', sourcePath,
-      '--base', basePath, '--output', authoredPath, '--max-source-bytes', '262144',
+      '--base', dialogueBase, '--output', authoredPath, '--max-source-bytes', '262144',
     ], {cwd: options.authoring.root, encoding: 'utf8'});
     if (authored.error) throw authored.error;
     assert.equal(authored.status, 0, authored.stdout + authored.stderr);

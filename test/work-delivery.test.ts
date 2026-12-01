@@ -49,8 +49,10 @@ test('keeps external workshop YAML distinct from the embedded story Web build', 
     assert.equal(yaml.script.mode, config.dsl4.web.scriptMode);
     assert.equal(yaml.sb3, `stories/${id}/${config.dsl4.output}`);
     assert.equal(yaml.web, `stories/${id}/${config.dsl4.web.outputDirectory}/`);
-    assert(!rows.find(({script}) => script.format === 'dsl4-blocks')!.web);
-    assert(rows.find(({script}) => script.format === 'dsl4-blocks')!.assets.length >= 2);
+    const blocks = rows.find(({script}) => script.format === 'dsl4-blocks')!;
+    assert.equal(blocks.web, id === 'my-urashima' ? 'stories/my-urashima/web-blocks-4.0/' : undefined);
+    assert.equal(work.artifacts?.html.href, blocks.web ?? yaml.web);
+    assert(blocks.assets.length >= 2);
   }
 });
 
@@ -65,5 +67,5 @@ test('rejects undeclared artifacts, external block scripts, and another configur
   assert.throws(() => validateWorkDelivery(badScript, work), /Block scripts must be embedded/u);
   const badWeb = structuredClone(original);
   badWeb[1]!.web = original[0]!.web;
-  assert.throws(() => validateWorkDelivery(badWeb, work), /Do not reuse a YAML Web build/u);
+  assert.throws(() => validateWorkDelivery(badWeb, work), /each delivery row needs its own Web build/u);
 });

@@ -17,8 +17,8 @@
   "sources": [
     {
       "path": "main.k4.yml",
-      "size": 793,
-      "sha256": "7acec7135b652895e86863c3ca7edbeb990576851f9ed7edd81031b09620c08f"
+      "size": 1352,
+      "sha256": "2ac15098c070b4968b5e546fec8eb8ddb85e48289b6f9eb62171649325eb5e14"
     },
     {
       "path": "narrator.svg",
@@ -29,18 +29,28 @@
       "path": "instructions.svg",
       "size": 515,
       "sha256": "8331606b20e80d50ad729fb035bf808834839f090c6c3fcf71a5369bd59a9544"
+    },
+    {
+      "path": "next-a.svg",
+      "size": 130,
+      "sha256": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a"
+    },
+    {
+      "path": "next-b.svg",
+      "size": 130,
+      "sha256": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b"
     }
   ],
   "outputs": {
     "yaml": {
       "path": "three-visits-4.0.sb3",
-      "size": 1441585,
-      "sha256": "1ade3d880dbbd2b9aa0e0707db6e97ade12f5ef743614c98be41ceb0dc4632b4"
+      "size": 1442728,
+      "sha256": "ad9b2a6402f27dfdce8dba090ea153b6cf084089055794b40377eb7fc854cbff"
     },
     "blocks": {
       "path": "three-visits-blocks-4.0.sb3",
-      "size": 1628660,
-      "sha256": "e518c2fd169efbb01a01214f2496be3a9cc44eb023563f2e4fa1be4ecf9f8f3d"
+      "size": 1630270,
+      "sha256": "040704936c3752ed45f0256404456ab619738de6feda13d33cd2e4d6ab351553"
     }
   },
   "web": {
@@ -49,14 +59,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "three-visits-4.0.sb3",
-      "size": 1441585,
-      "sha256": "1ade3d880dbbd2b9aa0e0707db6e97ade12f5ef743614c98be41ceb0dc4632b4"
+      "size": 1442728,
+      "sha256": "ad9b2a6402f27dfdce8dba090ea153b6cf084089055794b40377eb7fc854cbff"
     },
     "output": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 8040140,
-      "sha256": "8e92a71d84034b26501d27a023c58e3a87311b9c230d47d1f294ac824fa52fd5"
+      "size": 8041520,
+      "sha256": "730367d019da73ecfedffb18eb841b673cb089a0fcaf715694eb5fb1e18227a2"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -108,14 +118,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "three-visits-blocks-4.0.sb3",
-      "size": 1628660,
-      "sha256": "e518c2fd169efbb01a01214f2496be3a9cc44eb023563f2e4fa1be4ecf9f8f3d"
+      "size": 1630270,
+      "sha256": "040704936c3752ed45f0256404456ab619738de6feda13d33cd2e4d6ab351553"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",
       "contentType": "text/html",
-      "size": 8975955,
-      "sha256": "84270a8064a1acceadbd3612a57cbceaa8e479a51b9f73cc926239f5e2335033"
+      "size": 8977790,
+      "sha256": "844116c7c79b361842b88c1cacb980d5b15801cfaa4fd49d04c72e7590dfd29f"
     },
     "packager": {
       "package": "@turbowarp/packager",

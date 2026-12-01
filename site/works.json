@@ -203,8 +203,8 @@
           "note": "ワークショップのYAML台本をブロックとして編集する版です。YAMLのコメントは含みません。"
         },
         "html": {
-          "href": "stories/my-urashima/web-4.0/",
-          "note": "台本は埋め込まず、開いたYAMLを実行します。",
+          "href": "stories/my-urashima/web-blocks-4.0/",
+          "note": "台本と吹き出しの▼を同梱した再生版です。",
           "requires": "myUrashimaDsl4Web"
         }
       },
@@ -224,7 +224,16 @@
           "group": "DSL 3.2 作業版"
         },
         {
-          "label": "Web版を開く",
+          "label": "Web版で再生",
+          "href": "stories/my-urashima/web-blocks-4.0/",
+          "style": "primary",
+          "requires": "myUrashimaDsl4Web",
+          "unavailableLabel": "Web版（準備中）",
+          "group": "DSL 4.0 再生版",
+          "launch": "web"
+        },
+        {
+          "label": "YAMLを開くWeb版",
           "href": "stories/my-urashima/web-4.0/",
           "style": "primary",
           "requires": "myUrashimaDsl4Web",

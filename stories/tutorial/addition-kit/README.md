@@ -2,6 +2,7 @@
 
 `earthquake-classroom.svg`と`protect-head.svg`を`tutorial-story/`直下へコピーし、YAML断片を順に
 `story.kamishibai.yaml`へ反映します。
+文末の▼に使う `next-a.svg` と `next-b.svg` も同じ場所に置きます。更新済みスターターには同梱されています。
 
 1. `add-background-and-actor.yml.txt`: 揺れている教室、頭を守る見本、`instruction`場面を追加
 2. `add-pose-scene.yml.txt`: 同梱済み`safety-pose`を使う`protect`場面と、達成を伝える`success`場面を追加

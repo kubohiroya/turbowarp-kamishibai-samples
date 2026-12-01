@@ -96,7 +96,8 @@
           "format": "dsl4-blocks",
           "mode": "embedded"
         },
-        "sb3": "stories/my-urashima/my-urashima-blocks-4.0.sb3"
+        "sb3": "stories/my-urashima/my-urashima-blocks-4.0.sb3",
+        "web": "stories/my-urashima/web-blocks-4.0/"
       },
       {
         "id": "txt-external",

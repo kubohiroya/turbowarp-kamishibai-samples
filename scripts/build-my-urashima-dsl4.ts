@@ -4,7 +4,7 @@ import {simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
+import {copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -20,7 +20,9 @@ import {
   type BlockAuthoringIdentity,
 } from './block-authoring-builder.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
-import {buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord} from './build-my-urashima-workshop-blocks.ts';
+import {buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord} from './build-my-urashima-workshop-blocks.ts';
+import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames} from './my-urashima-workshop.ts';
+import {buildPackagedWeb, type PackagedWeb} from './build-packaged-web.ts';
 import type {ScratchProject, ScratchTarget} from './scratch.ts';
 import {assertSameBytes} from './same-bytes.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
@@ -53,8 +55,10 @@ export interface MyUrashimaDsl4ArtifactLock {
   workshopBlocks: WorkshopBlockRecord[];
   blockAuthoring: BlockAuthoringIdentity;
   blocksOutput: DependencyRecord & {archiveEntryCount: number; targetNames: string[]};
+  blocksWeb: PackagedWeb;
   sb3Toolchain: {package: string; version: string};
   source: DependencyRecord;
+  dialogueFrames: DependencyRecord[];
   projectAssets: {manifest: DependencyRecord; files: InputFileRecord[]};
   output: {path: string; size: number; sha256: string} & ProjectInspection;
 }
@@ -256,6 +260,16 @@ export async function buildMyUrashimaDsl4({
     );
     const blockAuthoring = await resolveBlockAuthoringBuilder();
     assert(config.blocksOutput, 'The workshop block source output must be configured.');
+    const source = await readFile(sourcePath, 'utf8');
+    const dialogueSource = createMyUrashimaDialogueSource(source);
+    const dialogueSourcePath = path.join(temporaryDirectory, path.basename(sourcePath));
+    await Promise.all([
+      writeFile(dialogueSourcePath, dialogueSource),
+      ...myUrashimaDialogueFrames.map((name) =>
+        copyFile(path.join(storyDirectory, name), path.join(temporaryDirectory, name))),
+    ]);
+    const dialogueBasePath = path.join(temporaryDirectory, 'dialogue-base.sb3');
+    buildMyUrashimaDialogueBase(blockAuthoring.cli, dialogueSourcePath, intermediatePath, dialogueBasePath);
     const blockInputPath = path.join(temporaryDirectory, 'block-source.sb3');
     const authored = spawnSync(
       process.execPath,
@@ -263,8 +277,8 @@ export async function buildMyUrashimaDsl4({
         blockAuthoring.cli,
         'author-block-dsl',
         ...blockAuthoring.authorOptions,
-        '--input', sourcePath,
-        '--base', intermediatePath,
+        '--input', dialogueSourcePath,
+        '--base', dialogueBasePath,
         '--output', blockInputPath,
         '--max-source-bytes', '262144',
       ],
@@ -286,16 +300,31 @@ export async function buildMyUrashimaDsl4({
     });
     const blocksArchive = unzipSync(new Uint8Array(blocksBytes));
     const blocksProject = JSON.parse(strFromU8(blocksArchive['project.json']!)) as ScratchProject;
-    verifyStructuredBlockSource(blocksProject, await readFile(sourcePath, 'utf8'));
+    verifyStructuredBlockSource(blocksProject, dialogueSource);
     assert.deepEqual(blocksProject.targets.map(({name}) => name), project.targetNames);
     const blocksOutputPath = path.join(storyDirectory, config.blocksOutput);
+    let blocksWeb: PackagedWeb = {enabled: false};
+    if (config.web?.enabled === true) {
+      const webInput = path.join(temporaryDirectory, config.blocksOutput);
+      await writeFile(webInput, blocksBytes);
+      blocksWeb = await buildPackagedWeb({
+        inputSb3Path: webInput,
+        outputSampleDirectory: temporaryDirectory,
+        rawWebConfig: {
+          ...config.web,
+          outputDirectory: 'web-blocks-4.0',
+          scriptMode: 'embedded',
+          runtimeCapabilities: config.web.runtimeCapabilities.filter(({capability}) => capability !== 'file-picker'),
+        },
+      });
+    }
     const toolchainPackage = await readJson<{version: string}>(
       path.join(projectRoot, 'node_modules/@kubohiroya/sb3-toolchain/package.json'),
     );
     const princess = projectAssets.assets.Princess;
     assert(princess, 'The workshop Princess costume must exist.');
     const workshopBlocks = await buildMyUrashimaWorkshopBlocks({
-      source: await readFile(sourcePath, 'utf8'),
+      source,
       basePath: intermediatePath,
       storyDirectory,
       temporaryDirectory,
@@ -315,11 +344,13 @@ export async function buildMyUrashimaDsl4({
         archiveEntryCount: Object.keys(blocksArchive).length,
         targetNames: blocksProject.targets.map(({name}) => name),
       },
+      blocksWeb,
       sb3Toolchain: {
         package: '@kubohiroya/sb3-toolchain',
         version: toolchainPackage.version,
       },
       source: await fileRecord(sourcePath),
+      dialogueFrames: await Promise.all(myUrashimaDialogueFrames.map((name) => fileRecord(path.join(storyDirectory, name)))),
       projectAssets: {
         manifest: await fileRecord(projectAssetsPath),
         files: inputFiles,
@@ -385,6 +416,13 @@ export async function buildMyUrashimaDsl4({
         path.join(path.dirname(publishedOutputPath), config.blocksOutput),
         blocksBytes,
       );
+      if (blocksWeb.enabled) {
+        const {path: output} = blocksWeb.output;
+        await writeAtomically(
+          path.join(path.dirname(publishedOutputPath), output),
+          await readFile(path.join(temporaryDirectory, output)),
+        );
+      }
     }
     return {
       archive: canonicalBytes,
