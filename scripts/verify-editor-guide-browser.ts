@@ -117,8 +117,8 @@ async function atAction(page: Page, index: number) {
 }
 
 /**
- * In the Editor the embedded story takes advance input from the keyboard (Space is
- * navigation.nextAction); a press on the Stage only moves focus away from an input.
+ * In the Editor the Stage moves focus away from an input. Advance after the
+ * dialogue shows the marker so the same key can finish the reveal first.
  */
 async function advance(page: Page, from: number) {
   await atAction(page, from);
@@ -129,7 +129,10 @@ async function advance(page: Page, from: number) {
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height * 0.2 };
   });
   await page.mouse.click(box.x, box.y);
-  await page.keyboard.press("Space");
+  const marker = page.locator('[data-bubble-layer="continue-indicator"][visibility="visible"] image').first();
+  await marker.waitFor({state: "visible", timeout: 5_000});
+  assert.equal(await actionPath(page), `/scenes/tour/actions/${from}`);
+  await page.keyboard.press("Enter");
   await page.waitForFunction(
     ([prefix, current]) =>
       String(
@@ -245,8 +248,8 @@ export async function verifyEditorGuideBrowser() {
     await page.locator("[data-tw-guide-speech]").waitFor({ state: "detached" });
     for (const index of [6, 7]) await advance(page, index);
     await guide(page, 8, /ブロックをもうひとつうごかしてみよう/u);
-    // Skipping with the story's own navigation ends the wait and leaves no guide behind.
-    await page.keyboard.press("Space");
+    // Complete the guide operation on the first viewing, when forward skipping is disabled.
+    await moveOneBlock(page);
     await atAction(page, 9);
     await page.locator("[data-tw-guide-speech]").waitFor({ state: "detached" });
     await page.locator("[data-tw-guide-sprite]").waitFor({ state: "detached" });

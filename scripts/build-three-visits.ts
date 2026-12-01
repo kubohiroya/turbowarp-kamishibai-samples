@@ -18,7 +18,7 @@ import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const storyRoot = path.join(projectRoot, 'stories/three-visits');
-const sourceFiles = ['main.k4.yml', 'narrator.svg', 'instructions.svg'];
+const sourceFiles = ['main.k4.yml', 'narrator.svg', 'instructions.svg', 'next-a.svg', 'next-b.svg'];
 const staticFiles = [
   ...sourceFiles,
   'README.md',

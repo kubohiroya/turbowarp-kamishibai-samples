@@ -128,9 +128,11 @@ const defaultKamishibaiRoot = path.resolve(projectRoot, '../turbowarp-kamishibai
 const kamishibaiRootEnvironmentName = 'TURBOWARP_KAMISHIBAI_APP_ROOT';
 const zipTimestamp = new Date('2026-08-12T00:00:00.000Z');
 
+const dialogueFrames = ['next-a.svg', 'next-b.svg'];
 const starterSharedFiles = [
   'classroom.svg',
   'student-ready.svg',
+  ...dialogueFrames,
   'success.mp3',
   'safety-pose/metadata.json',
   'safety-pose/model.json',
@@ -316,6 +318,7 @@ async function buildArchives(config: Dsl4StoryConfig): Promise<TutorialArchives>
     [`${starterRoot}/addition-kit/LICENSES.md`, 'LICENSES.md'],
   ];
   const additionEntries: ZipEntrySpecification[] = [
+    ...dialogueFrames.map((filename): ZipEntrySpecification => [`${additionRoot}/${filename}`, filename]),
     ...additionKitFiles.map((filename): ZipEntrySpecification => [
       `${additionRoot}/${filename}`,
       `addition-kit/${filename}`,
@@ -519,6 +522,7 @@ export async function buildTutorialDsl4({
       'student-ready.svg',
       'earthquake-classroom.svg',
       'protect-head.svg',
+      ...dialogueFrames,
       'success.mp3',
       'safety-pose/metadata.json',
       'safety-pose/model.json',

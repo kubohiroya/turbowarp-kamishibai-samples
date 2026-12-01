@@ -577,6 +577,15 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   assert.equal(myDsl4Manifest.output.path, 'my-urashima-4.0.sb3');
   assert.deepEqual(myDsl4Manifest.output.princessCostumes, ['Princess']);
   assert.equal(myDsl4Manifest.web.enabled, myDsl4WebEnabled);
+  assert.equal(myDsl4Manifest.blocksWeb.enabled, myDsl4WebEnabled);
+  if (myDsl4Manifest.blocksWeb.enabled) {
+    const web = myDsl4Manifest.blocksWeb;
+    assert.equal(web.publicPath, 'web-blocks-4.0/');
+    assert.equal(web.scriptMode, 'embedded');
+    assert.equal(web.input.path, myDsl4Manifest.blocksOutput.path);
+    assert.equal(web.input.sha256, myDsl4Manifest.blocksOutput.sha256);
+    await verifyFile(myUrashimaOutputDirectory, web.output, 'my-urashima bundled Web');
+  }
   await verifyFile(
     myUrashimaOutputDirectory,
     myDsl4Manifest.output,

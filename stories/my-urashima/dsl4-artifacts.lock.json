@@ -3,23 +3,23 @@
     {
       "poseCount": 2,
       "path": "my-urashima-2-poses-blocks-4.0.sb3",
-      "size": 10996577,
-      "sha256": "981dc316b62a7d58f396911271094fceeec778204d71817b8308c179ac676271",
-      "sourceSha256": "e627cd39e57f7a886a7786b54ebdac5f0880736162258f551ed8c0c0c695a666"
+      "size": 10999500,
+      "sha256": "dc729b03ad1f3ecd69a00fef41169bbe851b0df202e511cc78a07525fc16d8e8",
+      "sourceSha256": "24d387eb4e8496cf1aa44622b574f111a03975de5f1f413ff8d0677c27253ac6"
     },
     {
       "poseCount": 3,
       "path": "my-urashima-3-poses-blocks-4.0.sb3",
-      "size": 10996736,
-      "sha256": "9c3954b43848d086ffcd864012264b1f6cce32f020032347b0b2a12b469ffda6",
-      "sourceSha256": "56cc80e9c35769569af2078ba4292fd376ebefd2d559a204afeb94294013f8f8"
+      "size": 10999603,
+      "sha256": "dd04ae0286a0b5a6ca791007b8129b8c0424310d3ba07c148ca647004ac0d859",
+      "sourceSha256": "9bf1f3724fbd37b2ba674da1dace1229db7c694ac00448526848f5e9d1eb9e83"
     },
     {
       "poseCount": 4,
       "path": "my-urashima-4-poses-blocks-4.0.sb3",
-      "size": 10996845,
-      "sha256": "ed7cf4cb4ad84e2cd68c21f87cbbd069d3f39efd88bd582c4df329edebcf26ce",
-      "sourceSha256": "1ebee14ccc9e87200697e257ddbd4c248ca6734fbb0900b8df8e21b49b0e094b"
+      "size": 10999779,
+      "sha256": "edb25f60b6790cd798596722d9a5753800ada05888862b85be79a3046c9b1616",
+      "sourceSha256": "fc9859eb36974c66534f4dc0b91bc22976af4ab1ae1cb91a90a5b63928f24584"
     }
   ],
   "formatVersion": 1,
@@ -39,8 +39,8 @@
   },
   "blocksOutput": {
     "path": "my-urashima-blocks-4.0.sb3",
-    "size": 10996040,
-    "sha256": "fd0bc35c10d6071ed74472aded1425210e65c1d2a1d72f6b586bd47908c93a05",
+    "size": 10998912,
+    "sha256": "ecbb49fc1cfe5f13a76a758d88c8027812e5c08da74edb45e27cbbf63558bc3c",
     "archiveEntryCount": 52,
     "targetNames": [
       "Stage",
@@ -51,6 +51,93 @@
       "Narration"
     ]
   },
+  "blocksWeb": {
+    "enabled": true,
+    "publicPath": "web-blocks-4.0/",
+    "input": {
+      "profile": "dsl4-workshop",
+      "path": "my-urashima-blocks-4.0.sb3",
+      "size": 10998912,
+      "sha256": "ecbb49fc1cfe5f13a76a758d88c8027812e5c08da74edb45e27cbbf63558bc3c"
+    },
+    "output": {
+      "path": "web-blocks-4.0/index.html",
+      "contentType": "text/html",
+      "size": 20698188,
+      "sha256": "f31a90bb0e4b85cb27087d8a655f19aafa4bce653861cd1615bdc57d13964000"
+    },
+    "packager": {
+      "package": "@turbowarp/packager",
+      "version": "3.13.0",
+      "options": {
+        "target": "html",
+        "autoplay": true,
+        "app": {
+          "windowTitle": "my-urashima DSL 4.0 | TurboWarp紙芝居"
+        },
+        "cloudVariables": {
+          "mode": "disabled"
+        },
+        "bakeExtensions": true,
+        "packagedRuntime": false
+      },
+      "projectExtensions": [
+        {
+          "id": "kubohiroyakamishibai4",
+          "source": "input-sb3-data-url",
+          "sha256": "22e2a2b82c6343df036f59409fad5c21ead42772a751c74cd9b83c00d694fa58"
+        }
+      ],
+      "scratchRender": {
+        "repository": "kubohiroya/scratch-render",
+        "commit": "1fa6cc7d23e12aabf8db16e8e3ce400538f44165",
+        "upstreamPullRequest": 21,
+        "readbackContext": "willReadFrequently"
+      }
+    },
+    "scriptMode": "embedded",
+    "assets": "embedded-project",
+    "audioUnlock": {
+      "enabled": true,
+      "events": [
+        "pointerdown",
+        "pointerup",
+        "touchend",
+        "mousedown",
+        "click",
+        "keydown"
+      ],
+      "lifecycleEvents": [
+        "visibilitychange",
+        "pageshow"
+      ],
+      "verification": {
+        "strategy": "state-and-clock",
+        "clockCheckDelayMs": 250,
+        "primesOutput": true
+      }
+    },
+    "allowedOnlineDependencies": [
+      {
+        "urlPrefix": "https://sqs.prof.cuc.ac.jp/kamishibai/20260630/",
+        "purpose": "ワークショップ台本で指定するTeachable Machine Poseモデル"
+      }
+    ],
+    "runtimeCapabilities": [
+      {
+        "capability": "camera",
+        "purpose": "Teachable Machine拡張によるポーズ認識"
+      },
+      {
+        "capability": "audio",
+        "purpose": "組み込み済み音声の再生"
+      }
+    ],
+    "reproducibility": {
+      "runs": 2,
+      "identical": true
+    }
+  },
   "sb3Toolchain": {
     "package": "@kubohiroya/sb3-toolchain",
     "version": "0.28.0"
@@ -60,6 +147,18 @@
     "size": 13488,
     "sha256": "c5053eda498e3b6b121a8a64ad8df75d04598148feade427ffb01c769a359fd9"
   },
+  "dialogueFrames": [
+    {
+      "path": "next-a.svg",
+      "size": 130,
+      "sha256": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a"
+    },
+    {
+      "path": "next-b.svg",
+      "size": 130,
+      "sha256": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b"
+    }
+  ],
   "projectAssets": {
     "manifest": {
       "path": "project-assets-dsl4.yml",

@@ -39,7 +39,7 @@ const storyRoot = path.join(projectRoot, "stories/editor-guide");
 export const GUIDE_EXTENSION_ID = "kubohiroyaeditorguide";
 export const editorGuideBaseUrl =
   "https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/editor-guide/";
-const assetFiles = ["guide.svg", "practice.svg", "backdrop.svg"];
+const assetFiles = ["guide.svg", "practice.svg", "backdrop.svg", "next-a.svg", "next-b.svg"];
 
 type Receiver =
   | {

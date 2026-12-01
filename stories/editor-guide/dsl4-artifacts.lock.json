@@ -17,13 +17,13 @@
   "sources": [
     {
       "path": "lesson-01.k4.yml",
-      "size": 1509,
-      "sha256": "979dc7b841560ebc52d51282811c3d0dfe93b10792ed03e4ac1de968d2e0483a"
+      "size": 2060,
+      "sha256": "a009e9973bef0093bcbe1c9baa961d5f16bf2e3c0a249c4e6a6477aa7c7c9d14"
     },
     {
       "path": "lesson-02.k4.yml",
-      "size": 1366,
-      "sha256": "95843c1302e4a88483cfd66f7d18595f834ee457bfeb3b782a32e145f5e5eff1"
+      "size": 1904,
+      "sha256": "ee93cad2aaa65300fcfd3843786b41a5a4bf95f93081adf6db1a4ae46c2d7bad"
     },
     {
       "path": "guide.svg",
@@ -39,18 +39,28 @@
       "path": "backdrop.svg",
       "size": 683,
       "sha256": "63447a814d1101cb2a66e186d2182f4dbc1535da0713f092050eeb1228db789c"
+    },
+    {
+      "path": "next-a.svg",
+      "size": 130,
+      "sha256": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a"
+    },
+    {
+      "path": "next-b.svg",
+      "size": 130,
+      "sha256": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b"
     }
   ],
   "outputs": {
     "lesson-01": {
       "path": "editor-guide-01-4.0.sb3",
-      "size": 1444811,
-      "sha256": "12b901df234d203f33f2d12456969924d3c48ebb9ad629d0b15b212bbe654bf9"
+      "size": 1446048,
+      "sha256": "4f2d6e63b6fa71a3eb6e932ed15fe67bdc3e714f1c260c8f4d38d400fd52dd56"
     },
     "lesson-02": {
       "path": "editor-guide-02-4.0.sb3",
-      "size": 1444440,
-      "sha256": "8642a55cfce30570994b30ea307d6634a36a53dc6d483ab8654011e873a43b8a"
+      "size": 1445651,
+      "sha256": "36f433d36c577ea4d9ecadd939007a7428b521bffc4eb1ab5cd59fe36fe30e42"
     }
   }
 }

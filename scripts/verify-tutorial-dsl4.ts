@@ -226,6 +226,8 @@ export async function verifyTutorialCandidate(
     'tutorial-story/story.kamishibai.yaml',
     'tutorial-story/classroom.svg',
     'tutorial-story/student-ready.svg',
+    'tutorial-story/next-a.svg',
+    'tutorial-story/next-b.svg',
     'tutorial-story/success.mp3',
     'tutorial-story/safety-pose/model.json',
     'tutorial-story/safety-pose/metadata.json',

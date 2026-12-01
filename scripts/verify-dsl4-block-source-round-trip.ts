@@ -21,6 +21,7 @@ import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {readWorksCatalog, type WorkEntry} from './works-catalog.ts';
+import {createMyUrashimaDialogueSource} from './my-urashima-workshop.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -98,6 +99,7 @@ export async function verifyDsl4BlockSourceRoundTrip({
   try {
     for (const {work, sourceHref, blocksHref} of candidates) {
       const source = await readAuthoredSource(sourceHref);
+      if (work.id === 'my-urashima') source.text = createMyUrashimaDialogueSource(source.text);
       const kamishibaiRoot = work.id === 'manju-kowai' ? await manjuAuthoringRoot(sourceHref) : defaultAppRoot;
       const builderCli = path.join(kamishibaiRoot, 'bin/turbowarp-kamishibai.mjs');
       const archive = unzipSync(new Uint8Array(await readFile(path.join(projectRoot, blocksHref))));

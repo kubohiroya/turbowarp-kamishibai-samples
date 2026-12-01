@@ -967,8 +967,12 @@ export function renderMyUrashimaIndex(
   ]);
   const dsl4Sizes = renderArtifactSizes('DSL 4.0成果物のファイルサイズ', [
     {
-      name: 'Web版ファイル',
+      name: 'YAMLを開くWeb版ファイル',
       record: dsl4Manifest.web.enabled ? dsl4Manifest.web.output : undefined,
+    },
+    {
+      name: '台本同梱のWeb版ファイル',
+      record: dsl4Manifest.blocksWeb?.enabled ? dsl4Manifest.blocksWeb.output : undefined,
     },
     {name: '台本ファイル（YAML）', record: dsl4Manifest.source as {size: number}},
     {name: '作品ファイル（SB3）', record: dsl4Manifest.output},

@@ -2,9 +2,25 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'vitest';
 import {parse} from 'yaml';
-import {createMyUrashimaPoseVariant, workshopPoseCounts} from '../scripts/my-urashima-workshop.ts';
+import {createMyUrashimaDialogueSource, createMyUrashimaPoseVariant, workshopPoseCounts} from '../scripts/my-urashima-workshop.ts';
 
 const source = await readFile('stories/my-urashima/my-urashima.k4.yml', 'utf8');
+test('adds both indicator frames only to the bundled dialogue source', () => {
+  const workshop = parse(source);
+  const bundled = parse(createMyUrashimaDialogueSource(source));
+  assert.equal(workshop.bubbleStyles, undefined);
+  assert.equal(workshop.assets.DialogueNextA, undefined);
+  assert.deepEqual(bundled.bubbleStyles.Dialogue.continueIndicator.frames, ['DialogueNextA', 'DialogueNextB']);
+  assert.deepEqual([bundled.assets.DialogueNextA.file, bundled.assets.DialogueNextB.file], ['next-a.svg', 'next-b.svg']);
+  const speech = bundled.scenes.beach.actions.filter((action: Record<string, unknown>) => 'Urashima.say' in action);
+  assert.deepEqual(speech[0]['Urashima.say'], {
+    text: '今日は浜辺を散歩しよう。', seconds: 2, styles: ['Dialogue'], waitFor: 'advance',
+  });
+  const clear = speech.find((action: Record<string, {seconds: number}>) =>
+    action['Urashima.say']?.seconds === 0);
+  assert.deepEqual(clear?.['Urashima.say'], {text: '', seconds: 0});
+});
+
 for (const count of workshopPoseCounts) {
   test(`${count}-pose choice enables exactly the matching costumes and one repeated pose sequence`, () => {
     const original = parse(source);

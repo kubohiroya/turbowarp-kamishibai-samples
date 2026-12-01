@@ -26,6 +26,7 @@ export const scriptFormatLabels = {
 export function validateWorkDelivery(value: unknown, work: WorkEntry): asserts value is WorkDelivery[] {
   assert(Array.isArray(value) && value.length > 0, `${work.id}: delivery rows are required.`);
   const ids = new Set<string>();
+  const webPaths = new Set<string>();
   const knownHrefs = new Set([
     ...work.actions.map(({href}) => href),
     ...Object.values(work.artifacts ?? {}).map(({href}) => href),
@@ -52,7 +53,8 @@ export function validateWorkDelivery(value: unknown, work: WorkEntry): asserts v
     }
     if (row.web) {
       assert(work.actions.some((action) => action.href === row.web && action.launch === 'web' && !action.disabled), `${work.id}: Web action must be declared.`);
-      assert(work.artifacts?.html.href !== row.web || row.sb3 !== work.artifacts?.['sb3-blocks'].href, 'Do not reuse a YAML Web build for a block project.');
+      assert(!webPaths.has(row.web), `${work.id}: each delivery row needs its own Web build.`);
+      webPaths.add(row.web);
     }
     if (row.note) assert(typeof row.note === 'string');
   }

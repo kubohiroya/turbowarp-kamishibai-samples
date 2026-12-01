@@ -1,4 +1,6 @@
 assets:
+  DialogueNextA: {kind: image, file: next-a.svg}
+  DialogueNextB: {kind: image, file: next-b.svg}
   Classroom:
     kind: backdrop
     file: classroom.svg
@@ -17,6 +19,19 @@ assets:
 actors:
   Student: StudentReady
 
+bubbleStyles:
+  Dialogue:
+    textStyle: default
+    visualStyle: NORMAL
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
+
 scenes:
   earthquake:
     - stage: Classroom
@@ -28,8 +43,12 @@ scenes:
     - Student.say:
         text: 地震だ！
         seconds: 2
+        styles: [Dialogue]
+        waitFor: advance
   instruction:
     - stage: EarthquakeClassroom
     - Student.say:
         text: 自分の身を守るため、丈夫な机の下に入り、両手で頭を守ろう！
         seconds: 4
+        styles: [Dialogue]
+        waitFor: advance
