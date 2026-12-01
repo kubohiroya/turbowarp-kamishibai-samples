@@ -1,11 +1,11 @@
-import {tekonaStoryRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
+import {tekonaStoryRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {readFile} from 'node:fs/promises';
 
 import {describe, expect, it} from 'vitest';
 import {parse} from 'yaml';
 
-import {tekonaSourceModules} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/source-modules';
-import {composeSlots, placeholderModelUrl} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
+import {tekonaSourceModules} from 'turbowarp-kamishibai-samples-tekona/source-modules';
+import {composeSlots, placeholderModelUrl} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const source = await readFile(tekonaStoryRoot + 'tekona.k4.yml', 'utf8');
 

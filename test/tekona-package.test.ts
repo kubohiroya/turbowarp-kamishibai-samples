@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 
-import {tekonaPackageRoot, tekonaStoryRoot, tekonaSoundRoot, tekonaWorkshopRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
+import {tekonaPackageRoot, tekonaStoryRoot, tekonaSoundRoot, tekonaWorkshopRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {test} from 'vitest';
 
 import {renderComposePage} from '../scripts/build-tekona.ts';

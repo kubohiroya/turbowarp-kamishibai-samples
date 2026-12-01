@@ -1,4 +1,4 @@
-import {tekonaStoryRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
+import {tekonaStoryRoot} from 'turbowarp-kamishibai-samples-tekona';
 /** Shared steps of the tekona workshop rehearsals in TurboWarp Plus Editor. */
 import assert from 'node:assert/strict';
 import {copyFile, readFile} from 'node:fs/promises';
@@ -9,7 +9,7 @@ import type {BrowserContext, Page} from 'playwright';
 
 import {urashima4Directory} from './urashima-packages.ts';
 import {editorControlClick} from './block-diagnostic-fixture.ts';
-import {costumeNames, placeholderModelUrl} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
+import {costumeNames, placeholderModelUrl} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const substituteModel = path.join(urashima4Directory, 'pose-models/3and4');

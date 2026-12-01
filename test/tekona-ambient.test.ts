@@ -1,4 +1,4 @@
-import {tekonaPackageRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
+import {tekonaPackageRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {describe, expect, it} from 'vitest';

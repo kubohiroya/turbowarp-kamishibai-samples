@@ -1,4 +1,4 @@
-import {tekonaStoryRoot, tekonaWorkshopRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
+import {tekonaStoryRoot, tekonaWorkshopRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 
@@ -10,7 +10,7 @@ import {
   composeParticipants,
   parseSubmission,
   placeholderModelUrl,
-} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
+} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 import {sampleSubmission} from '../scripts/build-tekona.ts';
 
 const sourcePath = path.join(tekonaStoryRoot, 'tekona.k4.yml');
@@ -137,7 +137,7 @@ describe('tekona participant composition', () => {
 
 describe('tekona block workshop slots', () => {
   it('keeps dummy poses disabled independently of the participant scene switch', async () => {
-    const {composeSlots} = await import('@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants');
+    const {composeSlots} = await import('turbowarp-kamishibai-samples-tekona/compose-participants');
     const source = await readFile(sourcePath, 'utf8');
     const real = 'https://teachablemachine.withgoogle.com/models/REAL-SUITOR/';
     const story = parse(composeSlots(source, 20, {modelUrl: placeholderModelUrl, modelUrls: {'02': real}}));
@@ -154,7 +154,7 @@ describe('tekona block workshop slots', () => {
     }
   });
   it('lists the edits of a slot with the texts the slot shows', async () => {
-    const {blockEdits, composeSlots} = await import('@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants');
+    const {blockEdits, composeSlots} = await import('turbowarp-kamishibai-samples-tekona/compose-participants');
     const source = await readFile(sourcePath, 'utf8');
     const unmoved = submission({'席番号：01': '席番号：03', '：揺れた': '：揺れなかった'});
     const edits = blockEdits(source, unmoved);
@@ -177,7 +177,7 @@ describe('tekona block workshop slots', () => {
   });
 
   it('pre-registers disabled slots in seat order with per-seat model links', async () => {
-    const {composeSlots} = await import('@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants');
+    const {composeSlots} = await import('turbowarp-kamishibai-samples-tekona/compose-participants');
     const source = await readFile(sourcePath, 'utf8');
     const sample = 'https://teachablemachine.withgoogle.com/models/SAMPLE/';
     const own = 'https://teachablemachine.withgoogle.com/models/SEAT-02/';

@@ -1,4 +1,4 @@
-import {tekonaStoryRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
+import {tekonaStoryRoot} from 'turbowarp-kamishibai-samples-tekona';
 /**
  * Rehearse the assistant's block-script workshop integration in TurboWarp Plus Editor:
  * replace a pre-registered slot sprite's placeholder costumes (stand, kime, rejected), fill its texts, turn its
@@ -20,10 +20,10 @@ import {strFromU8, unzipSync} from 'fflate';
 import {editorControlClick, loadVerifiedBlockProject, openBlockEditor} from './block-diagnostic-fixture.ts';
 import {sampleSubmission} from './build-tekona.ts';
 import {readExportedDsl4Source} from './simplify-published-dsl4-blocks.ts';
-import {countDisabledPoseBlocks} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/source-modules';
+import {countDisabledPoseBlocks} from 'turbowarp-kamishibai-samples-tekona/source-modules';
 import type {ScratchProject} from './scratch.ts';
 import {participantPictures, replaceCostumes, routeSubstituteModels} from './tekona-rehearsal-shared.ts';
-import {blockEdits, parseSubmission, placeholderModelUrl, type BlockEdit} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
+import {blockEdits, parseSubmission, placeholderModelUrl, type BlockEdit} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const editorUrl = process.env.TURBOWARP_PLUS_EDITOR_URL ??

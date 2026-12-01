@@ -18,8 +18,8 @@ import type {WebConfig} from './story-config.ts';
 import {assertSameBytes} from './same-bytes.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import {readExportedDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
-import {tekonaPackageRoot, tekonaSoundRoot, tekonaStoryRoot as storyRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
-import {writeTekonaSourceModules} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/source-modules';
+import {tekonaPackageRoot, tekonaSoundRoot, tekonaStoryRoot as storyRoot} from 'turbowarp-kamishibai-samples-tekona';
+import {writeTekonaSourceModules} from 'turbowarp-kamishibai-samples-tekona/source-modules';
 import {strFromU8, unzipSync} from 'fflate';
 import {
   checkSubmission,
@@ -27,7 +27,7 @@ import {
   costumeNames,
   parseSubmission,
   placeholderModelUrl,
-} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
+} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const artifactRoot = path.join(projectRoot, 'stories/tekona');
@@ -403,6 +403,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } : undefined;
   if (preview) for (const name of ['--preview-app', '--preview-base', '--output-dir'])
     assert(process.argv.includes(name) && value(name) && !value(name).startsWith('--'), `Missing ${name}.`);
-  const lock = await buildTekona({writeLock: process.argv.includes('--write-lock'), preview});
+  const outputDirectory = process.argv.includes('--work-package')
+    ? path.join(projectRoot, '.tmp/work-packages/tekona')
+    : undefined;
+  const lock = await buildTekona({
+    writeLock: process.argv.includes('--write-lock'), outputDirectory, preview,
+  });
   console.log(`Built tekona ${preview ? 'unpublished local preview' : 'workshop artifacts'} with ${lock.builder.version}.`);
 }

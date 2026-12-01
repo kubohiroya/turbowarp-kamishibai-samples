@@ -1,4 +1,4 @@
-import {tekonaStoryRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
+import {tekonaStoryRoot} from 'turbowarp-kamishibai-samples-tekona';
 /**
  * Rehearse the assistant's workshop integration in TurboWarp Plus Editor (external YAML version):
  * open the workshop SB3, replace the seat sprite's three costumes (stand, kime, rejected), compose the story YAML
@@ -22,7 +22,7 @@ import {participantPictures, replaceCostumes, routeSubstituteModels} from './tek
 import {
   composeParticipants,
   parseSubmission,
-} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
+} from 'turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const editorUrl = process.env.TURBOWARP_PLUS_EDITOR_URL ??

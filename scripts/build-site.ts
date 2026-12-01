@@ -15,7 +15,7 @@ import {buildThreeVisits} from './build-three-visits.ts';
 import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
 import {buildTekona} from './build-tekona.ts';
-import {tekonaWorkshopRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
+import {tekonaWorkshopRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {buildMyUrashima} from './build-my-urashima.ts';
 import {buildMyUrashimaDsl4} from './build-my-urashima-dsl4.ts';
 import {buildUrashima} from './build-urashima.ts';

@@ -1,8 +1,9 @@
 {
-  "name": "@kubohiroya/turbowarp-kamishibai-samples-tekona",
+  "name": "turbowarp-kamishibai-samples-tekona",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "scripts": {"build": "node ../../scripts/build-tekona.ts --work-package"},
   "description": "TurboWarp紙芝居「真間の手児奈」の台本・素材・ワークショップ教材",
   "license": "MPL-2.0",
   "engines": {"node": ">=24"},
