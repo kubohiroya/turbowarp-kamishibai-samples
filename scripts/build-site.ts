@@ -10,6 +10,7 @@ import {readDsl4StoryConfig, readTutorialStoryConfig} from './story-config.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import {buildAudioPlayback} from './build-audio-playback.ts';
 import {buildThreeVisits} from './build-three-visits.ts';
+import {buildManjuKowai} from './build-manju-kowai.ts';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
 import {buildTekona} from './build-tekona.ts';
 import {buildMyUrashima} from './build-my-urashima.ts';
@@ -1305,6 +1306,27 @@ export async function buildLighthouseSourcePage(work: WorkEntry, directory: stri
   ]);
 }
 
+export function renderManjuKowaiIndex(work: WorkEntry, version: string): string {
+  const prefix = 'stories/manju-kowai/';
+  const resolveHref = (href: string) => href.replace(prefix, '');
+
+  return `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>まんじゅうこわい | TurboWarp紙芝居</title><link rel="icon" href="../../favicon.png">
+<link rel="stylesheet" href="../../site-shell.css"><style>body{margin:0;font-family:system-ui,sans-serif;background:#fbf1dd;color:#243247}main{max-width:900px;margin:auto;padding:40px 24px}a{color:#963f2f}img{max-width:100%;height:auto}</style></head><body>
+${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/manju-kowai/')}
+<main id="main-content">
+<h1>まんじゅうこわい</h1>
+<p>${escapeHtml(work.summary)} 上演時間は約3分35秒です。</p>
+<img src="card-scenes/03.webp" alt="松つぁんが袖で顔を隠して身をすくめる告白の場面" width="480" height="360">
+<p><a href="web-4.0/">Web版でプレイ</a> ／ <a href="manju-kowai-source.zip" download>編集素材ZIP</a></p>
+<p>字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、認識パネルはPCでは場面の右、縦長の画面では下に表示されます。場面全体と5クラスの認識スコアを同時に確認できます。</p>
+${renderArtifactFormats(work, () => true, '', resolveHref)}
+<p>対応App <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}">${version}</a> ／ <a href="build-provenance.json">生成記録</a> ／ <a href="LICENSES.md">ライセンス</a></p>
+</main>
+${renderSiteFooter('../../')}</body></html>`;
+}
+
 export function renderAudioPlaybackIndex(audioWork: WorkEntry, version: string): string {
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1693,6 +1715,12 @@ export async function buildSite() {
   const lighthouseWork = worksCatalog.works.find(({id}) => id === 'lighthouse');
   assert(lighthouseWork, 'lighthouse is missing from the works catalog.');
   await buildLighthouseSourcePage(lighthouseWork, path.join(outputDirectory, 'stories/lighthouse'));
+
+  const manjuWork = worksCatalog.works.find(({id}) => id === 'manju-kowai');
+  assert(manjuWork, 'manju-kowai is missing from the works catalog.');
+  const manjuDirectory = path.join(outputDirectory, 'stories/manju-kowai');
+  const manjuVersion = await buildManjuKowai(manjuDirectory);
+  await writeFile(path.join(manjuDirectory, 'index.html'), renderManjuKowaiIndex(manjuWork, manjuVersion), 'utf8');
 
   const audioWork = worksCatalog.works.find(({id}) => id === 'audio-playback');
   assert(audioWork, 'audio-playback is missing from the works catalog.');

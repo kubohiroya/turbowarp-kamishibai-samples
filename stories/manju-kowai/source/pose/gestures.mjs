@@ -1,0 +1,121 @@
+export const prompts = {
+  Kichi: {title: '蛇をこわがる吉', instruction: '片手を胸から肩の高さに上げ、小さく左右にくねらせる。'},
+  Hachi: {title: '蜘蛛をこわがる八', instruction: '片手で首元を押さえ、もう片方の手で頭の上を払う。'},
+  Kuma: {title: '雷をこわがる熊', instruction: '顔をしかめて首をすくめ、両手でへそを押さえる。'},
+  Matsu: {title: 'まんじゅうをこわがる松', instruction: '片手で袖を口元まで上げ、顔を隠して身をすくめる。'},
+};
+
+function frameFrom(pose) {
+  const joints = new Map((pose?.keypoints ?? []).filter(point => point.score >= 0.30)
+    .map(({part, position}) => [part, position]));
+  const left = joints.get('leftShoulder');
+  const right = joints.get('rightShoulder');
+  if (!left || !right) return null;
+  const width = Math.hypot(left.x - right.x, left.y - right.y);
+  if (width < 24) return null;
+  const middleX = (left.x + right.x) / 2;
+  const middleY = (left.y + right.y) / 2;
+  const local = name => {
+    const point = joints.get(name);
+    return point ? {x: (point.x - middleX) / width, y: (point.y - middleY) / width} : null;
+  };
+  const leftHip = local('leftHip');
+  const rightHip = local('rightHip');
+  return {
+    hands: [local('leftWrist'), local('rightWrist')],
+    elbows: [local('leftElbow'), local('rightElbow')],
+    eyes: [local('leftEye'), local('rightEye')],
+    nose: local('nose'),
+    hips: leftHip && rightHip ? (leftHip.y + rightHip.y) / 2 : null,
+  };
+}
+
+const between = (value, first, last) => value >= first && value <= last;
+const nearNeck = hand => hand && Math.abs(hand.x) < 0.55 && between(hand.y, -0.48, 0.20);
+
+function mouthPosition(nose, [leftEye, rightEye]) {
+  if (nose) return {x: nose.x, y: nose.y + 0.13};
+  // A sleeve can hide the nose. Visible eyes provide a reference before falling back to the shoulders.
+  if (leftEye && rightEye) {
+    return {x: (leftEye.x + rightEye.x) / 2, y: (leftEye.y + rightEye.y) / 2 + 0.24};
+  }
+  return {x: 0, y: -0.38};
+}
+
+function coversMouth(wrist, elbow, mouth) {
+  if (!wrist || wrist.y > -0.12 || Math.abs(wrist.x - mouth.x) > 0.52) return false;
+  const verticalOffset = Math.abs(wrist.y - mouth.y);
+  // When the sleeve obscures the elbow, require a tighter match at the face.
+  return elbow ? verticalOffset <= 0.26 && elbow.y - wrist.y >= 0.10 : verticalOffset <= 0.18;
+}
+
+export function createGestureRecognizer(actor) {
+  if (!Object.hasOwn(prompts, actor)) throw new TypeError('Unknown gesture actor: ' + actor);
+  const samples = [[], []];
+  let neck = [null, null];
+  let heldSince = null;
+  let neutral = null;
+  const held = (active, time) => {
+    heldSince = active ? (heldSince ?? time) : null;
+    return heldSince !== null && time - heldSince >= 300;
+  };
+  const sweep = (index, point, time, width) => {
+    if (!point) {
+      samples[index] = [];
+      return false;
+    }
+    const recent = samples[index].filter(sample => time - sample.time <= 1050);
+    recent.push({x: point.x, time});
+    samples[index] = recent;
+    if (recent.length < 3 || time - recent[0].time < 175) return false;
+    const x = recent.map(sample => sample.x);
+    return Math.max(...x) - Math.min(...x) >= width;
+  };
+
+  return function recognize(pose, time) {
+    const frame = frameFrom(pose);
+    if (!frame) {
+      samples[0] = [];
+      samples[1] = [];
+      neck = [null, null];
+      heldSince = null;
+      return false;
+    }
+    const {hands, elbows, eyes, nose, hips} = frame;
+    if (actor === 'Kichi') {
+      return hands.map((hand, index) => sweep(index,
+        hand && Math.abs(hand.x) < 1.25 && between(hand.y, -0.45, 0.80) ? hand : null, time, 0.24,
+      )).some(Boolean);
+    }
+    if (actor === 'Hachi') {
+      return hands.map((hand, index) => {
+        neck[index] = nearNeck(hand) ? (neck[index] ?? time) : null;
+        const other = hands[1 - index];
+        const raised = neck[index] !== null && time - neck[index] >= 160 && nose && other &&
+          Math.abs(other.x) < 1.10 && other.y < nose.y - 0.20;
+        return sweep(index, raised ? other : null, time, 0.18);
+      }).some(Boolean);
+    }
+    if (actor === 'Kuma') {
+      const navel = hips === null ? 1.06 : hips * 0.68;
+      const hasHands = hands.every(hand => hand && Math.abs(hand.x) < 0.48 && Math.abs(hand.y - navel) < 0.34);
+      const distance = nose ? -nose.y : null;
+      if (!hasHands && distance !== null && between(distance, 0.35, 1.0)) {
+        neutral = neutral === null ? distance : Math.max(neutral * 0.997, distance);
+      }
+      const shoulderRaised = distance !== null && distance <= (neutral === null ? 0.47 : neutral - 0.11);
+      return held(hasHands && shoulderRaised, time);
+    }
+    const mouth = mouthPosition(nose, eyes);
+    const overhead = hands.some(wrist => wrist && wrist.y < mouth.y - 0.55);
+    return held(!overhead && hands.some((wrist, index) => coversMouth(wrist, elbows[index], mouth)), time);
+  };
+}
+
+export const poseScoreThreshold = 0.60;
+
+export function matchesPoseClass(predictions, expected) {
+  const best = predictions.reduce((top, prediction) =>
+    !top || prediction.probability > top.probability ? prediction : top, null);
+  return best?.className === expected && best.probability >= poseScoreThreshold;
+}

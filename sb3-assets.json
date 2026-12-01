@@ -47,6 +47,17 @@
       }
     },
     {
+      "path": "stories/manju-kowai/manju-kowai-4.0.sb3",
+      "size": 28279126,
+      "sha256": "12e84d9fe52b1ff997d420a5977a980bdc4c7e6bd5ef30ca42833ea2d04c2954",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-f50cea67/manju-kowai-4.0.sb3",
+      "runtime": {
+        "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+        "version": "4.0.59",
+        "commit": "e23b3a433c6d0ffb856eee85edab8982d2c51acd"
+      }
+    },
+    {
       "path": "stories/my-urashima/my-urashima-2-poses-blocks-4.0.sb3",
       "size": 10996577,
       "sha256": "981dc316b62a7d58f396911271094fceeec778204d71817b8308c179ac676271",

@@ -71,7 +71,8 @@ test('keeps disabled DSL 4.0 Web locks reusable without publishing active links'
   assert(!rootIndex.includes('href="stories/urashima/web-4.0/"'));
   assert(!rootIndex.includes('href="stories/my-urashima/web-4.0/"'));
   assert.equal((rootIndex.match(/class="delivery-web-status"/gu) ?? []).length, 2);
-  assert.equal((rootIndex.match(/class="delivery-play"/gu) ?? []).length, 1);
+  assert(rootIndex.includes('href="stories/manju-kowai/web-4.0/"'));
+  assert.equal((rootIndex.match(/class="delivery-play"/gu) ?? []).length, 2);
 
   const urashima = worksCatalog.works.find(({id}) => id === 'urashima');
   assert.ok(urashima, 'urashima must exist in the works catalog');

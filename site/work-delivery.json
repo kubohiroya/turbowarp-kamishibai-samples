@@ -153,6 +153,29 @@
         },
         "sb3": "stories/tutorial/tutorial-blocks-4.0.sb3"
       }
+    ],
+    "manju-kowai": [
+      {
+        "id": "yaml-embedded",
+        "assets": [
+          {
+            "scope": "背景・人物・小物",
+            "mode": "project"
+          },
+          {
+            "scope": "ポーズ認識モデル",
+            "mode": "external"
+          }
+        ],
+        "script": {
+          "format": "dsl4-yaml",
+          "mode": "embedded"
+        },
+        "sb3": "stories/manju-kowai/manju-kowai-4.0.sb3",
+        "source": "stories/manju-kowai/manju-kowai.k4.yml",
+        "web": "stories/manju-kowai/web-4.0/",
+        "note": "カメラでポーズ参加を選んだ場合にモデルを取得します。"
+      }
     ]
   }
 }
