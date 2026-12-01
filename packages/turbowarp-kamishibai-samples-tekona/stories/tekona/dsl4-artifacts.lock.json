@@ -90,8 +90,8 @@
     "output": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 9082538,
-      "sha256": "908d915c09cbd220bd1f3b3223ea465b712179d262e56d094394304583ebaca4"
+      "size": 9090247,
+      "sha256": "1b02e277e1eff7e065251d5e4c60a24753299d689806349713b9bb835cc3c35f"
     },
     "packager": {
       "package": "@turbowarp/packager",

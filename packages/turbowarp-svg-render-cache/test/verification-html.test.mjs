@@ -35,10 +35,7 @@ test("verification build appends only the binding, and never overwrites an exist
     const produced = readFileSync(output, "utf8");
     assert(produced.startsWith(prefix + "<script>"));
     assert(produced.endsWith(suffix));
-    assert.match(
-      produced,
-      /window\.__twSvgRenderCacheProbe = attachSvgRenderCache\(renderer\)/u,
-    );
+    assert.match(produced, /window\.__twSvgRenderCacheProbe = cache/u);
     assert.equal(readFileSync(input, "utf8"), fixture);
     assert.notEqual(run().status, 0);
     assert.notEqual(run(input, input).status, 0);

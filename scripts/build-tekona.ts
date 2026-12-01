@@ -321,6 +321,8 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       inputSb3Path: path.join(temporary, tekonaYamlOutput),
       outputSampleDirectory: temporary,
       rawWebConfig: webConfig,
+      // Applies to this packaged Web player, never the SB3 or other stories.
+      enableSvgRenderCache: !preview,
     });
     assert.equal(web.enabled, true, 'The tekona Web artifact must be built.');
     (lock as Record<string, unknown>).web = web;
