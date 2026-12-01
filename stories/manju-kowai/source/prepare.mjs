@@ -388,13 +388,12 @@ const story = {
   },
   textStyles:styles,
   bubbleStyles,
-  include: Object.keys(sections).map(id => `scenes/${id}.k4.yml`),
+  include: Object.keys(sections).map(id => `scene-${id}.k4.yml`),
 };
 const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
 const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
-mkdirSync(path.join(root,'scenes'),{recursive:true});
 for (const [id, actions] of Object.entries(sections)) {
   const module = {scenes:{[id]:actions}};
-  writeFileSync(path.join(root,'scenes',id+'.k4.yml'),generatedHeader + stringify(module,yamlOptions));
+  writeFileSync(path.join(root,'scene-'+id+'.k4.yml'),generatedHeader + stringify(module,yamlOptions));
 }
 writeFileSync(path.join(root,'manju-kowai.k4.yml'),generatedHeader + stringify(story,yamlOptions));

@@ -49,7 +49,6 @@ export function validateWorkDelivery(value: unknown, work: WorkEntry): asserts v
     if (row.script.mode === 'external') assert(row.source, `${work.id}: external scripts need their source link.`);
     if (row.script.format === 'dsl4-blocks') {
       assert.equal(row.sb3, work.artifacts?.['sb3-blocks'].href, 'Block rows must use the declared block project.');
-      assert(!row.web, 'No Web build is declared for these block projects.');
     }
     if (row.web) {
       assert(work.actions.some((action) => action.href === row.web && action.launch === 'web' && !action.disabled), `${work.id}: Web action must be declared.`);

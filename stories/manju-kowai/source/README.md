@@ -65,7 +65,7 @@
 
 ## 編集用素材
 
-[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。設定画面、扉絵、本編6場面のYAMLを [scenes](scenes/) から順に `include` します。SB3にもこの構成で収録しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.59をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.59の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.59)
+[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）を順に `include` します。SB3にもこの構成で収録しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.59をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.59の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.59)
 
 全形式に台詞の変更を反映する場合は、[story-text.json](story-text.json) を編集し、[prepare.mjs](prepare.mjs) で台本と字幕画像を再生成します。再生成には Node.js 24 以降、`yaml` と `fflate` パッケージ、ImageMagick が必要です。日本語フォントのファイルを指定する場合は `KAMISHIBAI_JAPANESE_FONT` を設定します。
 
@@ -84,6 +84,17 @@ node /path/to/app/bin/turbowarp-kamishibai.mjs build-dsl4 \
   --project-root . --source manju-kowai.k4.yml \
   --output ../manju-kowai-edited.sb3 \
   --control-profile production --channel bundled --replace-existing
+```
+
+ブロック台本版を作るには、上で生成したSB3を土台に、シーン別YAMLを編集可能なブロックへ変換します。親台本の include ブロックが場面別の文書を参照します。
+
+```sh
+node /path/to/app/bin/turbowarp-kamishibai.mjs author-block-dsl \
+  --input manju-kowai.k4.yml --base ../manju-kowai-edited.sb3 \
+  --output ../manju-kowai-blocks-authoring.sb3 --max-source-bytes 262144
+node /path/to/app/bin/turbowarp-kamishibai.mjs migrate-embedded-yaml \
+  --input ../manju-kowai-blocks-authoring.sb3 --output ../manju-kowai-blocks-4.0.sb3 \
+  --entry-file manju-kowai.k4.yml
 ```
 
 生成元の公開タグ、コミット、配布SB3・CLI・再生ランタイムのハッシュ、認識モデルのURLとハッシュ、成果物のハッシュは [build-provenance.json](build-provenance.json) に記録しています。

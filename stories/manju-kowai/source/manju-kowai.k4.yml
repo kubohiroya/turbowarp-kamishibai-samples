@@ -803,11 +803,11 @@ bubbleStyles:
       - 0
       - 5
 include:
-  - scenes/settings.k4.yml
-  - scenes/opening.k4.yml
-  - scenes/gathering.k4.yml
-  - scenes/frights.k4.yml
-  - scenes/confession.k4.yml
-  - scenes/prank.k4.yml
-  - scenes/discovery.k4.yml
-  - scenes/tea.k4.yml
+  - scene-settings.k4.yml
+  - scene-opening.k4.yml
+  - scene-gathering.k4.yml
+  - scene-frights.k4.yml
+  - scene-confession.k4.yml
+  - scene-prank.k4.yml
+  - scene-discovery.k4.yml
+  - scene-tea.k4.yml
