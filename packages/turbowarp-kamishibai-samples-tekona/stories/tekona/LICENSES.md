@@ -32,3 +32,7 @@ This Source Code Form is subject to the terms of the Mozilla Public License, v. 
 - `assets/ambient/mama-well-dusk-still.svg`・`assets/ambient/mama-well-dusk-reeds-01.svg`〜`16.svg`：真間の井の背景（版4）の空を防人の家族の別れと同じ夕暮れの空に替え、海を青暗く、地上と葦を夕闇の色にしたもの（MPL-2.0）。生成元は `resources/tekona-workshop/art-versions/v4-detailed-acting/generator/backdrops.cjs`（`mama-well-dusk`）と `ambient.cjs`。
 
 - `assets/avant-dusk.svg`：アバンタイトル用の夕暮れの入江（MPL-2.0）。生成元は `resources/tekona-workshop/art-versions/v4-detailed-acting/generator/avant-dusk.cjs`。
+
+## BGM
+
+「[Nature](https://pixabay.com/music/ambient-nature-643452/)」「[Soundscape](https://pixabay.com/music/ambient-soundscape-643451/)」 by [BerryDeep](https://pixabay.com/users/berrydeep-54750654/) via Pixabay。両曲には [Pixabay Content License](https://pixabay.com/service/license-summary/) が適用されます。曲の前後の無音を短くした上演用音源を作品に組み込んでいます。音源を単体では配布しません。「Soundscape」の曲ページではYouTubeのContent ID登録が表示されています。[ライセンス証明書](https://pixabay.com/music/643451/license/)

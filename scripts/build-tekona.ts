@@ -20,7 +20,9 @@ import {requireFresh} from './artifact-freshness.ts';
 import {readExportedDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import {tekonaPackageRoot, tekonaSoundRoot, tekonaStoryRoot as storyRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {writeTekonaSourceModules} from 'turbowarp-kamishibai-samples-tekona/source-modules';
-import {strFromU8, unzipSync} from 'fflate';
+import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
+import {installLoopedMusic} from '../stories/manju-kowai/source/install-looped-music.mjs';
+import musicCredit from '../packages/turbowarp-kamishibai-samples-tekona/stories/tekona/music-credit.json' with {type: 'json'};
 import {
   checkSubmission,
   composeParticipants,
@@ -153,6 +155,22 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       '--channel', 'bundled',
       '--replace-existing',
     ]);
+  const addSoundtrack = (original: Uint8Array) => {
+    const archive = unzipSync(original);
+    const project = JSON.parse(strFromU8(archive['project.json']!));
+    const [nature, soundscape] = musicCredit.tracks;
+    installLoopedMusic(archive, project, [{
+      actor: 'TekonaNatureMusic', title: nature!.title, file: path.join(storyRoot, nature!.file),
+      duration: nature!.seconds, volume: 30, start: 'tekonaNatureStart',
+      stops: [{event: 'tekonaSoundscapeStart', seconds: 1.6}, {event: 'tekonaMusicFinish', seconds: 0.8}],
+    }, {
+      actor: 'TekonaSoundscapeMusic', title: soundscape!.title, file: path.join(storyRoot, soundscape!.file),
+      duration: soundscape!.seconds, volume: 26, start: 'tekonaSoundscapeStart', fadeIn: 1.6,
+      stops: [{event: 'tekonaMusicFinish', seconds: 0.8, stopAll: true}],
+    }]);
+    archive['project.json'] = strToU8(JSON.stringify(project));
+    return zipSync(archive, {mtime: new Date(1980, 0, 1)});
+  };
   try {
     const imported = path.join(temporary, 'base-source');
     await importSb3({inputPath: basePath, outputDirectory: imported});
@@ -166,7 +184,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       projectAssetsPath: path.join(storyRoot, projectAssetsName),
     });
     const storyBasePath = path.join(temporary, 'story-base.sb3');
-    await writeFile(storyBasePath, storyBase.archive);
+    await writeFile(storyBasePath, addSoundtrack(storyBase.archive));
 
     // Workshop base: one sprite SuitorNN per seat, with placeholder costumes stand/kime/rejected.
     const config = JSON.parse(await readFile(path.join(storyRoot, workshopConfigName), 'utf8')) as WorkshopConfig;
@@ -199,7 +217,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     await writeFile(slotManifestPath, stringify(manifest));
     const workshop = await createDeterministicSb3(imported, {allowedAssetRoots, projectAssetsPath: slotManifestPath});
     const workshopPath = path.join(temporary, tekonaWorkshopOutput);
-    await writeFile(workshopPath, workshop.archive);
+    await writeFile(workshopPath, addSoundtrack(workshop.archive));
 
     const sourcePath = path.join(storyRoot, sourceName);
     const source = await readFile(sourcePath, 'utf8');

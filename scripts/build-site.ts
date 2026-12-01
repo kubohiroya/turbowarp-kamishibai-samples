@@ -15,6 +15,7 @@ import {buildThreeVisits} from './build-three-visits.ts';
 import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
 import {buildTekona} from './build-tekona.ts';
+import tekonaMusicCredit from '../packages/turbowarp-kamishibai-samples-tekona/stories/tekona/music-credit.json' with {type: 'json'};
 import {tekonaWorkshopRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {buildUrashima} from './build-urashima.ts';
 import {buildUrashimaDsl4} from './build-urashima-dsl4.ts';
@@ -1351,6 +1352,11 @@ ${renderArtifactFormats(tekonaWork, () => true, '', (href) => href.replace('stor
 <li>ワークショップ用： <a href="tekona-workshop-blocks-4.0.sb3" download>ブロック台本版</a>（参加者の枠を登録済み） / <a href="tekona-workshop-4.0.sb3" download>外部YAML版</a></li></ul>
 <p>ポーズ認識モデルは運営側で撮影・学習したものに差し替えて使います。差し替え前は、求婚者の場面がポーズ認識の段階で止まります（Spaceキーでとばせます）。</p>
 <p>ソース: <a href="tekona.k4.yml" download>台本</a>・<a href="project-assets-dsl4.yml" download>素材の宣言</a>・<a href="workshop.config.json" download>ワークショップ設定</a>。生成元は<a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}">${version}のRelease</a>と<a href="dsl4-artifacts.lock.json">生成記録</a>で確認できます。</p>
+<section aria-labelledby="tekona-music-heading">
+<h2 id="tekona-music-heading">音楽</h2>
+<p>${tekonaMusicCredit.tracks.map(({title, url}) => `「<a href="${escapeHtml(url)}">${escapeHtml(title)}</a>」`).join('・')} by <a href="${escapeHtml(tekonaMusicCredit.creatorUrl)}">${escapeHtml(tekonaMusicCredit.creator)}</a> via Pixabay</p>
+<p><a href="${escapeHtml(tekonaMusicCredit.licenseUrl)}">Pixabay Content License</a></p>
+</section>
 <p><a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/dsl-author-guides/dsl-4.0-author-guide/">作者ガイド</a> / <a href="README.md">使い方・ワークショップの手順</a> / <a href="../../resources/tekona-workshop/README.md">ワークショップ資料</a> / <a href="dsl4-artifacts.lock.json">生成記録</a> / <a href="LICENSES.md">ライセンス</a></p></main>
 ${renderSiteFooter('../../')}</body></html>`;
 }
