@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import {globSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -8,6 +7,7 @@ import {strFromU8, unzipSync} from 'fflate';
 
 import {readBlockProjectExtensions} from './block-project-extensions.ts';
 import type {ScratchProject} from './scratch.ts';
+import {readStoryArtifactRecords} from './story-artifact-records.ts';
 
 /**
  * Check that every work stores its extensions in the form the repository declares.
@@ -47,37 +47,13 @@ function declaredForm(file: string): string {
   return named[0]?.[0] ?? extensionDelivery.default;
 }
 
-/** Every `.sb3` a story lock records, by its path relative to the repository. */
-function lockedArchives(lock: unknown, storyDirectory: string, found: Set<string>) {
-  const walk = (node: unknown) => {
-    if (Array.isArray(node)) {
-      for (const value of node) walk(value);
-      return;
-    }
-    if (node === null || typeof node !== 'object') return;
-    const record = node as {path?: unknown; sha256?: unknown};
-    if (
-      typeof record.path === 'string' &&
-      record.path.endsWith('.sb3') &&
-      typeof record.sha256 === 'string'
-    ) {
-      found.add(`${storyDirectory}/${record.path}`);
-    }
-    for (const value of Object.values(node)) walk(value);
-  };
-  walk(lock);
-}
-
-const works = new Set<string>();
-for (const lockFile of globSync('stories/*/dsl4-artifacts.lock.json', {cwd: projectRoot}).sort()) {
-  const storyDirectory = path.dirname(lockFile).split(path.sep).join('/');
-  lockedArchives(await readJson(lockFile), storyDirectory, works);
-}
-assert(works.size > 0, 'No SB3 files are recorded in stories/*/dsl4-artifacts.lock.json.');
+// Use the same released paths as the artifact registry, including locks owned by work packages.
+const works = await readStoryArtifactRecords();
+assert(works.size > 0, 'No SB3 files are recorded in the story artifact locks.');
 
 const wrong: string[] = [];
 let references = 0;
-for (const file of [...works].sort()) {
+for (const file of [...works.keys()].sort()) {
   const expected = declaredForm(file);
   const archive = unzipSync(new Uint8Array(await readFile(path.join(projectRoot, file))));
   const project = JSON.parse(strFromU8(archive['project.json']!)) as ScratchProject;
