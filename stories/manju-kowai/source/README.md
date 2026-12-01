@@ -6,7 +6,7 @@
 
 - Web版では「紙芝居を始める」を押し、「字幕の表示」で希望の形式を選びます。形式をクリック、タップ、または数字キーの1〜5で選ぶと上演が始まります。
 - SB3版はTurboWarpで開き、緑の旗を押してから「紙芝居を始める」を押します。拡張機能の確認が出た場合は、プロジェクトに同梱されたTurboWarp紙芝居の実行を許可します。
-- 一度見終えた場面では、スペースキーまたは右矢印キーで待ち時間を切り上げられます。初めて見る場面は、App 4.0.59 の視聴済み判定に従って通常の速度で進みます。
+- 一度見終えた場面では、スペースキーまたは右矢印キーで待ち時間を切り上げられます。初めて見る場面は、App 4.0.68 の視聴済み判定に従って通常の速度で進みます。
 - 字幕の形式はその回の上演を通して使われます。終演後に「もう一度」を押すと、別の形式を選べます。カメラなしで上演できます。
 - 「吹き出し」では、文字送り中に舞台をクリック・タップするか Enter を押すと、全文が表示されます。文末の▼が点滅したら、同じ操作で次へ進めます。操作しない場合は、台詞に設定された時間が経つと上演が進みます。
 
@@ -68,7 +68,7 @@
 
 ## 編集用素材
 
-[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）を順に `include` します。SB3にもこの構成で収録しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.59をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.59の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.59)
+[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）を順に `include` します。SB3にもこの構成で収録しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.68をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.68の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.68)
 
 全形式に台詞の変更を反映する場合は、[story-text.json](story-text.json) を編集し、[prepare.mjs](prepare.mjs) で台本と字幕画像を再生成します。再生成には Node.js 24 以降、`yaml` と `fflate` パッケージ、ImageMagick が必要です。日本語フォントのファイルを指定する場合は `KAMISHIBAI_JAPANESE_FONT` を設定します。
 
@@ -78,7 +78,7 @@
 
 吹き出しの位置は、`story-text.json` の各場面にある `voices` で調整できます。`anchor` は絵の左上を基準とした480×360の座標です。`placement` は上が0度、右が90度です。人物の位置を変えたときは、吹き出し本体と尻尾が顔から離れるよう `anchor`、`distance`、`tailLength`、必要に応じて `offset` を調整します。
 
-シーン別YAMLの編集をSB3に反映するには、付属のSB3を素材フォルダーの一つ上に置き、展開先で App 4.0.59 のCLIを実行します。台詞と字幕画像を `story-text.json` から作り直すときだけ、先に `node prepare.mjs` を実行してください。画像ファイルを差し替えた場合は `install-layers.mjs` で新しい画像を素材入りSB3に反映します。背景は960×720のJPEG、人物と小物は透過PNGで用意してください。ここでは `/path/to/app` をApp 4.0.59のCLIがあるパッケージルートに置き換えます。
+シーン別YAMLの編集をSB3に反映するには、付属のSB3を素材フォルダーの一つ上に置き、展開先で App 4.0.68 のCLIを実行します。台詞と字幕画像を `story-text.json` から作り直すときだけ、先に `node prepare.mjs` を実行してください。画像ファイルを差し替えた場合は `install-layers.mjs` で新しい画像を素材入りSB3に反映します。背景は960×720のJPEG、人物と小物は透過PNGで用意してください。ここでは `/path/to/app` をApp 4.0.68のCLIがあるパッケージルートに置き換えます。
 
 ```sh
 node install-layers.mjs ../manju-kowai-4.0.sb3 ../manju-kowai-layer-base.sb3
