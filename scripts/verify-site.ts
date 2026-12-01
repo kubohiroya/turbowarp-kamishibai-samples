@@ -738,8 +738,9 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
     const card = workCards.get(id);
     assert(card, `Missing card ${id}`);
     assert.match(card, /<h3>[\s\S]*?<p class="work-card__summary">[\s\S]*?<dl class="work-meta">[\s\S]*?<div class="work-card__actions">/u);
+    assert.deepEqual([...card.matchAll(/<dt>([^<]+)<\/dt>/gu)].map(([, label]) => label), ['更新日', '著作権者']);
     assert.deepEqual([...card.matchAll(/data-work-action="([^"]+)"/gu)].map(([, action]) => action), ['play', 'edit', 'download']);
-    assert.doesNotMatch(card, /<details\b|class="delivery-groups"/u);
+    assert.doesNotMatch(card, /<details\b|<figcaption\b|class="delivery-groups"/u);
     const playTag = card.match(/<(?:a|span)[^>]*data-work-action="play"[^>]*>/u)?.[0];
     assert(playTag);
     assert.equal(playTag.match(/href="([^"]+)"/u)?.[1], play);
@@ -813,7 +814,7 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   assert(urashimaCard.includes('data-scene-gallery="urashima"'));
   assert(urashimaCard.includes('aria-haspopup="dialog"'));
   assert(urashimaCard.includes('loading="lazy" decoding="async"'));
-  assert(urashimaCard.includes('<figcaption>Hiroya Kuboおよび個別素材の権利者'));
+  assert(urashimaCard.includes('<dt>著作権者</dt><dd>Hiroya Kuboおよび個別素材の権利者（<a href="CARD_SCENES.md">利用条件</a>）</dd>'));
   const myUrashimaCard = workCards.get('my-urashima')!;
   assert(myUrashimaCard.includes('href="stories/my-urashima/">my-urashima（ワークショップにおける作業用）</a>'));
   assert(myUrashimaCard.includes('src="stories/my-urashima/card-scenes.gif"'));
@@ -829,8 +830,9 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   assert(rootIndex.includes("event.key === 'Escape'"));
   assert(rootIndex.includes('dialog.showModal()'));
   assert.equal((rootIndex.match(/class="work-card__scene-button"/gu) ?? []).length, listedWorkCount);
-  assert(workCards.get('lighthouse')!.includes('<figcaption>Hiroya Kubo（'));
-  assert(workCards.get('manju-kowai')!.includes('<figcaption>Hiroya Kubo（'));
+  for (const id of ['lighthouse', 'manju-kowai']) {
+    assert(workCards.get(id)!.includes('<dt>著作権者</dt><dd>Hiroya Kubo（<a href="CARD_SCENES.md">利用条件</a>）</dd>'));
+  }
   assert(rootIndex.indexOf('data-work-id="urashima"') < rootIndex.indexOf('data-work-id="urashima-dsl32"'));
   assert(rootIndex.indexOf('data-work-id="urashima-dsl32"') < rootIndex.indexOf('data-work-id="my-urashima"'));
   assert(
