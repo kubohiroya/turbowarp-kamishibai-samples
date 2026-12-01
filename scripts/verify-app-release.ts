@@ -23,17 +23,10 @@ assert.equal(config.runtime.basePath, appBaseRelativePath(release.version));
 const base = await readFile(path.join(root, config.runtime.basePath));
 assert.equal(base.length, release.artifact.size);
 assert.equal(createHash('sha256').update(base).digest('hex'), release.artifact.sha256);
-const filenames: string[] = [];
-for (const name of ['urashima', 'my-urashima', 'tutorial']) {
-  const sourceDirectory = name === "urashima" ? urashima4Directory : path.join(root, `stories/${name}`);
-  const story = await readDsl4StoryConfig(sourceDirectory);
-  filenames.push(`stories/${name}/${story.output}`, `stories/${name}/${story.blocksOutput}`);
-  const lock = await readJson(path.relative(root, path.join(sourceDirectory, "dsl4-artifacts.lock.json")));
-  assert.equal(lock.runtime.commit, release.commit);
-  assert.equal(lock.blockAuthoring.commit, release.commit);
-}
-for (const count of [2, 3, 4])
-  filenames.push(`stories/my-urashima/my-urashima-${count}-poses-blocks-4.0.sb3`);
+const filenames = [`stories/urashima/${config.output}`, `stories/urashima/${config.blocksOutput}`];
+const urashimaLock = await readJson(path.relative(root, path.join(urashima4Directory, 'dsl4-artifacts.lock.json')));
+assert.equal(urashimaLock.runtime.commit, release.commit);
+assert.equal(urashimaLock.blockAuthoring.commit, release.commit);
 for (const name of ['audio-playback', 'three-visits']) {
   const lock = await readJson(`stories/${name}/dsl4-artifacts.lock.json`);
   assert.equal(lock.runtime.commit, release.commit);

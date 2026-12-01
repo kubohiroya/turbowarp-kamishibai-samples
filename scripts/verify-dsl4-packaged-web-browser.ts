@@ -34,7 +34,7 @@ const fixtures = new Map<string, Buffer>(
         : null,
       tutorialEnabled
         ? readFile(
-            path.join(projectRoot, 'tmp/tutorial-candidate/web-4.0/index.html'),
+            path.join(projectRoot, 'dist/stories/tutorial/web-4.0/index.html'),
           ).then((contents): [string, Buffer] => ['/tutorial', contents])
         : null,
       ...['web-4.0', 'web-blocks-4.0'].map((directory) =>
