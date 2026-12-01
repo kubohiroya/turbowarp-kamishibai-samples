@@ -24,6 +24,10 @@ import {
 import { resolveBlockAuthoringBuilder } from "./block-authoring-builder.ts";
 import { buildEditableBlockSource } from "./build-dsl4-block-source.ts";
 import { buildPackagedWeb } from "./build-packaged-web.ts";
+import {
+  canonicalDsl4ProjectStory,
+  readExportedDsl4Source,
+} from "./simplify-published-dsl4-blocks.ts";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const storyRoot = path.join(projectRoot, "stories/lighthouse");
@@ -187,19 +191,37 @@ async function buildLighthouseBlocks(
     }
   }
   await cp(path.join(storyRoot, "assets"), path.join(sourceRoot, "assets"), { recursive: true });
-  await writeFile(sourcePath, stringify(story));
+  const blockSource = stringify(story);
+  await writeFile(sourcePath, blockSource);
   const built = path.join(directory, "blocks-base.sb3");
   const authored = path.join(directory, "blocks-authored.sb3");
   run([...lighthouseBuildArgs(basePath, sourceRoot), "--embedded-source-documents", "--output", built]);
   run(["author-block-dsl", "--base", built, "--input", sourcePath, "--output", authored, ...builder.authorOptions]);
-  await writeFile(path.join(directory, blockProjectFilename), await buildEditableBlockSource(
+  const output = path.join(directory, blockProjectFilename);
+  const baseArchive = await readFile(built);
+  const blockArchive = await buildEditableBlockSource(
     authored,
     path.join(directory, "blocks-source"),
-    await readFile(built),
+    baseArchive,
     builder.refreshRuntime,
     builder.root,
     "main.k4.yml",
-  ));
+  );
+  await writeFile(output, blockArchive);
+  const exportResult = execFileSync(process.execPath, [
+    builder.cli, "export-block-dsl", "--input", output,
+    "--output-dir", path.join(directory, "block-export"), "--name", "lighthouse", "--format", "json",
+  ], { encoding: "utf8" });
+  const original = unzipSync(baseArchive);
+  const edited = unzipSync(blockArchive);
+  const originalProject = JSON.parse(strFromU8(original["project.json"]!));
+  const editedProject = JSON.parse(strFromU8(edited["project.json"]!));
+  const exported = await readExportedDsl4Source(exportResult, builder.root, editedProject);
+  const [expected, actual] = await Promise.all([
+    canonicalDsl4ProjectStory(blockSource, originalProject, original, builder.root, sourceRoot),
+    canonicalDsl4ProjectStory(exported, editedProject, edited, builder.root, sourceRoot),
+  ]);
+  assert.equal(actual, expected, "Lighthouse blocks must retain the Japanese source and assets.");
 }
 
 /** Build the Web player and the editable block project from the same Standard base. */
