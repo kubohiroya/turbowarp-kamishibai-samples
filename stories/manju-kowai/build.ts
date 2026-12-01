@@ -5,8 +5,11 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {zipSync} from 'fflate';
 
-import {projectRoot} from './app-dependency.ts';
-import {buildPackagedWeb} from './build-packaged-web.ts';
+import {projectRoot} from '../../scripts/app-dependency.ts';
+import {buildPackagedWeb} from '../../scripts/build-packaged-web.ts';
+import {fetchSb3Assets} from '../../scripts/sb3-assets.ts';
+
+const storyDirectory = fileURLToPath(new URL('.', import.meta.url));
 
 interface Artifact {
   path: string;
@@ -14,8 +17,10 @@ interface Artifact {
   sha256: string;
 }
 
-export async function buildManjuKowai(outputDirectory: string): Promise<string> {
-  const storyDirectory = path.join(projectRoot, 'stories/manju-kowai');
+export async function buildManjuKowai(
+  outputDirectory: string,
+  {fetchAssets = false}: {fetchAssets?: boolean} = {},
+): Promise<string> {
   const sourceDirectory = path.join(storyDirectory, 'source');
   const lockFilename = 'dsl4-artifacts.lock.json';
   const lock = JSON.parse(await readFile(path.join(storyDirectory, lockFilename), 'utf8')) as {
@@ -35,6 +40,11 @@ export async function buildManjuKowai(outputDirectory: string): Promise<string> 
     {project: lock.output, web: lock.web, outputDirectory: 'web-4.0'},
     {project: lock.blocks, web: lock.blocksWeb, outputDirectory: 'web-blocks-4.0'},
   ];
+
+  if (fetchAssets) {
+    const storyPath = path.relative(projectRoot, storyDirectory).split(path.sep).join('/');
+    await fetchSb3Assets({paths: formats.map(({project}) => path.posix.join(storyPath, project.path))});
+  }
 
   const publicSourceFiles = ['manju-kowai.k4.yml', 'build-provenance.json'];
   for await (const file of glob('scene-*.k4.yml', {cwd: sourceDirectory})) publicSourceFiles.push(file);
@@ -114,5 +124,6 @@ export async function buildManjuKowai(outputDirectory: string): Promise<string> 
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await buildManjuKowai(path.join(projectRoot, 'dist/stories/manju-kowai'));
+  const outputDirectory = path.resolve(process.argv[2] ?? path.join(projectRoot, '.tmp/work-packages/manju-kowai'));
+  await buildManjuKowai(outputDirectory, {fetchAssets: true});
 }

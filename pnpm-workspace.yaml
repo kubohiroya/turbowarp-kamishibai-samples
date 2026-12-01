@@ -1,5 +1,6 @@
 packages:
   - .
+  - stories/manju-kowai
 
 minimumReleaseAgeExclude:
   - "@kubohiroya/turbowarp-kamishibai-site-navigation@0.3.0 || 0.4.0"
