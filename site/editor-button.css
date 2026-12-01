@@ -58,6 +58,7 @@
 
 .delivery-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 1.75rem; }
 .delivery-group { display: flex; min-width: 0; flex-direction: column; }
+.delivery-group[id] { scroll-margin-block-start: 8rem; }
 .delivery-group:first-child { grid-column: span 2; }
 .delivery-group:only-child { grid-column: 1 / -1; }
 .delivery-group h4 { margin: 0 0 .85rem; font-size: 1.1rem; line-height: 1.5; }

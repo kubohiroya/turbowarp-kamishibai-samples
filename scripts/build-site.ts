@@ -4,7 +4,7 @@ import {copyFile, cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/pro
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-import {renderEditorButton} from './editor-button.ts';
+import {editorProjectUrl, renderEditorButton} from './editor-button.ts';
 import {assetModeLabels, scriptFormatLabels, workDelivery, type WorkDelivery} from './work-delivery.ts';
 import {readDsl4StoryConfig, readTutorialStoryConfig} from './story-config.ts';
 import {requireFresh} from './artifact-freshness.ts';
@@ -37,8 +37,8 @@ import {
   readWorksCatalog,
   validateWorksCatalog,
   type ArtifactFormatId,
-  type WorkAction,
   type WorkActionRequirement,
+  type WorkArtifactFormat,
   type WorkCapabilities,
   type WorkCategory,
   type WorkEntry,
@@ -445,104 +445,6 @@ function renderCapabilityLaunchScript(): string {
   </script>`;
 }
 
-function renderDisabledAction(className: string, label: string): string {
-  return className === 'work-download'
-    ? `        <span class="work-download" aria-disabled="true">${escapeHtml(label)}</span>`
-    : `        <button class="${className}" type="button" disabled aria-disabled="true">${escapeHtml(label)}</button>`;
-}
-
-function renderWorkAction(
-  action: WorkAction,
-  features: SiteFeatures,
-  capabilities?: WorkCapabilities,
-): string {
-  const pathname = action.href ? new URL(action.href, publicUrl).pathname : '';
-  const webPlayer = action.launch === 'web';
-  const textFormat = /\.txt$/u.test(pathname) ? 'DSL3.2 TXT台本'
-    : /\.ya?ml$/u.test(pathname) ? 'DSL4.0 YAML台本' : undefined;
-  const projectDownload = action.download && /\.sb3$/u.test(pathname) && !/-blocks-4\.0\.sb3$/u.test(pathname);
-  const label = webPlayer ? 'Web版でプレイ'
-    : textFormat ? `${textFormat}${action.download ? 'をダウンロード' : 'を表示'}`
-      : projectDownload ? '作品をダウンロード（SB3）'
-        : action.label.replaceAll('DSL 4.0', 'DSL4.0').replaceAll('DSL 3.2', 'DSL3.2');
-  const className = action.download || textFormat ? 'work-download'
-    : action.style === 'secondary' ? 'button secondary' : 'button';
-  let html: string;
-  if (action.disabled) {
-    html = renderDisabledAction(className, label);
-  } else if (action.requires && features[action.requires] !== true) {
-    html = renderDisabledAction(
-      className,
-      webPlayer ? 'Web版でプレイ（準備中）' : action.unavailableLabel ?? `${label}（準備中）`,
-    );
-  } else {
-    const download = action.download ? ' download' : '';
-    const external = action.external ? ' target="_blank" rel="noopener external"' : '';
-    const externalLabel = action.external ? '（外部サイト）' : '';
-    const capabilityLaunch =
-      action.launch === 'web' && capabilities?.camera ? ' data-capability-launch="camera"' : '';
-    html = `        <a class="${className}" href="${escapeHtml(action.href ?? '')}"${download}${external}${capabilityLaunch}>${escapeHtml(label)}${externalLabel}</a>`;
-  }
-  return html;
-}
-
-function renderWorkActions(work: WorkEntry, features: SiteFeatures): string {
-  const blockFormat = work.artifacts?.['sb3-blocks'];
-  const actions = [...work.actions];
-  if (blockFormat?.href && !actions.some((action) => action.href === blockFormat.href)) {
-    const artifactHrefs = Object.values(work.artifacts!).map((entry) => entry.href);
-    const group = actions.find((action) => action.group && artifactHrefs.includes(action.href))?.group;
-    actions.push({
-      label: 'ブロック台本SB3をダウンロード',
-      href: blockFormat.href,
-      download: true,
-      style: 'secondary',
-      requires: blockFormat.requires,
-      group,
-    });
-  }
-  const renderedActions = actions
-    .map((action) => {
-      let html = renderWorkAction(action, features, work.capabilities);
-      const blockHref = blockFormat?.href;
-      if (blockFormat && ((blockHref && action.href === blockHref) ||
-          (action.download && /-blocks-4\.0\.sb3$/u.test(action.href ?? '')))) {
-        const available = action.href === blockHref && !action.disabled &&
-          (!action.requires || features[action.requires] === true) &&
-          (!blockFormat.requires || features[blockFormat.requires] === true);
-        html = available && blockHref
-          ? `        <div class="block-editor-actions">${renderWorkAction({...action, label: 'ブロック台本SB3をダウンロード', download: true}, features)}${renderEditorButton(new URL(blockHref, publicUrl).href)}</div>`
-          : renderDisabledAction('work-download', 'ブロック台本SB3（準備中）');
-      }
-      return {action, html};
-    })
-    .filter(({html}) => html);
-  if (!renderedActions.some(({action}) => action.group)) {
-    return `        <div class="actions">
-${renderedActions.map(({html}) => html).join('\n')}
-        </div>`;
-  }
-
-  const groups = new Map<string, string[]>();
-  for (const renderedAction of renderedActions) {
-    const group = renderedAction.action.group ?? '';
-    if (!groups.has(group)) groups.set(group, []);
-    groups.get(group)!.push(renderedAction.html);
-  }
-  return `        <div class="action-groups">
-${[...groups.entries()]
-  .map(
-    ([group, actions]) => `          <section class="action-group" data-action-group="${escapeHtml(group)}">
-            <h4>${escapeHtml(group.replaceAll('DSL 4.0', 'DSL4.0').replaceAll('DSL 3.2', 'DSL3.2'))}</h4>
-            <div class="actions">
-${actions.join('\n')}
-            </div>
-          </section>`,
-  )
-  .join('\n')}
-        </div>`;
-}
-
 export function renderDeliveryRows(work: WorkEntry, rows: WorkDelivery[], features: SiteFeatures, resolveHref: (href: string) => string = (href) => href): string {
   const renderRow = (row: WorkDelivery): string => {
     const blocks = row.script.format === 'dsl4-blocks';
@@ -569,20 +471,50 @@ export function renderDeliveryRows(work: WorkEntry, rows: WorkDelivery[], featur
       <div class="delivery-actions">${webStatus}<div class="delivery-launch-actions">${editor}</div><div class="delivery-downloads">${project}${source}</div></div>
     </section>`;
   };
-  const group = (title: string, variants: WorkDelivery[]): string => variants.length
-    ? `<section class="delivery-group"><h4>${title}</h4><div class="delivery-options">${variants.map(renderRow).join('')}</div></section>`
+  const group = (id: string, title: string, variants: WorkDelivery[]): string => variants.length
+    ? `<section class="delivery-group" id="${id}"><h4>${title}</h4><div class="delivery-options">${variants.map(renderRow).join('')}</div></section>`
     : '';
   const learningLinks = work.id === 'tutorial-earthquake-safety'
     ? `<p class="delivery-learning">作り方の教材：<a href="${resolveHref('stories/tutorial/tutorial-story-starter-4.0.zip')}" download>スターター</a> ／ <a href="${resolveHref('stories/tutorial/tutorial-story-addition-kit-4.0.zip')}" download>addition kit</a></p>`
     : '';
-  return `<div class="delivery-groups">${group('DSL4.0', rows.filter(({script}) => script.format !== 'dsl32-txt'))}${group('DSL3.2 TXT台本', rows.filter(({script}) => script.format === 'dsl32-txt'))}</div>${learningLinks}`;
+  return `<div class="delivery-groups">${group('dsl4', 'DSL4.0', rows.filter(({script}) => script.format !== 'dsl32-txt'))}${group('dsl32', 'DSL3.2 TXT台本', rows.filter(({script}) => script.format === 'dsl32-txt'))}</div>${learningLinks}`;
 }
 
-function renderWorkCard(work: WorkEntry, features: SiteFeatures): string {
-  const delivery = workDelivery(work);
-  const actions = delivery ? renderDeliveryRows(work, delivery, features) : renderWorkActions(work, features);
-  const title = work.detailHref
-    ? `<a class="work-card__title-link" href="${escapeHtml(work.detailHref)}">${escapeHtml(work.title)}</a>`
+type WorkCard = WorkEntry & { dsl32?: WorkDelivery };
+
+function renderWorkCardActions(work: WorkCard, features: SiteFeatures): string {
+  const availableHref = (format: WorkArtifactFormat | undefined) =>
+    format && (!format.requires || features[format.requires] === true) ? format.href : undefined;
+  const playHref = work.dsl32
+    ? availableHref(work.actions.find(({launch, href}) => launch === 'web' && href === work.dsl32?.web))
+    : availableHref(work.artifacts?.html);
+  const projectHref = work.dsl32?.sb3 ?? availableHref(work.artifacts?.['sb3-blocks']);
+  const projectFormat = work.dsl32 ? 'DSL3.2 TXT台本入りSB3' : 'ブロック台本版';
+  const editorHref = projectHref ? editorProjectUrl(new URL(projectHref, publicUrl).href) : undefined;
+  const actions = [
+    {id: 'play', label: '再生', format: 'HTML版', href: playHref, extra: work.capabilities?.camera ? ' data-capability-launch="camera"' : '',
+      icon: '<path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/>'},
+    {id: 'edit', label: '編集', format: projectFormat, href: editorHref, extra: ' target="_blank" rel="noopener noreferrer"',
+      icon: '<path d="m14.5 5.5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20z"/>'},
+    {id: 'download', label: 'ダウンロード', format: projectFormat, href: projectHref, extra: ' download',
+      icon: '<path d="M12 4v11m-4-4 4 4 4-4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/>'},
+  ];
+  return `<div class="work-card__actions">
+${actions.map(({id, label, format, href, extra, icon}) => {
+    const title = `${label}（${format}${href ? '' : '・準備中'}）`;
+    const attrs = `class="work-card__action" data-work-action="${id}" title="${title}" aria-label="${escapeHtml(`${title}：${work.title}`)}"`;
+    const content = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icon}</svg><span>${label}</span>`;
+    return href
+      ? `          <a ${attrs} href="${escapeHtml(href)}"${extra}>${content}</a>`
+      : `          <span ${attrs} role="link" aria-disabled="true">${content}</span>`;
+  }).join('\n')}
+        </div>`;
+}
+
+function renderWorkCard(work: WorkCard, features: SiteFeatures): string {
+  const titleHref = work.detailHref ?? work.actions.find(({external}) => external)?.href;
+  const title = titleHref
+    ? `<a class="work-card__title-link" href="${escapeHtml(titleHref)}">${escapeHtml(work.title)}</a>`
     : escapeHtml(work.title);
   const thumbnailImage = work.thumbnail
     ? `<picture>
@@ -593,30 +525,29 @@ function renderWorkCard(work: WorkEntry, features: SiteFeatures): string {
   const thumbnail = work.thumbnail
     ? `        <figure class="work-card__scene">
           <div class="work-card__scene-frame">
-            <button class="work-card__scene-button" type="button" data-scene-gallery="${escapeHtml(work.id)}" aria-haspopup="dialog" aria-label="${escapeHtml(`${work.title}の${work.thumbnail.slides.length}場面を拡大表示`)}">
+            <button class="work-card__scene-button" type="button" data-scene-gallery="${escapeHtml(work.id)}" aria-haspopup="dialog" aria-label="${escapeHtml(`${work.title}の場面画像を拡大`)}">
               ${thumbnailImage}
-              <span class="work-card__scene-badge" aria-hidden="true">${work.thumbnail.slides.length}場面を見る</span>
             </button>
           </div>
-          <figcaption>${work.thumbnail.slides.length}場面のループ画像：${escapeHtml(work.thumbnail.rightsHolder)}（<a href="${escapeHtml(work.thumbnail.licenseHref)}">利用条件</a>）</figcaption>
+          <figcaption>${escapeHtml(work.thumbnail.rightsHolder)}（<a href="${escapeHtml(work.thumbnail.licenseHref)}">利用条件</a>）</figcaption>
         </figure>
 `
     : '';
-  return `      <article data-work-id="${escapeHtml(work.id)}" data-distribution="${escapeHtml(work.distribution)}">
+  return `      <article class="work-card" data-work-id="${escapeHtml(work.id)}" data-distribution="${escapeHtml(work.distribution)}">
 ${thumbnail}        <h3>${title}</h3>
-        <p>${escapeHtml(work.summary.replaceAll('DSL 4.0実行版', 'DSL4.0実行版'))}</p>
+        <p class="work-card__summary">${escapeHtml(work.summary.replaceAll('DSL 4.0実行版', 'DSL4.0実行版'))}</p>
         <dl class="work-meta">
           <div><dt>更新日</dt><dd><time datetime="${work.updatedAt}">${formatDisplayDate(work.updatedAt)}</time></dd></div>
           <div><dt>作者</dt><dd>${escapeHtml(work.creator)}</dd></div>
           <div><dt>著作権者</dt><dd>${escapeHtml(work.rightsHolder)}</dd></div>
         </dl>
-${renderCapabilityNotice(work.capabilities)}${actions}
+        ${renderWorkCardActions(work, features)}
       </article>`;
 }
 
 function renderWorkCategory(
   category: WorkCategory,
-  works: readonly WorkEntry[],
+  works: readonly WorkCard[],
   features: SiteFeatures,
 ): string {
   const categoryWorks = works.filter((work) => work.category === category.id);
@@ -640,7 +571,19 @@ export function renderRootIndex(
     urashimaDsl4Web: manifest.dsl4Web.enabled,
     myUrashimaDsl4Web: myDsl4Manifest.web.enabled,
   };
-  const listedWorks = worksCatalog.works.filter(({id}) => !['audio-playback', 'three-visits'].includes(id));
+  const listedWorks = worksCatalog.works
+    .filter(({id}) => !['audio-playback', 'three-visits'].includes(id))
+    .flatMap((work): WorkCard[] => {
+      if (work.id !== 'urashima') return [work];
+      const dsl32 = workDelivery(work)?.find(({script}) => script.format === 'dsl32-txt');
+      assert(dsl32 && work.detailHref, 'Urashima must provide a DSL 3.2 delivery and a detail page.');
+      return [
+        {...work, title: `${work.title}（DSL4.0）`, detailHref: `${work.detailHref}#dsl4`,
+          summary: 'DSL 4.0の紙芝居です。台本・画像・音声を組み込み、ポーズ認識用のモデルは再生時に読み込みます。'},
+        {...work, id: 'urashima-dsl32', title: `${work.title}（DSL3.2）`, detailHref: `${work.detailHref}#dsl32`,
+          summary: 'DSL 3.2のTXT台本で動く紙芝居です。カメラでポーズを取ると物語が進みます。', dsl32},
+      ];
+    });
   const categories = worksCatalog.categories
     .map((category) => renderWorkCategory(category, listedWorks, features))
     .join('\n');
@@ -662,40 +605,37 @@ export function renderRootIndex(
     :root { color-scheme: light; font-family: system-ui, sans-serif; --ink: #243247; --muted: #526176; --paper: #ffffff; --canvas: #f5f7fa; --accent: #963f2f; --line: #d8e0e8; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--canvas); color: var(--ink); }
-    main { max-width: 1320px; margin: auto; padding: 48px 24px 72px; }
-    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: .35rem; }
+    main { max-width: 1200px; margin: auto; padding: 32px 24px 72px; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; margin: 0 0 .35rem; }
     .lead { color: var(--muted); font-size: 1.15rem; }
-    .work-category { margin-top: 42px; }
-    .work-list { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    article { display: flex; min-width: 0; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 8px 24px rgb(89 61 43 / 10%); }
-    article h3 { margin-top: 0; }
-    .work-card__scene { margin: -24px -24px 20px; }
+    .work-category { margin-top: 32px; }
+    .work-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .work-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: .65rem; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 3px 12px rgb(89 61 43 / 7%); overflow-wrap: anywhere; }
+    .work-card__scene { grid-row: 1; margin: -16px -16px 0; }
     .work-card__scene-frame { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px 14px 0 0; background: #111; }
     .work-card__scene-button { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; background: #111; color: white; cursor: zoom-in; }
     .work-card__scene picture { display: block; width: 100%; height: 100%; }
     .work-card__scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transition: transform .2s ease; }
     .work-card__scene-button:hover img { transform: scale(1.015); }
     .work-card__scene-button:focus-visible { outline: 4px solid #f2a33a; outline-offset: -4px; }
-    .work-card__scene-badge { position: absolute; right: 12px; bottom: 12px; padding: .4rem .65rem; border: 1px solid rgb(255 255 255 / 65%); border-radius: 999px; background: rgb(25 17 13 / 82%); font-size: .82rem; font-weight: 800; box-shadow: 0 2px 10px rgb(0 0 0 / 28%); }
-    .work-card__scene figcaption { padding: .6rem 24px 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .work-card__scene figcaption { padding: .4rem 16px 0; color: var(--muted); font-size: .78rem; line-height: 1.5; }
     .work-card__scene figcaption a { color: inherit; }
+    .work-card h3 { grid-row: 2; margin: 0; font-size: 1.15rem; line-height: 1.45; }
     .work-card__title-link { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .16em; }
     .work-card__title-link:hover { text-decoration-thickness: .12em; }
-    .work-meta { display: grid; gap: .65rem; margin: 1rem 0 0; }
-    .work-meta div { display: grid; grid-template-columns: minmax(7.5rem, auto) 1fr; gap: .75rem; }
+    .work-card__summary { grid-row: 3; margin: 0; font-size: .94rem; line-height: 1.65; }
+    .work-meta { grid-row: 4; display: grid; align-content: start; gap: .2rem; margin: 0; font-size: .85rem; line-height: 1.55; }
+    .work-meta div { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: .4rem; }
     .work-meta dt { color: var(--muted); font-weight: 700; }
-    .work-meta dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+    .work-meta dd { min-width: 0; margin: 0; }
+    .work-card__actions { grid-row: 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 6px; padding-top: .65rem; border-block-start: 1px solid var(--line); }
+    .work-card__action { display: flex; min-width: 0; min-height: 48px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 2px; border: 1px solid var(--line); border-radius: 8px; color: var(--accent); font-size: .8rem; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; }
+    a.work-card__action:hover { background: var(--site-accent-soft, #f5e1d8); border-color: var(--accent); }
+    .work-card__action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .work-card__action[aria-disabled="true"] { color: var(--muted); background: var(--canvas); }
+    @media (min-width: 680px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .work-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .empty-state { padding: 18px; border: 1px dashed var(--line); border-radius: 10px; background: var(--paper); color: var(--muted); }
-    .action-groups { display: grid; gap: 12px; margin-top: 1.25rem; }
-    .action-group { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
-    .action-group h4 { margin: 0; font-size: 1rem; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: .75rem; }
-    article > .actions { margin-top: 1.25rem; }
-    .block-editor-actions { display: flex; flex-basis: 100%; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
-    .block-editor-actions > .work-download { line-height: 1.6; overflow-wrap: anywhere; }
-    .work-player-action { display: grid; justify-items: start; align-content: start; gap: 6px; }
-    .work-player-action__format { color: var(--muted); font-size: .85rem; font-weight: 600; }
-    .block-editor-actions > .twpe-edit-button { margin-block: 0; }
     .button { display: inline-block; padding: 10px 14px; border-radius: 8px; background: var(--accent); color: white; text-decoration: none; font-weight: 700; }
     .button.secondary { border: 1px solid var(--accent); background: white; color: var(--accent); }
     .button:disabled { cursor: not-allowed; opacity: .55; }
@@ -1291,6 +1231,7 @@ ${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/lighthouse/'
 <ul>
 ${downloads}
 </ul>
+<p><a href="lighthouse-blocks-4.0.sb3" download>日本語ブロック台本SB3をダウンロード</a></p>
 <p>生成元はApp ${escapeHtml(appVersion)}です。<a href="playback-manifest.json">生成記録</a></p>
 </section>
 <img class="scene" src="assets/crossroads.svg" width="480" height="360" alt="日暮れの港に立つ、まだ灯りのない灯台">
