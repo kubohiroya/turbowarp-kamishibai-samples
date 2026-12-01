@@ -1,33 +1,15 @@
 export declare const storyRoot: string;
-export declare const lighthousePlaybackLanguages: readonly [
-  {
-    readonly locale: 'ja';
-    readonly label: '日本語版';
-    readonly filename: 'lighthouse-ja.sb3';
-  },
-  {
-    readonly locale: 'en';
-    readonly label: '英語版';
-    readonly filename: 'lighthouse-en.sb3';
-  },
-  {
-    readonly locale: 'fr';
-    readonly label: 'フランス語版';
-    readonly filename: 'lighthouse-fr.sb3';
-  },
-];
+export declare const lighthousePlaybackLanguages: readonly ['ja', 'en', 'fr'];
+export declare const lighthousePlaybackFilename: 'lighthouse.sb3';
 interface LighthouseArtifact {
   path: string;
   size: number;
   sha256: string;
 }
-export interface LighthousePlaybackManifest {
-  runtime: unknown;
-  outputs: Array<
-    LighthouseArtifact & {
-      locale: (typeof lighthousePlaybackLanguages)[number]['locale'];
-    }
-  >;
+export interface LighthousePlaybackManifest<Runtime = unknown> {
+  runtime: Runtime;
+  playback: LighthouseArtifact;
+  locales: typeof lighthousePlaybackLanguages;
   blocks: LighthouseArtifact;
   web: LighthouseArtifact;
 }
@@ -71,44 +53,10 @@ interface BuildOptions {
   services: Services;
   outputDirectory: string;
 }
-/** Build the Web player and the editable block project from the same Standard base. */
-export declare function buildLighthouseFromBase({
-  base,
-  builder,
-  services,
-  outputDirectory,
-  siteOnly,
-}: BuildOptions & {
-  siteOnly?: boolean;
-}): Promise<
-  {
-    path: string;
-    size: number;
-    sha256: string;
-  }[]
->;
-export declare function buildLighthousePlayback<Runtime>({
-  base,
-  builder,
-  services,
-  outputDirectory,
-  runtime,
-}: BuildOptions & {
-  runtime: Runtime;
-}): Promise<{
-  runtime: Runtime;
-  outputs: (LighthouseArtifact & {
-    locale: (typeof lighthousePlaybackLanguages)[number]['locale'];
-  })[];
-  blocks: {
-    path: string;
-    size: number;
-    sha256: string;
-  };
-  web: {
-    path: string;
-    size: number;
-    sha256: string;
-  };
-}>;
-export {};
+/** Build the multilingual SB3, Web player and Japanese editable block project. */
+export declare function buildLighthouseFromBase(
+  options: BuildOptions,
+): Promise<LighthouseArtifact[]>;
+export declare function buildLighthousePlayback<Runtime>(
+  options: BuildOptions & {runtime: Runtime},
+): Promise<LighthousePlaybackManifest<Runtime>>;

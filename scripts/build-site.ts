@@ -10,7 +10,7 @@ import {assetModeLabels, scriptFormatLabels, workDelivery, type WorkDelivery} fr
 import {readDsl4StoryConfig, readTutorialStoryConfig} from './story-config.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import {buildAudioPlayback} from './build-audio-playback.ts';
-import {buildLighthousePlayback, lighthousePlaybackLanguages, lighthouseSourceRoot} from './build-lighthouse.ts';
+import {buildLighthousePlayback, lighthousePlaybackFilename, lighthouseSourceRoot} from './build-lighthouse.ts';
 import {buildThreeVisits} from './build-three-visits.ts';
 import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
@@ -1219,10 +1219,7 @@ export function verifyConfiguredWebBuild(
 
 export function renderLighthouseIndex(work: WorkEntry, appVersion: string): string {
   const playbackUrl = new URL('stories/lighthouse/', publicUrl);
-  const actions = lighthousePlaybackLanguages.map(({label, filename}) => {
-    const editor = renderEditorButton(new URL(filename, playbackUrl).href, `${label}をTurboWarp Plus Editorで開く`);
-    return `  <li>${editor} <a href="${filename}" download>${label}をダウンロード（SB3）</a></li>`;
-  }).join('\n');
+  const editor = renderEditorButton(new URL(lighthousePlaybackFilename, playbackUrl).href, '3言語版をTurboWarp Plus Editorで開く');
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(work.title)} | TurboWarp紙芝居</title><link rel="icon" href="../../favicon.png">
@@ -1231,10 +1228,8 @@ ${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/lighthouse/'
 <main><h1>${escapeHtml(work.title)}</h1><p>${escapeHtml(work.summary)}</p>
 <section aria-labelledby="playback-sb3">
 <h2 id="playback-sb3">再生用SB3</h2>
-<p>下のリンクで作品を開き、緑の旗を押すと、選んだ言語で始まります。</p>
-<ul>
-${actions}
-</ul>
+<p>日・英・仏の台本を1本のSB3に収録しています。作品を開いて緑の旗を押し、作品内の「設定」→「字幕」で、台詞と選択肢の言語を切り替えられます。</p>
+<p>${editor} <a href="${lighthousePlaybackFilename}" download>3言語版をダウンロード（SB3）</a></p>
 <p><a href="lighthouse-blocks-4.0.sb3" download>日本語ブロック台本SB3をダウンロード</a></p>
 <p>生成元はApp ${escapeHtml(appVersion)}です。<a href="playback-manifest.json">生成記録</a></p>
 </section>

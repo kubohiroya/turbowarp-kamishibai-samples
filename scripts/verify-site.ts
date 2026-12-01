@@ -6,6 +6,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 import {validateBundle} from '@kubohiroya/turbowarp-kamishibai-app/builder';
 import {strFromU8, unzipSync} from 'fflate';
+import {parse} from 'yaml';
 import {
   NAVIGATION_CONTRACT,
   SITE_SHELL_CSS_URL,
@@ -14,7 +15,7 @@ import {
 
 import {urashima4Package, urashimaPublicationSources, urashimaPublicConfig} from './urashima-packages.ts';
 import {appRuntimeIdentity, readAppRelease} from './app-dependency.ts';
-import {lighthousePlaybackLanguages, type LighthousePlaybackManifest} from './build-lighthouse.ts';
+import {lighthousePlaybackFilename, lighthousePlaybackLanguages, type LighthousePlaybackManifest} from './build-lighthouse.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 import {verifyMyUrashimaOutput} from './build-my-urashima.ts';
 import type {ScratchProject} from './scratch.ts';
@@ -116,14 +117,16 @@ export async function verifyLighthousePlaybackPage(outputDirectory: string): Pro
   verifyNoPlusHeader(html, 'stories/lighthouse/index.html');
   const manifest = JSON.parse(manifestJson) as LighthousePlaybackManifest;
   assert.deepEqual(manifest.runtime, appRuntimeIdentity(release));
-  assert.deepEqual(
-    manifest.outputs.map(({locale, path: filename}) => [locale, filename]),
-    lighthousePlaybackLanguages.map(({locale, filename}) => [locale, filename]),
-  );
-  const [blockBytes] = await Promise.all([
+  assert.deepEqual(manifest.locales, lighthousePlaybackLanguages);
+  assert.equal(manifest.playback.path, lighthousePlaybackFilename);
+  const expectedSb3 = [lighthousePlaybackFilename, 'lighthouse-blocks-4.0.sb3'].sort();
+  assert.deepEqual((await readdir(directory)).filter((file) => file.endsWith('.sb3')).sort(), expectedSb3);
+  const [blockBytes, playbackBytes] = await Promise.all([
     verifyFile(directory, manifest.blocks, 'Lighthouse block project'),
+    verifyFile(directory, manifest.playback, 'Lighthouse multilingual SB3'),
     verifyFile(directory, manifest.web, 'Lighthouse HTML player'),
   ]);
+  assert(html.includes(`href="${manifest.playback.path}" download`));
   assert.equal(manifest.blocks.path, 'lighthouse-blocks-4.0.sb3');
   assert.equal(manifest.web.path, 'web/index.html');
   assert(html.includes(`href="${manifest.blocks.path}" download`));
@@ -148,25 +151,38 @@ export async function verifyLighthousePlaybackPage(outputDirectory: string): Pro
   const opcodes = Object.values(stage?.blocks ?? {}).map(({opcode}) => opcode);
   assert.equal(opcodes.filter((opcode) => opcode.endsWith('__scene')).length, 7);
   assert(opcodes.some((opcode) => opcode.endsWith('__touchInputToChangeScene')));
-  await Promise.all(manifest.outputs.map(async (record) => {
-    assert(html.includes(`href="${record.path}" download`));
-    const bytes = await verifyFile(directory, record, `Lighthouse ${record.locale} SB3`);
-    const project = JSON.parse(strFromU8(unzipSync(bytes)['project.json']!)) as ScratchProject;
-    verifyCast(project);
-    const compiled = project.extensionStorage?.kubohiroyakamishibai4?.components
-      ?.kubohiroyakamishibairuntime4?.compiled as {
-        story?: {localization?: {default: string; tracks: Record<string, {
-          lines: Record<string, Record<string, unknown>>;
-          labels: Record<string, Record<string, string>>;
-        }>}};
-      } | undefined;
-    const localization = compiled?.story?.localization;
-    assert.equal(localization?.default, record.locale, `${record.path} has the wrong default language.`);
-    assert.deepEqual(Object.keys(localization.tracks), [record.locale], `${record.path} must contain one language.`);
-    const track = localization.tracks[record.locale]!;
-    assert.deepEqual(Object.keys(track.labels.crossroads!).sort(), ['followShore', 'takeStairs']);
-    assert.equal(Object.values(track.lines).reduce((sum, lines) => sum + Object.keys(lines).length, 0), 5);
-  }));
+  const playback = JSON.parse(strFromU8(unzipSync(playbackBytes)['project.json']!)) as ScratchProject;
+  verifyCast(playback);
+  const component = playback.extensionStorage?.kubohiroyakamishibai4?.components
+    ?.kubohiroyakamishibairuntime4;
+  const documents = component?.sourceDocuments as {
+    entryPath: string;
+    files: Record<string, {source: string}>;
+  } | undefined;
+  assert(documents, 'The playback SB3 must carry editable source documents.');
+  assert.equal(documents.entryPath, 'main.k4.yml');
+  const parseEmbedded = async (name: string) => {
+    const stored = documents.files[name]?.source;
+    assert.equal(typeof stored, 'string', `Missing embedded Lighthouse YAML: ${name}`);
+    const value = parse(stored!);
+    assert.deepEqual(value, parse(await readFile(path.join(directory, name), 'utf8')));
+    return value;
+  };
+  const main = await parseEmbedded(documents.entryPath);
+  assert.deepEqual(main.localization, {
+    default: 'ja',
+    tracks: Object.fromEntries(lighthousePlaybackLanguages.map((locale) => [locale, `tracks/${locale}.k4.yml`])),
+  });
+  for (const locale of lighthousePlaybackLanguages) {
+    const track = await parseEmbedded(main.localization.tracks[locale]);
+    assert.deepEqual(track.include, [`${locale}/lines.k4.yml`, `${locale}/labels.k4.yml`]);
+    const {labels} = await parseEmbedded(`tracks/${locale}/labels.k4.yml`);
+    assert.deepEqual(Object.keys(labels.crossroads).sort(), ['followShore', 'takeStairs']);
+    const {lines} = await parseEmbedded(`tracks/${locale}/lines.k4.yml`) as {
+      lines: Record<string, Record<string, unknown>>;
+    };
+    assert.equal(Object.values(lines).reduce((sum, scene) => sum + Object.keys(scene).length, 0), 5);
+  }
   return html;
 }
 
@@ -746,7 +762,7 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   const editorSb3Base = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/';
   for (const [page, expectedProjects] of [
     [lighthouseIndex, [
-      ...lighthousePlaybackLanguages.map(({filename}) => `lighthouse/${filename}`),
+      `lighthouse/${lighthousePlaybackFilename}`,
       'lighthouse/lighthouse-blocks-4.0.sb3',
     ]],
     [sampleIndex, ['urashima/urashima-4.0.sb3', 'urashima/urashima-blocks-4.0.sb3', 'urashima/urashima.sb3']],
