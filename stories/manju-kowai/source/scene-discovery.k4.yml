@@ -81,6 +81,77 @@ scenes:
             right: Bottom
         then:
           - stage: DiscoveryBottom
+          - WallShadows.show:
+              skin: WallShadowsDiscovery
+              x: 0
+              y: 33
+              scale: 81.66666666666667
+          - WallShadows.setLayer: front
+          - WallShadows.setTransparency: 0
+          - WallShadows.animate:
+              to:
+                x: 1.4
+                y: 33.6
+                transparency: 22
+              seconds: 3.2
+              easing: easeInOut
+              repeat: 20
+              alternate: true
+              background: true
+          - Andon.show:
+              skin: AndonDiscovery
+              x: 169.45833333333334
+              y: -11.421971252566735
+              scale: 17.104722792607802
+          - Andon.setLayer: front
+          - FoldedQuilt.show:
+              skin: FoldedQuiltDiscovery
+              x: 159.65833333333333
+              y: -47.88122549019607
+              scale: 24.74019607843137
+          - FoldedQuilt.setLayer: front
+          - Hachi.show:
+              skin: HachiDiscovery
+              x: -109.43333333333334
+              y: 23.94298245614035
+              scale: 30.701754385964907
+          - Hachi.setLayer: front
+          - Kuma.show:
+              skin: KumaDiscovery
+              x: -68.6
+              y: -8.885738831615122
+              scale: 36.37113402061856
+          - Kuma.setLayer: front
+          - Kichi.show:
+              skin: KichiDiscovery
+              x: -118.41666666666667
+              y: -14.976819923371636
+              scale: 35.67049808429119
+          - Kichi.setLayer: front
+          - Door.show:
+              skin: DoorDiscovery
+              x: -187.01666666666665
+              y: 30.66893203883496
+              scale: 74.53074433656958
+          - Door.setLayer: front
+          - Matsu.show:
+              skin: MatsuDiscovery
+              x: 71.05
+              y: 7.081578947368428
+              scale: 50.56759545923633
+          - Matsu.setLayer: front
+          - BittenBun.show:
+              skin: BittenBunDiscovery
+              x: 48.18333333333333
+              y: 39.54294117647059
+              scale: 6.725490196078431
+          - BittenBun.setLayer: front
+          - EmptyTray.show:
+              skin: EmptyTrayDiscovery
+              x: 0.4083333333333333
+              y: -85.41666666666667
+              scale: 42.98245614035088
+          - EmptyTray.setLayer: front
         else:
           - if:
               condition:
@@ -91,72 +162,150 @@ scenes:
                   right: Left
               then:
                 - stage: DiscoveryLeft
+                - WallShadows.show:
+                    skin: WallShadowsDiscovery
+                    x: 48
+                    y: 0
+                    scale: 80
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 49.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonDiscovery
+                    x: 214
+                    y: -43.51540041067762
+                    scale: 16.755646817248458
+                - Andon.setLayer: front
+                - FoldedQuilt.show:
+                    skin: FoldedQuiltDiscovery
+                    x: 204.4
+                    y: -79.23058823529412
+                    scale: 24.235294117647058
+                - FoldedQuilt.setLayer: front
+                - Hachi.show:
+                    skin: HachiDiscovery
+                    x: -59.2
+                    y: -8.872180451127821
+                    scale: 30.075187969924812
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaDiscovery
+                    x: -19.200000000000003
+                    y: -41.03092783505155
+                    scale: 35.62886597938145
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiDiscovery
+                    x: -68
+                    y: -46.99770114942528
+                    scale: 34.94252873563219
+                - Kichi.setLayer: front
+                - Door.show:
+                    skin: DoorDiscovery
+                    x: -135.20000000000002
+                    y: -2.283495145631059
+                    scale: 73.00970873786409
+                - Door.setLayer: front
+                - Matsu.show:
+                    skin: MatsuDiscovery
+                    x: 117.60000000000001
+                    y: -25.38947368421052
+                    scale: 49.53560371517028
+                - Matsu.setLayer: front
+                - BittenBun.show:
+                    skin: BittenBunDiscovery
+                    x: 95.2
+                    y: 6.409411764705883
+                    scale: 6.588235294117647
+                - BittenBun.setLayer: front
+                - EmptyTray.show:
+                    skin: EmptyTrayDiscovery
+                    x: 48.4
+                    y: -116
+                    scale: 42.10526315789474
+                - EmptyTray.setLayer: front
               else:
-                - if:
-                    condition:
-                      compare:
-                        left:
-                          variable: captionMode
-                        operator: ==
-                        right: Bubble
-                    then:
-                      - stage: DiscoveryLayered
-                      - Andon.show:
-                          skin: AndonDiscovery
-                          x: 207.5
-                          y: -54.394250513347025
-                          scale: 20.944558521560573
-                      - Andon.setLayer: front
-                      - FoldedQuilt.show:
-                          skin: FoldedQuiltDiscovery
-                          x: 195.5
-                          y: -99.03823529411764
-                          scale: 30.294117647058822
-                      - FoldedQuilt.setLayer: front
-                      - Hachi.show:
-                          skin: HachiDiscovery
-                          x: -134
-                          y: -11.090225563909776
-                          scale: 37.59398496240601
-                      - Hachi.setLayer: front
-                      - Kuma.show:
-                          skin: KumaDiscovery
-                          x: -84
-                          y: -51.28865979381443
-                          scale: 44.53608247422681
-                      - Kuma.setLayer: front
-                      - Kichi.show:
-                          skin: KichiDiscovery
-                          x: -145
-                          y: -58.7471264367816
-                          scale: 43.67816091954023
-                      - Kichi.setLayer: front
-                      - Door.show:
-                          skin: DoorDiscovery
-                          x: -229
-                          y: -2.854368932038824
-                          scale: 91.2621359223301
-                      - Door.setLayer: front
-                      - Matsu.show:
-                          skin: MatsuDiscovery
-                          x: 87
-                          y: -31.73684210526315
-                          scale: 61.91950464396285
-                      - Matsu.setLayer: front
-                      - BittenBun.show:
-                          skin: BittenBunDiscovery
-                          x: 59
-                          y: 8.011764705882353
-                          scale: 8.235294117647058
-                      - BittenBun.setLayer: front
-                      - EmptyTray.show:
-                          skin: EmptyTrayDiscovery
-                          x: 0.5
-                          y: -145
-                          scale: 52.63157894736842
-                      - EmptyTray.setLayer: front
-                    else:
-                      - stage: Discovery
+                - stage: DiscoveryLayered
+                - WallShadows.show:
+                    skin: WallShadowsDiscovery
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonDiscovery
+                    x: 207.5
+                    y: -54.394250513347025
+                    scale: 20.944558521560573
+                - Andon.setLayer: front
+                - FoldedQuilt.show:
+                    skin: FoldedQuiltDiscovery
+                    x: 195.5
+                    y: -99.03823529411764
+                    scale: 30.294117647058822
+                - FoldedQuilt.setLayer: front
+                - Hachi.show:
+                    skin: HachiDiscovery
+                    x: -134
+                    y: -11.090225563909776
+                    scale: 37.59398496240601
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaDiscovery
+                    x: -84
+                    y: -51.28865979381443
+                    scale: 44.53608247422681
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiDiscovery
+                    x: -145
+                    y: -58.7471264367816
+                    scale: 43.67816091954023
+                - Kichi.setLayer: front
+                - Door.show:
+                    skin: DoorDiscovery
+                    x: -229
+                    y: -2.854368932038824
+                    scale: 91.2621359223301
+                - Door.setLayer: front
+                - Matsu.show:
+                    skin: MatsuDiscovery
+                    x: 87
+                    y: -31.73684210526315
+                    scale: 61.91950464396285
+                - Matsu.setLayer: front
+                - BittenBun.show:
+                    skin: BittenBunDiscovery
+                    x: 59
+                    y: 8.011764705882353
+                    scale: 8.235294117647058
+                - BittenBun.setLayer: front
+                - EmptyTray.show:
+                    skin: EmptyTrayDiscovery
+                    x: 0.5
+                    y: -145
+                    scale: 52.63157894736842
+                - EmptyTray.setLayer: front
     - TransitionOverlay.setLayer: front
     - TransitionOverlay.setTransparency:
         from: 0
@@ -229,6 +378,16 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - FoldedQuilt.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Door.hide: {}
+                            - Matsu.hide: {}
+                            - BittenBun.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -242,7 +401,78 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Discovery
+                            - stage: DiscoveryLayered
+                            - WallShadows.show:
+                                skin: WallShadowsDiscovery
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonDiscovery
+                                x: 207.5
+                                y: -54.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - FoldedQuilt.show:
+                                skin: FoldedQuiltDiscovery
+                                x: 195.5
+                                y: -99.03823529411764
+                                scale: 30.294117647058822
+                            - FoldedQuilt.setLayer: front
+                            - Hachi.show:
+                                skin: HachiDiscovery
+                                x: -134
+                                y: -11.090225563909776
+                                scale: 37.59398496240601
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaDiscovery
+                                x: -84
+                                y: -51.28865979381443
+                                scale: 44.53608247422681
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiDiscovery
+                                x: -145
+                                y: -58.7471264367816
+                                scale: 43.67816091954023
+                            - Kichi.setLayer: front
+                            - Door.show:
+                                skin: DoorDiscovery
+                                x: -229
+                                y: -2.854368932038824
+                                scale: 91.2621359223301
+                            - Door.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuDiscovery
+                                x: 87
+                                y: -31.73684210526315
+                                scale: 61.91950464396285
+                            - Matsu.setLayer: front
+                            - BittenBun.show:
+                                skin: BittenBunDiscovery
+                                x: 59
+                                y: 8.011764705882353
+                                scale: 8.235294117647058
+                            - BittenBun.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayDiscovery
+                                x: 0.5
+                                y: -145
+                                scale: 52.63157894736842
+                            - EmptyTray.setLayer: front
                             - wait: 2.6
                           else:
                             - wait: 6
@@ -311,6 +541,16 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - FoldedQuilt.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Door.hide: {}
+                            - Matsu.hide: {}
+                            - BittenBun.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -324,7 +564,78 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Discovery
+                            - stage: DiscoveryLayered
+                            - WallShadows.show:
+                                skin: WallShadowsDiscovery
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonDiscovery
+                                x: 207.5
+                                y: -54.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - FoldedQuilt.show:
+                                skin: FoldedQuiltDiscovery
+                                x: 195.5
+                                y: -99.03823529411764
+                                scale: 30.294117647058822
+                            - FoldedQuilt.setLayer: front
+                            - Hachi.show:
+                                skin: HachiDiscovery
+                                x: -134
+                                y: -11.090225563909776
+                                scale: 37.59398496240601
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaDiscovery
+                                x: -84
+                                y: -51.28865979381443
+                                scale: 44.53608247422681
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiDiscovery
+                                x: -145
+                                y: -58.7471264367816
+                                scale: 43.67816091954023
+                            - Kichi.setLayer: front
+                            - Door.show:
+                                skin: DoorDiscovery
+                                x: -229
+                                y: -2.854368932038824
+                                scale: 91.2621359223301
+                            - Door.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuDiscovery
+                                x: 87
+                                y: -31.73684210526315
+                                scale: 61.91950464396285
+                            - Matsu.setLayer: front
+                            - BittenBun.show:
+                                skin: BittenBunDiscovery
+                                x: 59
+                                y: 8.011764705882353
+                                scale: 8.235294117647058
+                            - BittenBun.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayDiscovery
+                                x: 0.5
+                                y: -145
+                                scale: 52.63157894736842
+                            - EmptyTray.setLayer: front
                             - wait: 2.6
                           else:
                             - wait: 6
@@ -395,6 +706,16 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - FoldedQuilt.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Door.hide: {}
+                            - Matsu.hide: {}
+                            - BittenBun.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -408,7 +729,78 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Discovery
+                            - stage: DiscoveryLayered
+                            - WallShadows.show:
+                                skin: WallShadowsDiscovery
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonDiscovery
+                                x: 207.5
+                                y: -54.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - FoldedQuilt.show:
+                                skin: FoldedQuiltDiscovery
+                                x: 195.5
+                                y: -99.03823529411764
+                                scale: 30.294117647058822
+                            - FoldedQuilt.setLayer: front
+                            - Hachi.show:
+                                skin: HachiDiscovery
+                                x: -134
+                                y: -11.090225563909776
+                                scale: 37.59398496240601
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaDiscovery
+                                x: -84
+                                y: -51.28865979381443
+                                scale: 44.53608247422681
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiDiscovery
+                                x: -145
+                                y: -58.7471264367816
+                                scale: 43.67816091954023
+                            - Kichi.setLayer: front
+                            - Door.show:
+                                skin: DoorDiscovery
+                                x: -229
+                                y: -2.854368932038824
+                                scale: 91.2621359223301
+                            - Door.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuDiscovery
+                                x: 87
+                                y: -31.73684210526315
+                                scale: 61.91950464396285
+                            - Matsu.setLayer: front
+                            - BittenBun.show:
+                                skin: BittenBunDiscovery
+                                x: 59
+                                y: 8.011764705882353
+                                scale: 8.235294117647058
+                            - BittenBun.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayDiscovery
+                                x: 0.5
+                                y: -145
+                                scale: 52.63157894736842
+                            - EmptyTray.setLayer: front
                             - wait: 4.6
                           else:
                             - wait: 8
@@ -488,6 +880,16 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - FoldedQuilt.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Door.hide: {}
+                            - Matsu.hide: {}
+                            - BittenBun.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -501,7 +903,78 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Discovery
+                            - stage: DiscoveryLayered
+                            - WallShadows.show:
+                                skin: WallShadowsDiscovery
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonDiscovery
+                                x: 207.5
+                                y: -54.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - FoldedQuilt.show:
+                                skin: FoldedQuiltDiscovery
+                                x: 195.5
+                                y: -99.03823529411764
+                                scale: 30.294117647058822
+                            - FoldedQuilt.setLayer: front
+                            - Hachi.show:
+                                skin: HachiDiscovery
+                                x: -134
+                                y: -11.090225563909776
+                                scale: 37.59398496240601
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaDiscovery
+                                x: -84
+                                y: -51.28865979381443
+                                scale: 44.53608247422681
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiDiscovery
+                                x: -145
+                                y: -58.7471264367816
+                                scale: 43.67816091954023
+                            - Kichi.setLayer: front
+                            - Door.show:
+                                skin: DoorDiscovery
+                                x: -229
+                                y: -2.854368932038824
+                                scale: 91.2621359223301
+                            - Door.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuDiscovery
+                                x: 87
+                                y: -31.73684210526315
+                                scale: 61.91950464396285
+                            - Matsu.setLayer: front
+                            - BittenBun.show:
+                                skin: BittenBunDiscovery
+                                x: 59
+                                y: 8.011764705882353
+                                scale: 8.235294117647058
+                            - BittenBun.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayDiscovery
+                                x: 0.5
+                                y: -145
+                                scale: 52.63157894736842
+                            - EmptyTray.setLayer: front
                             - wait: 3.6
                           else:
                             - wait: 7
@@ -570,6 +1043,16 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - FoldedQuilt.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Kichi.hide: {}
+                            - Door.hide: {}
+                            - Matsu.hide: {}
+                            - BittenBun.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -583,7 +1066,78 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Discovery
+                            - stage: DiscoveryLayered
+                            - WallShadows.show:
+                                skin: WallShadowsDiscovery
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonDiscovery
+                                x: 207.5
+                                y: -54.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - FoldedQuilt.show:
+                                skin: FoldedQuiltDiscovery
+                                x: 195.5
+                                y: -99.03823529411764
+                                scale: 30.294117647058822
+                            - FoldedQuilt.setLayer: front
+                            - Hachi.show:
+                                skin: HachiDiscovery
+                                x: -134
+                                y: -11.090225563909776
+                                scale: 37.59398496240601
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaDiscovery
+                                x: -84
+                                y: -51.28865979381443
+                                scale: 44.53608247422681
+                            - Kuma.setLayer: front
+                            - Kichi.show:
+                                skin: KichiDiscovery
+                                x: -145
+                                y: -58.7471264367816
+                                scale: 43.67816091954023
+                            - Kichi.setLayer: front
+                            - Door.show:
+                                skin: DoorDiscovery
+                                x: -229
+                                y: -2.854368932038824
+                                scale: 91.2621359223301
+                            - Door.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuDiscovery
+                                x: 87
+                                y: -31.73684210526315
+                                scale: 61.91950464396285
+                            - Matsu.setLayer: front
+                            - BittenBun.show:
+                                skin: BittenBunDiscovery
+                                x: 59
+                                y: 8.011764705882353
+                                scale: 8.235294117647058
+                            - BittenBun.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayDiscovery
+                                x: 0.5
+                                y: -145
+                                scale: 52.63157894736842
+                            - EmptyTray.setLayer: front
                             - wait: 2.6
                           else:
                             - wait: 6

@@ -10,6 +10,65 @@ scenes:
             right: Bottom
         then:
           - stage: TeaBottom
+          - WallShadows.show:
+              skin: WallShadowsTea
+              x: 0
+              y: 33
+              scale: 81.66666666666667
+          - WallShadows.setLayer: front
+          - WallShadows.setTransparency: 0
+          - WallShadows.animate:
+              to:
+                x: 1.4
+                y: 33.6
+                transparency: 22
+              seconds: 3.2
+              easing: easeInOut
+              repeat: 20
+              alternate: true
+              background: true
+          - Andon.show:
+              skin: AndonTea
+              x: -26.133333333333333
+              y: -22.778165639972613
+              scale: 18.110882956878854
+          - Andon.setLayer: front
+          - Hachi.show:
+              skin: HachiTea
+              x: -66.55833333333334
+              y: 12.245117845117846
+              scale: 44.95791245791246
+          - Hachi.setLayer: front
+          - Kichi.show:
+              skin: KichiTea
+              x: -124.13333333333333
+              y: -7.9170200235571215
+              scale: 39.823321554770324
+          - Kichi.setLayer: front
+          - Matsu.show:
+              skin: MatsuTea
+              x: 28.175
+              y: 2.783333333333335
+              scale: 46.59803921568627
+          - Matsu.setLayer: front
+          - Kuma.show:
+              skin: KumaTea
+              x: 132.3
+              y: -2.933333333333323
+              scale: 44.6764705882353
+          - Kuma.setLayer: front
+          - Tea.show:
+              skin: TeaTea
+              x: 11.433333333333334
+              y: -75.20833333333333
+              scale: 13.691176470588232
+          - Tea.setLayer: front
+          - EmptyTray.show:
+              skin: EmptyTrayTea
+              x: 95.14166666666667
+              y: -97.25833333333333
+              scale: 25.07309941520468
+          - EmptyTray.setLayer: front
         else:
           - if:
               condition:
@@ -20,60 +79,126 @@ scenes:
                   right: Left
               then:
                 - stage: TeaLeft
+                - WallShadows.show:
+                    skin: WallShadowsTea
+                    x: 48
+                    y: 0
+                    scale: 80
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 49.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonTea
+                    x: 22.4
+                    y: -54.63983572895277
+                    scale: 17.74127310061602
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiTea
+                    x: -17.200000000000003
+                    y: -20.33131313131313
+                    scale: 44.04040404040404
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiTea
+                    x: -73.60000000000001
+                    y: -40.08197879858657
+                    scale: 39.01060070671379
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuTea
+                    x: 75.6
+                    y: -29.6
+                    scale: 45.64705882352941
+                - Matsu.setLayer: front
+                - Kuma.show:
+                    skin: KumaTea
+                    x: 177.6
+                    y: -35.19999999999999
+                    scale: 43.76470588235295
+                - Kuma.setLayer: front
+                - Tea.show:
+                    skin: TeaTea
+                    x: 59.2
+                    y: -106
+                    scale: 13.411764705882351
+                - Tea.setLayer: front
+                - EmptyTray.show:
+                    skin: EmptyTrayTea
+                    x: 141.2
+                    y: -127.60000000000001
+                    scale: 24.56140350877193
+                - EmptyTray.setLayer: front
               else:
-                - if:
-                    condition:
-                      compare:
-                        left:
-                          variable: captionMode
-                        operator: ==
-                        right: Bubble
-                    then:
-                      - stage: TeaLayered
-                      - Andon.show:
-                          skin: AndonTea
-                          x: -32
-                          y: -68.29979466119096
-                          scale: 22.176591375770023
-                      - Andon.setLayer: front
-                      - Hachi.show:
-                          skin: HachiTea
-                          x: -81.5
-                          y: -25.41414141414141
-                          scale: 55.05050505050505
-                      - Hachi.setLayer: front
-                      - Kichi.show:
-                          skin: KichiTea
-                          x: -152
-                          y: -50.10247349823321
-                          scale: 48.76325088339223
-                      - Kichi.setLayer: front
-                      - Matsu.show:
-                          skin: MatsuTea
-                          x: 34.5
-                          y: -37
-                          scale: 57.05882352941176
-                      - Matsu.setLayer: front
-                      - Kuma.show:
-                          skin: KumaTea
-                          x: 162
-                          y: -43.999999999999986
-                          scale: 54.70588235294118
-                      - Kuma.setLayer: front
-                      - Tea.show:
-                          skin: TeaTea
-                          x: 14
-                          y: -132.5
-                          scale: 16.76470588235294
-                      - Tea.setLayer: front
-                      - EmptyTray.show:
-                          skin: EmptyTrayTea
-                          x: 116.5
-                          y: -159.5
-                          scale: 30.701754385964914
-                      - EmptyTray.setLayer: front
-                    else:
-                      - stage: Tea
+                - stage: TeaLayered
+                - WallShadows.show:
+                    skin: WallShadowsTea
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonTea
+                    x: -32
+                    y: -68.29979466119096
+                    scale: 22.176591375770023
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiTea
+                    x: -81.5
+                    y: -25.41414141414141
+                    scale: 55.05050505050505
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiTea
+                    x: -152
+                    y: -50.10247349823321
+                    scale: 48.76325088339223
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuTea
+                    x: 34.5
+                    y: -37
+                    scale: 57.05882352941176
+                - Matsu.setLayer: front
+                - Kuma.show:
+                    skin: KumaTea
+                    x: 162
+                    y: -43.999999999999986
+                    scale: 54.70588235294118
+                - Kuma.setLayer: front
+                - Tea.show:
+                    skin: TeaTea
+                    x: 14
+                    y: -132.5
+                    scale: 16.76470588235294
+                - Tea.setLayer: front
+                - EmptyTray.show:
+                    skin: EmptyTrayTea
+                    x: 116.5
+                    y: -159.5
+                    scale: 30.701754385964914
+                - EmptyTray.setLayer: front
     - wait: 2
     - if:
         condition:
@@ -142,6 +267,14 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - Kuma.hide: {}
+                            - Tea.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -155,7 +288,66 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Tea
+                            - stage: TeaLayered
+                            - WallShadows.show:
+                                skin: WallShadowsTea
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonTea
+                                x: -32
+                                y: -68.29979466119096
+                                scale: 22.176591375770023
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiTea
+                                x: -81.5
+                                y: -25.41414141414141
+                                scale: 55.05050505050505
+                            - Hachi.setLayer: front
+                            - Kichi.show:
+                                skin: KichiTea
+                                x: -152
+                                y: -50.10247349823321
+                                scale: 48.76325088339223
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuTea
+                                x: 34.5
+                                y: -37
+                                scale: 57.05882352941176
+                            - Matsu.setLayer: front
+                            - Kuma.show:
+                                skin: KumaTea
+                                x: 162
+                                y: -43.999999999999986
+                                scale: 54.70588235294118
+                            - Kuma.setLayer: front
+                            - Tea.show:
+                                skin: TeaTea
+                                x: 14
+                                y: -132.5
+                                scale: 16.76470588235294
+                            - Tea.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayTea
+                                x: 116.5
+                                y: -159.5
+                                scale: 30.701754385964914
+                            - EmptyTray.setLayer: front
                             - wait: 4.6
                           else:
                             - wait: 8
@@ -222,6 +414,14 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - Kuma.hide: {}
+                            - Tea.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -233,7 +433,66 @@ scenes:
                                 style: intertitle
                             - wait: 2.4
                             - Caption.hide: {}
-                            - stage: Tea
+                            - stage: TeaLayered
+                            - WallShadows.show:
+                                skin: WallShadowsTea
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonTea
+                                x: -32
+                                y: -68.29979466119096
+                                scale: 22.176591375770023
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiTea
+                                x: -81.5
+                                y: -25.41414141414141
+                                scale: 55.05050505050505
+                            - Hachi.setLayer: front
+                            - Kichi.show:
+                                skin: KichiTea
+                                x: -152
+                                y: -50.10247349823321
+                                scale: 48.76325088339223
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuTea
+                                x: 34.5
+                                y: -37
+                                scale: 57.05882352941176
+                            - Matsu.setLayer: front
+                            - Kuma.show:
+                                skin: KumaTea
+                                x: 162
+                                y: -43.999999999999986
+                                scale: 54.70588235294118
+                            - Kuma.setLayer: front
+                            - Tea.show:
+                                skin: TeaTea
+                                x: 14
+                                y: -132.5
+                                scale: 16.76470588235294
+                            - Tea.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayTea
+                                x: 116.5
+                                y: -159.5
+                                scale: 30.701754385964914
+                            - EmptyTray.setLayer: front
                             - wait: 2.6
                           else:
                             - wait: 5
@@ -300,6 +559,14 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - Kuma.hide: {}
+                            - Tea.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -311,7 +578,66 @@ scenes:
                                 style: intertitle
                             - wait: 2.4
                             - Caption.hide: {}
-                            - stage: Tea
+                            - stage: TeaLayered
+                            - WallShadows.show:
+                                skin: WallShadowsTea
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonTea
+                                x: -32
+                                y: -68.29979466119096
+                                scale: 22.176591375770023
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiTea
+                                x: -81.5
+                                y: -25.41414141414141
+                                scale: 55.05050505050505
+                            - Hachi.setLayer: front
+                            - Kichi.show:
+                                skin: KichiTea
+                                x: -152
+                                y: -50.10247349823321
+                                scale: 48.76325088339223
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuTea
+                                x: 34.5
+                                y: -37
+                                scale: 57.05882352941176
+                            - Matsu.setLayer: front
+                            - Kuma.show:
+                                skin: KumaTea
+                                x: 162
+                                y: -43.999999999999986
+                                scale: 54.70588235294118
+                            - Kuma.setLayer: front
+                            - Tea.show:
+                                skin: TeaTea
+                                x: 14
+                                y: -132.5
+                                scale: 16.76470588235294
+                            - Tea.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayTea
+                                x: 116.5
+                                y: -159.5
+                                scale: 30.701754385964914
+                            - EmptyTray.setLayer: front
                             - wait: 5.6
                           else:
                             - wait: 8
@@ -382,6 +708,14 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - Kuma.hide: {}
+                            - Tea.hide: {}
+                            - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -395,7 +729,66 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Tea
+                            - stage: TeaLayered
+                            - WallShadows.show:
+                                skin: WallShadowsTea
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonTea
+                                x: -32
+                                y: -68.29979466119096
+                                scale: 22.176591375770023
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiTea
+                                x: -81.5
+                                y: -25.41414141414141
+                                scale: 55.05050505050505
+                            - Hachi.setLayer: front
+                            - Kichi.show:
+                                skin: KichiTea
+                                x: -152
+                                y: -50.10247349823321
+                                scale: 48.76325088339223
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuTea
+                                x: 34.5
+                                y: -37
+                                scale: 57.05882352941176
+                            - Matsu.setLayer: front
+                            - Kuma.show:
+                                skin: KumaTea
+                                x: 162
+                                y: -43.999999999999986
+                                scale: 54.70588235294118
+                            - Kuma.setLayer: front
+                            - Tea.show:
+                                skin: TeaTea
+                                x: 14
+                                y: -132.5
+                                scale: 16.76470588235294
+                            - Tea.setLayer: front
+                            - EmptyTray.show:
+                                skin: EmptyTrayTea
+                                x: 116.5
+                                y: -159.5
+                                scale: 30.701754385964914
+                            - EmptyTray.setLayer: front
                             - wait: 4.6
                           else:
                             - wait: 8

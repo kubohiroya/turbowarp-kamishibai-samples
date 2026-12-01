@@ -124,22 +124,6 @@ assets:
     target: ModeHidden
     file: assets/subtitles/mode-hidden.png
     bitmapResolution: 2
-  GatheringLayered:
-    kind: backdrop
-    name: GatheringLayered
-    bitmapResolution: 2
-  Gathering:
-    kind: backdrop
-    file: assets/01-gathering.jpg
-    bitmapResolution: 2
-  GatheringBottom:
-    kind: backdrop
-    file: assets/subtitles/bottom-01-gathering.jpg
-    bitmapResolution: 2
-  GatheringLeft:
-    kind: backdrop
-    file: assets/subtitles/left-01-gathering.jpg
-    bitmapResolution: 2
   HachiGathering:
     kind: costume
     target: Hachi
@@ -170,6 +154,18 @@ assets:
     target: HeldSandal
     name: HeldSandalGathering
     bitmapResolution: 2
+  GatheringLayered:
+    kind: backdrop
+    name: GatheringLayered
+    bitmapResolution: 2
+  GatheringBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-01-gathering.jpg
+    bitmapResolution: 2
+  GatheringLeft:
+    kind: backdrop
+    file: assets/subtitles/left-01-gathering.jpg
+    bitmapResolution: 2
   Vertical1Line2:
     kind: costume
     target: Caption
@@ -190,17 +186,10 @@ assets:
     target: Caption
     file: assets/subtitles/line-1-5.png
     bitmapResolution: 2
-  FrightsLayered:
-    kind: backdrop
-    name: FrightsLayered
-    bitmapResolution: 2
-  FrightsBottom:
-    kind: backdrop
-    file: assets/subtitles/bottom-02-frights.jpg
-    bitmapResolution: 2
-  FrightsLeft:
-    kind: backdrop
-    file: assets/subtitles/left-02-frights.jpg
+  WallShadowsFrights:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsFrights
     bitmapResolution: 2
   HachiFrights:
     kind: costume
@@ -227,6 +216,18 @@ assets:
     target: Andon
     name: AndonFrights
     bitmapResolution: 2
+  FrightsLayered:
+    kind: backdrop
+    name: FrightsLayered
+    bitmapResolution: 2
+  FrightsBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-02-frights.jpg
+    bitmapResolution: 2
+  FrightsLeft:
+    kind: backdrop
+    file: assets/subtitles/left-02-frights.jpg
+    bitmapResolution: 2
   Vertical2Line2:
     kind: costume
     target: Caption
@@ -252,17 +253,10 @@ assets:
     target: Caption
     file: assets/subtitles/line-2-6.png
     bitmapResolution: 2
-  ConfessionLayered:
-    kind: backdrop
-    name: ConfessionLayered
-    bitmapResolution: 2
-  ConfessionBottom:
-    kind: backdrop
-    file: assets/subtitles/bottom-03-confession.jpg
-    bitmapResolution: 2
-  ConfessionLeft:
-    kind: backdrop
-    file: assets/subtitles/left-03-confession.jpg
+  WallShadowsConfession:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsConfession
     bitmapResolution: 2
   AndonConfession:
     kind: costume
@@ -289,6 +283,18 @@ assets:
     target: Matsu
     name: MatsuConfession
     bitmapResolution: 2
+  ConfessionLayered:
+    kind: backdrop
+    name: ConfessionLayered
+    bitmapResolution: 2
+  ConfessionBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-03-confession.jpg
+    bitmapResolution: 2
+  ConfessionLeft:
+    kind: backdrop
+    file: assets/subtitles/left-03-confession.jpg
+    bitmapResolution: 2
   Vertical3Line2:
     kind: costume
     target: Caption
@@ -314,21 +320,10 @@ assets:
     target: Caption
     file: assets/subtitles/line-3-6.png
     bitmapResolution: 2
-  PrankLayered:
-    kind: backdrop
-    name: PrankLayered
-    bitmapResolution: 2
-  Prank:
-    kind: backdrop
-    file: assets/04-prank.jpg
-    bitmapResolution: 2
-  PrankBottom:
-    kind: backdrop
-    file: assets/subtitles/bottom-04-prank.jpg
-    bitmapResolution: 2
-  PrankLeft:
-    kind: backdrop
-    file: assets/subtitles/left-04-prank.jpg
+  WallShadowsPrank:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsPrank
     bitmapResolution: 2
   AndonPrank:
     kind: costume
@@ -370,6 +365,18 @@ assets:
     target: BunTray
     name: BunTrayPrank
     bitmapResolution: 2
+  PrankLayered:
+    kind: backdrop
+    name: PrankLayered
+    bitmapResolution: 2
+  PrankBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-04-prank.jpg
+    bitmapResolution: 2
+  PrankLeft:
+    kind: backdrop
+    file: assets/subtitles/left-04-prank.jpg
+    bitmapResolution: 2
   Vertical4Line2:
     kind: costume
     target: Caption
@@ -390,21 +397,10 @@ assets:
     target: Caption
     file: assets/subtitles/line-4-5.png
     bitmapResolution: 2
-  DiscoveryLayered:
-    kind: backdrop
-    name: DiscoveryLayered
-    bitmapResolution: 2
-  Discovery:
-    kind: backdrop
-    file: assets/05-discovery.jpg
-    bitmapResolution: 2
-  DiscoveryBottom:
-    kind: backdrop
-    file: assets/subtitles/bottom-05-discovery.jpg
-    bitmapResolution: 2
-  DiscoveryLeft:
-    kind: backdrop
-    file: assets/subtitles/left-05-discovery.jpg
+  WallShadowsDiscovery:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsDiscovery
     bitmapResolution: 2
   AndonDiscovery:
     kind: costume
@@ -451,20 +447,32 @@ assets:
     target: EmptyTray
     name: EmptyTrayDiscovery
     bitmapResolution: 2
+  DiscoveryLayered:
+    kind: backdrop
+    name: DiscoveryLayered
+    bitmapResolution: 2
+  DiscoveryBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-05-discovery.jpg
+    bitmapResolution: 2
+  DiscoveryLeft:
+    kind: backdrop
+    file: assets/subtitles/left-05-discovery.jpg
+    bitmapResolution: 2
   PrankOutgoingHidden:
     kind: costume
     target: TransitionOverlay
-    file: assets/04-prank.jpg
+    file: assets/subtitles/crossfade-04-prank.jpg
     bitmapResolution: 2
   PrankOutgoingIntertitle:
     kind: costume
     target: TransitionOverlay
-    file: assets/04-prank.jpg
+    file: assets/subtitles/crossfade-04-prank.jpg
     bitmapResolution: 2
   PrankOutgoingLeft:
     kind: costume
     target: TransitionOverlay
-    file: assets/subtitles/left-04-prank.jpg
+    file: assets/subtitles/left-crossfade-04-prank.jpg
     bitmapResolution: 2
   PrankOutgoingBubble:
     kind: costume
@@ -474,7 +482,7 @@ assets:
   PrankOutgoingBottom:
     kind: costume
     target: TransitionOverlay
-    file: assets/subtitles/bottom-04-prank.jpg
+    file: assets/subtitles/bottom-crossfade-04-prank.jpg
     bitmapResolution: 2
   Vertical5Line2:
     kind: costume
@@ -501,21 +509,10 @@ assets:
     target: Caption
     file: assets/subtitles/line-5-6.png
     bitmapResolution: 2
-  TeaLayered:
-    kind: backdrop
-    name: TeaLayered
-    bitmapResolution: 2
-  Tea:
-    kind: backdrop
-    file: assets/06-tea.jpg
-    bitmapResolution: 2
-  TeaBottom:
-    kind: backdrop
-    file: assets/subtitles/bottom-06-tea.jpg
-    bitmapResolution: 2
-  TeaLeft:
-    kind: backdrop
-    file: assets/subtitles/left-06-tea.jpg
+  WallShadowsTea:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsTea
     bitmapResolution: 2
   AndonTea:
     kind: costume
@@ -551,6 +548,18 @@ assets:
     kind: costume
     target: EmptyTray
     name: EmptyTrayTea
+    bitmapResolution: 2
+  TeaLayered:
+    kind: backdrop
+    name: TeaLayered
+    bitmapResolution: 2
+  TeaBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-06-tea.jpg
+    bitmapResolution: 2
+  TeaLeft:
+    kind: backdrop
+    file: assets/subtitles/left-06-tea.jpg
     bitmapResolution: 2
   Vertical6Line2:
     kind: costume
@@ -589,6 +598,7 @@ actors:
   Matsu: MatsuGathering
   Sandal: SandalGathering
   HeldSandal: HeldSandalGathering
+  WallShadows: WallShadowsFrights
   Andon: AndonFrights
   Pillow: PillowPrank
   Quilt: QuiltPrank

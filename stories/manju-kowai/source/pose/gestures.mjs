@@ -1,8 +1,8 @@
 export const prompts = {
-  Kichi: {title: '蛇をこわがる吉', instruction: '片手を胸から肩の高さに上げ、小さく左右にくねらせる。'},
-  Hachi: {title: '蜘蛛をこわがる八', instruction: '片手で首元を押さえ、もう片方の手で頭の上を払う。'},
-  Kuma: {title: '雷をこわがる熊', instruction: '顔をしかめて首をすくめ、両手でへそを押さえる。'},
-  Matsu: {title: 'まんじゅうをこわがる松', instruction: '片手で袖を口元まで上げ、顔を隠して身をすくめる。'},
+  Kichi: {title: '蛇をこわがる吉', steps: ['片手を胸から肩の高さに上げる', '手を小さく左右に振る']},
+  Hachi: {title: '蜘蛛をこわがる八', steps: ['片手で首元を押さえる', 'もう片方の手で頭の上を払う']},
+  Kuma: {title: '雷をこわがる熊', steps: ['顔をしかめて首をすくめる', '両手でへそを押さえる']},
+  Matsu: {title: 'まんじゅうをこわがる松', steps: ['片手で袖を口元まで上げる', '顔を隠して身をすくめる']},
 };
 
 function frameFrom(pose) {
@@ -113,9 +113,26 @@ export function createGestureRecognizer(actor) {
 }
 
 export const poseScoreThreshold = 0.60;
+export const poseHoldMs = 300;
+
+export function bestPosePrediction(predictions) {
+  return predictions.reduce((top, prediction) =>
+    !top || prediction.probability > top.probability ? prediction : top, null);
+}
 
 export function matchesPoseClass(predictions, expected) {
-  const best = predictions.reduce((top, prediction) =>
-    !top || prediction.probability > top.probability ? prediction : top, null);
+  const best = bestPosePrediction(predictions);
   return best?.className === expected && best.probability >= poseScoreThreshold;
+}
+
+export function createPoseHold(expected) {
+  let startedAt = null;
+  return (predictions, now) => {
+    if (!matchesPoseClass(predictions, expected)) {
+      startedAt = null;
+      return false;
+    }
+    startedAt ??= now;
+    return now - startedAt >= poseHoldMs;
+  };
 }

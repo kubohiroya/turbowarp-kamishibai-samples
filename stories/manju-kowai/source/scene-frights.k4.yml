@@ -10,6 +10,23 @@ scenes:
             right: Bottom
         then:
           - stage: FrightsBottom
+          - WallShadows.show:
+              skin: WallShadowsFrights
+              x: 0
+              y: 33
+              scale: 81.66666666666667
+          - WallShadows.setLayer: front
+          - WallShadows.setTransparency: 0
+          - WallShadows.animate:
+              to:
+                x: 1.4
+                y: 33.6
+                transparency: 22
+              seconds: 3.2
+              easing: easeInOut
+              repeat: 20
+              alternate: true
+              background: true
           - Hachi.show:
               skin: HachiFrights
               x: -43.28333333333333
@@ -50,6 +67,23 @@ scenes:
                   right: Left
               then:
                 - stage: FrightsLeft
+                - WallShadows.show:
+                    skin: WallShadowsFrights
+                    x: 48
+                    y: 0
+                    scale: 80
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 49.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
                 - Hachi.show:
                     skin: HachiFrights
                     x: 5.599999999999994
@@ -82,6 +116,23 @@ scenes:
                 - Andon.setLayer: front
               else:
                 - stage: FrightsLayered
+                - WallShadows.show:
+                    skin: WallShadowsFrights
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
                 - Hachi.show:
                     skin: HachiFrights
                     x: -53
@@ -208,6 +259,7 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
                             - Hachi.hide: {}
                             - Kuma.hide: {}
                             - Kichi.hide: {}
@@ -227,6 +279,23 @@ scenes:
                             - wait: 3.4
                             - Caption.hide: {}
                             - stage: FrightsLayered
+                            - WallShadows.show:
+                                skin: WallShadowsFrights
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
                             - Hachi.show:
                                 skin: HachiFrights
                                 x: -53
@@ -407,6 +476,7 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
                             - Hachi.hide: {}
                             - Kuma.hide: {}
                             - Kichi.hide: {}
@@ -426,6 +496,23 @@ scenes:
                             - wait: 3.4
                             - Caption.hide: {}
                             - stage: FrightsLayered
+                            - WallShadows.show:
+                                skin: WallShadowsFrights
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
                             - Hachi.show:
                                 skin: HachiFrights
                                 x: -53
@@ -631,6 +718,7 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
                             - Hachi.hide: {}
                             - Kuma.hide: {}
                             - Kichi.hide: {}
@@ -650,6 +738,23 @@ scenes:
                             - wait: 3.4
                             - Caption.hide: {}
                             - stage: FrightsLayered
+                            - WallShadows.show:
+                                skin: WallShadowsFrights
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
                             - Hachi.show:
                                 skin: HachiFrights
                                 x: -53
@@ -821,6 +926,7 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
                             - Hachi.hide: {}
                             - Kuma.hide: {}
                             - Kichi.hide: {}
@@ -840,6 +946,23 @@ scenes:
                             - wait: 3.4
                             - Caption.hide: {}
                             - stage: FrightsLayered
+                            - WallShadows.show:
+                                skin: WallShadowsFrights
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
                             - Hachi.show:
                                 skin: HachiFrights
                                 x: -53
@@ -938,6 +1061,7 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - WallShadows.hide: {}
                             - Hachi.hide: {}
                             - Kuma.hide: {}
                             - Kichi.hide: {}
@@ -957,6 +1081,23 @@ scenes:
                             - wait: 3.4
                             - Caption.hide: {}
                             - stage: FrightsLayered
+                            - WallShadows.show:
+                                skin: WallShadowsFrights
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
                             - Hachi.show:
                                 skin: HachiFrights
                                 x: -53

@@ -50,11 +50,34 @@ function roundTrippableWorks(works: readonly WorkEntry[]) {
   });
 }
 
+async function readAuthoredSource(href: string): Promise<{text: string; directory: string}> {
+  const filename = path.join(projectRoot, href);
+  const directory = path.dirname(filename);
+  try {
+    return {text: await readFile(filename, 'utf8'), directory};
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
+  const sourceDirectory = path.join(directory, 'source');
+  return {text: await readFile(path.join(sourceDirectory, path.basename(filename)), 'utf8'), directory: sourceDirectory};
+}
+
+async function manjuAuthoringRoot(sourceHref: string): Promise<string> {
+  const storyDirectory = path.dirname(path.join(projectRoot, sourceHref));
+  const lock = JSON.parse(await readFile(path.join(storyDirectory, 'dsl4-artifacts.lock.json'), 'utf8')) as {
+    runtime: {version: string};
+  };
+  const root = path.resolve(process.env.TURBOWARP_KAMISHIBAI_MANJU_APP_ROOT ??
+    path.join(projectRoot, '.tmp/turbowarp-kamishibai-app-manju'));
+  const app = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')) as {version: string};
+  assert.equal(app.version, lock.runtime.version, 'Manju round-trip needs its published App version.');
+  return root;
+}
+
 export async function verifyDsl4BlockSourceRoundTrip({
   kamishibaiRoot: rootOverride,
 }: {kamishibaiRoot?: string} = {}): Promise<BlockSourceRoundTrip[]> {
-  const {root: kamishibaiRoot} = await resolveBlockAuthoringBuilder(rootOverride);
-  const builderCli = path.join(kamishibaiRoot, 'bin/turbowarp-kamishibai.mjs');
+  const {root: defaultAppRoot} = await resolveBlockAuthoringBuilder(rootOverride);
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
   const tutorialConfig = await readDsl4StoryConfig(path.join(projectRoot, 'stories/tutorial'));
   const works = [...catalog.works, tutorialConfig.work as unknown as WorkEntry];
@@ -68,6 +91,9 @@ export async function verifyDsl4BlockSourceRoundTrip({
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'dsl4-block-round-trip-'));
   try {
     for (const {work, sourceHref, blocksHref} of candidates) {
+      const source = await readAuthoredSource(sourceHref);
+      const kamishibaiRoot = work.id === 'manju-kowai' ? await manjuAuthoringRoot(sourceHref) : defaultAppRoot;
+      const builderCli = path.join(kamishibaiRoot, 'bin/turbowarp-kamishibai.mjs');
       const archive = unzipSync(new Uint8Array(await readFile(path.join(projectRoot, blocksHref))));
       const yamlHref = work.artifacts?.['sb3-yaml']?.href ?? path.posix.join(
         path.posix.dirname(sourceHref),
@@ -75,17 +101,17 @@ export async function verifyDsl4BlockSourceRoundTrip({
       );
       const yamlArchive = unzipSync(await readFile(path.join(projectRoot, yamlHref)));
       // Defaults must use each original project, before and after native media materialization.
-      const canonical = async (source: string, context = archive) =>
+      const canonical = async (text: string, context = archive) =>
         canonicalDsl4ProjectStory(
-          source, JSON.parse(strFromU8(context['project.json']!)), context, kamishibaiRoot,
-          path.dirname(path.join(projectRoot, sourceHref)),
+          text, JSON.parse(strFromU8(context['project.json']!)), context, kamishibaiRoot,
+          source.directory,
         );
       verifyStructuredBlockSource(
         JSON.parse(strFromU8(archive['project.json']!)) as ScratchProject,
         await composeDsl4Source(
-          await readFile(path.join(projectRoot, sourceHref), 'utf8'),
+          source.text,
           kamishibaiRoot,
-          path.dirname(path.join(projectRoot, sourceHref)),
+          source.directory,
           JSON.parse(strFromU8(yamlArchive['project.json']!)),
         ),
         archive,
@@ -107,7 +133,7 @@ export async function verifyDsl4BlockSourceRoundTrip({
         ],
         kamishibaiRoot,
       );
-      const authored = await canonical(await readFile(path.join(projectRoot, sourceHref), 'utf8'), yamlArchive);
+      const authored = await canonical(source.text, yamlArchive);
       const exported = await canonical(await readExportedDsl4Source(
         cliOutput, kamishibaiRoot, JSON.parse(strFromU8(archive['project.json']!)),
       ));

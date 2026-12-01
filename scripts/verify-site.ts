@@ -276,7 +276,7 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   verifySiteHeader(manjuIndex, '../../');
   assert(manjuIndex.includes('href="web-4.0/"'));
   assert(manjuIndex.includes('href="web-blocks-4.0/"'));
-  assert(manjuIndex.includes('href="manju-kowai-blocks-4.0.sb3"'));
+  assert(manjuIndex.includes('href="manju-kowai-blocks-4.0.sb3" download'));
   assert(manjuIndex.includes('href="manju-kowai-source.zip" download'));
   for (const work of worksCatalog.works.filter(({distribution}) => distribution === 'hosted')) {
     assert(work.thumbnail, `${work.id} is missing its representative scene image.`);

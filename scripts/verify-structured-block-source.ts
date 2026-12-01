@@ -12,7 +12,7 @@ import type {Dsl4Story} from './dsl4.ts';
 import type {ScratchBlock, ScratchProject} from './scratch.ts';
 
 const buildConfig = sampleConfig.dsl4;
-const definitionOpcodes = [
+const baseDefinitionOpcodes = [
   'asset',
   'control',
   'actor',
@@ -24,9 +24,6 @@ const definitionOpcodes = [
   // App 4.0.47: story constants (`constants`) have their own definition form.
   'constant',
 ];
-const configDefinitionOpcodes = definitionOpcodes.filter(
-  (opcode) => opcode !== 'actor' && opcode !== 'constant',
-);
 const configSourceKeys = [
   'controls',
   'assets',
@@ -130,6 +127,13 @@ export function verifyStructuredBlockSource(
       (block) => block.opcode === 'narrativeForEach' && block.hideFromPalette === false,
     ),
   );
+  const titleScreen = extensionInfo.some((entry) =>
+    entry.blocks?.some(({opcode}) => opcode === 'titleScreen'),
+  );
+  const definitionOpcodes = titleScreen ? [...baseDefinitionOpcodes, 'titleScreen'] : baseDefinitionOpcodes;
+  const configDefinitionOpcodes = definitionOpcodes.filter(
+    (opcode) => opcode !== 'actor' && opcode !== 'constant',
+  );
   const expectedArguments = new Map([
     [`${runtimePrefix}pose`, 'STEPS'],
     [`${runtimePrefix}say`, 'SPEC'],
@@ -148,7 +152,7 @@ export function verifyStructuredBlockSource(
       ...definitionOpcodes.map((opcode) => authoringPrefix + opcode),
       ...expectedArguments.keys(),
     ].sort(),
-    'The embedded authoring extension must register all nine definition forms and the scene/pose/say/think/animate forms.',
+    'The embedded authoring extension must register each supported definition and the scene/pose/say/think/animate forms.',
   );
   assert(
     editors.every(
@@ -247,6 +251,11 @@ export function verifyStructuredBlockSource(
   function declarations(parent: string, id: string | null | undefined, config = false) {
     while (id) {
       const block = connected(id, parent);
+      if (block.opcode === runtimePrefix + 'yamlLineComment') {
+        parent = id;
+        id = block.next;
+        continue;
+      }
       if (block.opcode === runtimePrefix + 'embeddedYamlInclude' ||
           block.opcode === authoringPrefix + 'includeBlocks') {
         assert(!config, 'Includes must stay in a story document.');

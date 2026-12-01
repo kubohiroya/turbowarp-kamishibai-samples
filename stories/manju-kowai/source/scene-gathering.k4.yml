@@ -10,6 +10,42 @@ scenes:
             right: Bottom
         then:
           - stage: GatheringBottom
+          - Hachi.show:
+              skin: HachiGathering
+              x: 24.5
+              y: 39.94166666666666
+              scale: 31.465686274509803
+          - Hachi.setLayer: front
+          - Kichi.show:
+              skin: KichiGathering
+              x: -4.083333333333333
+              y: 30.958333333333332
+              scale: 27.622549019607845
+          - Kichi.setLayer: front
+          - Kuma.show:
+              skin: KumaGathering
+              x: 73.90833333333333
+              y: 19.70360638845956
+              scale: 21.962905718701702
+          - Kuma.setLayer: front
+          - Matsu.show:
+              skin: MatsuGathering
+              x: 133.525
+              y: 13.808333333333334
+              scale: 47.799019607843135
+          - Matsu.setLayer: front
+          - Sandal.show:
+              skin: SandalGathering
+              x: 107.8
+              y: -68.38916666666667
+              scale: 8.166666666666666
+          - Sandal.setLayer: front
+          - HeldSandal.show:
+              skin: HeldSandalGathering
+              x: 135.15833333333333
+              y: -13.387867647058826
+              scale: 8.406862745098039
+          - HeldSandal.setLayer: front
         else:
           - if:
               condition:
@@ -20,54 +56,80 @@ scenes:
                   right: Left
               then:
                 - stage: GatheringLeft
+                - Hachi.show:
+                    skin: HachiGathering
+                    x: 72
+                    y: 6.800000000000001
+                    scale: 30.82352941176471
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiGathering
+                    x: 44
+                    y: -2
+                    scale: 27.058823529411768
+                - Kichi.setLayer: front
+                - Kuma.show:
+                    skin: KumaGathering
+                    x: 120.4
+                    y: -13.025038639876351
+                    scale: 21.514683153013912
+                - Kuma.setLayer: front
+                - Matsu.show:
+                    skin: MatsuGathering
+                    x: 178.8
+                    y: -18.8
+                    scale: 46.82352941176471
+                - Matsu.setLayer: front
+                - Sandal.show:
+                    skin: SandalGathering
+                    x: 153.60000000000002
+                    y: -99.32000000000001
+                    scale: 8
+                - Sandal.setLayer: front
+                - HeldSandal.show:
+                    skin: HeldSandalGathering
+                    x: 180.4
+                    y: -45.44117647058824
+                    scale: 8.235294117647058
+                - HeldSandal.setLayer: front
               else:
-                - if:
-                    condition:
-                      compare:
-                        left:
-                          variable: captionMode
-                        operator: ==
-                        right: Bubble
-                    then:
-                      - stage: GatheringLayered
-                      - Hachi.show:
-                          skin: HachiGathering
-                          x: 30
-                          y: 8.5
-                          scale: 38.529411764705884
-                      - Hachi.setLayer: front
-                      - Kichi.show:
-                          skin: KichiGathering
-                          x: -5
-                          y: -2.5
-                          scale: 33.82352941176471
-                      - Kichi.setLayer: front
-                      - Kuma.show:
-                          skin: KumaGathering
-                          x: 90.5
-                          y: -16.28129829984544
-                          scale: 26.89335394126739
-                      - Kuma.setLayer: front
-                      - Matsu.show:
-                          skin: MatsuGathering
-                          x: 163.5
-                          y: -23.5
-                          scale: 58.529411764705884
-                      - Matsu.setLayer: front
-                      - Sandal.show:
-                          skin: SandalGathering
-                          x: 132
-                          y: -124.15
-                          scale: 10
-                      - Sandal.setLayer: front
-                      - HeldSandal.show:
-                          skin: HeldSandalGathering
-                          x: 165.5
-                          y: -56.8014705882353
-                          scale: 10.294117647058822
-                      - HeldSandal.setLayer: front
-                    else:
-                      - stage: Gathering
+                - stage: GatheringLayered
+                - Hachi.show:
+                    skin: HachiGathering
+                    x: 30
+                    y: 8.5
+                    scale: 38.529411764705884
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiGathering
+                    x: -5
+                    y: -2.5
+                    scale: 33.82352941176471
+                - Kichi.setLayer: front
+                - Kuma.show:
+                    skin: KumaGathering
+                    x: 90.5
+                    y: -16.28129829984544
+                    scale: 26.89335394126739
+                - Kuma.setLayer: front
+                - Matsu.show:
+                    skin: MatsuGathering
+                    x: 163.5
+                    y: -23.5
+                    scale: 58.529411764705884
+                - Matsu.setLayer: front
+                - Sandal.show:
+                    skin: SandalGathering
+                    x: 132
+                    y: -124.15
+                    scale: 10
+                - Sandal.setLayer: front
+                - HeldSandal.show:
+                    skin: HeldSandalGathering
+                    x: 165.5
+                    y: -56.8014705882353
+                    scale: 10.294117647058822
+                - HeldSandal.setLayer: front
     - wait: 2
     - if:
         condition:
@@ -136,6 +198,12 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - Hachi.hide: {}
+                            - Kichi.hide: {}
+                            - Kuma.hide: {}
+                            - Matsu.hide: {}
+                            - Sandal.hide: {}
+                            - HeldSandal.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -149,7 +217,43 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Gathering
+                            - stage: GatheringLayered
+                            - Hachi.show:
+                                skin: HachiGathering
+                                x: 30
+                                y: 8.5
+                                scale: 38.529411764705884
+                            - Hachi.setLayer: front
+                            - Kichi.show:
+                                skin: KichiGathering
+                                x: -5
+                                y: -2.5
+                                scale: 33.82352941176471
+                            - Kichi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaGathering
+                                x: 90.5
+                                y: -16.28129829984544
+                                scale: 26.89335394126739
+                            - Kuma.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuGathering
+                                x: 163.5
+                                y: -23.5
+                                scale: 58.529411764705884
+                            - Matsu.setLayer: front
+                            - Sandal.show:
+                                skin: SandalGathering
+                                x: 132
+                                y: -124.15
+                                scale: 10
+                            - Sandal.setLayer: front
+                            - HeldSandal.show:
+                                skin: HeldSandalGathering
+                                x: 165.5
+                                y: -56.8014705882353
+                                scale: 10.294117647058822
+                            - HeldSandal.setLayer: front
                             - wait: 4.6
                           else:
                             - wait: 8
@@ -218,6 +322,12 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - Hachi.hide: {}
+                            - Kichi.hide: {}
+                            - Kuma.hide: {}
+                            - Matsu.hide: {}
+                            - Sandal.hide: {}
+                            - HeldSandal.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -231,7 +341,43 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Gathering
+                            - stage: GatheringLayered
+                            - Hachi.show:
+                                skin: HachiGathering
+                                x: 30
+                                y: 8.5
+                                scale: 38.529411764705884
+                            - Hachi.setLayer: front
+                            - Kichi.show:
+                                skin: KichiGathering
+                                x: -5
+                                y: -2.5
+                                scale: 33.82352941176471
+                            - Kichi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaGathering
+                                x: 90.5
+                                y: -16.28129829984544
+                                scale: 26.89335394126739
+                            - Kuma.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuGathering
+                                x: 163.5
+                                y: -23.5
+                                scale: 58.529411764705884
+                            - Matsu.setLayer: front
+                            - Sandal.show:
+                                skin: SandalGathering
+                                x: 132
+                                y: -124.15
+                                scale: 10
+                            - Sandal.setLayer: front
+                            - HeldSandal.show:
+                                skin: HeldSandalGathering
+                                x: 165.5
+                                y: -56.8014705882353
+                                scale: 10.294117647058822
+                            - HeldSandal.setLayer: front
                             - wait: 3.6
                           else:
                             - wait: 7
@@ -250,9 +396,17 @@ scenes:
               scale: 100
           - Caption.setText:
               text: |-
-                松つぁんは土間で草履をぬぎ、
+                松つぁんは土間で草鞋をぬぎ、
                 三人の輪に、するりと入りました。
               style: narration
+          - Matsu.animate:
+              to:
+                y: 18.708333333333336
+              seconds: 0.16
+              easing: easeInOut
+              repeat: 3
+              alternate: true
+              background: true
           - wait: 7
           - Caption.hide: {}
         else:
@@ -272,9 +426,17 @@ scenes:
                 - Caption.setLayer: front
                 - Caption.setText:
                     text: |-
-                      松つぁんは土間で草履をぬぎ、
+                      松つぁんは土間で草鞋をぬぎ、
                       三人の輪に、するりと入りました。
                     style: narration
+                - Matsu.animate:
+                    to:
+                      y: -17.5
+                    seconds: 0.16
+                    easing: easeInOut
+                    repeat: 3
+                    alternate: true
+                    background: true
                 - wait: 7
                 - Caption.hide: {}
               else:
@@ -291,6 +453,14 @@ scenes:
                           x: -192
                           y: 0
                           scale: 100
+                      - Matsu.animate:
+                          to:
+                            y: -14
+                          seconds: 0.16
+                          easing: easeInOut
+                          repeat: 3
+                          alternate: true
+                          background: true
                       - wait: 7
                       - Caption.hide: {}
                     else:
@@ -302,6 +472,12 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - Hachi.hide: {}
+                            - Kichi.hide: {}
+                            - Kuma.hide: {}
+                            - Matsu.hide: {}
+                            - Sandal.hide: {}
+                            - HeldSandal.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -310,14 +486,66 @@ scenes:
                                 scale: 100
                             - Caption.setText:
                                 text: |-
-                                  松つぁんは土間で草履をぬぎ、
+                                  松つぁんは土間で草鞋をぬぎ、
                                   三人の輪に、するりと入りました。
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Gathering
+                            - stage: GatheringLayered
+                            - Hachi.show:
+                                skin: HachiGathering
+                                x: 30
+                                y: 8.5
+                                scale: 38.529411764705884
+                            - Hachi.setLayer: front
+                            - Kichi.show:
+                                skin: KichiGathering
+                                x: -5
+                                y: -2.5
+                                scale: 33.82352941176471
+                            - Kichi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaGathering
+                                x: 90.5
+                                y: -16.28129829984544
+                                scale: 26.89335394126739
+                            - Kuma.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuGathering
+                                x: 163.5
+                                y: -23.5
+                                scale: 58.529411764705884
+                            - Matsu.setLayer: front
+                            - Sandal.show:
+                                skin: SandalGathering
+                                x: 132
+                                y: -124.15
+                                scale: 10
+                            - Sandal.setLayer: front
+                            - HeldSandal.show:
+                                skin: HeldSandalGathering
+                                x: 165.5
+                                y: -56.8014705882353
+                                scale: 10.294117647058822
+                            - HeldSandal.setLayer: front
+                            - Matsu.animate:
+                                to:
+                                  y: -17.5
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
                             - wait: 3.6
                           else:
+                            - Matsu.animate:
+                                to:
+                                  y: -17.5
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
                             - wait: 7
     - if:
         condition:
@@ -384,6 +612,12 @@ scenes:
                               operator: ==
                               right: Intertitle
                           then:
+                            - Hachi.hide: {}
+                            - Kichi.hide: {}
+                            - Kuma.hide: {}
+                            - Matsu.hide: {}
+                            - Sandal.hide: {}
+                            - HeldSandal.hide: {}
                             - stage: Intertitle
                             - Caption.show:
                                 skin: CaptionBlank
@@ -397,7 +631,43 @@ scenes:
                                 style: intertitle
                             - wait: 3.4
                             - Caption.hide: {}
-                            - stage: Gathering
+                            - stage: GatheringLayered
+                            - Hachi.show:
+                                skin: HachiGathering
+                                x: 30
+                                y: 8.5
+                                scale: 38.529411764705884
+                            - Hachi.setLayer: front
+                            - Kichi.show:
+                                skin: KichiGathering
+                                x: -5
+                                y: -2.5
+                                scale: 33.82352941176471
+                            - Kichi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaGathering
+                                x: 90.5
+                                y: -16.28129829984544
+                                scale: 26.89335394126739
+                            - Kuma.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuGathering
+                                x: 163.5
+                                y: -23.5
+                                scale: 58.529411764705884
+                            - Matsu.setLayer: front
+                            - Sandal.show:
+                                skin: SandalGathering
+                                x: 132
+                                y: -124.15
+                                scale: 10
+                            - Sandal.setLayer: front
+                            - HeldSandal.show:
+                                skin: HeldSandalGathering
+                                x: 165.5
+                                y: -56.8014705882353
+                                scale: 10.294117647058822
+                            - HeldSandal.setLayer: front
                             - wait: 3.6
                           else:
                             - wait: 7

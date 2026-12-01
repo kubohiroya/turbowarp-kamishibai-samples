@@ -48,8 +48,9 @@
         "seconds": 7
       },
       {
-        "text": "松つぁんは土間で草履をぬぎ、\n三人の輪に、するりと入りました。",
+        "text": "松つぁんは土間で草鞋をぬぎ、\n三人の輪に、するりと入りました。",
         "kind": "narration",
+        "sandalHop": true,
         "seconds": 7
       },
       {
