@@ -12,6 +12,7 @@ import {
 
 const htmlPath = process.argv[2] ?? 'dist/stories/lighthouse/web/index.html';
 const captureDirectory = process.env.KAMISHIBAI_LIGHTHOUSE_CAPTURE;
+const captionLine = '[data-bubble-render-backend="svg-overlay"] text > tspan';
 const html = await readFile(htmlPath);
 const server = createServer((_request, response) => {
   if (_request.url !== '/') {
@@ -79,7 +80,7 @@ async function caption(page: Page, text: string, prefixOnly = false) {
   if (prefixOnly) return;
 
   const lines = await page
-    .locator('[data-bubble-render-backend="svg-overlay"] text > tspan')
+    .locator(captionLine)
     .evaluateAll((nodes) =>
       nodes
         .filter((node) => node.textContent?.trim())
@@ -95,6 +96,34 @@ async function caption(page: Page, text: string, prefixOnly = false) {
       lines.every(({anchor, x}) => anchor === 'start' && x === left),
     'Every caption line should start at the same left edge.',
   );
+}
+
+async function watchOpeningCaption(page: Page) {
+  const positions = await page.evaluate(
+    (selector) =>
+      new Promise<number[]>((resolve) => {
+        const positions: number[] = [];
+        const deadline = performance.now() + 3_000;
+        let previousText: string | null = null;
+        const sample = () => {
+          const line = document.querySelector(selector);
+          const text = line?.textContent ?? null;
+          if (line && text && text !== previousText) {
+            positions.push(line.getBoundingClientRect().left);
+            previousText = text;
+          }
+          if (positions.length >= 4 || performance.now() >= deadline) {
+            resolve(positions);
+          } else {
+            requestAnimationFrame(sample);
+          }
+        };
+        sample();
+      }),
+    captionLine,
+  );
+  assert.equal(positions.length, 4, 'Expected four distinct character reveal frames.');
+  return positions;
 }
 
 async function waitForCast(page: Page, names: string[]) {
@@ -240,6 +269,7 @@ try {
             first.slice(0, first.indexOf(':') > 0 ? first.indexOf(':') : 2),
             true,
           );
+          const openingPositions = await watchOpeningCaption(page);
           const mouths = ['MioMouth', 'RenMouth'];
           let renClosed: number | undefined;
           let mioClosed: number | undefined;
@@ -262,6 +292,14 @@ try {
           }
           await stageTap(page, 0, -145);
           await caption(page, first);
+          const completedLeft = await page
+            .locator(captionLine)
+            .first()
+            .evaluate((line) => line.getBoundingClientRect().left);
+          assert(
+            openingPositions.every((left) => Math.abs(left - completedLeft) < 1),
+            `The opening line moved while revealing: ${openingPositions.join(', ')} → ${completedLeft}`,
+          );
           if (locale === 'ja' && !touch) await capture(page, '01.png');
           await stageTap(page, 0, -145);
           const second = lines.crossroads!.chooseRoute!.subtitle;
