@@ -1569,7 +1569,7 @@ export async function buildSite() {
       size: dsl4Build.artifactLock.output.size,
       sha256: dsl4Build.artifactLock.output.sha256,
       sourceAssetCount: dsl4Build.artifactLock.source.assetCount,
-      embeddedFileCount: 55,
+      embeddedFileCount: dsl4Build.embeddedFileCount,
       runtimeCommit: dsl4Build.artifactLock.runtime.commit,
       sb3Toolchain: dsl4Build.artifactLock.sb3Toolchain,
     },

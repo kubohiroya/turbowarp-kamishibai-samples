@@ -223,6 +223,7 @@ scenes:
                     seconds: 6
                     styles:
                       - frightsKichi
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -441,6 +442,7 @@ scenes:
                     seconds: 7
                     styles:
                       - frightsHachi
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -674,6 +676,7 @@ scenes:
                     seconds: 6
                     styles:
                       - frightsKuma
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -1035,6 +1038,7 @@ scenes:
                     seconds: 7
                     styles:
                       - frightsMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:

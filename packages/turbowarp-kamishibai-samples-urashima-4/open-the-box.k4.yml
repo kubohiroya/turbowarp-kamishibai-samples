@@ -12,6 +12,8 @@ scenes:
       - Urashima.say:
           text: 開けてはいけないと言われたけれど......
           seconds: 4
+          styles: [Dialogue]
+          waitFor: advance
       - Urashima.pose:
           steps:
             - pose: open1

@@ -34,4 +34,6 @@ scenes:
     - Princess.say:
         text: バイバイ！
         seconds: 4.6
+        styles: [Dialogue]
+        waitFor: advance
     - wait: 0.1

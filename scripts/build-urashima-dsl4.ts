@@ -120,6 +120,7 @@ function inspectStory(source: string): {assetCount: number; remoteAssetCount: nu
 
 function inspectProject(sb3Bytes: Uint8Array): {
   archiveEntryCount: number;
+  embeddedFileCount: number;
   targetNames: string[];
 } {
   const archive = unzipSync(new Uint8Array(sb3Bytes));
@@ -136,10 +137,12 @@ function inspectProject(sb3Bytes: Uint8Array): {
   const runtimeUrl = project.extensionURLs?.kubohiroyakamishibai4;
   assert.equal(typeof runtimeUrl, 'string');
   assert(runtimeUrl?.startsWith('data:'));
-  const components = project.extensionStorage?.kubohiroyakamishibai4?.components;
-  assert(components?.kubohiroyakamishibairuntime4, 'DSL 4.0 runtime component is missing.');
+  const component =
+    project.extensionStorage?.kubohiroyakamishibai4?.components?.kubohiroyakamishibairuntime4;
+  assert(component, 'DSL 4.0 runtime component is missing.');
   return {
     archiveEntryCount: Object.keys(archive).length,
+    embeddedFileCount: component.assets.files.length,
     targetNames: project.targets.map((target) => target.name),
   };
 }
@@ -218,6 +221,7 @@ async function canonicalizeSb3(inputPath: string, sourceDirectory: string): Prom
 export interface BuildUrashimaDsl4Result {
   archive: Buffer;
   artifactLock: Dsl4ArtifactLock;
+  embeddedFileCount: number;
   outputPath: string;
 }
 
@@ -419,6 +423,7 @@ export async function buildUrashimaDsl4({
     return {
       archive: canonicalBytes,
       artifactLock,
+      embeddedFileCount: project.embeddedFileCount,
       outputPath: publishedOutputPath ?? outputPath,
     };
   } finally {

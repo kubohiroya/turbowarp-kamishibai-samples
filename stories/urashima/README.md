@@ -4,6 +4,8 @@
 
 DSL 4.0 台本の入口は `urashima.k4.yml` です。設定とアセット定義は入口に置き、各シーンは同じフォルダーの `.k4.yml` に分けています。入口の `include` の順番でシーンを読み込みます。編集用SB3では、入口の文書から各シーン文書を `embedded YAML include` ブロックで参照します。
 
+吹き出しの文字送り中に舞台をクリック・タップするか Enter を押すと、全文が表示されます。文末の▼が点滅したら、同じ操作で次へ進めます。操作しない場合は、設定された表示時間が経つと上演が進みます。
+
 ## 成果物
 
 | プロファイル | ファイル | 台本 | 物語固有アセット | 用途 |
@@ -49,14 +51,14 @@ Urashima／Turtle／Princess／Fishの18コスチュームは、元の絵柄と�
 
 ## DSL 4.0 YAMLへの変換
 
-`urashima.k4.yml`は3.2台本から変換した内容を起点とし、DSL 4.0の現行schemaへ追随させています。全49 assetは短縮形のScratch project内参照ではなく、リポジトリ内の画像・音声・ポーズモデルを明示するfile-backed宣言です。`delivery: remote`と`source.url`は使用しません。
+`urashima.k4.yml`は3.2台本から変換した内容を起点とし、DSL 4.0の現行schemaへ追随させています。素材51件のうち、吹き出しに使う▼の画像を含む画像・音声48件はファイルで指定し、ポーズモデル3件はこのリポジトリのGitHub Pagesから取得します。
 
 ```bash
 pnpm validate:urashima-dsl4
 pnpm verify:urashima-dsl4
 ```
 
-`verify:urashima-dsl4`は、ローカル入力のlock一致、remote assetがポーズモデル3件だけで宛先が自前のGitHub Pagesであること、その宛先が指すリポジトリ内ファイルと`dsl4-inputs.lock.json`のバイト一致、物理target、埋め込みsource、49 asset／46 file、ポーズラベル、SB3ハッシュを確認し、最終SB3を`sb3-toolchain`へ再importしてcanonical rebuildがバイト一致することも検証します。DSL 3.2のSB3・Web版は従来どおり`source.txt`と`urashima.txt`から生成し、4.0成果物とはファイル名を分離しています。
+`verify:urashima-dsl4`は、台本と素材のロック、ポーズモデル3件の配信元とファイル、埋め込み台本、素材51件と収録ファイル48件、スプライト、ポーズラベル、SB3ハッシュを確認します。最終SB3を`sb3-toolchain`へ再インポートし、同じバイト列に再構築できることも確認します。DSL 3.2のSB3・Web版は`source.txt`と`urashima.txt`から生成します。
 
 ## DSL 4.0 SB3の生成
 

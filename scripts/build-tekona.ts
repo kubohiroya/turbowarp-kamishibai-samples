@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {copyFile, mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -31,6 +31,7 @@ import {
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const artifactRoot = path.join(projectRoot, 'stories/tekona');
+const dialogueAssets = ['assets/dialogue/next-a.svg', 'assets/dialogue/next-b.svg'];
 const composeModule = 'resources/tekona-workshop/assistant/compose-participants.js';
 const composeTemplate = 'resources/tekona-workshop/assistant/compose.template.html';
 /** The assistant page, opened directly from a folder, so the module is inlined as a classic script. */
@@ -206,6 +207,11 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     const authoringRoot = path.join(temporary, 'authoring');
     const switches = config.sceneSwitches ?? {};
     await writeTekonaSourceModules(authoringRoot, source, switches);
+    await cp(
+      path.join(storyRoot, 'assets/dialogue'),
+      path.join(authoringRoot, 'assets/dialogue'),
+      {recursive: true},
+    );
     const yamlPath = path.join(temporary, tekonaYamlOutput);
     build(authoringRoot, storyBasePath, yamlPath);
 
@@ -273,7 +279,8 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
         ].map((name) => record(builder.root, name)))} : {}),
       },
       sources: [
-        ...(await Promise.all([sourceName, projectAssetsName].map((name) => record(storyRoot, name)))),
+        ...(await Promise.all([sourceName, projectAssetsName, ...dialogueAssets]
+          .map((name) => record(storyRoot, name)))),
         await record(tekonaPackageRoot, composeModule),
         await record(tekonaPackageRoot, composeTemplate),
         await record(storyRoot, workshopConfigName),
@@ -376,6 +383,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
         workshopConfigName,
         'dsl4-artifacts.lock.json',
         'assets/title-card.svg',
+        ...dialogueAssets,
         'card-scenes.gif',
         'card-scenes/01.webp',
         'card-scenes/02.webp',

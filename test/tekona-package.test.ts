@@ -22,7 +22,8 @@ test('Tekona package owns the inputs while release artifact paths stay stable', 
     assert.equal(release.files.find(({path}: {path: string}) => path === publishedPath)?.sha256, output.sha256);
   }
   for (const source of lock.sources as {path: string; size: number; sha256: string}[]) {
-    const base = source.path.includes('/') || source.path === 'source-modules.js' ? tekonaPackageRoot : tekonaStoryRoot;
+    const base = source.path.startsWith('resources/') || source.path === 'source-modules.js'
+      ? tekonaPackageRoot : tekonaStoryRoot;
     const bytes = await readFile(path.join(base, source.path));
     assert.equal(bytes.length, source.size, source.path);
     assert.equal(createHash('sha256').update(bytes).digest('hex'), source.sha256, source.path);

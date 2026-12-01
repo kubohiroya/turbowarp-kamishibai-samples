@@ -76,15 +76,18 @@ test('published Urashima blocks use exact source image/audio bytes as native slo
   const bundle =
     project.extensionStorage.kubohiroyakamishibai4.components
       .kubohiroyakamishibairuntime4.assets;
-  // Nothing travels in the file bundle any more. The images and audio became native slots, and
-  // the three pose models are named by address (see stories/urashima/urashima.k4.yml), so the
-  // nine model files this bundle used to carry are gone. The count is asserted rather than a
-  // predicate over the entries, because `every` over an empty list passes whatever it claims.
+  // The Bubble renderer needs the two indicator images in the file bundle. Sprite and stage
+  // media use native slots, and the three pose models are named by address.
+  const bundledFiles = bundle.files as {assetId: string; path: string; data: string}[];
   assert.deepEqual(
-    bundle.files,
-    [],
-    'Migrated image/audio payloads must not remain in the file bundle.',
+    bundledFiles.map(({assetId, path}) => [assetId, path]).sort(),
+    [['DialogueNextA', 'next-a.svg'], ['DialogueNextB', 'next-b.svg']],
+    'Only the indicator frames belong in the file bundle.',
   );
+  for (const {assetId, data} of bundledFiles) {
+    const expected = await readFile(path.resolve(path.dirname(sourcePath), original.assets[assetId].file));
+    assert.deepEqual(Buffer.from(data, 'base64'), expected, assetId);
+  }
   const {prepareDsl4EmbeddedBlockStoryProject} = await import(
     pathToFileURL(
       path.join(appRoot, 'dist/dsl4/platform/embedded-block-story.js'),

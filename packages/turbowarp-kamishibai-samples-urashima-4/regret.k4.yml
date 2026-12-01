@@ -22,6 +22,8 @@ scenes:
       - Urashima.think:
           text: あっという間におじいさんになってしまった…
           seconds: 3
+          styles: [Thought]
+          waitFor: advance
       - Urashima.pose:
           steps:
             - pose: despair

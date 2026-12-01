@@ -49,6 +49,12 @@ assets:
     kind: costume
     target: Voice
     file: assets/caption.svg
+  DialogueNextA:
+    kind: image
+    file: assets/dialogue/next-a.svg
+  DialogueNextB:
+    kind: image
+    file: assets/dialogue/next-b.svg
   ImagineGradient:
     kind: costume
     target: ImagineBackdrop
@@ -642,9 +648,21 @@ textStyles:
     size: 135
     align: center
 bubbleStyles:
-  gatheringKichi:
+  Dialogue:
     textStyle: bubble
     textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames:
+        - DialogueNextA
+        - DialogueNextB
+      frameIntervalSeconds: 0.24
+  gatheringKichi:
+    styles:
+      - Dialogue
     placement: 0
     distance: 14
     tailLength: 19
@@ -653,8 +671,8 @@ bubbleStyles:
       - 0
       - 5
   gatheringHachi:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 0
     distance: 7
     tailLength: 18
@@ -663,8 +681,8 @@ bubbleStyles:
       - 0
       - 5
   frightsKichi:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 12
     distance: 25
     tailLength: 48
@@ -673,8 +691,8 @@ bubbleStyles:
       - 46
       - 5
   frightsHachi:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 0
     distance: 18
     tailLength: 27
@@ -683,8 +701,8 @@ bubbleStyles:
       - 0
       - 5
   frightsKuma:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 0
     distance: 23
     tailLength: 40
@@ -693,8 +711,8 @@ bubbleStyles:
       - 0
       - 5
   frightsMatsu:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 348
     distance: 17
     tailLength: 27
@@ -703,8 +721,8 @@ bubbleStyles:
       - -75
       - 5
   confessionKichi:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 12
     distance: 28
     tailLength: 53
@@ -713,8 +731,8 @@ bubbleStyles:
       - 4
       - 5
   confessionKuma:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 0
     distance: 46
     tailLength: 54
@@ -723,8 +741,8 @@ bubbleStyles:
       - 0
       - 5
   confessionMatsu:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 348
     distance: 7
     tailLength: 18
@@ -733,8 +751,8 @@ bubbleStyles:
       - -68
       - 5
   prankHachi:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 12
     distance: 7
     tailLength: 18
@@ -743,8 +761,8 @@ bubbleStyles:
       - 20
       - 5
   prankKuma:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 0
     distance: 20
     tailLength: 35
@@ -753,8 +771,8 @@ bubbleStyles:
       - 0
       - 5
   prankKichi:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 348
     distance: 23
     tailLength: 41
@@ -763,8 +781,8 @@ bubbleStyles:
       - -32
       - 5
   discoveryMatsu:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 348
     distance: 7
     tailLength: 18
@@ -773,8 +791,8 @@ bubbleStyles:
       - -6
       - 5
   discoveryKichi:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 348
     distance: 25
     tailLength: 47
@@ -783,8 +801,8 @@ bubbleStyles:
       - 16
       - 5
   discoveryHachi:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 12
     distance: 14
     tailLength: 18
@@ -793,8 +811,8 @@ bubbleStyles:
       - 19
       - 5
   discoveryKuma:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 0
     distance: 22
     tailLength: 39
@@ -803,8 +821,8 @@ bubbleStyles:
       - 0
       - 5
   teaMatsu:
-    textStyle: bubble
-    textLocale: ja
+    styles:
+      - Dialogue
     placement: 0
     distance: 8
     tailLength: 18

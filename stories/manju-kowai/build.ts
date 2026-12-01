@@ -46,10 +46,13 @@ export async function buildManjuKowai(
     await fetchSb3Assets({paths: formats.map(({project}) => path.posix.join(storyPath, project.path))});
   }
 
-  const publicSourceFiles = ['manju-kowai.k4.yml', 'build-provenance.json'];
+  const publicSourceFiles = [
+    'manju-kowai.k4.yml', 'build-provenance.json',
+    'assets/dialogue/next-a.svg', 'assets/dialogue/next-b.svg',
+  ];
   for await (const file of glob('scene-*.k4.yml', {cwd: sourceDirectory})) publicSourceFiles.push(file);
 
-  await mkdir(outputDirectory, {recursive: true});
+  await mkdir(path.join(outputDirectory, 'assets/dialogue'), {recursive: true});
   await Promise.all([
     ...formats.map(async ({project}) => {
       const sb3 = await readFile(path.join(storyDirectory, project.path));

@@ -427,8 +427,8 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
     'assets/sounds/ab4760e0c9f0db6d1f5e83e3a0e9bf4f.mp3',
   ]);
   assert.equal(manifest.dsl4Offline.path, 'urashima-4.0.sb3');
-  assert.equal(manifest.dsl4Offline.sourceAssetCount, 49);
-  assert.equal(manifest.dsl4Offline.embeddedFileCount, 55);
+  assert.equal(manifest.dsl4Offline.sourceAssetCount, 51);
+  assert.equal(manifest.dsl4Offline.embeddedFileCount, 48);
   // The pinned builder commit is written once, in the build configuration. Restating it here
   // as a literal meant a repin had to edit this file too, so it is read from there instead.
   assert.equal(manifest.dsl4Offline.runtimeCommit, dsl4Config.runtime.commit);

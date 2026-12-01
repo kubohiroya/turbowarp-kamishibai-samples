@@ -21,6 +21,8 @@ scenes:
       - Urashima.say:
           text: 今日は浜辺を散歩しよう。
           seconds: 2
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 1
       - Urashima.moveTo:
           x: 40
@@ -40,15 +42,21 @@ scenes:
       - Urashima.say:
           text: あっカメだ！どうしたの？
           seconds: 2
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 1
       - Turtle.say:
           text: ............
           seconds: 2
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 1
       - bgm: Squeaky Toy
       - Turtle.say:
           text: 助けてください！
           seconds: 2
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 2
       - Urashima.say:
           text: ""
@@ -81,11 +89,15 @@ scenes:
       - Turtle.say:
           text: ありがとうございます！
           seconds: 1
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 1
       - bgm: Squeaky Toy
       - Turtle.say:
           text: お礼に竜宮城へご案内します。
           seconds: 2
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 1
       - bgm: Jump
       - Urashima.setSkin:
@@ -93,6 +105,8 @@ scenes:
       - Urashima.say:
           text: わーい🎵
           seconds: 2
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 1.5
       - Urashima.say:
           text: ""

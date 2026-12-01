@@ -10,6 +10,12 @@ controls:
       ArrowRight: rehearsal.skipAction
       ArrowDown: rehearsal.skipScene
 assets:
+  DialogueNextA:
+    kind: image
+    file: assets/dialogue/next-a.svg
+  DialogueNextB:
+    kind: image
+    file: assets/dialogue/next-b.svg
   Urashima-walk-1:
     kind: costume
     target: Urashima
@@ -219,6 +225,21 @@ actors:
 cover:
   backdrop: Beach1
   bgm: Ocean Wave
+bubbleStyles:
+  Dialogue:
+    textStyle: default
+    visualStyle: NORMAL
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
+  Thought:
+    styles: [Dialogue]
+    visualStyle: THINKING
 textStyles:
   default:
     background: "#ffffff"

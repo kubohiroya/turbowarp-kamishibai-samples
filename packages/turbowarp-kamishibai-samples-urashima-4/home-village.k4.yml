@@ -29,4 +29,6 @@ scenes:
     - Urashima.say:
         text: 村の様子が変わっている
         seconds: 3
+        styles: [Dialogue]
+        waitFor: advance
     - wait: 1
