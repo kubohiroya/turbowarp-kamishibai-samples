@@ -8,8 +8,8 @@ type Pose = {keypoints: {part: string; score: number; position: {x: number; y: n
 const {createGestureRecognizer, createPoseAttempt, createPoseHold} =
   createRequire(import.meta.url)('../stories/manju-kowai/source/pose/gestures.mjs') as {
     createGestureRecognizer(actor: string): (pose: Pose, now: number) => boolean;
-    createPoseAttempt(expected: string): (predictions: Prediction[], motion: boolean, now: number) =>
-      {held: boolean; motion: boolean};
+    createPoseAttempt(expected: string): (predictions: Prediction[], motionDetected: boolean, now: number) =>
+      {recognized: boolean; motionDetected: boolean};
     createPoseHold(expected: string): (predictions: Prediction[], now: number) => boolean;
   };
 
@@ -36,13 +36,20 @@ test('resets when the score drops or a different class leads', () => {
   assert.equal(hold(prediction(.75, .25), 900), true);
 });
 
-test('keeps a recently completed motion through the confidence hold and expires it', () => {
+test('keeps a recently completed motion as feedback while classifier confidence changes', () => {
   const attempt = createPoseAttempt('Matsu');
-  assert.deepEqual(attempt(prediction(.68, .32), true, 0), {held: false, motion: true});
-  assert.deepEqual(attempt(prediction(.71, .29), false, 300), {held: true, motion: true});
-  assert.deepEqual(attempt(prediction(.39, .61), false, 400), {held: false, motion: true});
-  assert.deepEqual(attempt(prediction(.75, .25), false, 1201), {held: false, motion: false});
-  assert.deepEqual(attempt(prediction(.75, .25), false, 1501), {held: true, motion: false});
+  assert.deepEqual(attempt(prediction(.68, .32), true, 0), {recognized: false, motionDetected: true});
+  assert.deepEqual(attempt(prediction(.71, .29), false, 300), {recognized: true, motionDetected: true});
+  assert.deepEqual(attempt(prediction(.39, .61), false, 400), {recognized: false, motionDetected: true});
+  assert.deepEqual(attempt(prediction(.75, .25), false, 1201), {recognized: false, motionDetected: false});
+  assert.deepEqual(attempt(prediction(.75, .25), false, 1501), {recognized: true, motionDetected: false});
+});
+
+test('recognizes a held class when the skeleton never confirms motion', () => {
+  const attempt = createPoseAttempt('Matsu');
+  assert.deepEqual(attempt(prediction(.60, .40), false, 0), {recognized: false, motionDetected: false});
+  assert.deepEqual(attempt(prediction(.60, .40), false, 299), {recognized: false, motionDetected: false});
+  assert.deepEqual(attempt(prediction(.60, .40), false, 300), {recognized: true, motionDetected: false});
 });
 
 function pose(points: Record<string, [number, number]>): Pose {

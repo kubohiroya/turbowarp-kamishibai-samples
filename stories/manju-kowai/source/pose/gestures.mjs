@@ -145,7 +145,7 @@ export function createPoseHold(expected) {
   };
 }
 
-// A quick sweep and the classifier's 300 ms hold can finish on different frames.
+// Keep brief motions visible in the guide independently of classifier acceptance.
 export function createPoseAttempt(expected) {
   const holdPose = createPoseHold(expected);
   const motionGraceMs = 1200;
@@ -153,8 +153,8 @@ export function createPoseAttempt(expected) {
   return (predictions, motion, now) => {
     if (motion) lastMotionAt = now;
     return {
-      held: holdPose(predictions, now),
-      motion: lastMotionAt !== null && now - lastMotionAt <= motionGraceMs,
+      recognized: holdPose(predictions, now),
+      motionDetected: lastMotionAt !== null && now - lastMotionAt <= motionGraceMs,
     };
   };
 }

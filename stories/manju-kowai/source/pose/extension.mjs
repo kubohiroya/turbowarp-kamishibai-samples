@@ -188,7 +188,7 @@ function drawPoseBones(canvas, video, pose) {
   }
 }
 
-function updatePoseFeedback(feedback, target, predictions, motion, held = false) {
+function updatePoseFeedback(feedback, target, predictions, {recognized = false, motionDetected} = {}) {
   const probabilities = new Map(predictions?.map(({className, probability}) => [className, probability]));
   const best = predictions && bestPosePrediction(predictions);
   const targetScore = probabilities.get(target);
@@ -196,10 +196,8 @@ function updatePoseFeedback(feedback, target, predictions, motion, held = false)
   const wrong = best && best.className !== target && best.probability >= poseScoreThreshold;
   const targetLeading = scorePassed && best?.className === target;
   const seconds = poseHoldMs / 1000;
-  if (held && motion) {
+  if (recognized) {
     updateCheck(feedback.result, '✓ 判定成功', 'pass');
-  } else if (held) {
-    updateCheck(feedback.result, '✓ 対象ポーズを認識 · 見本の動作を続ける', 'pass');
   } else if (targetLeading) {
     updateCheck(feedback.result, `◉ 対象ポーズ · ${seconds}秒キープ`, 'pending');
   } else if (wrong) {
@@ -211,11 +209,11 @@ function updatePoseFeedback(feedback, target, predictions, motion, held = false)
     updateCheck(feedback.result, 'カメラ・認識を準備中', 'waiting');
   }
   updateCheck(feedback.scoreCheck,
-    `${scoreCheckLabel} ${targetScore === undefined ? '待機' : held ? '✓ 保持' : targetLeading ? '保持中' : '未達'}`,
-    targetScore === undefined ? 'waiting' : held ? 'pass' : 'pending');
+    `${scoreCheckLabel} ${targetScore === undefined ? '待機' : recognized ? '✓ 保持' : targetLeading ? '保持中' : '未達'}`,
+    targetScore === undefined ? 'waiting' : recognized ? 'pass' : 'pending');
   updateCheck(feedback.motionCheck,
-    `動作 ${motion === undefined ? '待機' : motion ? '✓ 成立' : '未成立'}`,
-    motion === undefined ? 'waiting' : motion ? 'pass' : 'pending');
+    `動作（骨格） ${motionDetected === undefined ? '待機' : motionDetected ? '✓ 検出' : '未検出'}`,
+    motionDetected ? 'pass' : 'waiting');
 
   for (const {label, card, value, fill, marker} of feedback.cards) {
     const isTarget = label === target;
@@ -223,7 +221,7 @@ function updatePoseFeedback(feedback, target, predictions, motion, held = false)
     const score = probabilities.get(label);
     const text = score === undefined ? '—' : `${Math.floor(score * 100)}%`;
     if (value.textContent !== text) value.textContent = text;
-    const color = isWrong ? stateColors.wrong : isTarget && held ? stateColors.pass : null;
+    const color = isWrong ? stateColors.wrong : isTarget && recognized ? stateColors.pass : null;
     fill.style.transform = `scaleX(${score ?? 0})`;
     fill.style.background = color?.borderColor ?? (isTarget ? '#ffe097' : '#b89d85');
     marker.style.display = isTarget ? 'block' : 'none';
@@ -488,7 +486,7 @@ class ManjuPose {
       picture.src = guideImages[actor];
       picture.alt = prompt.title + 'の見本';
       steps.replaceChildren(...prompt.steps.map(step => element('li', step, '')));
-      updatePoseFeedback(feedback, expectedClass, undefined, undefined);
+      updatePoseFeedback(feedback, expectedClass);
       this.showPreviewPanel(true);
       if (!this.stream?.getVideoTracks().some(track => track.readyState === 'live')) {
         throw new Error('The pose camera stream ended.');
@@ -509,9 +507,9 @@ class ManjuPose {
         const detectedMotion = tryGesture(frame.pose, now);
         const predictions = await Promise.race([model.predict(frame.posenetOutput), stopped]);
         if (!predictions || signal.aborted) break;
-        const {held, motion} = poseAttempt(predictions, detectedMotion, now);
-        updatePoseFeedback(feedback, expectedClass, predictions, motion, held);
-        if (motion && held) {
+        const attempt = poseAttempt(predictions, detectedMotion, now);
+        updatePoseFeedback(feedback, expectedClass, predictions, attempt);
+        if (attempt.recognized) {
           panel.dataset.manjuPoseRecognized = 'true';
           await Promise.race([wait(450), stopped]);
           break;
@@ -520,7 +518,7 @@ class ManjuPose {
       }
     } catch {
       if (!signal.aborted && preview) {
-        updatePoseFeedback(preview.feedback, expectedClass, undefined, undefined);
+        updatePoseFeedback(preview.feedback, expectedClass);
         updateCheck(preview.feedback.result, previewReady
           ? 'ポーズ認識を開始できないため先へ進みます。'
           : 'カメラ映像を表示できないため先へ進みます。', 'wrong');
