@@ -50,7 +50,7 @@
     "test:block-diagnostics": "node scripts/verify-published-block-diagnostics.ts",
     "update:audio-playback": "node scripts/build-audio-playback.ts --write-lock",
     "update:three-visits": "node scripts/build-three-visits.ts --write-lock",
-    "update:manju-kowai": "node scripts/build-manju-kowai.ts",
+    "update:manju-kowai": "pnpm --filter turbowarp-kamishibai-samples-manju-kowai run build ../../dist/stories/manju-kowai",
     "update:tekona": "node scripts/build-tekona.ts --write-lock",
     "update:editor-guide": "node scripts/build-editor-guide.ts --write-lock",
     "verify:editor-guide": "node scripts/build-editor-guide.ts",
@@ -64,7 +64,6 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-kamishibai-samples-lighthouse": "workspace:*",
     "@kubohiroya/turbowarp-kamishibai-app": "3.2.5",
     "fflate": "0.8.3"
   },
@@ -76,6 +75,8 @@
     "@types/node": "26.6.11",
     "playwright": "1.65.1",
     "prettier": "3.10.1",
+    "turbowarp-kamishibai-samples-lighthouse": "workspace:*",
+    "turbowarp-kamishibai-samples-manju-kowai": "workspace:*",
     "typescript": "6.0.3",
     "vite": "8.4.0",
     "vitest": "5.1.2",

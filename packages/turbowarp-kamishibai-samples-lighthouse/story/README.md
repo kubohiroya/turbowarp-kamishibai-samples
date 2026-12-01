@@ -17,7 +17,7 @@
 
 サイトのビルドは、Samplesの `app-release.json` に記録した公開Appから、HTML版、日本語ブロック台本SB3、各言語稿を1つずつ同梱した3本の再生用SB3を生成します。公式ベースのサイズとSHA-256、CLIのコミット、選択肢ラベルの対応能力 `localized-labels-v1` を照合します。作品ページの生成記録で、Appの版・コミットと各成果物のSHA-256を確認できます。 [対応実装 App #1237](https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/1237)
 
-編集用SB3と単一HTMLを手元で試すには、同じ版の公式ベースSB3とCLIを用意し、リポジトリのルートで `node scripts/build-lighthouse.ts` を実行します。成果物は `.tmp/lighthouse/` に生成します。
+編集用SB3と単一HTMLを手元で試すには、同じ版の公式ベースSB3とCLIを用意し、リポジトリのルートで `pnpm --filter turbowarp-kamishibai-samples-lighthouse build` を実行します。成果物は `.tmp/lighthouse/` に生成します。
 
 | 成果物 | 内容 |
 | --- | --- |

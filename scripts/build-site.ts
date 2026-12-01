@@ -11,7 +11,7 @@ import {requireFresh} from './artifact-freshness.ts';
 import {buildAudioPlayback} from './build-audio-playback.ts';
 import {buildLighthousePlayback, lighthousePlaybackLanguages, lighthouseSourceRoot} from './build-lighthouse.ts';
 import {buildThreeVisits} from './build-three-visits.ts';
-import {buildManjuKowai} from './build-manju-kowai.ts';
+import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
 import {buildTekona} from './build-tekona.ts';
 import {buildMyUrashima} from './build-my-urashima.ts';

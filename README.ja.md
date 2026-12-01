@@ -56,6 +56,8 @@
 - `pnpm sb3:status`: 記録と異なるSB3、記録にないSB3、記録にあって手元にないSB3を表示します。
 - `pnpm sb3:publish`: 記録と異なるSB3と新しいSB3を新しいReleaseとして上げ、`sb3-assets.json`を書き換えます。作ったReleaseは後から変えないので、記録したURLの中身は変わりません。Releaseの作成はpushと同じ外部操作なので、承認を得てから実行し、書き換えた`sb3-assets.json`をPRに含めます。作品をやめたときは`node scripts/sb3-assets.ts forget <パス>`で記録から外します。
 
+『まんじゅうこわい』だけをビルドするには、依存のインストール後に `pnpm --filter turbowarp-kamishibai-samples-manju-kowai build` を実行します。足りない作品SB3を取得し、SB3とWeb版のハッシュを作品のロックと照合して、編集素材ZIPとともに `.tmp/work-packages/manju-kowai/` に出力します。従来の `pnpm update:manju-kowai` では `dist/stories/manju-kowai/` に出力します。
+
 ```bash
 npm install --global corepack@latest
 corepack enable

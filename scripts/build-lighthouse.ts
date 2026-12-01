@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {
   buildLighthouseFromBase,
   buildLighthousePlayback as buildPlayback,
-} from '@kubohiroya/turbowarp-kamishibai-samples-lighthouse';
+} from 'turbowarp-kamishibai-samples-lighthouse';
 
 import {
   appBasePath,
@@ -26,7 +26,7 @@ export {
   lighthousePlaybackLanguages,
   storyRoot as lighthouseSourceRoot,
   type LighthousePlaybackManifest,
-} from '@kubohiroya/turbowarp-kamishibai-samples-lighthouse';
+} from 'turbowarp-kamishibai-samples-lighthouse';
 
 const services = {
   buildEditableBlockSource,

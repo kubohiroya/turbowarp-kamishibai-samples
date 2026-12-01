@@ -1,8 +1,12 @@
 {
-  "name": "@kubohiroya/turbowarp-kamishibai-samples-lighthouse",
+  "name": "turbowarp-kamishibai-samples-lighthouse",
   "version": "0.1.0",
   "description": "『灯台に火をともす』の多言語台本、素材とビルダー",
+  "private": true,
   "type": "module",
+  "scripts": {
+    "build": "node ../../scripts/build-lighthouse.ts"
+  },
   "license": "MPL-2.0",
   "engines": {
     "node": ">=24"

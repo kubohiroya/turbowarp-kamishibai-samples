@@ -177,19 +177,32 @@ export interface FetchResult {
 
 export async function fetchSb3Assets({
   root = projectRoot,
+  paths,
   force = false,
   fetchImplementation = fetch,
   wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   concurrency = 4,
 }: {
   root?: string;
+  paths?: readonly string[];
   force?: boolean;
   fetchImplementation?: FetchLike;
   wait?: (ms: number) => Promise<void>;
   concurrency?: number;
 } = {}): Promise<FetchResult> {
   const result: FetchResult = {downloaded: [], present: [], differing: []};
-  const queue = await expectedSb3Assets(root);
+  let queue: Sb3Asset[];
+  if (paths === undefined) {
+    queue = await expectedSb3Assets(root);
+  } else {
+    const manifest = await readSb3Manifest(root);
+    const recorded = new Map(manifest.files.map((asset) => [asset.path, asset]));
+    queue = [...new Set(paths)].map((filename) => {
+      const asset = recorded.get(filename);
+      assert(asset, `${filename}: not recorded in ${manifestFilename}.`);
+      return asset;
+    });
+  }
   const worker = async () => {
     for (let asset = queue.shift(); asset; asset = queue.shift()) {
       const filename = path.join(root, asset.path);
