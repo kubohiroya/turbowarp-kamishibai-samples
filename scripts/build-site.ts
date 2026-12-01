@@ -1276,9 +1276,11 @@ export function verifyConfiguredWebBuild(
 }
 
 export function renderLighthouseIndex(work: WorkEntry, appVersion: string): string {
-  const downloads = lighthousePlaybackLanguages.map(({label, filename}) =>
-    `  <li><a href="${filename}" download>${label}をダウンロード（SB3）</a></li>`,
-  ).join('\n');
+  const playbackUrl = new URL('stories/lighthouse/', publicUrl);
+  const actions = lighthousePlaybackLanguages.map(({label, filename}) => {
+    const editor = renderEditorButton(new URL(filename, playbackUrl).href, `${label}をTurboWarp Plus Editorで開く`);
+    return `  <li>${editor} <a href="${filename}" download>${label}をダウンロード（SB3）</a></li>`;
+  }).join('\n');
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(work.title)} | TurboWarp紙芝居</title><link rel="icon" href="../../favicon.png">
@@ -1287,9 +1289,9 @@ ${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/lighthouse/'
 <main><h1>${escapeHtml(work.title)}</h1><p>${escapeHtml(work.summary)}</p>
 <section aria-labelledby="playback-sb3">
 <h2 id="playback-sb3">再生用SB3</h2>
-<p>TurboWarp Plus EditorでSB3を開き、緑の旗を押すと、選んだ言語で始まります。</p>
+<p>下のリンクで作品を開き、緑の旗を押すと、選んだ言語で始まります。</p>
 <ul>
-${downloads}
+${actions}
 </ul>
 <p>生成元はApp ${escapeHtml(appVersion)}です。<a href="playback-manifest.json">生成記録</a></p>
 </section>

@@ -78,6 +78,20 @@ test('all public page renderers retain the native header and footer without Plus
       ['lighthouse-fr.sb3', 'フランス語版をダウンロード（SB3）'],
     ],
   );
+  const lighthouseEditorActions = [...pages.lighthouse.matchAll(
+    /<a class="twpe-edit-button" href="([^"]+)"[^>]*><img[^>]*>([^<]+)<\/a> <a href="([^"]+)" download>/gu,
+  )].map(([, href, label, filename]) => {
+    const editor = new URL(href.replaceAll('&amp;', '&'));
+    assert.equal(editor.origin + editor.pathname, 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html');
+    assert.equal(editor.searchParams.get('project_url'),
+      `https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/lighthouse/${filename}`);
+    return [filename, label];
+  });
+  assert.deepEqual(lighthouseEditorActions, [
+    ['lighthouse-ja.sb3', '日本語版をTurboWarp Plus Editorで開く'],
+    ['lighthouse-en.sb3', '英語版をTurboWarp Plus Editorで開く'],
+    ['lighthouse-fr.sb3', 'フランス語版をTurboWarp Plus Editorで開く'],
+  ]);
   assert.match(pages.lighthouse, /App 4\.0\.54/u);
   assert(pages.urashima.includes('DSL 3.2'));
   assert(pages.urashima.includes('DSL 4.0'));
