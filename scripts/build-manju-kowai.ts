@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {copyFile, cp, glob, mkdir, readFile, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {zipSync} from 'fflate';
+
+import {projectRoot} from './app-dependency.ts';
+import {buildPackagedWeb} from './build-packaged-web.ts';
+
+interface Artifact {
+  path: string;
+  size: number;
+  sha256: string;
+}
+
+export async function buildManjuKowai(outputDirectory: string): Promise<string> {
+  const storyDirectory = path.join(projectRoot, 'stories/manju-kowai');
+  const sourceDirectory = path.join(storyDirectory, 'source');
+  const lockFilename = 'dsl4-artifacts.lock.json';
+  const lock = JSON.parse(await readFile(path.join(storyDirectory, lockFilename), 'utf8')) as {
+    runtime: {version: string; commit: string};
+    output: Artifact;
+    web: Artifact;
+  };
+  const provenance = JSON.parse(await readFile(path.join(sourceDirectory, 'build-provenance.json'), 'utf8')) as {
+    app: {version: string; commit: string};
+    poseParticipation: {modelFiles: {url: string}[]; classifier: {url: string}};
+  };
+  assert.equal(lock.runtime.version, provenance.app.version);
+  assert.equal(lock.runtime.commit, provenance.app.commit);
+  const inputSb3Path = path.join(storyDirectory, lock.output.path);
+  const sb3 = await readFile(inputSb3Path);
+  assert.equal(sb3.byteLength, lock.output.size, 'Manju show SB3 size differs from the artifact lock.');
+  assert.equal(createHash('sha256').update(sb3).digest('hex'), lock.output.sha256);
+
+  await mkdir(outputDirectory, {recursive: true});
+  await Promise.all([
+    writeFile(path.join(outputDirectory, lock.output.path), sb3),
+    ...[lockFilename, 'LICENSES.md', 'card-scenes.gif'].map((file) =>
+      copyFile(path.join(storyDirectory, file), path.join(outputDirectory, file)),
+    ),
+    ...['manju-kowai.k4.yml', 'build-provenance.json'].map((file) =>
+      copyFile(path.join(sourceDirectory, file), path.join(outputDirectory, file)),
+    ),
+    copyFile(path.join(sourceDirectory, 'pose/THIRD_PARTY_NOTICES.md'), path.join(outputDirectory, 'THIRD_PARTY_NOTICES.md')),
+    cp(path.join(storyDirectory, 'card-scenes'), path.join(outputDirectory, 'card-scenes'), {recursive: true}),
+  ]);
+
+  const archive: Record<string, Uint8Array> = {};
+  const files: string[] = [];
+  for await (const file of glob('**/*', {
+    cwd: sourceDirectory,
+    exclude: ['node_modules', 'node_modules/**', 'pose/extension.bundle.js'],
+    withFileTypes: true,
+  })) {
+    if (file.isFile()) files.push(path.relative(sourceDirectory, path.join(file.parentPath, file.name)));
+  }
+  for (const file of files.sort()) archive[file.split(path.sep).join('/')] = await readFile(path.join(sourceDirectory, file));
+  archive['LICENSE'] = await readFile(path.join(projectRoot, 'LICENSE'));
+  archive['LICENSES.md'] = await readFile(path.join(storyDirectory, 'LICENSES.md'));
+  archive['THIRD_PARTY_NOTICES.md'] = archive['pose/THIRD_PARTY_NOTICES.md']!;
+  await writeFile(path.join(outputDirectory, 'manju-kowai-source.zip'), zipSync(archive, {mtime: new Date(1980, 0, 1)}));
+
+  const pose = provenance.poseParticipation;
+  const web = await buildPackagedWeb({
+    inputSb3Path,
+    outputSampleDirectory: outputDirectory,
+    rawWebConfig: {
+      enabled: true,
+      inputProfile: 'dsl4-workshop',
+      outputDirectory: 'web-4.0',
+      outputFilename: 'index.html',
+      maxOutputBytes: 64 * 1024 * 1024,
+      scriptMode: 'embedded',
+      assets: 'embedded-project',
+      audioUnlock: {enabled: false},
+      packager: {
+        package: '@turbowarp/packager',
+        version: '3.13.0',
+        options: {
+          target: 'html',
+          autoplay: true,
+          app: {windowTitle: 'まんじゅうこわい | TurboWarp紙芝居'},
+          cloudVariables: {mode: 'disabled'},
+        },
+      },
+      allowedOnlineDependencies: [
+        {urlPrefix: new URL('./', pose.modelFiles[0]!.url).href, purpose: 'ポーズの骨格推定モデル'},
+        {urlPrefix: pose.classifier.url, purpose: '学習済みポーズ分類モデル'},
+        {urlPrefix: 'https://storage.googleapis.com/tm-model/j-sxs6FA-/', purpose: '分類モデルファイルの公開先'},
+      ],
+      runtimeCapabilities: [{capability: 'camera', purpose: '任意のポーズ参加'}],
+    },
+  });
+  assert(web.enabled);
+  assert.equal(web.output.path, lock.web.path);
+  assert.equal(web.output.size, lock.web.size);
+  assert.equal(web.output.sha256, lock.web.sha256);
+  return lock.runtime.version;
+}

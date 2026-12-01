@@ -272,6 +272,10 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   const myDsl4WebEnabled = myDsl4Config.web?.enabled === true;
 
   validateWorksCatalog(worksCatalog);
+  const manjuIndex = await verifyLinks(path.join(outputDirectory, 'stories/manju-kowai/index.html'));
+  verifySiteHeader(manjuIndex, '../../');
+  assert(manjuIndex.includes('href="web-4.0/"'));
+  assert(manjuIndex.includes('href="manju-kowai-source.zip" download'));
   for (const work of worksCatalog.works.filter(({distribution}) => distribution === 'hosted')) {
     assert(work.thumbnail, `${work.id} is missing its representative scene image.`);
     const thumbnail = await stat(path.join(outputDirectory, work.thumbnail.src));
