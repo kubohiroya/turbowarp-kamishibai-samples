@@ -44,6 +44,7 @@ test('keeps disabled DSL 4.0 Web locks reusable without publishing active links'
     source: {size: 13_426},
     output: {size: 16_987_940, sha256: 'my-dsl4-sb3'},
     web: {enabled: false},
+    blocksWeb: {enabled: false},
   } as unknown as MyUrashimaDsl4Manifest;
   const myDsl32Artifacts = {
     output: {sb3: {size: 9_806_584}, script: {size: 8_522}},
@@ -70,6 +71,7 @@ test('keeps disabled DSL 4.0 Web locks reusable without publishing active links'
   assert(rootIndex.includes('href="stories/urashima/web/"'));
   assert(!rootIndex.includes('href="stories/urashima/web-4.0/"'));
   assert(!rootIndex.includes('href="stories/my-urashima/web-4.0/"'));
+  assert(!rootIndex.includes('href="stories/my-urashima/web-blocks-4.0/"'));
   assert.equal((rootIndex.match(/data-work-action="play"[^>]*aria-disabled="true"/gu) ?? []).length, 2);
   const enabledWebLinks = [...rootIndex.matchAll(/<a[^>]*data-work-action="play"[^>]*href="([^"]+)"/gu)]
     .map(([, href]) => href).sort();
@@ -100,6 +102,7 @@ test('keeps disabled DSL 4.0 Web locks reusable without publishing active links'
   );
   assert(myIndex.includes('9.8 MB（9,806,584 bytes）'));
   assert(!myIndex.includes('href="web-4.0/"'));
+  assert(!myIndex.includes('href="web-blocks-4.0/"'));
   assert(myIndex.includes('<p class="delivery-web-status">Web版でプレイ（準備中）</p>'));
   assert(!myIndex.includes('preserved-enabled-lock'));
 });
