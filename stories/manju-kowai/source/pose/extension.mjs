@@ -5,6 +5,7 @@ import {createGestureRecognizer, matchesPoseClass, poseScoreThreshold, prompts} 
 
 const modelAssets = __MANJU_POSENET_ASSETS__;
 const size = 257;
+const previewOpacity = 0.2;
 
 async function fetchModelAsset(asset, signal) {
   const response = await fetch(asset.url, {signal, credentials: 'omit'});
@@ -92,7 +93,7 @@ const scoreCheckLabel = `対象 ${poseScoreThreshold * 100}%`;
 const checkStyle = 'border:1px solid;padding:.22em .58em;border-radius:.45em;white-space:nowrap;font-weight:700;';
 
 function createPoseFeedback(classes) {
-  const checks = element('div', '', 'display:flex;flex-wrap:wrap;gap:.3em;font-size:clamp(10px,1.85vw,16px);');
+  const checks = element('div', '', 'display:flex;flex-wrap:wrap;gap:.3em;font-size:clamp(10px,2.8cqi,16px);');
   const scoreCheck = element('span', '', checkStyle);
   scoreCheck.dataset.manjuPoseCheck = 'score';
   const motionCheck = element('span', '', checkStyle);
@@ -189,137 +190,6 @@ function waitForCameraFrames(video, signal) {
   });
 }
 
-const packedPoseLayout = `
-  [data-manju-pose-layout] {
-    box-sizing: border-box;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) clamp(285px, 30vw, 420px);
-    grid-template-rows: minmax(0, 1fr);
-    gap: clamp(8px, 1.5vw, 22px);
-    padding: clamp(8px, 1.5vw, 22px);
-  }
-  [data-manju-pose-layout] > .sc-root {
-    min-height: 0;
-    min-width: 0;
-  }
-  [data-manju-pose-layout] > [data-manju-pose-panel] {
-    position: relative !important;
-    inset: auto !important;
-    align-self: center;
-    min-height: 0;
-    max-height: 100%;
-    font-size: clamp(14px, 1.7vw, 23px);
-  }
-  [data-manju-pose-layout] [data-manju-pose-main] {
-    display: grid !important;
-  }
-  [data-manju-pose-layout] video[data-manju-pose-preview] {
-    width: 100% !important;
-    max-width: min(205px, 32vh) !important;
-    justify-self: center;
-  }
-  @media (max-width: 760px) and (min-height: 460px) {
-    [data-manju-pose-layout] {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, min(75vw, 52vh)) auto;
-      align-content: center;
-    }
-    [data-manju-pose-layout] > [data-manju-pose-panel] {
-      max-height: min(44vh, 290px);
-    }
-    [data-manju-pose-layout] [data-manju-pose-main] {
-      display: flex !important;
-    }
-    [data-manju-pose-layout] video[data-manju-pose-preview] {
-      width: 34% !important;
-      max-width: 145px !important;
-    }
-  }
-`;
-
-function mountPosePanel(panel, stage, runtime) {
-  const player = window.scaffolding;
-  const root = stage.closest('.sc-root');
-  const shell = root?.parentElement;
-  if (shell && player?.vm?.runtime === runtime && typeof player.relayout === 'function') {
-    const rules = element('style', packedPoseLayout, '');
-    shell.append(rules, panel);
-    const resize = new ResizeObserver(() => player.relayout());
-    return {
-      show(visible) {
-        shell.toggleAttribute('data-manju-pose-layout', visible);
-        if (visible) resize.observe(root);
-        else resize.disconnect();
-        player.relayout();
-      },
-      dispose() {
-        this.show(false);
-        rules.remove();
-      },
-    };
-  }
-
-  // In the editor, dock to the space beside or below the current stage.
-  (document.fullscreenElement ?? document.body).append(panel);
-  panel.style.position = 'fixed';
-  panel.style.inset = 'auto';
-  panel.style.zIndex = '100';
-  let restoreStage;
-  const resetStage = () => {
-    restoreStage?.();
-    restoreStage = undefined;
-  };
-  const place = () => {
-    resetStage();
-    const box = stage.getBoundingClientRect();
-    const gap = 12;
-    const leftWidth = box.left - gap * 2;
-    const rightWidth = window.innerWidth - box.right - gap * 2;
-    const useRight = rightWidth >= leftWidth;
-    const sideWidth = Math.max(leftWidth, rightWidth);
-    const below = window.innerHeight - box.bottom - gap * 2;
-    const above = box.top - gap * 2;
-    const useSide = sideWidth >= 250;
-    if (!useSide && below < 170 && above < 170 && box.height > 0) {
-      const savedScale = stage.style.scale;
-      const savedOrigin = stage.style.transformOrigin;
-      restoreStage = () => {
-        stage.style.scale = savedScale;
-        stage.style.transformOrigin = savedOrigin;
-      };
-      const room = Math.max(64, window.innerHeight - box.top - Math.min(280, window.innerHeight * .45) - gap * 3);
-      stage.style.transformOrigin = 'top left';
-      stage.style.scale = String(Math.min(1, room / box.height));
-      const scaled = stage.getBoundingClientRect();
-      panel.style.width = `${Math.min(410, window.innerWidth - 2 * gap)}px`;
-      panel.style.left = `${gap}px`;
-      panel.style.top = `${scaled.bottom + gap}px`;
-      panel.style.maxHeight = `${Math.max(1, window.innerHeight - scaled.bottom - 2 * gap)}px`;
-      return;
-    }
-    const width = Math.max(1, Math.min(410, useSide ? sideWidth : window.innerWidth - 2 * gap));
-    panel.style.width = `${width}px`;
-    panel.style.left = `${useSide ? (useRight ? box.right + gap : box.left - gap - width) : gap}px`;
-    panel.style.maxHeight = `${Math.max(1, useSide ? window.innerHeight - gap * 2 : Math.max(below, above))}px`;
-    panel.style.top = `${useSide ? gap : below >= above ? box.bottom + gap : Math.max(gap, box.top - gap - panel.offsetHeight)}px`;
-  };
-  const resize = new ResizeObserver(place);
-  return {
-    show(visible) {
-      if (visible) {
-        place();
-        window.addEventListener('resize', place);
-        resize.observe(stage);
-      } else {
-        window.removeEventListener('resize', place);
-        resize.disconnect();
-        resetStage();
-      }
-    },
-    dispose() { this.show(false); },
-  };
-}
-
 class ManjuPose {
   constructor(Scratch) {
     this.Scratch = Scratch;
@@ -354,41 +224,39 @@ class ManjuPose {
   }
 
   createPreview(parent) {
-    const panel = element('div', '', 'position:absolute;inset:5% 4% auto;z-index:6;box-sizing:border-box;display:grid;gap:.55em;max-height:90%;overflow:auto;overscroll-behavior:contain;padding:clamp(15px,min(3vw,4.5vh),25.5px);color:#fff1dd;background:rgba(34,23,17,.95);border:2px solid #c5a67e;border-radius:.6em;font:500 clamp(14px,min(3.2vw,4.7vh),27px) system-ui,sans-serif;');
+    const panel = element('div', '', 'position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;');
     panel.dataset.manjuPosePanel = 'true';
     const video = document.createElement('video');
     video.dataset.manjuPosePreview = 'true';
+    video.setAttribute('aria-hidden', 'true');
     video.muted = true;
     video.playsInline = true;
-    video.style.cssText = 'flex:none;width:36%;max-width:clamp(120px,min(24vw,36vh),204px);aspect-ratio:1;object-fit:cover;transform:scaleX(-1);border-radius:.35em;';
-    const main = element('div', '', 'display:flex;align-items:center;gap:.65em;');
-    main.dataset.manjuPoseMain = 'true';
-    const text = element('div', '', 'flex:1;min-width:0;');
-    const title = element('strong', '', 'display:block;margin-bottom:.25em;font-size:1.12em;');
-    const status = element('div', '', 'line-height:1.45;');
+    video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);';
+
+    const guide = element('div', '', 'position:absolute;top:3%;left:50%;transform:translateX(-50%);width:min(94%,620px);max-height:60%;box-sizing:border-box;container-type:inline-size;display:grid;gap:.28em;overflow:auto;overscroll-behavior:contain;pointer-events:auto;padding:.38em .6em;color:#fff1dd;background:rgba(34,23,17,.83);border:1px solid #c5a67e;border-radius:.6em;font:500 clamp(12px,2vw,19px) system-ui,sans-serif;');
+    guide.dataset.manjuPoseGuide = 'true';
+    const title = element('strong', '', 'font-size:clamp(12px,3.3cqi,21px);');
+    const status = element('div', '', 'font-size:clamp(11px,3cqi,18px);line-height:1.25;');
     status.setAttribute('role', 'status');
     const skip = button('次へ');
-    skip.style.cssText += 'font-size:clamp(11px,1.9vw,17px);min-height:32px;white-space:nowrap;';
+    skip.style.cssText += 'font-size:clamp(11px,2.7cqi,16px);min-height:28px;white-space:nowrap;';
     skip.addEventListener('click', () => this.waiting?.abort());
     const feedback = createPoseFeedback(this.classifier.classes);
     const controls = element('div', '', 'display:flex;align-items:center;justify-content:space-between;gap:.5em;');
     controls.append(feedback.checks, skip);
-    text.append(title, status);
-    main.append(video, text);
-    panel.append(main, controls, feedback.scores);
-    const layout = mountPosePanel(panel, parent, this.runtime);
-    this.preview = {panel, video, title, status, feedback, layout};
+    guide.append(title, status, controls, feedback.scores);
+    panel.append(video, guide);
+    this.preview = {panel, video, title, status, feedback};
     this.showPreviewPanel(false);
+    parent.append(panel);
     return video;
   }
 
   showPreviewPanel(visible) {
     if (!this.preview) return;
-    const {panel, video, layout} = this.preview;
-    layout.show(visible);
+    const {panel, video} = this.preview;
     // Keep the muted video attached and playing while the prompt is hidden.
     panel.style.opacity = visible ? '1' : '0';
-    panel.style.pointerEvents = visible ? 'auto' : 'none';
     panel.inert = !visible;
     if (!visible) {
       video.style.opacity = '0';
@@ -409,8 +277,7 @@ class ManjuPose {
     this.stream?.getTracks().forEach(track => track.stop());
     this.stream = null;
     if (this.preview) {
-      const {panel, video, layout} = this.preview;
-      layout.dispose();
+      const {panel, video} = this.preview;
       video.pause();
       video.srcObject = null;
       panel.remove();
@@ -536,7 +403,7 @@ class ManjuPose {
       }
       if (!await duringStartup(waitForCameraFrames(video, signal))) return;
       previewReady = true;
-      video.style.opacity = '1';
+      video.style.opacity = String(previewOpacity);
 
       const model = await duringStartup(this.poseModel());
       if (!model || signal.aborted) return;
