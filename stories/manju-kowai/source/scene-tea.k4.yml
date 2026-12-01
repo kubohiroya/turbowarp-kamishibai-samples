@@ -388,6 +388,7 @@ scenes:
                     seconds: 5
                     styles:
                       - teaMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -533,6 +534,7 @@ scenes:
                     seconds: 8
                     styles:
                       - teaMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:

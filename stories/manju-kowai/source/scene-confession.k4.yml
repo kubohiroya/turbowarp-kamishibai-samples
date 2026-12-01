@@ -203,6 +203,7 @@ scenes:
                     seconds: 3
                     styles:
                       - confessionKichi
+                    waitFor: advance
                 - Voice.hide: {}
                 - Voice.show:
                     skin: VoiceBlank
@@ -214,6 +215,7 @@ scenes:
                     seconds: 3
                     styles:
                       - confessionMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -385,6 +387,7 @@ scenes:
                     seconds: 6
                     styles:
                       - confessionMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -575,6 +578,7 @@ scenes:
                     seconds: 6
                     styles:
                       - confessionKuma
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -710,6 +714,7 @@ scenes:
                     seconds: 7
                     styles:
                       - confessionMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:

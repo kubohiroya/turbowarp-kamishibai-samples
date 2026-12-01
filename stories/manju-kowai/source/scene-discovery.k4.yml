@@ -352,6 +352,7 @@ scenes:
                     seconds: 6
                     styles:
                       - discoveryMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -515,6 +516,7 @@ scenes:
                     seconds: 6
                     styles:
                       - discoveryMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -843,6 +845,7 @@ scenes:
                     seconds: 3.5
                     styles:
                       - discoveryKichi
+                    waitFor: advance
                 - Voice.hide: {}
                 - Voice.show:
                     skin: VoiceBlank
@@ -854,6 +857,7 @@ scenes:
                     seconds: 3.5
                     styles:
                       - discoveryHachi
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -1017,6 +1021,7 @@ scenes:
                     seconds: 6
                     styles:
                       - discoveryKuma
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:

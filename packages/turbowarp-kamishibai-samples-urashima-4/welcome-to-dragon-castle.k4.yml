@@ -23,10 +23,14 @@ scenes:
       - Princess.say:
           text: ようこそ竜宮城へ。
           seconds: 2.5
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 0.1
       - Princess.say:
           text: 楽しんでいってくださいね。
           seconds: 2.5
+          styles: [Dialogue]
+          waitFor: advance
       - wait: 1
       - bgm: Jump
       - Fish.show:

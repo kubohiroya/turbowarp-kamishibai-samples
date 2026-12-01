@@ -121,15 +121,22 @@ const styles = {
 
 const speakerIds = {松: 'Matsu', 吉: 'Kichi', 八: 'Hachi', 熊: 'Kuma'};
 const voiceStyleName = (scene, speaker) => scene.id + speakerIds[speaker];
-const bubbleStyles = Object.fromEntries(
-  scenes.flatMap(scene => Object.entries(scene.voices).map(([speaker, voice]) => {
-    const {placement, distance, tailLength, maxWidth, offset} = voice;
-    return [voiceStyleName(scene, speaker), {
-      textStyle: 'bubble', textLocale: 'ja', placement, distance, tailLength, maxWidth,
-      ...(offset ? {offset} : {}),
-    }];
-  })),
-);
+const bubbleStyles = {
+  Dialogue: {
+    textStyle: 'bubble', textLocale: 'ja',
+    reveal: {unit: 'CHARACTER', layout: 'RESERVED', intervalSeconds: 0.035},
+    continueIndicator: {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24},
+  },
+  ...Object.fromEntries(
+    scenes.flatMap(scene => Object.entries(scene.voices).map(([speaker, voice]) => {
+      const {placement, distance, tailLength, maxWidth, offset} = voice;
+      return [voiceStyleName(scene, speaker), {
+        styles: ['Dialogue'], placement, distance, tailLength, maxWidth,
+        ...(offset ? {offset} : {}),
+      }];
+    })),
+  ),
+};
 
 function speechActions(scene, cue, motion) {
   if (cue.kind === 'narration') {
@@ -148,7 +155,7 @@ function speechActions(scene, cue, motion) {
     return [show('Voice','VoiceBlank',x-240,180-y),
       ...(speakerIds[line.name] === cue.reaction ? motion : []),
       {'Voice.say': {text: line.text.replaceAll('\n','').replace(/」$/u,''), seconds:cue.seconds / lines.length,
-        styles:[voiceStyleName(scene, line.name)]}},
+        styles:[voiceStyleName(scene, line.name)], waitFor: 'advance'}},
       hide('Voice')];
   });
 }
@@ -170,6 +177,8 @@ const assets = {
   FadeWhite: costume(overlayActor, 'assets/subtitles/whiteout.png', 2),
   CaptionBlank: costume('Caption','assets/caption.svg'),
   VoiceBlank: costume('Voice','assets/caption.svg'),
+  DialogueNextA: {kind: 'image', file: 'assets/dialogue/next-a.svg'},
+  DialogueNextB: {kind: 'image', file: 'assets/dialogue/next-b.svg'},
 };
 const actors = {Caption:'CaptionBlank', Voice:'VoiceBlank', [overlayActor]:'FadeBlack'};
 const sections = {settings: [stage('SubtitleSettings')]};

@@ -45,7 +45,7 @@ export async function verifyUrashimaDsl4(): Promise<Dsl4ArtifactLock> {
 
   const story = parse(sourceBytes.toString('utf8'), {uniqueKeys: true}) as Dsl4Story;
   const assetEntries = Object.entries(story.assets ?? {});
-  assert.equal(assetEntries.length, 49);
+  assert.equal(assetEntries.length, 51);
   /**
    * The three Teachable Machine pose models are the only assets named by address, and the address
    * is this repository's own GitHub Pages site. Embedding them wrote 17.7 MB of weights into
@@ -92,7 +92,7 @@ export async function verifyUrashimaDsl4(): Promise<Dsl4ArtifactLock> {
   }
   const remoteIds = new Set(remoteAssets.map(([id]) => id));
   const embeddedAssets = assetEntries.filter(([id]) => !remoteIds.has(id));
-  assert.equal(embeddedAssets.length, 46);
+  assert.equal(embeddedAssets.length, 48);
   assert(
     embeddedAssets.every(
       ([, asset]) =>
@@ -216,10 +216,10 @@ export async function verifyUrashimaDsl4(): Promise<Dsl4ArtifactLock> {
   assert.equal(component.source.displayName, 'urashima.k4.yml');
   assert.equal(component.source.sourceId, 'main');
   assert.equal(component.artifact.controlProfile, 'production');
-  assert.equal(component.assets.manifest.assets.length, 49);
-  // 46 embedded media payloads. The nine pose model files are no longer among them: the models
+  assert.equal(component.assets.manifest.assets.length, 51);
+  // 48 embedded media payloads. The nine pose model files are no longer among them: the models
   // are delivered from this repository's Pages site (see poseModelBaseUrl above).
-  assert.equal(component.assets.files.length, 46);
+  assert.equal(component.assets.files.length, 48);
   const composed = parse(component.source.text, {uniqueKeys: true}) as Dsl4Story;
   verifyEndCreditCheerDelay(composed);
   const {include} = parse(sourceBytes.toString('utf8')) as {include: string[]};

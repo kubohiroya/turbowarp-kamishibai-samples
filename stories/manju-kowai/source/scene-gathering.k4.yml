@@ -296,6 +296,7 @@ scenes:
                     seconds: 7
                     styles:
                       - gatheringKichi
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -586,6 +587,7 @@ scenes:
                     seconds: 7
                     styles:
                       - gatheringHachi
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:

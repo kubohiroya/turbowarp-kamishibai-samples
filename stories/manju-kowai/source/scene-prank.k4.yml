@@ -434,6 +434,7 @@ scenes:
                     seconds: 3.5
                     styles:
                       - prankHachi
+                    waitFor: advance
                 - Voice.hide: {}
                 - Voice.show:
                     skin: VoiceBlank
@@ -445,6 +446,7 @@ scenes:
                     seconds: 3.5
                     styles:
                       - prankKuma
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
@@ -759,6 +761,7 @@ scenes:
                     seconds: 3.5
                     styles:
                       - prankKichi
+                    waitFor: advance
                 - Voice.hide: {}
                 - Voice.show:
                     skin: VoiceBlank
@@ -770,6 +773,7 @@ scenes:
                     seconds: 3.5
                     styles:
                       - prankKuma
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:
