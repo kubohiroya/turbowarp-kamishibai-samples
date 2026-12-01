@@ -291,6 +291,18 @@ try {
                 ).lighthouseLabels.length = 0;
               });
               await page.keyboard.press('Escape');
+              await prefs.waitFor({state: 'visible'});
+              for (const [command, key] of [
+                ['navigation.nextAction', '→'],
+                ['history.previousAction', '←'],
+                ['navigation.nextScene', '↓'],
+                ['history.previousScene', '↑'],
+              ]) {
+                const codes = await page
+                  .locator(`[data-dsl4-settings-key-codes="${command}"]`)
+                  .textContent({timeout: 5_000});
+                assert.ok(codes?.split(' / ').includes(key), `${command} must default to ${key}.`);
+              }
               await prefs.selectOption(lang);
               await page.locator('[data-dsl4-settings-close]').click();
               await waitForLabels(page, expected);

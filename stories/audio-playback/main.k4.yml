@@ -3,6 +3,7 @@ controls:
   keymaps:
     production:
       Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
 assets:
   Instructions: {kind: backdrop, file: instructions.svg}
   Tone: {kind: sound, file: tone.wav}
