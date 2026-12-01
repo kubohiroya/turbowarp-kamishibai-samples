@@ -223,23 +223,22 @@ function artworkPose(layer, mode) {
   return {...layer, x: layer.x * ratio + frame.x, y: layer.y * ratio + frame.y, scale: layer.scale * ratio};
 }
 
+function showLayer(layer, mode) {
+  const {actor, skin, x, y, scale} = artworkPose(layer, mode);
+  const actions = [show(actor, skin, x, y, scale), bringToFront(actor)];
+  if (actor === wallShadowActor) {
+    actions.push({[`${actor}.setTransparency`]: 0}, {
+      [`${actor}.animate`]: {
+        to: {x: x + 1.4, y: y + .6, transparency: 22},
+        seconds: 3.2, easing: 'easeInOut', repeat: 20, alternate: true, background: true,
+      },
+    });
+  }
+  return actions;
+}
+
 function layerActions(background, layers, mode) {
-  return [
-    stage(background),
-    ...layers.flatMap(layer => {
-      const {actor, skin, x, y, scale} = artworkPose(layer, mode);
-      const shown = [show(actor, skin, x, y, scale), bringToFront(actor)];
-      if (actor === wallShadowActor) {
-        shown.push({[`${actor}.setTransparency`]: 0}, {
-          [`${actor}.animate`]: {
-            to: {x: x + 1.4, y: y + .6, transparency: 22},
-            seconds: 3.2, easing: 'easeInOut', repeat: 20, alternate: true, background: true,
-          },
-        });
-      }
-      return shown;
-    }),
-  ];
+  return [stage(background), ...layers.flatMap(layer => showLayer(layer, mode))];
 }
 
 function prepareClosingPicture(scene, backgroundFile, layers) {
@@ -325,7 +324,9 @@ for (const [index, scene] of scenes.entries()) {
   const bottom = original + 'Bottom';
   const left = original + 'Left';
   const layers = prepareLayers(scene);
-  const layered = layers.some(layer => layer.actor === wallShadowActor) ||
+  const hiddenProps = new Set(scene.cues.map(cue => cue.revealProp).filter(Boolean));
+  const visibleLayers = () => layers.filter(layer => !hiddenProps.has(layer.actor));
+  const layered = hiddenProps.size > 0 || layers.some(layer => layer.actor === wallShadowActor) ||
     scene.cues.some(cue => cue.reaction || cue.sandalHop);
   const background = layerBackdropName(scene);
   const backgroundFile = `assets/layers/${layerLayout[scene.id].folder}/background.jpg`;
@@ -337,12 +338,12 @@ for (const [index, scene] of scenes.entries()) {
     fitCaptionArtwork(fitInput, captionArtwork[mode], file);
     assets[asset] = backdrop('assets/subtitles/'+file);
   }
-  const fullArtwork = layerActions(background, layers);
-  const defaultArtwork = layered ? fullArtwork : [stage(original)];
+  const fullArtwork = () => layerActions(background, visibleLayers());
+  const defaultArtwork = () => layered ? fullArtwork() : [stage(original)];
   const sceneActions = [
-    condition('Bottom', layered ? layerActions(bottom, layers, 'Bottom') : [stage(bottom)], [
-      condition('Left', layered ? layerActions(left, layers, 'Left') : [stage(left)],
-        layered ? fullArtwork : [condition('Bubble', fullArtwork, defaultArtwork)]),
+    condition('Bottom', layered ? layerActions(bottom, visibleLayers(), 'Bottom') : [stage(bottom)], [
+      condition('Left', layered ? layerActions(left, visibleLayers(), 'Left') : [stage(left)],
+        layered ? fullArtwork() : [condition('Bubble', fullArtwork(), defaultArtwork())]),
     ]),
   ];
   if (scene.openingBlackout) {
@@ -367,16 +368,28 @@ for (const [index, scene] of scenes.entries()) {
     verticalCaption(cue.text, path.join(generated,image));
     assets[caption] = costume('Caption', 'assets/subtitles/'+image,2);
     const cardHold = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
+    if (cue.revealProp) {
+      const prop = layers.find(layer => layer.actor === cue.revealProp);
+      if (!prop) throw new Error(`Unknown revealed prop: ${cue.revealProp}`);
+      hiddenProps.delete(prop.actor);
+      sceneActions.push(
+        condition('Bottom', showLayer(prop, 'Bottom'), [
+          condition('Left', showLayer(prop, 'Left'), showLayer(prop)),
+        ]),
+        // Let the revealed artwork get a frame before the line or text card.
+        wait(0.2),
+      );
+    }
     const fullMotion = reactionActions(cue, layers);
     const bottomCue = [show('Caption','CaptionBlank',0,-146), setText(cue.text,cue.kind),
       ...reactionActions(cue, layers, 'Bottom'), wait(cue.seconds), hide('Caption')];
     const leftCue = [show('Caption',caption,-192,0),
       ...reactionActions(cue, layers, 'Left'), wait(cue.seconds), hide('Caption')];
     const cardCue = [
-      ...(layered ? layers.map(({actor}) => hide(actor)) : []),
+      ...(layered ? visibleLayers().map(({actor}) => hide(actor)) : []),
       stage('Intertitle'), show('Caption','CaptionBlank',0,0),
       setText(cue.text,'intertitle'), wait(cardHold), hide('Caption'),
-      ...defaultArtwork, ...fullMotion, wait(cue.seconds-cardHold),
+      ...defaultArtwork(), ...fullMotion, wait(cue.seconds-cardHold),
     ];
     sceneActions.push(
       condition('Bottom',bottomCue,[
@@ -397,7 +410,7 @@ for (const [index, scene] of scenes.entries()) {
       fadeOverlay(100, 0, nextScene.openingBlackout.fadeOutSeconds), stage('Blackout'));
   }
   if (nextScene?.entryCrossfadeSeconds !== undefined) {
-    outgoingPictures = prepareClosingPicture(scene, backgroundFile, layers);
+    outgoingPictures = prepareClosingPicture(scene, backgroundFile, visibleLayers());
   }
   if (!nextScene) sceneActions.push({broadcastMessageAndWait: 'manjuPoseFinish'});
   sections[scene.id] = sceneActions;

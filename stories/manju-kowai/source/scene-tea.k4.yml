@@ -57,12 +57,6 @@ scenes:
               y: -2.933333333333323
               scale: 44.6764705882353
           - Kuma.setLayer: front
-          - Tea.show:
-              skin: TeaTea
-              x: 11.433333333333334
-              y: -75.20833333333333
-              scale: 13.691176470588232
-          - Tea.setLayer: front
           - EmptyTray.show:
               skin: EmptyTrayTea
               x: 95.14166666666667
@@ -126,12 +120,6 @@ scenes:
                     y: -35.19999999999999
                     scale: 43.76470588235295
                 - Kuma.setLayer: front
-                - Tea.show:
-                    skin: TeaTea
-                    x: 59.2
-                    y: -106
-                    scale: 13.411764705882351
-                - Tea.setLayer: front
                 - EmptyTray.show:
                     skin: EmptyTrayTea
                     x: 141.2
@@ -187,12 +175,6 @@ scenes:
                     y: -43.999999999999986
                     scale: 54.70588235294118
                 - Kuma.setLayer: front
-                - Tea.show:
-                    skin: TeaTea
-                    x: 14
-                    y: -132.5
-                    scale: 16.76470588235294
-                - Tea.setLayer: front
                 - EmptyTray.show:
                     skin: EmptyTrayTea
                     x: 116.5
@@ -273,7 +255,6 @@ scenes:
                             - Kichi.hide: {}
                             - Matsu.hide: {}
                             - Kuma.hide: {}
-                            - Tea.hide: {}
                             - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
@@ -336,12 +317,6 @@ scenes:
                                 y: -43.999999999999986
                                 scale: 54.70588235294118
                             - Kuma.setLayer: front
-                            - Tea.show:
-                                skin: TeaTea
-                                x: 14
-                                y: -132.5
-                                scale: 16.76470588235294
-                            - Tea.setLayer: front
                             - EmptyTray.show:
                                 skin: EmptyTrayTea
                                 x: 116.5
@@ -421,7 +396,6 @@ scenes:
                             - Kichi.hide: {}
                             - Matsu.hide: {}
                             - Kuma.hide: {}
-                            - Tea.hide: {}
                             - EmptyTray.hide: {}
                             - stage: Intertitle
                             - Caption.show:
@@ -482,12 +456,6 @@ scenes:
                                 y: -43.999999999999986
                                 scale: 54.70588235294118
                             - Kuma.setLayer: front
-                            - Tea.show:
-                                skin: TeaTea
-                                x: 14
-                                y: -132.5
-                                scale: 16.76470588235294
-                            - Tea.setLayer: front
                             - EmptyTray.show:
                                 skin: EmptyTrayTea
                                 x: 116.5
@@ -497,6 +465,43 @@ scenes:
                             - wait: 2.6
                           else:
                             - wait: 5
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Tea.show:
+              skin: TeaTea
+              x: 11.433333333333334
+              y: -75.20833333333333
+              scale: 13.691176470588232
+          - Tea.setLayer: front
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Left
+              then:
+                - Tea.show:
+                    skin: TeaTea
+                    x: 59.2
+                    y: -106
+                    scale: 13.411764705882351
+                - Tea.setLayer: front
+              else:
+                - Tea.show:
+                    skin: TeaTea
+                    x: 14
+                    y: -132.5
+                    scale: 16.76470588235294
+                - Tea.setLayer: front
+    - wait: 0.2
     - if:
         condition:
           compare:

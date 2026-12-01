@@ -453,7 +453,8 @@
       {
         "text": "松「熱いお茶が、一杯こわい」",
         "kind": "dialogue",
-        "seconds": 8
+        "seconds": 8,
+        "revealProp": "Tea"
       },
       {
         "text": "長屋に笑い声がひびいて、\n湯のみの湯気が、ほそくのぼりました。",
