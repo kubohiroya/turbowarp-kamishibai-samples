@@ -1,0 +1,20 @@
+lines:
+  crossroads:
+    lightOut:
+      subtitle: "Mio: Look, the lighthouse has gone dark! We have to light it again before the boats come home tonight."
+      voiceAsset: null
+    chooseRoute:
+      subtitle: "Ren: The stone steps are quicker. If we go along the water, we might find the keeper's boat. Which way?"
+      voiceAsset: null
+  stoneSteps:
+    spareLantern:
+      subtitle: "Mio: A spare lantern at the top of the steps! Now we can signal the boats out at sea."
+      voiceAsset: null
+  waterside:
+    keeperBoat:
+      subtitle: "Ren: That bell is coming from the boat. It's the lighthouse keeper! He says he'll take us to the lighthouse."
+      voiceAsset: null
+  ending:
+    answeringLight:
+      subtitle: "Mio: The light is back on. Look, the boats are flashing back!"
+      voiceAsset: null

@@ -7,6 +7,9 @@ settings:
 importers:
   .:
     dependencies:
+      "@kubohiroya/turbowarp-kamishibai-samples-lighthouse":
+        specifier: workspace:*
+        version: link:packages/turbowarp-kamishibai-samples-lighthouse
       "@kubohiroya/turbowarp-kamishibai-app":
         specifier: 3.2.5
         version: 3.2.5
@@ -44,6 +47,16 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
+
+
+  packages/turbowarp-kamishibai-samples-lighthouse:
+    dependencies:
+      fflate:
+        specifier: 0.8.3
+        version: 0.8.3
       yaml:
         specifier: 2.9.1
         version: 2.9.1

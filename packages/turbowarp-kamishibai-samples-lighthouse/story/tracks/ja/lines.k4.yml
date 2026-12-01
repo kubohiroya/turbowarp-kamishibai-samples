@@ -1,0 +1,20 @@
+lines:
+  crossroads:
+    lightOut:
+      subtitle: ミオ：ねえ、灯台の明かりが消えたよ。夜の船が帰ってくる前に、もう一度ともさなくちゃ。
+      voiceAsset: null
+    chooseRoute:
+      subtitle: レン：石段を上れば早い。水辺を回れば、灯台守の小舟が見つかるかも。どっちから行こう？
+      voiceAsset: null
+  stoneSteps:
+    spareLantern:
+      subtitle: ミオ：石段のてっぺんに予備のランタンがあった！ これで沖の船に合図できる。
+      voiceAsset: null
+  waterside:
+    keeperBoat:
+      subtitle: レン：小舟の鈴が鳴ってる。灯台守さんだ！ 水辺から灯台まで送ってくれるって。
+      voiceAsset: null
+  ending:
+    answeringLight:
+      subtitle: ミオ：明かりがともった。ほら、沖からも返事の光が見えるよ。
+      voiceAsset: null

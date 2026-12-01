@@ -471,7 +471,7 @@
       "title": "灯台に火をともす",
       "updatedAt": "2026-11-29",
       "detailHref": "stories/lighthouse/",
-      "summary": "石段か水辺の道を選ぶDSL 4.0の作例です。日本語・英語・フランス語の選択肢ラベルを、分割した言語稿から切り替えます。",
+      "summary": "ミオとレンが、明かりの消えた灯台へ向かう短編です。二人の会話を読み、石段か水辺を選びます。台詞と選択肢は日本語・英語・フランス語に対応しています。",
       "creator": "Hiroya Kubo",
       "rightsHolder": "Hiroya Kubo",
       "dslSeries": [
@@ -484,28 +484,28 @@
       },
       "thumbnail": {
         "src": "stories/lighthouse/card-scenes.gif",
-        "alt": "夕暮れの港と石段、水辺、灯りのついた灯台",
+        "alt": "ミオとレンが港で出会い、石段か水辺を通って灯台の火をともす",
         "rightsHolder": "Hiroya Kubo",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {
             "src": "stories/lighthouse/card-scenes/01.webp",
-            "alt": "夕暮れの港に立つ灯りのない灯台",
+            "alt": "ミオが明かりの消えた灯台を指差す",
             "caption": "港の分かれ道"
           },
           {
             "src": "stories/lighthouse/card-scenes/02.webp",
-            "alt": "石の階段が続く丘と灯台",
+            "alt": "石段の先で、ミオが胸の前で握り拳をつくる",
             "caption": "石段をのぼる"
           },
           {
             "src": "stories/lighthouse/card-scenes/03.webp",
-            "alt": "入江に沿う道と向こう側の灯台",
+            "alt": "水辺でレンが人差し指を掲げる",
             "caption": "水辺へ進む"
           },
           {
             "src": "stories/lighthouse/card-scenes/04.webp",
-            "alt": "暗くなった港を照らす灯台の光",
+            "alt": "灯台の光を背に、ミオとレンが並ぶ",
             "caption": "灯台に火がともる"
           }
         ]

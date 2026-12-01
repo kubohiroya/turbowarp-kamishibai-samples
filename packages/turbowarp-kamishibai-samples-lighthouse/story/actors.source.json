@@ -1,0 +1,149 @@
+[
+  {
+    "name": "Stage",
+    "costumes": [
+      {
+        "name": "junction",
+        "file": "8a7bb266c8fd3b2bcd24ae1407f6dda6.svg",
+        "center": [
+          240,
+          180
+        ]
+      },
+      {
+        "name": "stairs",
+        "file": "dc5c829d3fb33fc9e2319e3bc270d51d.svg",
+        "center": [
+          240,
+          180
+        ]
+      },
+      {
+        "name": "shore",
+        "file": "001ed7584d0c8e17b4fedbef3e482f01.svg",
+        "center": [
+          240,
+          180
+        ]
+      },
+      {
+        "name": "ending",
+        "file": "f26e221fe3d93fb382b96932222581a7.svg",
+        "center": [
+          240,
+          180
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mio",
+    "costumes": [
+      {
+        "name": "mio-base",
+        "file": "365ddc7c5ba0bb2f3f0e69e536017f5e.svg",
+        "center": [
+          73,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ren",
+    "costumes": [
+      {
+        "name": "ren-base",
+        "file": "bb40ff825e1e4841adf073a85ab212c0.svg",
+        "center": [
+          73,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "name": "MioEyes",
+    "costumes": [
+      {
+        "name": "eyes-open",
+        "file": "79506bac3dd84044670ea2ac24c59c98.svg",
+        "center": [
+          38,
+          7
+        ]
+      },
+      {
+        "name": "eyes-closed",
+        "file": "a1a48bbfff21931266960112b00a80c8.svg",
+        "center": [
+          38,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "name": "RenEyes",
+    "costumes": [
+      {
+        "name": "eyes-open",
+        "file": "f5182283c8afb126a4615e8d4d56ef17.svg",
+        "center": [
+          38,
+          7
+        ]
+      },
+      {
+        "name": "eyes-closed",
+        "file": "6a876ff6a27f7bedf350723281a0dd76.svg",
+        "center": [
+          38,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "name": "MioArm",
+    "costumes": [
+      {
+        "name": "灯台を指差す",
+        "file": "d7c3a22a3ccaa804d9443132d0605b3c.svg",
+        "center": [
+          150,
+          123
+        ]
+      },
+      {
+        "name": "胸の前で握り拳",
+        "file": "e9f0840209062eea8ea19ba53aa4b9b5.svg",
+        "center": [
+          150,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "name": "RenArm",
+    "costumes": [
+      {
+        "name": "手のひらを上に向ける",
+        "file": "cafc8f313ba0d2c5eb830c010cf3b95e.svg",
+        "center": [
+          150,
+          123
+        ]
+      },
+      {
+        "name": "人差し指を掲げる",
+        "file": "935ce2a567280318772d9abdd5eee96e.svg",
+        "center": [
+          150,
+          123
+        ]
+      }
+    ]
+  }
+]

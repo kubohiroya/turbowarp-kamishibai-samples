@@ -1,0 +1,257 @@
+import assert from 'node:assert/strict';
+import {mkdir, readFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import path from 'node:path';
+import {chromium, type Page} from 'playwright';
+import {parse} from 'yaml';
+
+import {
+  lighthousePlaybackLanguages,
+  lighthouseSourceRoot,
+} from './build-lighthouse.ts';
+
+const htmlPath = process.argv[2] ?? 'dist/stories/lighthouse/web/index.html';
+const captureDirectory = process.env.KAMISHIBAI_LIGHTHOUSE_CAPTURE;
+const html = await readFile(htmlPath);
+const server = createServer((_request, response) => {
+  if (_request.url !== '/') {
+    response.writeHead(404).end();
+    return;
+  }
+  response.setHeader('Content-Type', 'text/html; charset=utf-8');
+  response.end(html);
+});
+await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+const address = server.address();
+assert(address && typeof address !== 'string');
+const origin = `http://127.0.0.1:${address.port}`;
+let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
+
+type Cast = {visible: boolean; currentCostume: number; sprite: {name: string}};
+type ProbeGlobals = {
+  Scratch?: {vm?: {runtime?: {targets?: Cast[]; renderer?: object}}};
+  scaffolding?: {vm?: {runtime?: {targets?: Cast[]; renderer?: object}}};
+  lighthouseLabels: string[];
+};
+
+async function stageTap(page: Page, x: number, y: number) {
+  const stage = await page.locator('canvas.sc-canvas').boundingBox();
+  assert(stage);
+  const point = {
+    x: ((x + 240) / 480) * stage.width,
+    y: ((180 - y) / 360) * stage.height,
+  };
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) {
+    await page.touchscreen.tap(stage.x + point.x, stage.y + point.y);
+  } else {
+    await page.mouse.click(stage.x + point.x, stage.y + point.y);
+  }
+}
+
+function caption(page: Page, text: string, prefixOnly = false) {
+  return page.waitForFunction(
+    ({text, prefixOnly}) => {
+      const normalize = (value: string) => value.replace(/\s/gu, '');
+      const current = normalize(
+        [
+          ...document.querySelectorAll(
+            '[data-bubble-render-backend="svg-overlay"] text, [data-bubble-render-backend="svg-overlay"] foreignObject',
+          ),
+        ]
+          .map((node) => node.textContent ?? '')
+          .join(''),
+      );
+      return prefixOnly
+        ? current.startsWith(normalize(text))
+        : current === normalize(text);
+    },
+    {text, prefixOnly},
+    {timeout: 12_000},
+  );
+}
+
+async function waitForCast(page: Page, names: string[]) {
+  await page.waitForFunction(
+    (names) => {
+      const scope = globalThis as unknown as ProbeGlobals;
+      const targets =
+        (scope.Scratch?.vm ?? scope.scaffolding?.vm)?.runtime?.targets ?? [];
+      return names.every((name) =>
+        targets.some((target) => target.sprite.name === name && target.visible),
+      );
+    },
+    names,
+    {timeout: 12_000},
+  );
+}
+
+async function waitForLabels(page: Page, labels: string[]) {
+  await page.waitForFunction(
+    (labels) => {
+      const scope = globalThis as unknown as ProbeGlobals;
+      return labels.every((label) => scope.lighthouseLabels.includes(label));
+    },
+    labels,
+    {timeout: 12_000},
+  );
+}
+
+async function capture(page: Page, name: string) {
+  if (!captureDirectory) return;
+  await mkdir(captureDirectory, {recursive: true});
+  await page
+    .locator('canvas.sc-canvas')
+    .screenshot({path: path.join(captureDirectory, name)});
+}
+
+try {
+  browser = await chromium.launch({headless: true});
+  for (const {locale} of lighthousePlaybackLanguages) {
+    const langDirectory = path.join(lighthouseSourceRoot, 'tracks', locale);
+    const {lines} = parse(
+      await readFile(path.join(langDirectory, 'lines.k4.yml'), 'utf8'),
+    ) as {
+      lines: Record<string, Record<string, {subtitle: string}>>;
+    };
+    const {labels} = parse(
+      await readFile(path.join(langDirectory, 'labels.k4.yml'), 'utf8'),
+    ) as {
+      labels: {crossroads: {takeStairs: string; followShore: string}};
+    };
+    await Promise.all(
+      (['stairs', 'shore'] as const).map(async (route) => {
+        const touch = route === 'shore';
+        const page = await browser!.newPage({
+          locale,
+          hasTouch: touch,
+          viewport: touch
+            ? {width: 390, height: 560}
+            : {width: 800, height: 600},
+        });
+        const unexpectedRequests: string[] = [];
+        const errors: string[] = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        await page.route('**/*', async (request) => {
+          const url = request.request().url();
+          if (url.startsWith(origin + '/') || /^(?:data|blob):/u.test(url))
+            await request.continue();
+          else {
+            unexpectedRequests.push(url);
+            await request.abort();
+          }
+        });
+        try {
+          await page.goto(origin + '/');
+          const start = page.locator('[data-dsl4-title-action=close]');
+          await start.waitFor({state: 'visible', timeout: 30_000});
+          // Choice text is rendered as costume SVG on the stage rather than HTML.
+          await page.evaluate(() => {
+            const scope = globalThis as unknown as ProbeGlobals;
+            scope.lighthouseLabels = [];
+            const renderer = (scope.Scratch?.vm ?? scope.scaffolding?.vm)
+              ?.runtime?.renderer as Record<
+              string,
+              (...args: unknown[]) => unknown
+            >;
+            for (const method of ['createSVGSkin', 'updateSVGSkin']) {
+              const original = renderer[method]!;
+              renderer[method] = function (...args) {
+                for (const value of args) {
+                  if (typeof value !== 'string' || !value.includes('<text'))
+                    continue;
+                  const document = new DOMParser().parseFromString(
+                    value,
+                    'image/svg+xml',
+                  );
+                  for (const text of document.querySelectorAll('text')) {
+                    scope.lighthouseLabels.push(text.textContent ?? '');
+                  }
+                }
+                return original.apply(this, args);
+              };
+            }
+          });
+          await start.click();
+          const first = lines.crossroads!.lightOut!.subtitle;
+          await caption(
+            page,
+            first.slice(0, first.indexOf(':') > 0 ? first.indexOf(':') : 2),
+            true,
+          );
+          await waitForCast(page, [
+            'Mio',
+            'Ren',
+            'MioEyes',
+            'RenEyes',
+            'MioArm',
+          ]);
+          await stageTap(page, 0, -145);
+          await caption(page, first);
+          if (locale === 'ja' && !touch) await capture(page, '01.png');
+          await stageTap(page, 0, -145);
+          const second = lines.crossroads!.chooseRoute!.subtitle;
+          await waitForCast(page, ['RenArm']);
+          await stageTap(page, 0, -145);
+          await caption(page, second);
+          await stageTap(page, 0, -145);
+          await waitForCast(page, ['Mio', 'Ren', 'StairsLabel', 'ShoreLabel']);
+          await waitForLabels(page, Object.values(labels.crossroads));
+          if (locale === 'ja' && !touch) {
+            const french = parse(
+              await readFile(
+                path.join(lighthouseSourceRoot, 'tracks/fr/labels.k4.yml'),
+                'utf8',
+              ),
+            ) as {labels: typeof labels};
+            const prefs = page.locator(
+              '[data-dsl4-settings-language=subtitle]',
+            );
+            async function chooseLanguage(lang: string, expected: string[]) {
+              await page.evaluate(() => {
+                (
+                  globalThis as unknown as ProbeGlobals
+                ).lighthouseLabels.length = 0;
+              });
+              await page.keyboard.press('Escape');
+              await prefs.selectOption(lang);
+              await page.locator('[data-dsl4-settings-close]').click();
+              await waitForLabels(page, expected);
+            }
+            await chooseLanguage('fr', Object.values(french.labels.crossroads));
+            await chooseLanguage('ja', Object.values(labels.crossroads));
+          }
+          await stageTap(page, 0, route === 'stairs' ? -38 : -104);
+          const branch =
+            route === 'stairs'
+              ? lines.stoneSteps!.spareLantern!.subtitle
+              : lines.waterside!.keeperBoat!.subtitle;
+          await waitForCast(page, route === 'stairs' ? ['MioArm'] : ['RenArm']);
+          await stageTap(page, 0, -145);
+          await caption(page, branch);
+          if (locale === 'ja') await capture(page, touch ? '03.png' : '02.png');
+          await stageTap(page, 0, -145);
+          const ending = lines.ending!.answeringLight!.subtitle;
+          // The first ending click completes the typewriter rather than ending the story.
+          await caption(page, ending.slice(0, 2), true);
+          await stageTap(page, 0, -145);
+          await caption(page, ending);
+          if (locale === 'ja' && !touch) await capture(page, '04.png');
+          await stageTap(page, 0, -145);
+          await page
+            .locator('[data-dsl4-application-menu=true]')
+            .waitFor({state: 'visible', timeout: 12_000});
+          assert.deepEqual(errors, []);
+          assert.deepEqual(unexpectedRequests, []);
+          console.log(
+            `Lighthouse ${locale} ${route}: cast, labels, subtitles and ending verified`,
+          );
+        } finally {
+          await page.close();
+        }
+      }),
+    );
+  }
+} finally {
+  await browser?.close();
+  await new Promise<void>((resolve) => server.close(() => resolve()));
+}
