@@ -8,4 +8,4 @@
 
 ## 音楽
 
-BGM「[One Croquette Riddim](https://pixabay.com/music/reggae-one-croquette-riddim-127848/)」 by [irieweb537](https://pixabay.com/users/irieweb537-6305891/) via Pixabay。楽曲には [Pixabay Content License](https://pixabay.com/service/license-summary/) が適用されます。冒頭と買い出しの場面で使用する抜粋を、作品SB3とWeb版に収録しています。編集素材ZIPには元の音源と抜粋を収録していません。音源の入手先、SHA-256、抜粋の範囲は `music-credit.json` に記載しています。
+BGM「[One Croquette Riddim](https://pixabay.com/music/reggae-one-croquette-riddim-127848/)」 by [irieweb537](https://pixabay.com/users/irieweb537-6305891/) via Pixabay。楽曲には [Pixabay Content License](https://pixabay.com/service/license-summary/) が適用されます。開始ボタンを押してから終演までループ再生します。上演用の音源は作品SB3とWeb版に組み込み、編集素材ZIPから外しています。入手先、SHA-256、曲の前後の無音を短くする設定は `music-credit.json` に記載しています。

@@ -6,8 +6,9 @@
   "licenseName": "Pixabay Content License",
   "licenseUrl": "https://pixabay.com/service/license-summary/",
   "sourceSha256": "aefcb989f38d6f1f1c083ed812082df867b7508aaf2fa2d08d6dbb2861445df8",
-  "excerpts": {
-    "OpeningMusic": {"file": "assets/music/opening.mp3", "start": 0.75, "seconds": 7.4},
-    "ShoppingMusic": {"file": "assets/music/shopping.mp3", "start": 16.5, "seconds": 6.2}
+  "loop": {
+    "file": "assets/music/theme.mp3",
+    "start": 0.69,
+    "seconds": 230.1
   }
 }

@@ -182,11 +182,8 @@ const assets = {
   DialogueNextA: {kind: 'image', file: 'assets/dialogue/next-a.svg'},
   DialogueNextB: {kind: 'image', file: 'assets/dialogue/next-b.svg'},
 };
-for (const [id, {file}] of Object.entries(musicCredit.excerpts)) {
-  assets[id] = {kind: 'sound', file};
-}
 const actors = {Caption:'CaptionBlank', Voice:'VoiceBlank', [overlayActor]:'FadeBlack'};
-const sections = {settings: [stage('SubtitleSettings')]};
+const sections = {settings: [stage('SubtitleSettings'), {broadcastMessageAndWait: 'manjuMusicStart'}]};
 
 for (const {actor, name} of [imaginationBackdrop, ...imaginationFrames]) {
   assets[name] = {kind: 'costume', target: actor, name, bitmapResolution: 2};
@@ -415,12 +412,6 @@ for (const [index, scene] of scenes.entries()) {
       // Render the new pose before an intertitle or on-screen line covers the visual beat.
       sceneActions.push(wait(0.2));
     }
-    if (cue.music) {
-      sceneActions.push(
-        {audio: {id: 'Music', asset: cue.music}},
-        {audioControl: {id: 'Music', operation: 'play', volume: 32, fadeIn: 0.35, fadeOut: 0.9}},
-      );
-    }
     const fullMotion = reactionActions(cue, layers);
     const bottomCue = [show('Caption','CaptionBlank',0,-146), setText(cue.text,cue.kind),
       ...reactionActions(cue, layers, 'Bottom'), wait(cue.seconds), hide('Caption')];
@@ -441,7 +432,6 @@ for (const [index, scene] of scenes.entries()) {
         ])
       ])
     );
-    if (cue.music) sceneActions.push({audioControl: {id: 'Music', operation: 'stop', fadeOut: 0}});
     if (cue.reaction) sceneActions.push({broadcastMessageAndWait:'manjuPose'+cue.reaction});
     if (cue.imagination) sceneActions.push(...imaginationActions(cue.imagination));
   }
@@ -461,7 +451,8 @@ for (const [index, scene] of scenes.entries()) {
       stage('Intertitle'),
       show('Caption', 'CaptionBlank', 0, 0),
       setText(`音楽\n${musicCredit.title}\nby ${musicCredit.creator} via Pixabay`, 'credits'),
-      wait(4),
+      wait(3.2),
+      {broadcastMessageAndWait: 'manjuMusicFinish'},
       hide('Caption'),
     );
   }

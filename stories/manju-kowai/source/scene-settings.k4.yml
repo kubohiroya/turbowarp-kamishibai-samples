@@ -2,6 +2,7 @@
 scenes:
   settings:
     - stage: SubtitleSettings
+    - broadcastMessageAndWait: manjuMusicStart
     - ModeBottom.show:
         skin: ModeBottomSkin
         x: 123

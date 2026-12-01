@@ -821,5 +821,6 @@ scenes:
           One Croquette Riddim
           by irieweb537 via Pixabay
         style: credits
-    - wait: 4
+    - wait: 3.2
+    - broadcastMessageAndWait: manjuMusicFinish
     - Caption.hide: {}

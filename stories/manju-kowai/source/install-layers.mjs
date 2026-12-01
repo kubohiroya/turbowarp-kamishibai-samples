@@ -6,6 +6,8 @@ import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {imaginationBackdrop, imaginationFrames} from './imagination-assets.mjs';
 import {installPoseSupport} from './pose/install.mjs';
 import {wallShadowLayer} from './wall-shadows.mjs';
+import {installLoopedMusic} from './install-looped-music.mjs';
+import musicCredit from './music-credit.json' with {type: 'json'};
 
 const root = import.meta.dirname;
 
@@ -34,6 +36,11 @@ function setCostume(archive, target, name, file, dataFormat, dimensions) {
 
 export function installLayers(archive, project) {
   installPoseSupport(project);
+  installLoopedMusic(archive, project, [{
+    actor: 'ManjuMusic', title: musicCredit.title, file: path.join(root, musicCredit.loop.file),
+    duration: musicCredit.loop.seconds, volume: 26, start: 'manjuMusicStart',
+    stops: [{event: 'manjuMusicFinish', seconds: 0.8, stopAll: true}],
+  }]);
   const scenes = JSON.parse(readFileSync(path.join(root, 'story-text.json'), 'utf8'));
   const layout = JSON.parse(readFileSync(path.join(root, 'layer-layout.json'), 'utf8'));
   const stage = project.targets.find(target => target.isStage);

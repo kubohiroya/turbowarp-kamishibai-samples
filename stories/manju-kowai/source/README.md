@@ -106,4 +106,4 @@ node /path/to/app/bin/turbowarp-kamishibai.mjs migrate-embedded-yaml \
 
 ### BGMを含めて再生成する
 
-[Pixabayの曲ページ](https://pixabay.com/music/reggae-one-croquette-riddim-127848/) から irieweb537 の「One Croquette Riddim」をダウンロードし、FFmpeg が使える環境で `node prepare-music.mjs /path/to/original.mp3` を実行します。入力のSHA-256を照合し、上演用の2つの抜粋を `assets/music/` に生成します。編集素材ZIPには音源を収録していません。音楽の利用条件は `LICENSES.md` にあります。
+[Pixabayの曲ページ](https://pixabay.com/music/reggae-one-croquette-riddim-127848/) から irieweb537 の「One Croquette Riddim」をダウンロードし、FFmpeg が使える環境で `node prepare-music.mjs /path/to/original.mp3` を実行します。入力のSHA-256を照合し、曲の前後の無音を短くした上演用MP3を `assets/music/` に生成します。BGMは開始ボタンを押してから終演までループ再生します。編集素材ZIPには音源を収録していません。音楽の利用条件は `LICENSES.md` にあります。

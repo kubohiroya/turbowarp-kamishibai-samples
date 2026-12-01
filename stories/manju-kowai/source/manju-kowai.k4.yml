@@ -55,12 +55,6 @@ assets:
   DialogueNextB:
     kind: image
     file: assets/dialogue/next-b.svg
-  OpeningMusic:
-    kind: sound
-    file: assets/music/opening.mp3
-  ShoppingMusic:
-    kind: sound
-    file: assets/music/shopping.mp3
   ImagineGradient:
     kind: costume
     target: ImagineBackdrop

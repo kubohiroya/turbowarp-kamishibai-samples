@@ -90,6 +90,74 @@ function button(text) {
   return node;
 }
 
+const subtitleButtons = new Set(['ModeBottom', 'ModeBubble', 'ModeLeft', 'ModeIntertitle', 'ModeHidden']);
+
+function trackSubtitleHover(renderer, runtime) {
+  const canvas = renderer?.canvas;
+  if (!canvas || typeof renderer.pick !== 'function') return;
+  const originalCursor = canvas.style.cursor;
+  const restoreCursor = () => { canvas.style.cursor = originalCursor; };
+  const updateCursor = event => {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = (event.clientX - rect.left) * canvas.clientWidth / rect.width;
+    const y = (event.clientY - rect.top) * canvas.clientHeight / rect.height;
+    const hit = renderer.pick(x, y);
+    const isChoice = runtime.targets.some(target => target.visible &&
+      target.drawableID === hit && subtitleButtons.has(target.getName()));
+    canvas.style.cursor = isChoice ? 'pointer' : originalCursor;
+  };
+  canvas.addEventListener('pointermove', updateCursor);
+  canvas.addEventListener('pointerleave', restoreCursor);
+  return () => {
+    canvas.removeEventListener('pointermove', updateCursor);
+    canvas.removeEventListener('pointerleave', restoreCursor);
+    restoreCursor();
+  };
+}
+
+function createCameraToggle() {
+  const control = button('');
+  control.style.cssText += 'display:flex;align-items:center;gap:.48em;max-width:100%;min-height:44px;padding:.38em .58em;text-align:left;line-height:1.15;';
+  control.setAttribute('aria-label', 'カメラでポーズ参加');
+  const ns = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(ns, 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.style.cssText = 'width:1.72em;height:1.72em;flex:none;';
+  const outline = document.createElementNS(ns, 'path');
+  outline.setAttribute('d', 'M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2l5-3v12l-5-3v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z');
+  const slash = document.createElementNS(ns, 'path');
+  slash.setAttribute('d', 'M3 3 21 21');
+  slash.dataset.manjuCameraOffMark = 'true';
+  for (const path of [outline, slash]) {
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.8');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+  }
+  icon.append(outline, slash);
+  const labels = element('span', '', 'display:grid;gap:.18em;min-width:0;');
+  const title = element('span', 'カメラでポーズ参加', 'overflow-wrap:anywhere;');
+  const label = element('strong', '', 'font-size:.8em;');
+  labels.append(title, label);
+  control.append(icon, labels);
+
+  const update = state => {
+    const on = state === 'on';
+    control.dataset.manjuCameraState = state;
+    control.setAttribute('aria-pressed', String(on));
+    control.setAttribute('aria-busy', String(state === 'starting'));
+    control.style.background = on ? '#b9e8c0' : '#f3d4a6';
+    control.style.color = on ? '#154b30' : '#402c25';
+    slash.style.display = on ? 'none' : '';
+    label.textContent = on ? 'オン' : state === 'starting' ? '準備中…' : 'オフ';
+  };
+  update('off');
+  return {control, update};
+}
+
 const scoreLabels = ['吉', '八', '熊', '松つぁん', 'どれでもない'];
 const scoreCheckLabel = `対象 ${poseScoreThreshold * 100}%`;
 const checkStyle = 'border:1px solid;padding:.22em .58em;border-radius:.45em;white-space:nowrap;font-weight:700;';
@@ -416,43 +484,43 @@ class ManjuPose {
     this.classifier = {url: MODEL_URL, classes: JSON.parse(CLASSES)};
     const parent = this.mount();
     if (!parent) return;
-    const wrapper = element('div', '', 'position:absolute;left:5%;bottom:8%;z-index:5;max-width:43%;font:600 clamp(9px,2vw,17px) system-ui,sans-serif;color:#fff1dd;');
+    const wrapper = element('div', '', 'position:absolute;left:5%;bottom:5%;z-index:5;max-width:42%;font:600 clamp(11px,2.35vw,21px) system-ui,sans-serif;color:#fff1dd;');
     wrapper.dataset.manjuPoseOffer = 'true';
-    const control = button('カメラでポーズ参加　オフ');
-    control.setAttribute('aria-pressed', 'false');
+    const {control, update} = createCameraToggle();
     const status = element('div', '', 'margin-top:.4em;');
     status.setAttribute('role', 'status');
     wrapper.append(control, status);
     parent.append(wrapper);
     this.offerPanel = wrapper;
+    this.stopSubtitleHover = trackSubtitleHover(this.runtime.renderer, this.runtime);
     control.addEventListener('click', () => {
       // Give the existing stage number shortcuts the keyboard again.
       control.blur();
       if (this.ready) {
         this.releaseCamera();
-        control.textContent = 'カメラでポーズ参加　オフ';
-        control.setAttribute('aria-pressed', 'false');
+        update('off');
         status.textContent = '';
         return;
       }
-      control.textContent = 'カメラを準備中…';
+      update('starting');
       const operation = this.requestCamera();
       this.ready = operation;
       operation.then(accepted => {
         if (this.ready !== operation || !accepted) return;
-        control.textContent = 'カメラでポーズ参加　オン';
-        control.setAttribute('aria-pressed', 'true');
+        update('on');
         void this.poseModel().catch(() => {});
       }).catch(() => {
         if (this.ready !== operation) return;
         this.releaseCamera();
-        control.textContent = 'カメラでポーズ参加　オフ';
+        update('off');
         status.textContent = 'カメラなしで上演できます。';
       });
     });
   }
 
   hideOffer() {
+    this.stopSubtitleHover?.();
+    this.stopSubtitleHover = null;
     this.offerPanel?.remove();
     this.offerPanel = null;
   }
