@@ -11,7 +11,9 @@
 - [共通台本](main.k4.yml)に場面、ボタン、文字用アクター、分岐先を定義します。
 - 言語稿の入口 [日本語](tracks/ja.k4.yml)、[英語](tracks/en.k4.yml)、[フランス語](tracks/fr.k4.yml) から、それぞれの `lines.k4.yml` と `labels.k4.yml` を相対 `include` で取り込みます。
 - `StairsLabel.setText` と `ShoreLabel.setText` の `labelId` が、言語稿の `labels.crossroads` を参照します。分岐先は `touchInputToChangeScene` に置きます。選択後は台本変数 `route` を設定し、石段と水辺のどちらの場面に進むかを決めます。
-- `art/` と [アクター定義](actors.source.json) には背景、立ち絵、目や腕の差分、セリフ欄の顔を収めています。`assets/` の共通ボタン自体には文字を描き込まず、言語稿の文字を重ねます。
+- `art/` と [アクター定義](actors.source.json) には背景、立ち絵、目・口・腕の差分、セリフ欄の顔を収めています。`assets/` の共通ボタン自体には文字を描き込まず、言語稿の文字を重ねます。
+
+舞台のまばたきと口パクは、セリフ欄の顔とは別に、立ち絵に重ねた目と口のアクターで再生します。まばたきは上映中に続き、口は話し手だけが動き、次の台詞や選択肢に移ると閉じます。
 
 ## 対応Appと生成
 

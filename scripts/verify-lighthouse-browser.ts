@@ -27,10 +27,18 @@ assert(address && typeof address !== 'string');
 const origin = `http://127.0.0.1:${address.port}`;
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
 
-type Cast = {visible: boolean; currentCostume: number; sprite: {name: string}};
+type Cast = {visible: boolean; drawableID: number; sprite: {name: string}};
+type Runtime = {
+  targets?: Cast[];
+  renderer?: {
+    createSVGSkin: (...args: unknown[]) => unknown;
+    updateSVGSkin: (...args: unknown[]) => unknown;
+    _allDrawables: Record<number, {_skin?: {id: number}}>;
+  };
+};
 type ProbeGlobals = {
-  Scratch?: {vm?: {runtime?: {targets?: Cast[]; renderer?: object}}};
-  scaffolding?: {vm?: {runtime?: {targets?: Cast[]; renderer?: object}}};
+  Scratch?: {vm?: {runtime?: Runtime}};
+  scaffolding?: {vm?: {runtime?: Runtime}};
   lighthouseLabels: string[];
 };
 
@@ -85,6 +93,41 @@ async function waitForCast(page: Page, names: string[]) {
   );
 }
 
+async function watchCastSkins(page: Page, names: string[], durationMs: number) {
+  return page.evaluate(
+    ({names, durationMs}) =>
+      new Promise<{skins: number[][]; visibleFrames: number[]}>((resolve) => {
+        const scope = globalThis as unknown as ProbeGlobals;
+        const runtime = (scope.Scratch?.vm ?? scope.scaffolding?.vm)?.runtime;
+        const targets = names.map((name) =>
+          runtime?.targets?.find((target) => target.sprite.name === name),
+        );
+        const seen = names.map(() => new Set<number>());
+        const visibleFrames = names.map(() => 0);
+        const start = performance.now();
+        function sample() {
+          targets.forEach((target, index) => {
+            if (!target?.visible) return;
+            // Composition replaces the renderer skin, not Scratch's currentCostume index.
+            const id =
+              runtime?.renderer?._allDrawables[target.drawableID]?._skin?.id;
+            if (id !== undefined) {
+              seen[index]!.add(id);
+              visibleFrames[index]!++;
+            }
+          });
+          if (performance.now() - start >= durationMs) {
+            resolve({skins: seen.map((ids) => [...ids]), visibleFrames});
+          } else {
+            requestAnimationFrame(sample);
+          }
+        }
+        sample();
+      }),
+    {names, durationMs},
+  );
+}
+
 async function waitForLabels(page: Page, labels: string[]) {
   await page.waitForFunction(
     (labels) => {
@@ -99,9 +142,10 @@ async function waitForLabels(page: Page, labels: string[]) {
 async function capture(page: Page, name: string) {
   if (!captureDirectory) return;
   await mkdir(captureDirectory, {recursive: true});
-  await page
-    .locator('canvas.sc-canvas')
-    .screenshot({path: path.join(captureDirectory, name)});
+  const clip = await page.locator('canvas.sc-canvas').boundingBox();
+  assert(clip);
+  // The subtitles are a DOM overlay above WebGL.
+  await page.screenshot({clip, path: path.join(captureDirectory, name)});
 }
 
 try {
@@ -149,11 +193,10 @@ try {
             const scope = globalThis as unknown as ProbeGlobals;
             scope.lighthouseLabels = [];
             const renderer = (scope.Scratch?.vm ?? scope.scaffolding?.vm)
-              ?.runtime?.renderer as Record<
-              string,
-              (...args: unknown[]) => unknown
-            >;
-            for (const method of ['createSVGSkin', 'updateSVGSkin']) {
+              ?.runtime?.renderer;
+            if (!renderer)
+              throw new Error('Packaged stage renderer is missing');
+            for (const method of ['createSVGSkin', 'updateSVGSkin'] as const) {
               const original = renderer[method]!;
               renderer[method] = function (...args) {
                 for (const value of args) {
@@ -178,25 +221,60 @@ try {
             first.slice(0, first.indexOf(':') > 0 ? first.indexOf(':') : 2),
             true,
           );
+          const mouths = ['MioMouth', 'RenMouth'];
+          let renClosed: number | undefined;
+          let mioClosed: number | undefined;
           await waitForCast(page, [
             'Mio',
             'Ren',
             'MioEyes',
             'RenEyes',
             'MioArm',
+            ...mouths,
           ]);
+          if (locale === 'ja' && !touch) {
+            const {skins} = await watchCastSkins(page, mouths, 480);
+            assert.deepEqual(
+              skins.map((ids) => ids.length),
+              [2, 1],
+              'Only Mio should move her mouth during the opening line.',
+            );
+            renClosed = skins[1]![0];
+          }
           await stageTap(page, 0, -145);
           await caption(page, first);
           if (locale === 'ja' && !touch) await capture(page, '01.png');
           await stageTap(page, 0, -145);
           const second = lines.crossroads!.chooseRoute!.subtitle;
           await waitForCast(page, ['RenArm']);
+          if (locale === 'ja' && !touch) {
+            await caption(page, second.slice(0, 2), true);
+            const {skins} = await watchCastSkins(page, mouths, 480);
+            assert.deepEqual(
+              skins.map((ids) => ids.length),
+              [1, 2],
+              'Ren should speak and Mio should be still after advancing.',
+            );
+            mioClosed = skins[0]![0];
+          }
           await stageTap(page, 0, -145);
           await caption(page, second);
           await stageTap(page, 0, -145);
           await waitForCast(page, ['Mio', 'Ren', 'StairsLabel', 'ShoreLabel']);
           await waitForLabels(page, Object.values(labels.crossroads));
           if (locale === 'ja' && !touch) {
+            const {skins, visibleFrames} = await watchCastSkins(
+              page,
+              ['MioEyes', 'RenEyes', ...mouths],
+              3800,
+            );
+            assert(visibleFrames.every((count) => count > 5));
+            assert.deepEqual(
+              skins.map((ids) => ids.length),
+              [2, 2, 1, 1],
+              'Both characters should blink on stage and stop moving their mouths while waiting for a choice.',
+            );
+            assert.deepEqual(skins.slice(2), [[mioClosed], [renClosed]]);
             const french = parse(
               await readFile(
                 path.join(lighthouseSourceRoot, 'tracks/fr/labels.k4.yml'),
