@@ -81,7 +81,7 @@ function localLinks(html: string): string[] {
 async function verifyLinks(htmlPath: string): Promise<string> {
   const html = await readFile(htmlPath, 'utf8');
   for (const href of localLinks(html)) {
-    const target = path.resolve(path.dirname(htmlPath), decodeURIComponent(href));
+    const target = path.resolve(path.dirname(htmlPath), decodeURIComponent(href.split('#', 1)[0]!));
     await access(target);
   }
   return html;
@@ -120,6 +120,19 @@ export async function verifyLighthousePlaybackPage(outputDirectory: string): Pro
     manifest.outputs.map(({locale, path: filename}) => [locale, filename]),
     lighthousePlaybackLanguages.map(({locale, filename}) => [locale, filename]),
   );
+  const [blockBytes] = await Promise.all([
+    verifyFile(directory, manifest.blocks, 'Lighthouse block project'),
+    verifyFile(directory, manifest.web, 'Lighthouse HTML player'),
+  ]);
+  assert.equal(manifest.blocks.path, 'lighthouse-blocks-4.0.sb3');
+  assert.equal(manifest.web.path, 'web/index.html');
+  assert(html.includes(`href="${manifest.blocks.path}" download`));
+  assert(html.includes('href="web/"'));
+  const blockProject = JSON.parse(strFromU8(unzipSync(blockBytes)['project.json']!)) as ScratchProject;
+  const stage = blockProject.targets.find(({isStage}) => isStage);
+  const opcodes = Object.values(stage?.blocks ?? {}).map(({opcode}) => opcode);
+  assert.equal(opcodes.filter((opcode) => opcode.endsWith('__scene')).length, 4);
+  assert(opcodes.some((opcode) => opcode.endsWith('__touchInputToChangeScene')));
   await Promise.all(manifest.outputs.map(async (record) => {
     assert(html.includes(`href="${record.path}" download`));
     const bytes = await verifyFile(directory, record, `Lighthouse ${record.locale} SB3`);
@@ -578,8 +591,6 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   verifySiteFooter(rightsIndex, '../');
   assert(rootIndex.includes('<title>TurboWarp紙芝居 作品ライブラリ</title>'));
   assert(rootIndex.includes('<h1>TurboWarp紙芝居 作品ライブラリ</h1>'));
-  assert(rootIndex.includes('.work-list { display: grid; grid-template-columns: 1fr;'));
-  assert(!rootIndex.includes('repeat(auto-fit'));
   assert(rightsIndex.includes('<h1>ライセンス・権利表示</h1>'));
   assert(rightsIndex.includes('外部作品'));
   assert(rightsIndex.includes('Urashima-walk-1'));
@@ -655,13 +666,7 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
           !myUrashimaIndex.includes('href="web-4.0/"'),
     true,
   );
-  const urashimaCard = rootIndex.slice(
-    rootIndex.indexOf('data-work-id="urashima"'),
-    rootIndex.indexOf('data-work-id="my-urashima"'),
-  );
-  const rootDsl40Actions = urashimaCard.slice(urashimaCard.indexOf('<h4>DSL4.0</h4>'), urashimaCard.indexOf('<h4>DSL3.2 TXT台本</h4>'));
-  const rootDsl32Actions = urashimaCard.slice(urashimaCard.indexOf('<h4>DSL3.2 TXT台本</h4>'));
-  // Home and detail pages use the same independently declared asset/script configurations.
+  // Detail pages keep every declared script and asset configuration.
   for (const [page, href] of [[sampleIndex, 'urashima-blocks-4.0.sb3'], [myUrashimaIndex, 'my-urashima-blocks-4.0.sb3'], [tutorialIndex, 'tutorial-blocks-4.0.sb3']] as const) {
     assert(!page.includes('<h4>提供形式</h4>'));
     for (const label of ['アセットの持ち方', '台本の持ち方', 'DSL4.0 YAML台本', 'DSL4.0 ブロック台本']) assert(page.includes(label));
@@ -670,15 +675,58 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   for (const workId of ['audio-playback', 'three-visits']) {
     assert(!rootIndex.includes(`data-work-id="${workId}"`), `${workId} must not be listed as a story.`);
   }
-  const listedWorkCount = worksCatalog.works.filter(({id}) => !['audio-playback', 'three-visits'].includes(id)).length;
-  assert(!rootIndex.includes('<h4>提供形式</h4>'), 'The home page must show action buttons instead of the format summary.');
-  assert(!rootIndex.includes('class="work-formats__note"'), 'The home page must omit format notes.');
-  assert.match(urashimaCard, /data-script-format="dsl4-blocks"[\s\S]*?class="delivery-launch-actions"[\s\S]*?class="twpe-edit-button"[\s\S]*?class="delivery-downloads"[\s\S]*?href="stories\/urashima\/urashima-blocks-4\.0\.sb3"/u, 'The block card must offer editing and downloading the same project.');
+  const listedWorks = worksCatalog.works.filter(({id}) => !['audio-playback', 'three-visits'].includes(id));
+  const listedWorkCount = listedWorks.length + 1;
+  const workCards = new Map([...rootIndex.matchAll(
+    /<article class="work-card" data-work-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/gu,
+  )].map(([, id, card]) => [id!, card!]));
+  assert.equal(workCards.size, listedWorkCount);
+  const listedFeatures = {
+    urashimaWeb: manifest.web.enabled, urashimaDsl4Web: dsl4WebEnabled, myUrashimaDsl4Web: myDsl4WebEnabled,
+  };
+  const expectedCards = [
+    ...listedWorks.map((work) => {
+      const html = work.artifacts?.html;
+      const play = html && (!html.requires || listedFeatures[html.requires]) ? html.href : undefined;
+      return {id: work.id, play, project: work.artifacts?.['sb3-blocks'].href};
+    }),
+    {id: 'urashima-dsl32', play: manifest.web.enabled ? 'stories/urashima/web/' : undefined, project: 'stories/urashima/urashima.sb3'},
+  ];
+  assert.doesNotMatch(rootIndex, /関連リンク|再生・編集・配布|場面を見る|場面のループ画像|Samples の制作者/u);
+  for (const {id, play, project} of expectedCards) {
+    const card = workCards.get(id);
+    assert(card, `Missing card ${id}`);
+    assert.match(card, /<h3>[\s\S]*?<p class="work-card__summary">[\s\S]*?<dl class="work-meta">[\s\S]*?<div class="work-card__actions">/u);
+    assert.deepEqual([...card.matchAll(/data-work-action="([^"]+)"/gu)].map(([, action]) => action), ['play', 'edit', 'download']);
+    assert.doesNotMatch(card, /<details\b|class="delivery-groups"/u);
+    const playTag = card.match(/<(?:a|span)[^>]*data-work-action="play"[^>]*>/u)?.[0];
+    assert(playTag);
+    assert.equal(playTag.match(/href="([^"]+)"/u)?.[1], play);
+    assert.equal(playTag.includes('aria-disabled="true"'), !play);
+    if (play) await access(path.resolve(outputDirectory, play, 'index.html'));
+    assert(project, `Missing editable project for ${id}`);
+    assert(card.includes(`href="${project}" download>`));
+    const editHref = card.match(/<a[^>]*data-work-action="edit"[^>]*href="([^"]+)"/u)?.[1];
+    assert(editHref, `Missing editor link for ${id}`);
+    const editor = new URL(editHref.replaceAll('&amp;', '&'));
+    assert.equal(editor.origin + editor.pathname, 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html');
+    assert.equal(editor.searchParams.get('twPlusYamlEditor'), '1');
+    assert.equal(editor.searchParams.get('project_url'), `https://kubohiroya.github.io/turbowarp-kamishibai-samples/${project}`);
+  }
+  const urashimaCard = workCards.get('urashima')!;
+  const urashima32Card = workCards.get('urashima-dsl32')!;
+  assert(urashimaCard.includes('href="stories/urashima/#dsl4">浦島太郎（DSL4.0）</a>'));
+  assert(urashima32Card.includes('href="stories/urashima/#dsl32">浦島太郎（DSL3.2）</a>'));
+  assert(sampleIndex.includes('id="dsl4"') && sampleIndex.includes('id="dsl32"'));
+  assert.equal(urashimaCard.includes('data-capability-launch="camera"'), dsl4WebEnabled);
+  assert.equal(urashima32Card.includes('data-capability-launch="camera"'), manifest.web.enabled);
   // Direct editor links use the standard host and load the absolute published SB3 URL.
   const editorSb3Base = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/';
   for (const [page, expectedProjects] of [
-    [lighthouseIndex, lighthousePlaybackLanguages.map(({filename}) => `lighthouse/${filename}`)],
-    [rootIndex, ['manju-kowai/manju-kowai-4.0.sb3', 'manju-kowai/manju-kowai-blocks-4.0.sb3', 'urashima/urashima-4.0.sb3', 'urashima/urashima-blocks-4.0.sb3', 'urashima/urashima.sb3', 'tutorial/tutorial-4.0.sb3', 'tutorial/tutorial-blocks-4.0.sb3', 'my-urashima/my-urashima-4.0.sb3', 'my-urashima/my-urashima-blocks-4.0.sb3', 'my-urashima/my-urashima.sb3']],
+    [lighthouseIndex, [
+      ...lighthousePlaybackLanguages.map(({filename}) => `lighthouse/${filename}`),
+      'lighthouse/lighthouse-blocks-4.0.sb3',
+    ]],
     [sampleIndex, ['urashima/urashima-4.0.sb3', 'urashima/urashima-blocks-4.0.sb3', 'urashima/urashima.sb3']],
     [tutorialIndex, ['tutorial/tutorial-4.0.sb3', 'tutorial/tutorial-blocks-4.0.sb3']],
     [myUrashimaIndex, ['my-urashima/my-urashima-4.0.sb3', 'my-urashima/my-urashima-blocks-4.0.sb3', 'my-urashima/my-urashima.sb3', ...[2, 3, 4].map((n) => `my-urashima/my-urashima-${n}-poses-blocks-4.0.sb3`)]],
@@ -709,20 +757,12 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   );
   assert(myUrashimaIndex.includes('外部から読み込み'));
   assert(myUrashimaIndex.includes('Web版／SB3内の紙芝居メニュー'));
-  assert(urashimaCard.includes('class="capability-note"'));
-  assert.equal(rootDsl32Actions.includes('data-capability-launch="camera"'), manifest.web.enabled);
-  assert.equal(rootDsl40Actions.includes('data-capability-launch="camera"'), dsl4WebEnabled);
   assert(sampleIndex.includes('data-capability-launch="camera"'));
   assert.equal(
     myUrashimaIndex.includes('data-capability-launch="camera"'),
     myDsl4Manifest.web.enabled,
   );
   assert(tutorialIndex.includes('data-capability-launch="camera"'));
-  assert(
-    urashimaCard.includes(
-      '<h3><a class="work-card__title-link" href="stories/urashima/">浦島太郎</a></h3>',
-    ),
-  );
   assert(urashimaCard.includes('src="stories/urashima/card-scenes.gif"'));
   assert(
     urashimaCard.includes(
@@ -732,35 +772,9 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   assert(urashimaCard.includes('data-scene-gallery="urashima"'));
   assert(urashimaCard.includes('aria-haspopup="dialog"'));
   assert(urashimaCard.includes('loading="lazy" decoding="async"'));
-  assert(urashimaCard.includes('4場面のループ画像：Hiroya Kuboおよび個別素材の権利者'));
-  assert(rootDsl32Actions.includes('<h4>DSL3.2 TXT台本</h4>'));
-  assert(rootDsl32Actions.includes('Web版でプレイ'));
-  assert(rootDsl32Actions.includes('DSL3.2 TXT台本をダウンロード'));
-  assert(rootDsl32Actions.includes('SB3をダウンロード'));
-  assert(!rootDsl32Actions.includes('urashima.k4.yml'));
-  assert(rootDsl40Actions.includes('<h4>DSL4.0</h4>'));
-  assert(rootDsl40Actions.includes('urashima.k4.yml'));
-  assert(rootDsl40Actions.includes('urashima-4.0.sb3'));
-  assert.equal(
-    dsl4WebEnabled
-      ? rootDsl40Actions.includes('href="stories/urashima/web-4.0/"')
-      : rootDsl40Actions.includes('<p class="delivery-web-status">Web版でプレイ（準備中）</p>') &&
-          !rootDsl40Actions.includes('href="stories/urashima/web-4.0/"'),
-    true,
-  );
-  assert(rootDsl40Actions.includes('SB3をダウンロード'));
-  assert(!urashimaCard.includes('data-action-group="作品情報"'));
-  assert(!urashimaCard.includes('>manifest</a>'));
-  assert(!urashimaCard.includes('>詳細を見る</a>'));
-  const myUrashimaCard = rootIndex.slice(
-    rootIndex.indexOf('data-work-id="my-urashima"'),
-    rootIndex.indexOf('<h2 id="category-community">コミュニティ作品</h2>'),
-  );
-  assert(
-    myUrashimaCard.includes(
-      '<h3><a class="work-card__title-link" href="stories/my-urashima/">my-urashima（ワークショップにおける作業用）</a></h3>',
-    ),
-  );
+  assert(urashimaCard.includes('<figcaption>Hiroya Kuboおよび個別素材の権利者'));
+  const myUrashimaCard = workCards.get('my-urashima')!;
+  assert(myUrashimaCard.includes('href="stories/my-urashima/">my-urashima（ワークショップにおける作業用）</a>'));
   assert(myUrashimaCard.includes('src="stories/my-urashima/card-scenes.gif"'));
   assert(myUrashimaCard.includes('data-scene-gallery="my-urashima"'));
   assert(rootIndex.includes('src="stories/tutorial/card-scenes.gif"'));
@@ -774,35 +788,10 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   assert(rootIndex.includes("event.key === 'Escape'"));
   assert(rootIndex.includes('dialog.showModal()'));
   assert.equal((rootIndex.match(/class="work-card__scene-button"/gu) ?? []).length, listedWorkCount);
-  const myUrashimaDsl40Actions = myUrashimaCard.slice(myUrashimaCard.indexOf('<h4>DSL4.0</h4>'), myUrashimaCard.indexOf('<h4>DSL3.2 TXT台本</h4>'));
-  const myUrashimaDsl32Actions = myUrashimaCard.slice(myUrashimaCard.indexOf('<h4>DSL3.2 TXT台本</h4>'));
-  assert(myUrashimaDsl32Actions.includes('<h4>DSL3.2 TXT台本</h4>'));
-  assert(myUrashimaDsl32Actions.includes('my-urashima.sb3'));
-  assert(myUrashimaDsl32Actions.includes('my-urashima.txt'));
-  assert(!myUrashimaDsl32Actions.includes('my-urashima.k4.yml'));
-  assert(myUrashimaDsl40Actions.includes('<h4>DSL4.0</h4>'));
-  assert(myUrashimaDsl40Actions.includes('my-urashima.k4.yml'));
-  assert(!myUrashimaDsl40Actions.includes('href="stories/my-urashima/my-urashima.sb3"'));
-  assert.equal(
-    myDsl4WebEnabled
-      ? myUrashimaDsl40Actions.includes('href="stories/my-urashima/web-4.0/"')
-      : myUrashimaDsl40Actions.includes(
-          '<p class="delivery-web-status">Web版でプレイ（準備中）</p>',
-        ) && !myUrashimaDsl40Actions.includes('href="stories/my-urashima/web-4.0/"'),
-    true,
-  );
-  assert(
-    myUrashimaDsl40Actions.includes(
-      'href="stories/my-urashima/my-urashima-4.0.sb3"',
-    ),
-  );
-  assert.equal(rootIndex.includes('準備中'), !dsl4WebEnabled || !myDsl4WebEnabled);
-  assert(!myUrashimaCard.includes('data-action-group="作品情報"'));
-  assert(!myUrashimaCard.includes('>説明を見る</a>'));
-  assert(
-    rootIndex.indexOf('>浦島太郎</a></h3>')
-      < rootIndex.indexOf('>my-urashima（ワークショップにおける作業用）</a></h3>'),
-  );
+  assert(workCards.get('lighthouse')!.includes('<figcaption>Hiroya Kubo（'));
+  assert(workCards.get('manju-kowai')!.includes('<figcaption>Hiroya Kubo（'));
+  assert(rootIndex.indexOf('data-work-id="urashima"') < rootIndex.indexOf('data-work-id="urashima-dsl32"'));
+  assert(rootIndex.indexOf('data-work-id="urashima-dsl32"') < rootIndex.indexOf('data-work-id="my-urashima"'));
   assert(
     rootIndex.indexOf('<h2 id="category-official">公式サンプル</h2>')
       < rootIndex.indexOf('<h2 id="category-community">コミュニティ作品</h2>') &&

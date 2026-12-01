@@ -76,6 +76,7 @@ test('all public page renderers retain the native header and footer without Plus
       ['lighthouse-ja.sb3', '日本語版をダウンロード（SB3）'],
       ['lighthouse-en.sb3', '英語版をダウンロード（SB3）'],
       ['lighthouse-fr.sb3', 'フランス語版をダウンロード（SB3）'],
+      ['lighthouse-blocks-4.0.sb3', '日本語ブロック台本SB3をダウンロード'],
     ],
   );
   const lighthouseEditorActions = [...pages.lighthouse.matchAll(

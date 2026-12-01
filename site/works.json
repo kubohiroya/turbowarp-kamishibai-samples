@@ -301,7 +301,7 @@
           "href": "stories/tekona/tekona-4.0.sb3"
         },
         "sb3-blocks": {
-          "unavailableReason": "ブロック台本SB3は詳細ページから配布しています。素材IDとコスチューム名が異なる宣言（例：sato-kime → コスチューム kime）を使うため、ブロックへ変換するとIDが保てず、提供形式としては案内していません。"
+          "href": "stories/tekona/tekona-blocks-4.0.sb3"
         },
         "html": {
           "href": "stories/tekona/web-4.0/"
@@ -472,8 +472,8 @@
       "updatedAt": "2026-11-29",
       "detailHref": "stories/lighthouse/",
       "summary": "石段か水辺の道を選ぶDSL 4.0の作例です。日本語・英語・フランス語の選択肢ラベルを、分割した言語稿から切り替えます。",
-      "creator": "TurboWarp紙芝居 Samples",
-      "rightsHolder": "TurboWarp紙芝居 Samples の制作者",
+      "creator": "Hiroya Kubo",
+      "rightsHolder": "Hiroya Kubo",
       "dslSeries": [
         "4.0"
       ],
@@ -485,7 +485,7 @@
       "thumbnail": {
         "src": "stories/lighthouse/card-scenes.gif",
         "alt": "夕暮れの港と石段、水辺、灯りのついた灯台",
-        "rightsHolder": "TurboWarp紙芝居 Samples の制作者",
+        "rightsHolder": "Hiroya Kubo",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {
@@ -519,10 +519,12 @@
           "unavailableReason": "作品ページで日・英・仏の再生用SB3を配布しています。"
         },
         "sb3-blocks": {
-          "unavailableReason": "公開準備中です。"
+          "href": "stories/lighthouse/lighthouse-blocks-4.0.sb3",
+          "note": "日本語の台詞・選択肢をブロックで編集できます。"
         },
         "html": {
-          "unavailableReason": "公開準備中です。"
+          "href": "stories/lighthouse/web/",
+          "note": "日本語・英語・フランス語の言語稿を収録しています。"
         }
       },
       "actions": [
@@ -540,8 +542,8 @@
       "updatedAt": "2026-12-01",
       "detailHref": "stories/manju-kowai/",
       "summary": "江戸の長屋を舞台にした、古典落語の6場面の紙芝居です。5つの字幕設定を選べ、カメラを使うと登場人物のポーズをまねて参加できます。",
-      "creator": "TurboWarp紙芝居 Samples の制作者",
-      "rightsHolder": "TurboWarp紙芝居 Samples の制作者",
+      "creator": "Hiroya Kubo",
+      "rightsHolder": "Hiroya Kubo",
       "dslSeries": [
         "4.0"
       ],
@@ -553,7 +555,7 @@
       "thumbnail": {
         "src": "stories/manju-kowai/card-scenes.gif",
         "alt": "長屋の井戸端、怖いもの比べ、松つぁんの告白、まんじゅうの行方の4場面",
-        "rightsHolder": "TurboWarp紙芝居 Samples の制作者",
+        "rightsHolder": "Hiroya Kubo",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {

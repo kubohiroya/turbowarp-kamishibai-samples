@@ -4,7 +4,7 @@
 
 ## 再生
 
-[作品ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/lighthouse/)から日本語版・英語版・フランス語版のSB3をダウンロードできます。TurboWarp Plus Editorで開いて緑の旗を押し、表紙から始めると、選んだ言語で再生します。
+[作品ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/lighthouse/)から、3言語を切り替えられるHTML版を再生できます。言語を固定して再生するには、日本語版・英語版・フランス語版のSB3をダウンロードし、TurboWarp Plus Editorで開いて緑の旗を押します。日本語の表示文や分岐を編集できるブロック台本SB3も提供しています。
 
 ## 台本と素材
 
@@ -15,7 +15,7 @@
 
 ## 対応Appと生成
 
-サイトのビルドは、Samplesの `app-release.json` に記録した公開Appから、各言語稿を1つずつ同梱した3本の再生用SB3を生成します。公式ベースのサイズとSHA-256、CLIのコミット、選択肢ラベルの対応能力 `localized-labels-v1` を照合します。作品ページの生成記録で、Appの版・コミットと3本のSHA-256を確認できます。[対応実装 App #1237](https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/1237)
+サイトのビルドは、Samplesの `app-release.json` に記録した公開Appから、HTML版、日本語ブロック台本SB3、各言語稿を1つずつ同梱した3本の再生用SB3を生成します。公式ベースのサイズとSHA-256、CLIのコミット、選択肢ラベルの対応能力 `localized-labels-v1` を照合します。作品ページの生成記録で、Appの版・コミットと各成果物のSHA-256を確認できます。 [対応実装 App #1237](https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/1237)
 
 編集用SB3と単一HTMLを手元で試すには、同じ版の公式ベースSB3とCLIを用意し、リポジトリのルートで `node scripts/build-lighthouse.ts` を実行します。成果物は `.tmp/lighthouse/` に生成します。
 
@@ -23,10 +23,11 @@
 | --- | --- |
 | `lighthouse-editor.sb3` | 共通台本と分割した言語稿を同梱した編集用 |
 | `lighthouse.sb3` | 上演データと素材を同梱した配布用 |
+| `lighthouse-blocks-4.0.sb3` | 日本語の表示文と分岐を編集できるブロック台本 |
 | `web/index.html` | 配布用SB3から生成した単一HTML |
 | `manifest.json` | 生成元の公開App版、成果物のサイズとSHA-256 |
 
-手元で生成した3形式には日・英・仏すべての言語稿が入ります。編集用SB3では、TurboWarp Plus Editorの文書パネルから各言語稿・モジュールを開いて編集できます。選択待ちに「字幕」を変更すると、設定を閉じたときに表示中の文言が切り替わります。「なし」を選ぶと、日本語でラベルを表示します。
+ローカル生成のHTML版とYAMLベースのSB3には日・英・仏の言語稿が入ります。`lighthouse-editor.sb3` では、TurboWarp Plus Editorの文書パネルから各言語稿・モジュールを開いて編集できます。選択待ちに「字幕」を変更すると、設定を閉じたときに表示中の文言が切り替わります。「なし」を選ぶと、日本語でラベルを表示します。
 
 ## オフライン確認項目
 

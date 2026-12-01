@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
-import { parseDocument } from "yaml";
+import { parse, parseDocument, stringify } from "yaml";
 
 import {
   appBasePath,
@@ -22,26 +22,37 @@ import {
   readAppRelease,
 } from "./app-dependency.ts";
 import { resolveBlockAuthoringBuilder } from "./block-authoring-builder.ts";
+import { buildEditableBlockSource } from "./build-dsl4-block-source.ts";
 import { buildPackagedWeb } from "./build-packaged-web.ts";
+import {
+  canonicalDsl4ProjectStory,
+  readExportedDsl4Source,
+} from "./simplify-published-dsl4-blocks.ts";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const storyRoot = path.join(projectRoot, "stories/lighthouse");
 const capability = "// Kamishibai capabilities: localized-labels-v1";
 const title = "灯台に火をともす | TurboWarp紙芝居";
+const blockProjectFilename = "lighthouse-blocks-4.0.sb3";
 export const lighthousePlaybackLanguages = [
   { locale: "ja", label: "日本語版", filename: "lighthouse-ja.sb3" },
   { locale: "en", label: "英語版", filename: "lighthouse-en.sb3" },
   { locale: "fr", label: "フランス語版", filename: "lighthouse-fr.sb3" },
 ] as const;
 
+interface LighthouseArtifact {
+  path: string;
+  size: number;
+  sha256: string;
+}
+
 export interface LighthousePlaybackManifest {
   runtime: ReturnType<typeof appRuntimeIdentity>;
-  outputs: Array<{
+  outputs: Array<LighthouseArtifact & {
     locale: (typeof lighthousePlaybackLanguages)[number]["locale"];
-    path: string;
-    size: number;
-    sha256: string;
   }>;
+  blocks: LighthouseArtifact;
+  web: LighthouseArtifact;
 }
 const spriteSpecs = [
   {
@@ -132,7 +143,6 @@ async function createActorBase(base: Uint8Array) {
 function lighthouseBuildArgs(basePath: string, sourceRoot: string) {
   return [
     "build-dsl4",
-    "--localized-story",
     "--base",
     basePath,
     "--project-root",
@@ -147,26 +157,95 @@ function lighthouseBuildArgs(basePath: string, sourceRoot: string) {
   ];
 }
 
-/** Build both SB3 profiles from the same Standard base, then package the compiled SB3. */
+type BlockAuthoringBuilder = Awaited<ReturnType<typeof resolveBlockAuthoringBuilder>>;
+
+async function buildLighthouseBlocks(
+  basePath: string,
+  directory: string,
+  builder: BlockAuthoringBuilder,
+  run: (args: string[]) => void,
+): Promise<void> {
+  const sourceRoot = path.join(directory, "block-story");
+  const sourcePath = path.join(sourceRoot, "main.k4.yml");
+  const [source, japaneseLabels] = await Promise.all([
+    readFile(path.join(storyRoot, "main.k4.yml"), "utf8"),
+    readFile(path.join(storyRoot, "tracks/ja/labels.k4.yml"), "utf8"),
+  ]);
+  const story = parse(source) as {
+    localization?: unknown;
+    scenes: Record<string, Array<Record<string, unknown>>>;
+  };
+  const { labels } = parse(japaneseLabels) as { labels: Record<string, Record<string, string>> };
+  // The pinned App's block authoring CLI accepts literal text in setText.
+  delete story.localization;
+  for (const [scene, actions] of Object.entries(story.scenes)) {
+    for (const action of actions) {
+      for (const [opcode, value] of Object.entries(action)) {
+        if (!opcode.endsWith(".setText") || !value || typeof value !== "object" || !("labelId" in value)) continue;
+        const { labelId, ...options } = value;
+        assert(typeof labelId === "string");
+        const text = labels[scene]?.[labelId];
+        assert(typeof text === "string", `Missing Japanese lighthouse label ${scene}.${labelId}.`);
+        action[opcode] = { ...options, text };
+      }
+    }
+  }
+  await cp(path.join(storyRoot, "assets"), path.join(sourceRoot, "assets"), { recursive: true });
+  const blockSource = stringify(story);
+  await writeFile(sourcePath, blockSource);
+  const built = path.join(directory, "blocks-base.sb3");
+  const authored = path.join(directory, "blocks-authored.sb3");
+  run([...lighthouseBuildArgs(basePath, sourceRoot), "--embedded-source-documents", "--output", built]);
+  run(["author-block-dsl", "--base", built, "--input", sourcePath, "--output", authored, ...builder.authorOptions]);
+  const output = path.join(directory, blockProjectFilename);
+  const baseArchive = await readFile(built);
+  const blockArchive = await buildEditableBlockSource(
+    authored,
+    path.join(directory, "blocks-source"),
+    baseArchive,
+    builder.refreshRuntime,
+    builder.root,
+    "main.k4.yml",
+  );
+  await writeFile(output, blockArchive);
+  const exportResult = execFileSync(process.execPath, [
+    builder.cli, "export-block-dsl", "--input", output,
+    "--output-dir", path.join(directory, "block-export"), "--name", "lighthouse", "--format", "json",
+  ], { encoding: "utf8" });
+  const original = unzipSync(baseArchive);
+  const edited = unzipSync(blockArchive);
+  const originalProject = JSON.parse(strFromU8(original["project.json"]!));
+  const editedProject = JSON.parse(strFromU8(edited["project.json"]!));
+  const exported = await readExportedDsl4Source(exportResult, builder.root, editedProject);
+  const [expected, actual] = await Promise.all([
+    canonicalDsl4ProjectStory(blockSource, originalProject, original, builder.root, sourceRoot),
+    canonicalDsl4ProjectStory(exported, editedProject, edited, builder.root, sourceRoot),
+  ]);
+  assert.equal(actual, expected, "Lighthouse blocks must retain the Japanese source and assets.");
+}
+
+/** Build the Web player and the editable block project from the same Standard base. */
 export async function buildLighthouseFromBase({
   base,
-  cli,
+  builder,
   outputDirectory,
+  siteOnly = false,
 }: {
   base: Uint8Array;
-  cli: string;
+  builder: BlockAuthoringBuilder;
   outputDirectory: string;
+  siteOnly?: boolean;
 }) {
   const actorBase = await createActorBase(base);
   const temporary = await mkdtemp(
     path.join(tmpdir(), "kamishibai-lighthouse-"),
   );
   const run = (args: string[]) =>
-    execFileSync(process.execPath, [cli, ...args], { stdio: "inherit" });
+    execFileSync(process.execPath, [builder.cli, ...args], { stdio: "inherit" });
   try {
     const basePath = path.join(temporary, "actor-base.sb3");
     await writeFile(basePath, actorBase);
-    const buildArgs = lighthouseBuildArgs(basePath, storyRoot);
+    const buildArgs = [...lighthouseBuildArgs(basePath, storyRoot), "--localized-story"];
     const editable = "lighthouse-editor.sb3";
     const player = "lighthouse.sb3";
     run([
@@ -175,12 +254,9 @@ export async function buildLighthouseFromBase({
       "--input",
       path.join(storyRoot, "main.k4.yml"),
     ]);
-    run([
-      ...buildArgs,
-      "--embedded-source-documents",
-      "--output",
-      path.join(temporary, editable),
-    ]);
+    if (!siteOnly) {
+      run([...buildArgs, "--embedded-source-documents", "--output", path.join(temporary, editable)]);
+    }
     run([
       ...buildArgs,
       "--distribution-profile",
@@ -215,7 +291,8 @@ export async function buildLighthouseFromBase({
       },
     });
     assert(web.enabled);
-    const results = [editable, player, web.output.path];
+    await buildLighthouseBlocks(basePath, temporary, builder, run);
+    const results = siteOnly ? [blockProjectFilename, web.output.path] : [editable, player, blockProjectFilename, web.output.path];
     await mkdir(path.join(outputDirectory, "web"), { recursive: true });
     return await Promise.all(
       results.map(async (filename) => {
@@ -242,13 +319,13 @@ async function readLighthouseBuildInputs() {
   assert.equal(digest(base), release.artifact.sha256);
   const builder = await resolveBlockAuthoringBuilder();
   assert.equal(builder.identity.commit, release.commit);
-  return { release, base, cli: builder.cli };
+  return { release, base, builder };
 }
 
 export async function buildLighthousePlayback(
   outputDirectory: string,
 ): Promise<LighthousePlaybackManifest> {
-  const { release, base, cli } = await readLighthouseBuildInputs();
+  const { release, base, builder } = await readLighthouseBuildInputs();
   const actorBase = await createActorBase(base);
   const temporary = await mkdtemp(
     path.join(tmpdir(), "kamishibai-lighthouse-playback-"),
@@ -262,7 +339,7 @@ export async function buildLighthousePlayback(
       cp(path.join(storyRoot, "tracks"), path.join(temporary, "tracks"), { recursive: true }),
     ]);
     const outputs: LighthousePlaybackManifest["outputs"] = [];
-    const buildArgs = lighthouseBuildArgs(basePath, temporary);
+    const buildArgs = [...lighthouseBuildArgs(basePath, temporary), "--localized-story"];
     for (const { locale, filename } of lighthousePlaybackLanguages) {
       const document = parseDocument(source);
       assert.equal(document.errors.length, 0);
@@ -274,12 +351,14 @@ export async function buildLighthousePlayback(
       await writeFile(path.join(temporary, "main.k4.yml"), document.toString());
       const output = path.join(temporary, filename);
       execFileSync(process.execPath, [
-        cli, ...buildArgs, "--distribution-profile", "compiled", "--output", output,
+        builder.cli, ...buildArgs, "--distribution-profile", "compiled", "--output", output,
       ], { stdio: "inherit" });
       const bytes = await readFile(output);
       outputs.push({ locale, path: filename, size: bytes.length, sha256: digest(bytes) });
     }
-    const manifest = { runtime: appRuntimeIdentity(release), outputs };
+    const [blocks, web] = await buildLighthouseFromBase({ base, builder, outputDirectory, siteOnly: true });
+    assert(blocks && web);
+    const manifest = { runtime: appRuntimeIdentity(release), outputs, blocks, web };
     await mkdir(outputDirectory, { recursive: true });
     await Promise.all(outputs.map(({ path: filename }) =>
       copyFile(path.join(temporary, filename), path.join(outputDirectory, filename)),
@@ -295,11 +374,11 @@ export async function buildLighthousePlayback(
 }
 
 async function buildPublishedLighthouse() {
-  const { release, base, cli } = await readLighthouseBuildInputs();
+  const { release, base, builder } = await readLighthouseBuildInputs();
   const outputDirectory = path.join(projectRoot, ".tmp/lighthouse");
   const outputs = await buildLighthouseFromBase({
     base,
-    cli,
+    builder,
     outputDirectory,
   });
   await writeFile(
