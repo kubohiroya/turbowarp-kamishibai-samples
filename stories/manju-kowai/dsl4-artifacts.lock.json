@@ -2,27 +2,27 @@
   "formatVersion": 1,
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.59",
-    "commit": "e23b3a433c6d0ffb856eee85edab8982d2c51acd"
+    "version": "4.0.68",
+    "commit": "7e93fe0325cc3469f0b9bd42cdfe2c33f4279db5"
   },
   "output": {
     "path": "manju-kowai-4.0.sb3",
-    "size": 26254554,
-    "sha256": "43016a4ef9bc992b12225cbbaaecc5e45407745ba27575d355bcf574f8020849"
+    "size": 26265393,
+    "sha256": "13160ad3553989d3d64ff3bc8606a7d9a097ff6570e643dc372f43d2721bf299"
   },
   "web": {
     "path": "web-4.0/index.html",
-    "size": 41654976,
-    "sha256": "b6a2f868cbed9c6866064921701a637a3b9b5f5364b7d21462456fd497269d11"
+    "size": 41687906,
+    "sha256": "ff05a7f2204e9c07ef8b000cf136d9beaa64028a512ae3a0d29fe6e10b679842"
   },
   "blocks": {
     "path": "manju-kowai-blocks-4.0.sb3",
-    "size": 26490945,
-    "sha256": "a17473e4805a7d2e4f204637348a1d7d8fda572ea78502f2a5e768b1b62d451f"
+    "size": 26496110,
+    "sha256": "204ccae8711526c3e1f0e21df91215f044d7f100a21652f652481783d76766cd"
   },
   "blocksWeb": {
     "path": "web-blocks-4.0/index.html",
-    "size": 42649625,
-    "sha256": "bf6bafafdfee0e380d8680afa79cf2c34586eee39ebcef9d7b47332b4eb01613"
+    "size": 42681879,
+    "sha256": "5355d43bef480b873c34de5523660fb749c6323aa6eb029b21fb28789c2f0075"
   }
 }
