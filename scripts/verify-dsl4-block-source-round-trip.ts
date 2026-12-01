@@ -21,7 +21,7 @@ import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {readWorksCatalog, type WorkEntry} from './works-catalog.ts';
-import {independentWorkHref} from './independent-work-pages.ts';
+import {hasWorkCompatibilitySnapshot} from './independent-work-pages.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -51,7 +51,7 @@ function roundTrippableWorks(works: readonly WorkEntry[]) {
     if (work.id === 'tekona' || work.id === 'lighthouse') return [];
     const sourceHref = work.artifacts?.['source-yaml']?.href;
     const blocksHref = work.artifacts?.['sb3-blocks']?.href;
-    return sourceHref && blocksHref && independentWorkHref(sourceHref) === sourceHref
+    return sourceHref && blocksHref && !hasWorkCompatibilitySnapshot(sourceHref)
       ? [{work, sourceHref, blocksHref}]
       : [];
   });
