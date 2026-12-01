@@ -3,6 +3,7 @@ controls:
   keymaps:
     production:
       Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
 assets:
   DialogueNextA: {kind: image, file: next-a.svg}
   DialogueNextB: {kind: image, file: next-b.svg}

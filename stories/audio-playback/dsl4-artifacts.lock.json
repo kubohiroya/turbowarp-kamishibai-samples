@@ -17,8 +17,8 @@
   "sources": [
     {
       "path": "main.k4.yml",
-      "size": 1205,
-      "sha256": "4a2bbc63befbe184b30afd57f903a9a7631edf3cf44152d962be89f0c8ac3003"
+      "size": 1245,
+      "sha256": "01f10af76016973062642c9b95ce79e3c7e87fb522bbdb34e2896e5224dfbe0e"
     },
     {
       "path": "tone.wav",
@@ -34,13 +34,13 @@
   "outputs": {
     "yaml": {
       "path": "audio-4.0.sb3",
-      "size": 1463917,
-      "sha256": "b658dc6dc707096197a9fc2ed7b612999572beb294d592d6a4e6753acaca92a0"
+      "size": 1463949,
+      "sha256": "f2f3b70535d855d607aee9ab61b845983dd1fe302fe1858645e20e87bb24762a"
     },
     "blocks": {
       "path": "audio-blocks-4.0.sb3",
-      "size": 1651459,
-      "sha256": "f1a99bb74212b19412797940209e8a5e7e293f947a49d1336d0dfe5018a9bc8c"
+      "size": 1651490,
+      "sha256": "2f466c96319a02ce8fa5c582e5d95a86acbe5fca82d71555bb0bf73e7a33a5db"
     }
   },
   "web": {
@@ -49,14 +49,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "audio-4.0.sb3",
-      "size": 1463917,
-      "sha256": "b658dc6dc707096197a9fc2ed7b612999572beb294d592d6a4e6753acaca92a0"
+      "size": 1463949,
+      "sha256": "f2f3b70535d855d607aee9ab61b845983dd1fe302fe1858645e20e87bb24762a"
     },
     "output": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 8118655,
-      "sha256": "3339cfca597269bcced27954d3b3325d1f9e479d35b3ce0c89af43b1327cc469"
+      "size": 8118690,
+      "sha256": "1234ada667555e947cf2b405d857c34763b8b510a3e9449b8f147cf1ff5b3e27"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -127,14 +127,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "audio-blocks-4.0.sb3",
-      "size": 1651459,
-      "sha256": "f1a99bb74212b19412797940209e8a5e7e293f947a49d1336d0dfe5018a9bc8c"
+      "size": 1651490,
+      "sha256": "2f466c96319a02ce8fa5c582e5d95a86acbe5fca82d71555bb0bf73e7a33a5db"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",
       "contentType": "text/html",
-      "size": 9057363,
-      "sha256": "a5ee35bc4036b105d55d6a4e9c46aea7a8c11d1d57a8dbce2433968a60317a46"
+      "size": 9057403,
+      "sha256": "27233baf27252b1f620e9194b2f17c461e9dcb1bd0c6b1560f303e636f340de6"
     },
     "packager": {
       "package": "@turbowarp/packager",
