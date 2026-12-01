@@ -76,6 +76,8 @@ importers:
 
   packages/turbowarp-kamishibai-samples-urashima-4: {}
 
+  packages/turbowarp-svg-render-cache: {}
+
   stories/manju-kowai:
     dependencies:
       fflate:

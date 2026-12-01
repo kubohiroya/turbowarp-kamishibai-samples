@@ -22,7 +22,7 @@
     "check": "node scripts/run-check.ts",
     "compact:urashima-actors": "node scripts/compact-urashima-actor-assets.ts",
     "deploy": "gh workflow run deploy.yml --ref main",
-    "test": "vitest run",
+    "test": "vitest run && node --test packages/turbowarp-svg-render-cache/test/*.test.mjs",
     "test:web": "node scripts/run-web-checks.ts",
     "test:block-editor": "node scripts/verify-dsl4-block-editor-browser.ts",
     "pack:dry-run": "pnpm pack --pack-destination .tmp/pack",
