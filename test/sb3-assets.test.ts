@@ -111,6 +111,26 @@ test('fetch refuses bytes that differ from the record and retries transient fail
   assert.deepEqual(result.downloaded, ['stories/tekona/tekona-4.0.sb3']);
 });
 
+test('fetch with explicit paths only requests the selected story assets', async () => {
+  const bytes = Buffer.from('story asset');
+  const selected = record('stories/a/a.sb3', bytes);
+  const other = record('stories/b/b.sb3', bytes);
+  const root = await project([selected, other]);
+  const {requested, fetchImplementation} = server(new Map([[selected.url, bytes]]));
+
+  const result = await fetchSb3Assets({root, paths: [selected.path], fetchImplementation});
+  assert.deepEqual(result.downloaded, [selected.path]);
+  assert.deepEqual(requested, [selected.url]);
+  await assert.rejects(readFile(path.join(root, other.path)), {code: 'ENOENT'});
+  await assert.rejects(readFile(path.join(root, 'app-base/kamishibai-4.0.1.sb3')), {code: 'ENOENT'});
+
+  await assert.rejects(
+    fetchSb3Assets({root, paths: ['stories/a/unknown.sb3'], fetchImplementation}),
+    /not recorded in sb3-assets\.json/u,
+  );
+  assert.deepEqual(requested, [selected.url]);
+});
+
 test('the record only accepts SB3 files under stories/ from this repository\'s sb3 releases', async () => {
   const bytes = Buffer.from('x');
   for (const file of [
