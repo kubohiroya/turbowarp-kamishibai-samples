@@ -349,6 +349,7 @@ scenes:
                     seconds: 2
                     styles:
                       - confessionMatsu
+                    waitFor: advance
                 - Voice.hide: {}
               else:
                 - if:

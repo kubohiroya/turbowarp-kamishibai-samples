@@ -8,6 +8,7 @@ import {zipSync} from 'fflate';
 import {projectRoot} from '../../scripts/app-dependency.ts';
 import {buildPackagedWeb} from '../../scripts/build-packaged-web.ts';
 import {fetchSb3Assets} from '../../scripts/sb3-assets.ts';
+export {default as manjuMusicCredit} from './source/music-credit.json' with {type: 'json'};
 
 const storyDirectory = fileURLToPath(new URL('.', import.meta.url));
 
@@ -75,7 +76,7 @@ export async function buildManjuKowai(
   const files: string[] = [];
   for await (const file of glob('**/*', {
     cwd: sourceDirectory,
-    exclude: ['node_modules', 'node_modules/**', 'pose/extension.bundle.js'],
+    exclude: ['node_modules', 'node_modules/**', 'pose/extension.bundle.js', 'assets/music', 'assets/music/**'],
     withFileTypes: true,
   })) {
     if (file.isFile()) files.push(path.relative(sourceDirectory, path.join(file.parentPath, file.name)));

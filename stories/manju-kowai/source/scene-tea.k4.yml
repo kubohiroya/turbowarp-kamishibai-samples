@@ -801,3 +801,25 @@ scenes:
                             - wait: 8
     - wait: 3
     - broadcastMessageAndWait: manjuPoseFinish
+    - WallShadows.hide: {}
+    - Andon.hide: {}
+    - Hachi.hide: {}
+    - Kichi.hide: {}
+    - Matsu.hide: {}
+    - Kuma.hide: {}
+    - Tea.hide: {}
+    - EmptyTray.hide: {}
+    - stage: Intertitle
+    - Caption.show:
+        skin: CaptionBlank
+        x: 0
+        y: 0
+        scale: 100
+    - Caption.setText:
+        text: |-
+          音楽
+          One Croquette Riddim
+          by irieweb537 via Pixabay
+        style: credits
+    - wait: 4
+    - Caption.hide: {}

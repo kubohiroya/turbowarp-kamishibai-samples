@@ -40,6 +40,7 @@
       {
         "text": "江戸、深川。仕事あがりの夕暮れ。\n裏長屋の井戸ばたに、涼しい風が通ります。",
         "kind": "narration",
+        "music": "OpeningMusic",
         "seconds": 8
       },
       {
@@ -300,6 +301,7 @@
       {
         "text": "三人は小銭を出し合い、表通りで\n蒸したてのまんじゅうを買いました。",
         "kind": "narration",
+        "music": "ShoppingMusic",
         "seconds": 7
       },
       {

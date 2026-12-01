@@ -55,6 +55,12 @@ assets:
   DialogueNextB:
     kind: image
     file: assets/dialogue/next-b.svg
+  OpeningMusic:
+    kind: sound
+    file: assets/music/opening.mp3
+  ShoppingMusic:
+    kind: sound
+    file: assets/music/shopping.mp3
   ImagineGradient:
     kind: costume
     target: ImagineBackdrop
@@ -661,6 +667,12 @@ textStyles:
     color: "#FFF1D8"
     font: serif
     size: 135
+    align: center
+  credits:
+    background: "#00000000"
+    color: "#FFF1D8"
+    font: sans-serif
+    size: 108
     align: center
 bubbleStyles:
   Dialogue:

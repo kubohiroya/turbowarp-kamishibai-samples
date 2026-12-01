@@ -131,6 +131,15 @@ scenes:
                     scale: 10.294117647058822
                 - HeldSandal.setLayer: front
     - wait: 2
+    - audio:
+        id: Music
+        asset: OpeningMusic
+    - audioControl:
+        id: Music
+        operation: play
+        volume: 32
+        fadeIn: 0.35
+        fadeOut: 0.9
     - if:
         condition:
           compare:
@@ -257,6 +266,10 @@ scenes:
                             - wait: 4.6
                           else:
                             - wait: 8
+    - audioControl:
+        id: Music
+        operation: stop
+        fadeOut: 0
     - if:
         condition:
           compare:

@@ -103,3 +103,7 @@ node /path/to/app/bin/turbowarp-kamishibai.mjs migrate-embedded-yaml \
 生成元の公開タグ、コミット、配布SB3・CLI・再生ランタイムのハッシュ、認識モデルのURLとハッシュ、成果物のハッシュは [build-provenance.json](build-provenance.json) に記録しています。
 
 ポーズの判定と参加画面のソースは [pose](pose/) にあります。同梱の作品SB3から再生成する場合は、収録済みのポーズ拡張機能が使われます。拡張機能を作り直す場合は、Node.js 24 以降、ImageMagick、`esbuild`、`@tensorflow/tfjs@4.22.0`、`@tensorflow-models/posenet@2.2.2`、`@teachablemachine/pose@0.8.6`、`@kubohiroya/turbowarp-teachable-machine@4.4.0` をインストールし、`node pose/build.mjs` を実行します。
+
+### BGMを含めて再生成する
+
+[Pixabayの曲ページ](https://pixabay.com/music/reggae-one-croquette-riddim-127848/) から irieweb537 の「One Croquette Riddim」をダウンロードし、FFmpeg が使える環境で `node prepare-music.mjs /path/to/original.mp3` を実行します。入力のSHA-256を照合し、上演用の2つの抜粋を `assets/music/` に生成します。編集素材ZIPには音源を収録していません。音楽の利用条件は `LICENSES.md` にあります。
