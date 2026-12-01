@@ -25,9 +25,10 @@ assert.equal(base.length, release.artifact.size);
 assert.equal(createHash('sha256').update(base).digest('hex'), release.artifact.sha256);
 const filenames: string[] = [];
 for (const name of ['urashima', 'my-urashima', 'tutorial']) {
-  const story = await readDsl4StoryConfig(path.join(root, `stories/${name}`));
+  const sourceDirectory = name === "urashima" ? urashima4Directory : path.join(root, `stories/${name}`);
+  const story = await readDsl4StoryConfig(sourceDirectory);
   filenames.push(`stories/${name}/${story.output}`, `stories/${name}/${story.blocksOutput}`);
-  const lock = await readJson(`stories/${name}/dsl4-artifacts.lock.json`);
+  const lock = await readJson(path.relative(root, path.join(sourceDirectory, "dsl4-artifacts.lock.json")));
   assert.equal(lock.runtime.commit, release.commit);
   assert.equal(lock.blockAuthoring.commit, release.commit);
 }

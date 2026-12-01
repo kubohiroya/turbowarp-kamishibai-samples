@@ -1,4 +1,4 @@
-import {urashima4Directory} from './urashima-packages.ts';
+import {urashima3Directory, urashima4Directory} from './urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -16,7 +16,7 @@ import {fileURLToPath} from 'node:url';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const storyDirectory = urashima4Directory;
-const assetManifestPath = path.join(storyDirectory, 'assets.lock.json');
+const assetManifestPath = path.join(urashima3Directory, 'assets.lock.json');
 const actorTarget = 'Actor';
 const paletteSize = 64;
 
@@ -355,6 +355,9 @@ export async function compactUrashimaActorAssets(): Promise<AssetUpdate[]> {
     const updates: AssetUpdate[] = [];
     for (const asset of actorAssets)
       updates.push(await compactAsset(asset, temporaryDirectory));
+    for (const {newRelativePath} of updates) {
+      await copyFile(path.join(urashima4Directory, newRelativePath), path.join(urashima3Directory, newRelativePath));
+    }
     const updateByName = new Map(
       updates.map((update) => [update.name, update]),
     );
@@ -373,7 +376,7 @@ export async function compactUrashimaActorAssets(): Promise<AssetUpdate[]> {
       `${JSON.stringify(manifest, null, 2)}\n`,
     );
 
-    await updateTextFile(path.join(storyDirectory, 'source.txt'), (source: string) => {
+    await updateTextFile(path.join(urashima3Directory, 'source.txt'), (source: string) => {
       let updated = source;
       for (const update of updates) {
         updated = updated.replaceAll(
@@ -410,7 +413,11 @@ export async function compactUrashimaActorAssets(): Promise<AssetUpdate[]> {
 
     await Promise.all(
       [...new Set(updates.map(({oldRelativePath}) => oldRelativePath))].map(
-        (relativePath) => rm(path.join(storyDirectory, relativePath)),
+        async (relativePath) => {
+          await Promise.all([urashima3Directory, urashima4Directory].map((directory) =>
+            rm(path.join(directory, relativePath)),
+          ));
+        },
       ),
     );
     const compactBytes = actorAssets.reduce(
