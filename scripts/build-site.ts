@@ -9,6 +9,7 @@ import {assetModeLabels, scriptFormatLabels, workDelivery, type WorkDelivery} fr
 import {readDsl4StoryConfig, readTutorialStoryConfig} from './story-config.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import {buildAudioPlayback} from './build-audio-playback.ts';
+import {buildLighthousePlayback, lighthousePlaybackLanguages} from './build-lighthouse.ts';
 import {buildThreeVisits} from './build-three-visits.ts';
 import {buildManjuKowai} from './build-manju-kowai.ts';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
@@ -346,9 +347,10 @@ function renderArtifactFormats(
   isRequirementMet: (requirement: WorkActionRequirement) => boolean,
   indent: string,
   resolveHref: (href: string) => string = (href) => href,
+  formats: readonly ArtifactFormatId[] = artifactFormatOrder,
 ): string {
   if (!work.artifacts) return '';
-  const items = artifactFormatOrder.map((format) => {
+  const items = formats.map((format) => {
     const entry = work.artifacts![format];
     const label = escapeHtml(artifactFormatLabels[format]);
     const note = entry.note ? `<span class="work-formats__note">${escapeHtml(entry.note)}</span>` : '';
@@ -1273,15 +1275,26 @@ export function verifyConfiguredWebBuild(
   }
 }
 
-export function renderLighthouseIndex(work: WorkEntry): string {
+export function renderLighthouseIndex(work: WorkEntry, appVersion: string): string {
+  const downloads = lighthousePlaybackLanguages.map(({label, filename}) =>
+    `  <li><a href="${filename}" download>${label}をダウンロード（SB3）</a></li>`,
+  ).join('\n');
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(work.title)} | TurboWarp紙芝居</title><link rel="icon" href="../../favicon.png">
 <link rel="stylesheet" href="../../site-shell.css"><style>body{margin:0;font-family:system-ui,sans-serif;background:#f5f7fa;color:#243247}main{max-width:900px;margin:auto;padding:40px 24px}img.scene{max-width:100%;height:auto}li{margin:.5em 0}</style></head><body>
 ${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/lighthouse/')}
 <main><h1>${escapeHtml(work.title)}</h1><p>${escapeHtml(work.summary)}</p>
+<section aria-labelledby="playback-sb3">
+<h2 id="playback-sb3">再生用SB3</h2>
+<p>TurboWarp Plus EditorでSB3を開き、緑の旗を押すと、選んだ言語で始まります。</p>
+<ul>
+${downloads}
+</ul>
+<p>生成元はApp ${escapeHtml(appVersion)}です。<a href="playback-manifest.json">生成記録</a></p>
+</section>
 <img class="scene" src="assets/crossroads.svg" width="480" height="360" alt="日暮れの港に立つ、まだ灯りのない灯台">
-${renderArtifactFormats(work, () => true, '', (href) => href.replace('stories/lighthouse/', ''))}
+${renderArtifactFormats(work, () => true, '', (href) => href.replace('stories/lighthouse/', ''), ['source-yaml', 'sb3-blocks', 'html'])}
 <h2>分割した言語稿</h2>
 <ul>
   <li>日本語 <a href="tracks/ja.k4.yml">入口</a> ／ <a href="tracks/ja/labels.k4.yml">ラベル</a></li>
@@ -1292,9 +1305,9 @@ ${renderArtifactFormats(work, () => true, '', (href) => href.replace('stories/li
 ${renderSiteFooter('../../')}</body></html>`;
 }
 
-export async function buildLighthouseSourcePage(work: WorkEntry, directory: string) {
+export async function buildLighthousePage(work: WorkEntry, directory: string) {
   const root = path.join(projectRoot, 'stories/lighthouse');
-  await mkdir(directory, {recursive: true});
+  const {runtime} = await buildLighthousePlayback(directory);
   await Promise.all([
     ...['README.md', 'LICENSES.md', 'main.k4.yml', 'card-scenes.gif'].map((name) =>
       copyFile(path.join(root, name), path.join(directory, name)),
@@ -1302,7 +1315,7 @@ export async function buildLighthouseSourcePage(work: WorkEntry, directory: stri
     ...['assets', 'tracks', 'card-scenes'].map((name) =>
       cp(path.join(root, name), path.join(directory, name), {recursive: true}),
     ),
-    writeFile(path.join(directory, 'index.html'), renderLighthouseIndex(work), 'utf8'),
+    writeFile(path.join(directory, 'index.html'), renderLighthouseIndex(work, runtime.version), 'utf8'),
   ]);
 }
 
@@ -1716,7 +1729,7 @@ export async function buildSite() {
 
   const lighthouseWork = worksCatalog.works.find(({id}) => id === 'lighthouse');
   assert(lighthouseWork, 'lighthouse is missing from the works catalog.');
-  await buildLighthouseSourcePage(lighthouseWork, path.join(outputDirectory, 'stories/lighthouse'));
+  await buildLighthousePage(lighthouseWork, path.join(outputDirectory, 'stories/lighthouse'));
 
   const manjuWork = worksCatalog.works.find(({id}) => id === 'manju-kowai');
   assert(manjuWork, 'manju-kowai is missing from the works catalog.');

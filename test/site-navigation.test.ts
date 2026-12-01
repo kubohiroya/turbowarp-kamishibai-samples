@@ -59,7 +59,7 @@ test('all public page renderers retain the native header and footer without Plus
     tutorial: renderTutorialIndex(tutorialConfig.work, tutorialManifest),
     rights: renderRightsIndex(),
     audio: renderAudioPlaybackIndex(work('audio-playback'), '4.0.0-rc.59'),
-    lighthouse: renderLighthouseIndex(work('lighthouse')),
+    lighthouse: renderLighthouseIndex(work('lighthouse'), '4.0.54'),
     narrative: renderThreeVisitsIndex(work('three-visits'), '4.0.0-rc.59'),
   };
   for (const [page, html] of Object.entries(pages)) {
@@ -69,8 +69,16 @@ test('all public page renderers retain the native header and footer without Plus
   }
   assert.match(pages.root, /data-work-id="lighthouse"/u);
   assert.match(pages.lighthouse, /href="tracks\/fr\/labels\.k4\.yml"/u);
-  assert.match(pages.lighthouse, /選択肢ラベルに対応するAppの公開版での検証後に提供します/u);
-  assert.doesNotMatch(pages.lighthouse, /href="[^"]+(?:\.sb3|web(?:-4\.0)?\/)"/u);
+  assert.deepEqual(
+    [...pages.lighthouse.matchAll(/href="([^"]+\.sb3)" download>([^<]+)/gu)]
+      .map(([, href, label]) => [href, label]),
+    [
+      ['lighthouse-ja.sb3', '日本語版をダウンロード（SB3）'],
+      ['lighthouse-en.sb3', '英語版をダウンロード（SB3）'],
+      ['lighthouse-fr.sb3', 'フランス語版をダウンロード（SB3）'],
+    ],
+  );
+  assert.match(pages.lighthouse, /App 4\.0\.54/u);
   assert(pages.urashima.includes('DSL 3.2'));
   assert(pages.urashima.includes('DSL 4.0'));
 });
