@@ -11,6 +11,7 @@ import {
   packagerScratchRenderContract,
   patchPackagerScratchRenderReadbackContext,
 } from './patch-packager-scratch-render.ts';
+import {bindSvgRenderCacheToHtml} from '../packages/turbowarp-svg-render-cache/src/packaged-html.mjs';
 import type {OnlineDependency, RuntimeCapability, WebConfig} from './story-config.ts';
 import {bakeVendoredExtensionUrls, readVendoredExtensionsLock} from './turbowarp-extensions.ts';
 
@@ -121,6 +122,7 @@ export interface BuildPackagedWebOptions {
   rawWebConfig?: WebConfig | undefined;
   expectedInput?: unknown;
   expectedOutput?: unknown;
+  enableSvgRenderCache?: boolean;
 }
 
 export const DEFAULT_WEB_CONFIGURATION = Object.freeze({
@@ -361,12 +363,14 @@ async function packageOnce(
   loadedProject: unknown,
   webConfig: WebConfig,
   extensionUrls: readonly string[],
+  enableSvgRenderCache: boolean,
 ): Promise<PackagerResult> {
   const packager = configurePackager(loadedProject, webConfig, extensionUrls);
   const result = await packager.package();
+  const base = patchPackagerScratchRenderReadbackContext(result.data);
   const patchedResult = {
     ...result,
-    data: patchPackagerScratchRenderReadbackContext(result.data),
+    data: enableSvgRenderCache ? Buffer.from(bindSvgRenderCacheToHtml(Buffer.from(base).toString('utf8'))) : base,
   };
   verifyPackagerResult(patchedResult, webConfig);
   return patchedResult;
@@ -378,6 +382,7 @@ export async function buildPackagedWeb({
   rawWebConfig,
   expectedInput,
   expectedOutput,
+  enableSvgRenderCache = false,
 }: BuildPackagedWebOptions): Promise<PackagedWeb> {
   // 既定値とマージした時点では必須項目が揃っていないが、enabled が真なら
   // 直後の assert 群が実行時に完全な WebConfig であることを検証する。
@@ -432,8 +437,8 @@ export async function buildPackagedWeb({
   });
   const loadedProject = await Packager.loadProject(input);
   const [first, second] = await Promise.all([
-    packageOnce(loadedProject, webConfig, bakedUrls),
-    packageOnce(loadedProject, webConfig, bakedUrls),
+    packageOnce(loadedProject, webConfig, bakedUrls, enableSvgRenderCache),
+    packageOnce(loadedProject, webConfig, bakedUrls, enableSvgRenderCache),
   ]);
   const firstBytes = Buffer.from(first.data);
   const secondBytes = Buffer.from(second.data);
