@@ -202,9 +202,19 @@ function imaginationActions(subject) {
 
 
 function prepareLayers(scene) {
-  const {folder, layers} = layerLayout[scene.id];
+  const {folder, layers, initialPoses = {}} = layerLayout[scene.id];
+  const initialFiles = new Map(Object.entries(initialPoses));
   const shadow = wallShadowLayer(scene, folder);
-  if (shadow) renderWallShadows(root, scene, layers, shadow.file);
+  if (shadow) {
+    renderWallShadows(root, scene, layers, shadow.file);
+    if (initialFiles.size) {
+      const initialShadow = `assets/layers/${folder}/wall-shadows-initial.png`;
+      renderWallShadows(root, scene, layers.map(layer => ({
+        ...layer, file: initialFiles.get(layer.actor) ?? layer.file,
+      })), initialShadow);
+      initialFiles.set(wallShadowActor, initialShadow);
+    }
+  }
   return (shadow ? [shadow, ...layers] : layers).map(({actor, file, box}) => {
     const [x, y, width, height] = box;
     const [pixelWidth, pixelHeight] = pngSize(readFileSync(path.join(root, file)));
@@ -212,7 +222,16 @@ function prepareLayers(scene) {
     const skin = layerCostumeName(scene, actor);
     assets[skin] = {kind: 'costume', target: actor, name: skin, bitmapResolution: 2};
     actors[actor] ??= skin;
-    return {actor, file, skin, x: x + width / 2 - 240, y: 180 - y - height + pixelHeight * ratio / 2, scale: ratio * 200};
+    const placement = {actor, file, skin, x: x + width / 2 - 240,
+      y: 180 - y - height + pixelHeight * ratio / 2, scale: ratio * 200};
+    const initialFile = initialFiles.get(actor);
+    if (initialFile) {
+      const initialSkin = skin + 'Initial';
+      assets[initialSkin] = costume(actor, initialFile, 2);
+      // Poses of the same actor share the seated baseline and display scale.
+      placement.initialPose = {...placement, file: initialFile, skin: initialSkin};
+    }
+    return placement;
   });
 }
 
@@ -325,7 +344,10 @@ for (const [index, scene] of scenes.entries()) {
   const left = original + 'Left';
   const layers = prepareLayers(scene);
   const hiddenProps = new Set(scene.cues.map(cue => cue.revealProp).filter(Boolean));
-  const visibleLayers = () => layers.filter(layer => !hiddenProps.has(layer.actor));
+  let useInitialPoses = layers.some(layer => layer.initialPose);
+  const visibleLayers = () => layers
+    .filter(layer => !hiddenProps.has(layer.actor))
+    .map(layer => (useInitialPoses && layer.initialPose) || layer);
   const layered = hiddenProps.size > 0 || layers.some(layer => layer.actor === wallShadowActor) ||
     scene.cues.some(cue => cue.reaction || cue.sandalHop);
   const background = layerBackdropName(scene);
@@ -379,6 +401,14 @@ for (const [index, scene] of scenes.entries()) {
         // Let the revealed artwork get a frame before the line or text card.
         wait(0.2),
       );
+    }
+    if (cue.revealPoses) {
+      useInitialPoses = false;
+      for (const layer of layers) {
+        if (layer.initialPose) sceneActions.push({[`${layer.actor}.setSkin`]: layer.skin});
+      }
+      // Render the new pose before an intertitle or on-screen line covers the visual beat.
+      sceneActions.push(wait(0.2));
     }
     const fullMotion = reactionActions(cue, layers);
     const bottomCue = [show('Caption','CaptionBlank',0,-146), setText(cue.text,cue.kind),

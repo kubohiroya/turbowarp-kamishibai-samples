@@ -264,6 +264,11 @@ assets:
     target: WallShadows
     name: WallShadowsConfession
     bitmapResolution: 2
+  WallShadowsConfessionInitial:
+    kind: costume
+    target: WallShadows
+    file: assets/layers/03-confession/wall-shadows-initial.png
+    bitmapResolution: 2
   AndonConfession:
     kind: costume
     target: Andon
@@ -288,6 +293,11 @@ assets:
     kind: costume
     target: Matsu
     name: MatsuConfession
+    bitmapResolution: 2
+  MatsuConfessionInitial:
+    kind: costume
+    target: Matsu
+    file: assets/layers/02-frights/matsu.png
     bitmapResolution: 2
   ConfessionLayered:
     kind: backdrop
@@ -325,6 +335,11 @@ assets:
     kind: costume
     target: Caption
     file: assets/subtitles/line-3-6.png
+    bitmapResolution: 2
+  Vertical3Line7:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-7.png
     bitmapResolution: 2
   WallShadowsPrank:
     kind: costume

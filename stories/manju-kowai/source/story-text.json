@@ -217,9 +217,15 @@
         "seconds": 6
       },
       {
-        "text": "松「ま、ま、ま……\nまんじゅうが、こわい！」",
+        "text": "松「ま、ま、ま……」",
         "kind": "dialogue",
-        "seconds": 6,
+        "seconds": 2
+      },
+      {
+        "text": "松「まんじゅうが、こわい！」",
+        "kind": "dialogue",
+        "seconds": 4,
+        "revealPoses": true,
         "reaction": "Matsu"
       },
       {
