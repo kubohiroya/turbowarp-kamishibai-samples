@@ -22,6 +22,8 @@ export async function buildManjuKowai(outputDirectory: string): Promise<string> 
     runtime: {version: string; commit: string};
     output: Artifact;
     web: Artifact;
+    blocks: Artifact;
+    blocksWeb: Artifact;
   };
   const provenance = JSON.parse(await readFile(path.join(sourceDirectory, 'build-provenance.json'), 'utf8')) as {
     app: {version: string; commit: string};
@@ -29,18 +31,27 @@ export async function buildManjuKowai(outputDirectory: string): Promise<string> 
   };
   assert.equal(lock.runtime.version, provenance.app.version);
   assert.equal(lock.runtime.commit, provenance.app.commit);
-  const inputSb3Path = path.join(storyDirectory, lock.output.path);
-  const sb3 = await readFile(inputSb3Path);
-  assert.equal(sb3.byteLength, lock.output.size, 'Manju show SB3 size differs from the artifact lock.');
-  assert.equal(createHash('sha256').update(sb3).digest('hex'), lock.output.sha256);
+  const formats = [
+    {project: lock.output, web: lock.web, outputDirectory: 'web-4.0'},
+    {project: lock.blocks, web: lock.blocksWeb, outputDirectory: 'web-blocks-4.0'},
+  ];
+
+  const publicSourceFiles = ['manju-kowai.k4.yml', 'build-provenance.json'];
+  for await (const file of glob('scene-*.k4.yml', {cwd: sourceDirectory})) publicSourceFiles.push(file);
 
   await mkdir(outputDirectory, {recursive: true});
   await Promise.all([
-    writeFile(path.join(outputDirectory, lock.output.path), sb3),
+    ...formats.map(async ({project}) => {
+      const sb3 = await readFile(path.join(storyDirectory, project.path));
+      assert.equal(sb3.byteLength, project.size, `${project.path} size differs from its artifact lock.`);
+      assert.equal(createHash('sha256').update(sb3).digest('hex'), project.sha256,
+        `${project.path} differs from its artifact lock.`);
+      await writeFile(path.join(outputDirectory, project.path), sb3);
+    }),
     ...[lockFilename, 'LICENSES.md', 'card-scenes.gif'].map((file) =>
       copyFile(path.join(storyDirectory, file), path.join(outputDirectory, file)),
     ),
-    ...['manju-kowai.k4.yml', 'build-provenance.json'].map((file) =>
+    ...publicSourceFiles.map((file) =>
       copyFile(path.join(sourceDirectory, file), path.join(outputDirectory, file)),
     ),
     copyFile(path.join(sourceDirectory, 'pose/THIRD_PARTY_NOTICES.md'), path.join(outputDirectory, 'THIRD_PARTY_NOTICES.md')),
@@ -63,40 +74,42 @@ export async function buildManjuKowai(outputDirectory: string): Promise<string> 
   await writeFile(path.join(outputDirectory, 'manju-kowai-source.zip'), zipSync(archive, {mtime: new Date(1980, 0, 1)}));
 
   const pose = provenance.poseParticipation;
-  const web = await buildPackagedWeb({
-    inputSb3Path,
-    outputSampleDirectory: outputDirectory,
-    rawWebConfig: {
-      enabled: true,
-      inputProfile: 'dsl4-workshop',
-      outputDirectory: 'web-4.0',
-      outputFilename: 'index.html',
-      maxOutputBytes: 64 * 1024 * 1024,
-      scriptMode: 'embedded',
-      assets: 'embedded-project',
-      audioUnlock: {enabled: false},
-      packager: {
-        package: '@turbowarp/packager',
-        version: '3.13.0',
-        options: {
-          target: 'html',
-          autoplay: true,
-          app: {windowTitle: 'まんじゅうこわい | TurboWarp紙芝居'},
-          cloudVariables: {mode: 'disabled'},
+  for (const format of formats) {
+    const web = await buildPackagedWeb({
+      inputSb3Path: path.join(storyDirectory, format.project.path),
+      outputSampleDirectory: outputDirectory,
+      rawWebConfig: {
+        enabled: true,
+        inputProfile: 'dsl4-workshop',
+        outputDirectory: format.outputDirectory,
+        outputFilename: 'index.html',
+        maxOutputBytes: 64 * 1024 * 1024,
+        scriptMode: 'embedded',
+        assets: 'embedded-project',
+        audioUnlock: {enabled: false},
+        packager: {
+          package: '@turbowarp/packager',
+          version: '3.13.0',
+          options: {
+            target: 'html',
+            autoplay: true,
+            app: {windowTitle: 'まんじゅうこわい | TurboWarp紙芝居'},
+            cloudVariables: {mode: 'disabled'},
+          },
         },
+        allowedOnlineDependencies: [
+          {urlPrefix: new URL('./', pose.modelFiles[0]!.url).href, purpose: 'ポーズの骨格推定モデル'},
+          {urlPrefix: pose.classifier.url, purpose: '学習済みポーズ分類モデル'},
+          {urlPrefix: 'https://storage.googleapis.com/tm-model/j-sxs6FA-/', purpose: '分類モデルファイルの公開先'},
+        ],
+        runtimeCapabilities: [{capability: 'camera', purpose: '任意のポーズ参加'}],
       },
-      allowedOnlineDependencies: [
-        {urlPrefix: new URL('./', pose.modelFiles[0]!.url).href, purpose: 'ポーズの骨格推定モデル'},
-        {urlPrefix: pose.classifier.url, purpose: '学習済みポーズ分類モデル'},
-        {urlPrefix: 'https://storage.googleapis.com/tm-model/j-sxs6FA-/', purpose: '分類モデルファイルの公開先'},
-      ],
-      runtimeCapabilities: [{capability: 'camera', purpose: '任意のポーズ参加'}],
-    },
-  });
-  assert(web.enabled);
-  assert.equal(web.output.path, lock.web.path);
-  assert.equal(web.output.size, lock.web.size);
-  assert.equal(web.output.sha256, lock.web.sha256);
+    });
+    assert(web.enabled);
+    assert.equal(web.output.path, format.web.path);
+    assert.equal(web.output.size, format.web.size);
+    assert.equal(web.output.sha256, format.web.sha256);
+  }
   return lock.runtime.version;
 }
 

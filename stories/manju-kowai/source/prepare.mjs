@@ -3,6 +3,7 @@ import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {stringify} from 'yaml';
 import {layerBackdropName, layerCostumeName, pngSize} from './install-layers.mjs';
+import {renderWallShadows, wallShadowActor, wallShadowLayer} from './wall-shadows.mjs';
 import {imaginationActor, imaginationBackdrop, imaginationCuts, imaginationFrames, imaginationFrameName} from './imagination-assets.mjs';
 
 const root = import.meta.dirname;
@@ -133,7 +134,7 @@ const bubbleStyles = Object.fromEntries(
 function speechActions(scene, cue, motion) {
   if (cue.kind === 'narration') {
     return [show('Caption','CaptionBlank',0,130),bringToFront('Caption'),setText(cue.text,'narration'),
-      wait(cue.seconds),hide('Caption')];
+      ...motion,wait(cue.seconds),hide('Caption')];
   }
   const lines = [];
   for (const line of cue.text.split('\n')) {
@@ -192,7 +193,10 @@ function imaginationActions(subject) {
 
 
 function prepareLayers(scene) {
-  return layerLayout[scene.id].layers.map(({actor, file, box}) => {
+  const {folder, layers} = layerLayout[scene.id];
+  const shadow = wallShadowLayer(scene, folder);
+  if (shadow) renderWallShadows(root, scene, layers, shadow.file);
+  return (shadow ? [shadow, ...layers] : layers).map(({actor, file, box}) => {
     const [x, y, width, height] = box;
     const [pixelWidth, pixelHeight] = pngSize(readFileSync(path.join(root, file)));
     const ratio = Math.min(width / pixelWidth, height / pixelHeight);
@@ -215,7 +219,16 @@ function layerActions(background, layers, mode) {
     stage(background),
     ...layers.flatMap(layer => {
       const {actor, skin, x, y, scale} = artworkPose(layer, mode);
-      return [show(actor, skin, x, y, scale), bringToFront(actor)];
+      const shown = [show(actor, skin, x, y, scale), bringToFront(actor)];
+      if (actor === wallShadowActor) {
+        shown.push({[`${actor}.setTransparency`]: 0}, {
+          [`${actor}.animate`]: {
+            to: {x: x + 1.4, y: y + .6, transparency: 22},
+            seconds: 3.2, easing: 'easeInOut', repeat: 20, alternate: true, background: true,
+          },
+        });
+      }
+      return shown;
     }),
   ];
 }
@@ -235,13 +248,14 @@ function prepareClosingPicture(scene, backgroundFile, layers) {
   }
   magick(path.join(root, backgroundFile), ...composite, '-sampling-factor', '4:4:4', '-quality', '94',
     '-strip', path.join(generated, layeredPicture));
-  return {
-    Bottom: 'assets/subtitles/bottom-' + scene.file,
-    Bubble: 'assets/subtitles/' + layeredPicture,
-    Left: 'assets/subtitles/left-' + scene.file,
-    Intertitle: 'assets/' + scene.file,
-    Hidden: 'assets/' + scene.file,
-  };
+  const full = 'assets/subtitles/' + layeredPicture;
+  const pictures = {Bubble: full, Intertitle: full, Hidden: full};
+  for (const [mode, frame] of Object.entries(captionArtwork)) {
+    const file = mode.toLowerCase() + '-' + layeredPicture;
+    fitCaptionArtwork(path.join(root, full), frame, file);
+    pictures[mode] = 'assets/subtitles/' + file;
+  }
+  return pictures;
 }
 
 function showClosingPicture(scene, pictures) {
@@ -254,21 +268,22 @@ function showClosingPicture(scene, pictures) {
 }
 
 function reactionActions(cue, layers, mode) {
-  if (!cue.reaction) return [];
-  const layer = layers.find(layer => layer.actor === cue.reaction);
-  const tracks = fearMotions[cue.reaction];
-  if (!layer || !tracks) throw new Error(`Unknown reaction actor: ${cue.reaction}`);
+  const actor = cue.sandalHop ? 'Matsu' : cue.reaction;
+  if (!actor) return [];
+  const layer = layers.find(layer => layer.actor === actor);
+  const tracks = cue.sandalHop ? [{dy: 6, seconds: 0.16, repeat: 3}] : fearMotions[actor];
+  if (!layer || !tracks) throw new Error(`Unknown reaction actor: ${actor}`);
   const {x, y, scale} = artworkPose(layer, mode);
   const ratio = (captionArtwork[mode]?.width ?? 960) / 960;
   // Independent axes with a short phase offset produce an oval; alternating tracks finish at rest.
-  return tracks.map(({dx, dy, magnify, seconds, delaySeconds}) => ({
-    [`${cue.reaction}.animate`]: {
+  return tracks.map(({dx, dy, magnify, seconds, delaySeconds, repeat = 5}) => ({
+    [`${actor}.animate`]: {
       to: {
         ...(dx === undefined ? {} : {x: x + dx * ratio}),
         ...(dy === undefined ? {} : {y: y + dy * ratio}),
         ...(magnify === undefined ? {} : {scale: scale * magnify}),
       },
-      seconds, easing: 'easeInOut', repeat: 5, alternate: true, background: true,
+      seconds, easing: 'easeInOut', repeat, alternate: true, background: true,
       ...(delaySeconds === undefined ? {} : {delaySeconds}),
     },
   }));
@@ -289,31 +304,35 @@ sections.settings.push(
 );
 sections.opening = [stage('Cover'),wait(3),{goto:scenes[0].id}];
 
+function fitCaptionArtwork(input, {width, height, gravity}, filename) {
+  magick(input,'-resize',`${width}x${height}`,'-gravity',gravity,'-background',dark,'-extent','960x720',
+    '-sampling-factor','4:4:4','-quality','89','-strip',path.join(generated,filename));
+}
+
 let outgoingPictures;
 for (const [index, scene] of scenes.entries()) {
   const original = scene.asset;
   const bottom = original + 'Bottom';
   const left = original + 'Left';
-  const animated = scene.cues.some(cue => cue.reaction);
+  const layers = prepareLayers(scene);
+  const layered = layers.some(layer => layer.actor === wallShadowActor) ||
+    scene.cues.some(cue => cue.reaction || cue.sandalHop);
   const background = layerBackdropName(scene);
   const backgroundFile = `assets/layers/${layerLayout[scene.id].folder}/background.jpg`;
   assets[background] = {kind: 'backdrop', name: background, bitmapResolution: 2};
-  if (!animated) assets[original] = backdrop('assets/'+scene.file);
-  const fitInput = path.join(root, animated ? backgroundFile : 'assets/'+scene.file);
+  if (!layered) assets[original] = backdrop('assets/'+scene.file);
+  const fitInput = path.join(root, layered ? backgroundFile : 'assets/'+scene.file);
   for (const [mode, asset] of [['Bottom', bottom], ['Left', left]]) {
-    const {width, height, gravity} = captionArtwork[mode];
     const file = `${mode.toLowerCase()}-${scene.file}`;
-    magick(fitInput,'-resize',`${width}x${height}`,'-gravity',gravity,'-background',dark,'-extent','960x720',
-      '-sampling-factor','4:4:4','-quality','89','-strip',path.join(generated,file));
+    fitCaptionArtwork(fitInput, captionArtwork[mode], file);
     assets[asset] = backdrop('assets/subtitles/'+file);
   }
-  const layers = prepareLayers(scene);
   const fullArtwork = layerActions(background, layers);
-  const defaultArtwork = animated ? fullArtwork : [stage(original)];
+  const defaultArtwork = layered ? fullArtwork : [stage(original)];
   const sceneActions = [
-    condition('Bottom', animated ? layerActions(bottom, layers, 'Bottom') : [stage(bottom)], [
-      condition('Left', animated ? layerActions(left, layers, 'Left') : [stage(left)],
-        animated ? fullArtwork : [condition('Bubble', fullArtwork, defaultArtwork)]),
+    condition('Bottom', layered ? layerActions(bottom, layers, 'Bottom') : [stage(bottom)], [
+      condition('Left', layered ? layerActions(left, layers, 'Left') : [stage(left)],
+        layered ? fullArtwork : [condition('Bubble', fullArtwork, defaultArtwork)]),
     ]),
   ];
   if (scene.openingBlackout) {
@@ -344,7 +363,7 @@ for (const [index, scene] of scenes.entries()) {
     const leftCue = [show('Caption',caption,-192,0),
       ...reactionActions(cue, layers, 'Left'), wait(cue.seconds), hide('Caption')];
     const cardCue = [
-      ...(animated ? layers.map(({actor}) => hide(actor)) : []),
+      ...(layered ? layers.map(({actor}) => hide(actor)) : []),
       stage('Intertitle'), show('Caption','CaptionBlank',0,0),
       setText(cue.text,'intertitle'), wait(cardHold), hide('Caption'),
       ...defaultArtwork, ...fullMotion, wait(cue.seconds-cardHold),
@@ -388,7 +407,12 @@ const story = {
   },
   textStyles:styles,
   bubbleStyles,
-  scenes:sections,
+  include: Object.keys(sections).map(id => `scene-${id}.k4.yml`),
 };
-const source = '# Generated from story-text.json by prepare.mjs.\n' + stringify(story,{lineWidth:0,aliasDuplicateObjects:false});
-writeFileSync(path.join(root,'manju-kowai.k4.yml'),source);
+const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
+const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
+for (const [id, actions] of Object.entries(sections)) {
+  const module = {scenes:{[id]:actions}};
+  writeFileSync(path.join(root,'scene-'+id+'.k4.yml'),generatedHeader + stringify(module,yamlOptions));
+}
+writeFileSync(path.join(root,'manju-kowai.k4.yml'),generatedHeader + stringify(story,yamlOptions));

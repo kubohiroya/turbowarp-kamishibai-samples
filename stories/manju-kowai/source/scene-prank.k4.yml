@@ -1,0 +1,890 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  prank:
+    - stage: Blackout
+    - wait: 0.8
+    - TransitionOverlay.setTransparency: 100
+    - TransitionOverlay.show:
+        skin: FadeWhite
+        x: 0
+        y: 0
+        scale: 100
+    - TransitionOverlay.setLayer: front
+    - TransitionOverlay.setTransparency:
+        from: 100
+        to: 0
+        seconds: 0.6
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - stage: PrankBottom
+          - WallShadows.show:
+              skin: WallShadowsPrank
+              x: 0
+              y: 33
+              scale: 81.66666666666667
+          - WallShadows.setLayer: front
+          - WallShadows.setTransparency: 0
+          - WallShadows.animate:
+              to:
+                x: 1.4
+                y: 33.6
+                transparency: 22
+              seconds: 3.2
+              easing: easeInOut
+              repeat: 20
+              alternate: true
+              background: true
+          - Andon.show:
+              skin: AndonPrank
+              x: 169.45833333333334
+              y: -13.055304585900068
+              scale: 17.104722792607802
+          - Andon.setLayer: front
+          - Hachi.show:
+              skin: HachiPrank
+              x: -112.29166666666667
+              y: 29.733333333333334
+              scale: 36.029411764705884
+          - Hachi.setLayer: front
+          - Kuma.show:
+              skin: KumaPrank
+              x: -47.775
+              y: 9.96917922948074
+              scale: 28.726968174204355
+          - Kuma.setLayer: front
+          - Pillow.show:
+              skin: PillowPrank
+              x: -143.73333333333332
+              y: -61.733333333333334
+              scale: 15.555555555555555
+          - Pillow.setLayer: front
+          - Kichi.show:
+              skin: KichiPrank
+              x: 96.77499999999999
+              y: -10.952879901960777
+              scale: 40.59313725490196
+          - Kichi.setLayer: front
+          - Matsu.show:
+              skin: MatsuPrank
+              x: -59.61666666666667
+              y: -56.115147058823524
+              scale: 70.13725490196077
+          - Matsu.setLayer: front
+          - Quilt.show:
+              skin: QuiltPrank
+              x: 2.45
+              y: -74.59823529411764
+              scale: 63.8921568627451
+          - Quilt.setLayer: front
+          - BunTray.show:
+              skin: BunTrayPrank
+              x: 124.95
+              y: -52.34166666666667
+              scale: 19.146730462519933
+          - BunTray.setLayer: front
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Left
+              then:
+                - stage: PrankLeft
+                - WallShadows.show:
+                    skin: WallShadowsPrank
+                    x: 48
+                    y: 0
+                    scale: 80
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 49.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonPrank
+                    x: 214
+                    y: -45.11540041067762
+                    scale: 16.755646817248458
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiPrank
+                    x: -62
+                    y: -3.2
+                    scale: 35.294117647058826
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaPrank
+                    x: 1.1999999999999957
+                    y: -22.560804020100502
+                    scale: 28.14070351758794
+                - Kuma.setLayer: front
+                - Pillow.show:
+                    skin: PillowPrank
+                    x: -92.80000000000001
+                    y: -92.80000000000001
+                    scale: 15.238095238095239
+                - Pillow.setLayer: front
+                - Kichi.show:
+                    skin: KichiPrank
+                    x: 142.8
+                    y: -43.055882352941175
+                    scale: 39.76470588235294
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuPrank
+                    x: -10.400000000000006
+                    y: -87.29647058823531
+                    scale: 68.70588235294117
+                - Matsu.setLayer: front
+                - Quilt.show:
+                    skin: QuiltPrank
+                    x: 50.4
+                    y: -105.40235294117647
+                    scale: 62.58823529411765
+                - Quilt.setLayer: front
+                - BunTray.show:
+                    skin: BunTrayPrank
+                    x: 170.4
+                    y: -83.60000000000001
+                    scale: 18.75598086124402
+                - BunTray.setLayer: front
+              else:
+                - stage: PrankLayered
+                - WallShadows.show:
+                    skin: WallShadowsPrank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonPrank
+                    x: 207.5
+                    y: -56.394250513347025
+                    scale: 20.944558521560573
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiPrank
+                    x: -137.5
+                    y: -4
+                    scale: 44.11764705882353
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaPrank
+                    x: -58.5
+                    y: -28.201005025125625
+                    scale: 35.175879396984925
+                - Kuma.setLayer: front
+                - Pillow.show:
+                    skin: PillowPrank
+                    x: -176
+                    y: -116
+                    scale: 19.047619047619047
+                - Pillow.setLayer: front
+                - Kichi.show:
+                    skin: KichiPrank
+                    x: 118.5
+                    y: -53.819852941176464
+                    scale: 49.705882352941174
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuPrank
+                    x: -73
+                    y: -109.12058823529412
+                    scale: 85.88235294117646
+                - Matsu.setLayer: front
+                - Quilt.show:
+                    skin: QuiltPrank
+                    x: 3
+                    y: -131.75294117647059
+                    scale: 78.23529411764706
+                - Quilt.setLayer: front
+                - BunTray.show:
+                    skin: BunTrayPrank
+                    x: 153
+                    y: -104.5
+                    scale: 23.444976076555022
+                - BunTray.setLayer: front
+    - TransitionOverlay.setLayer: front
+    - TransitionOverlay.setTransparency:
+        from: 0
+        to: 100
+        seconds: 1.4
+    - TransitionOverlay.hide: {}
+    - wait: 1.2
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                三人は小銭を出し合い、表通りで
+                蒸したてのまんじゅうを買いました。
+              style: narration
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      三人は小銭を出し合い、表通りで
+                      蒸したてのまんじゅうを買いました。
+                    style: narration
+                - wait: 7
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical4Line2
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Pillow.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - Quilt.hide: {}
+                            - BunTray.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  三人は小銭を出し合い、表通りで
+                                  蒸したてのまんじゅうを買いました。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: PrankLayered
+                            - WallShadows.show:
+                                skin: WallShadowsPrank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonPrank
+                                x: 207.5
+                                y: -56.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiPrank
+                                x: -137.5
+                                y: -4
+                                scale: 44.11764705882353
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaPrank
+                                x: -58.5
+                                y: -28.201005025125625
+                                scale: 35.175879396984925
+                            - Kuma.setLayer: front
+                            - Pillow.show:
+                                skin: PillowPrank
+                                x: -176
+                                y: -116
+                                scale: 19.047619047619047
+                            - Pillow.setLayer: front
+                            - Kichi.show:
+                                skin: KichiPrank
+                                x: 118.5
+                                y: -53.819852941176464
+                                scale: 49.705882352941174
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuPrank
+                                x: -73
+                                y: -109.12058823529412
+                                scale: 85.88235294117646
+                            - Matsu.setLayer: front
+                            - Quilt.show:
+                                skin: QuiltPrank
+                                x: 3
+                                y: -131.75294117647059
+                                scale: 78.23529411764706
+                            - Quilt.setLayer: front
+                            - BunTray.show:
+                                skin: BunTrayPrank
+                                x: 153
+                                y: -104.5
+                                scale: 23.444976076555022
+                            - BunTray.setLayer: front
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                八「戸はそっと。畳も鳴らすなよ」
+                熊「おい、おまえの腹が鳴ったぞ」
+              style: dialogue
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: -121
+                    y: 76
+                    scale: 100
+                - Voice.say:
+                    text: 戸はそっと。畳も鳴らすなよ
+                    seconds: 3.5
+                    styles:
+                      - prankHachi
+                - Voice.hide: {}
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: -54
+                    y: 37
+                    scale: 100
+                - Voice.say:
+                    text: おい、おまえの腹が鳴ったぞ
+                    seconds: 3.5
+                    styles:
+                      - prankKuma
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical4Line3
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Pillow.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - Quilt.hide: {}
+                            - BunTray.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  八「戸はそっと。畳も鳴らすなよ」
+                                  熊「おい、おまえの腹が鳴ったぞ」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: PrankLayered
+                            - WallShadows.show:
+                                skin: WallShadowsPrank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonPrank
+                                x: 207.5
+                                y: -56.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiPrank
+                                x: -137.5
+                                y: -4
+                                scale: 44.11764705882353
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaPrank
+                                x: -58.5
+                                y: -28.201005025125625
+                                scale: 35.175879396984925
+                            - Kuma.setLayer: front
+                            - Pillow.show:
+                                skin: PillowPrank
+                                x: -176
+                                y: -116
+                                scale: 19.047619047619047
+                            - Pillow.setLayer: front
+                            - Kichi.show:
+                                skin: KichiPrank
+                                x: 118.5
+                                y: -53.819852941176464
+                                scale: 49.705882352941174
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuPrank
+                                x: -73
+                                y: -109.12058823529412
+                                scale: 85.88235294117646
+                            - Matsu.setLayer: front
+                            - Quilt.show:
+                                skin: QuiltPrank
+                                x: 3
+                                y: -131.75294117647059
+                                scale: 78.23529411764706
+                            - Quilt.setLayer: front
+                            - BunTray.show:
+                                skin: BunTrayPrank
+                                x: 153
+                                y: -104.5
+                                scale: 23.444976076555022
+                            - BunTray.setLayer: front
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                吉が、枕もとにお盆をすべらせます。
+                まんじゅうは、くずれそうなほど山盛り。
+              style: narration
+          - wait: 8
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 130
+                    scale: 100
+                - Caption.setLayer: front
+                - Caption.setText:
+                    text: |-
+                      吉が、枕もとにお盆をすべらせます。
+                      まんじゅうは、くずれそうなほど山盛り。
+                    style: narration
+                - wait: 8
+                - Caption.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical4Line4
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 8
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Pillow.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - Quilt.hide: {}
+                            - BunTray.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  吉が、枕もとにお盆をすべらせます。
+                                  まんじゅうは、くずれそうなほど山盛り。
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: PrankLayered
+                            - WallShadows.show:
+                                skin: WallShadowsPrank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonPrank
+                                x: 207.5
+                                y: -56.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiPrank
+                                x: -137.5
+                                y: -4
+                                scale: 44.11764705882353
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaPrank
+                                x: -58.5
+                                y: -28.201005025125625
+                                scale: 35.175879396984925
+                            - Kuma.setLayer: front
+                            - Pillow.show:
+                                skin: PillowPrank
+                                x: -176
+                                y: -116
+                                scale: 19.047619047619047
+                            - Pillow.setLayer: front
+                            - Kichi.show:
+                                skin: KichiPrank
+                                x: 118.5
+                                y: -53.819852941176464
+                                scale: 49.705882352941174
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuPrank
+                                x: -73
+                                y: -109.12058823529412
+                                scale: 85.88235294117646
+                            - Matsu.setLayer: front
+                            - Quilt.show:
+                                skin: QuiltPrank
+                                x: 3
+                                y: -131.75294117647059
+                                scale: 78.23529411764706
+                            - Quilt.setLayer: front
+                            - BunTray.show:
+                                skin: BunTrayPrank
+                                x: 153
+                                y: -104.5
+                                scale: 23.444976076555022
+                            - BunTray.setLayer: front
+                            - wait: 4.6
+                          else:
+                            - wait: 8
+    - if:
+        condition:
+          compare:
+            left:
+              variable: captionMode
+            operator: ==
+            right: Bottom
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: -146
+              scale: 100
+          - Caption.setText:
+              text: |-
+                吉「しめしめ。どんな顔をするかな」
+                熊「しっ。起きるぞ、耳をすませ」
+              style: dialogue
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition:
+                compare:
+                  left:
+                    variable: captionMode
+                  operator: ==
+                  right: Bubble
+              then:
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: 142
+                    y: 28
+                    scale: 100
+                - Voice.say:
+                    text: しめしめ。どんな顔をするかな
+                    seconds: 3.5
+                    styles:
+                      - prankKichi
+                - Voice.hide: {}
+                - Voice.show:
+                    skin: VoiceBlank
+                    x: -54
+                    y: 37
+                    scale: 100
+                - Voice.say:
+                    text: しっ。起きるぞ、耳をすませ
+                    seconds: 3.5
+                    styles:
+                      - prankKuma
+                - Voice.hide: {}
+              else:
+                - if:
+                    condition:
+                      compare:
+                        left:
+                          variable: captionMode
+                        operator: ==
+                        right: Left
+                    then:
+                      - Caption.show:
+                          skin: Vertical4Line5
+                          x: -192
+                          y: 0
+                          scale: 100
+                      - wait: 7
+                      - Caption.hide: {}
+                    else:
+                      - if:
+                          condition:
+                            compare:
+                              left:
+                                variable: captionMode
+                              operator: ==
+                              right: Intertitle
+                          then:
+                            - WallShadows.hide: {}
+                            - Andon.hide: {}
+                            - Hachi.hide: {}
+                            - Kuma.hide: {}
+                            - Pillow.hide: {}
+                            - Kichi.hide: {}
+                            - Matsu.hide: {}
+                            - Quilt.hide: {}
+                            - BunTray.hide: {}
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setText:
+                                text: |-
+                                  吉「しめしめ。どんな顔をするかな」
+                                  熊「しっ。起きるぞ、耳をすませ」
+                                style: intertitle
+                            - wait: 3.4
+                            - Caption.hide: {}
+                            - stage: PrankLayered
+                            - WallShadows.show:
+                                skin: WallShadowsPrank
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - WallShadows.setLayer: front
+                            - WallShadows.setTransparency: 0
+                            - WallShadows.animate:
+                                to:
+                                  x: 1.4
+                                  y: 0.6
+                                  transparency: 22
+                                seconds: 3.2
+                                easing: easeInOut
+                                repeat: 20
+                                alternate: true
+                                background: true
+                            - Andon.show:
+                                skin: AndonPrank
+                                x: 207.5
+                                y: -56.394250513347025
+                                scale: 20.944558521560573
+                            - Andon.setLayer: front
+                            - Hachi.show:
+                                skin: HachiPrank
+                                x: -137.5
+                                y: -4
+                                scale: 44.11764705882353
+                            - Hachi.setLayer: front
+                            - Kuma.show:
+                                skin: KumaPrank
+                                x: -58.5
+                                y: -28.201005025125625
+                                scale: 35.175879396984925
+                            - Kuma.setLayer: front
+                            - Pillow.show:
+                                skin: PillowPrank
+                                x: -176
+                                y: -116
+                                scale: 19.047619047619047
+                            - Pillow.setLayer: front
+                            - Kichi.show:
+                                skin: KichiPrank
+                                x: 118.5
+                                y: -53.819852941176464
+                                scale: 49.705882352941174
+                            - Kichi.setLayer: front
+                            - Matsu.show:
+                                skin: MatsuPrank
+                                x: -73
+                                y: -109.12058823529412
+                                scale: 85.88235294117646
+                            - Matsu.setLayer: front
+                            - Quilt.show:
+                                skin: QuiltPrank
+                                x: 3
+                                y: -131.75294117647059
+                                scale: 78.23529411764706
+                            - Quilt.setLayer: front
+                            - BunTray.show:
+                                skin: BunTrayPrank
+                                x: 153
+                                y: -104.5
+                                scale: 23.444976076555022
+                            - BunTray.setLayer: front
+                            - wait: 3.6
+                          else:
+                            - wait: 7
+    - wait: 3

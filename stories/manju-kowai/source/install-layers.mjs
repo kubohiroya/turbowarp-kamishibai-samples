@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {imaginationBackdrop, imaginationFrames} from './imagination-assets.mjs';
 import {installPoseSupport} from './pose/install.mjs';
+import {wallShadowLayer} from './wall-shadows.mjs';
 
 const root = import.meta.dirname;
 
@@ -38,7 +39,11 @@ export function installLayers(archive, project) {
   const stage = project.targets.find(target => target.isStage);
   const actors = new Map(project.targets.filter(target => !target.isStage).map(target => [target.name, target]));
   const overlays = [{actor: 'TransitionOverlay', name: 'FadeBlack', file: 'assets/subtitles/blackout.png'},
-    imaginationBackdrop, ...imaginationFrames];
+    imaginationBackdrop, ...imaginationFrames,
+    ...scenes.flatMap(scene => {
+      const shadow = wallShadowLayer(scene, layout[scene.id].folder);
+      return shadow ? [{...shadow, name: layerCostumeName(scene, shadow.actor)}] : [];
+    })];
   for (const artwork of overlays) {
     let actor = actors.get(artwork.actor);
     if (!actor) {

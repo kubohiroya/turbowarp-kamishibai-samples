@@ -83,7 +83,7 @@ test('rejects an embedded authoring extension without definition forms', () => {
   old.extensionURLs!.kubohiroyakamishibaiauthoring4 =
     'data:text/javascript;base64,' +
     Buffer.from('Scratch.extensions.register({});').toString('base64');
-  assert.throws(() => verifyStructuredBlockSource(old, sourceText), /all nine definition forms/);
+  assert.throws(() => verifyStructuredBlockSource(old, sourceText), /must register each supported definition/);
 });
 
 test('rejects a pose form registered against the wrong argument', () => {

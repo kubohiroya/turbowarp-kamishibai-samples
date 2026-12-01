@@ -34,7 +34,7 @@
 
 ### 観客がポーズをまねる
 
-字幕を選ぶ画面の左下で「カメラでポーズ参加」をオンにします。吉・八・熊・松つぁんの台詞のあとに、それぞれのポーズ案内が出ます。「次へ」を押すか、映像と判定の準備ができてから15秒待つと上演が続きます。カメラの初期設定はオフです。
+字幕を選ぶ画面の左下で「カメラでポーズ参加」をオンにします。吉・八・熊・松つぁんの台詞のあとに、それぞれのポーズ案内が出ます。「次へ」を押すか、映像と判定の準備ができてから45秒待つと上演が続きます。カメラの初期設定はオフです。
 
 - 吉は片手を胸から肩の高さに上げ、小さく左右に動かします。
 - 八は片手で首元を押さえ、もう一方の手を頭上で横に払います。
@@ -43,7 +43,9 @@
 
 カメラは参加を選んだときにオンになり、終演または上演の中断でオフになります。タイトル画面ではカメラはオフです。4回のポーズ案内中だけ鏡像プレビューを表示します。「カメラでポーズ参加」をオンにすると、PoseNetと、学習済みのTeachable Machine分類モデルを取得し、映像を端末内で判定します。最初の取得にはインターネット接続が必要です。カメラやモデルを利用できない場合も上演できます。[学習済みモデル](https://teachablemachine.withgoogle.com/models/j-sxs6FA-/)
 
-学習済みモデルのクラスは `Kichi`、`Hachi`、`Kuma`、`Matsu`、`Other` です。ポーズ案内では、紙芝居の場面を全体表示したまま、PC幅では右、縦長の画面では下に認識パネルを表示します。パネルには5クラスのスコアをリアルタイムで表示し、対象のクラスを枠で示します。「対象 60%」と「動作」でそれぞれの判定を確認できます。対象クラスが最上位で信頼度60%以上になり、案内した動作も検出されたときに上演が進みます。使用するURLは台本の `assets.PoseClassifier`、各クラス名は `variables.poseClass…` にあります。台本でURLやクラス名を編集したときは、その台本を使って `install-layers.mjs` から再生成します。
+学習済みモデルのクラスは `Kichi`、`Hachi`、`Kuma`、`Matsu`、`Other` です。ポーズ案内中は、浦島太郎と同じく、カメラ映像を不透明度20%でステージ全体に重ねます。案内と判定はステージ上部に表示します。案内には登場人物の見本と手順を表示します。パネルには5クラスのスコアをリアルタイムで表示し、対象ポーズを保持できた場合は緑、別のポーズを認識した場合は赤、姿勢を合わせている途中は黄で示します。対象クラスが最上位で信頼度60%以上の状態を0.3秒保持し、案内した動作も検出されたときに上演が進みます。使用するURLは台本の `assets.PoseClassifier`、各クラス名は `variables.poseClass…` にあります。台本でURLやクラス名を編集したときは、その台本を使って `install-layers.mjs` から再生成します。
+
+冒頭では、草鞋を脱ぐ台詞に合わせて松つぁんが小さく2回跳ねます。行灯のある室内では、4人の輪郭をもとにした半透明の影が壁の上で揺れます。各場面の壁の範囲と影の位置は `wall-shadows.mjs` で調整できます。
 
 ## 第2場面の想像カット
 
@@ -65,7 +67,7 @@
 
 ## 編集用素材
 
-[manju-kowai.k4.yml](manju-kowai.k4.yml) が台本です。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.59をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.59の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.59)
+[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）を順に `include` します。SB3にもこの構成で収録しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.59をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.59の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.59)
 
 全形式に台詞の変更を反映する場合は、[story-text.json](story-text.json) を編集し、[prepare.mjs](prepare.mjs) で台本と字幕画像を再生成します。再生成には Node.js 24 以降、`yaml` と `fflate` パッケージ、ImageMagick が必要です。日本語フォントのファイルを指定する場合は `KAMISHIBAI_JAPANESE_FONT` を設定します。
 
@@ -75,10 +77,9 @@
 
 吹き出しの位置は、`story-text.json` の各場面にある `voices` で調整できます。`anchor` は絵の左上を基準とした480×360の座標です。`placement` は上が0度、右が90度です。人物の位置を変えたときは、吹き出し本体と尻尾が顔から離れるよう `anchor`、`distance`、`tailLength`、必要に応じて `offset` を調整します。
 
-編集を反映したSB3を作るには、付属のSB3を素材フォルダーの一つ上に置き、展開先で App 4.0.59 のCLIを実行します。画像ファイルを差し替えた場合は `install-layers.mjs` で新しい画像を素材入りSB3に反映します。背景は960×720のJPEG、人物と小物は透過PNGで用意してください。ここでは `/path/to/app` をApp 4.0.59のCLIがあるパッケージルートに置き換えます。
+シーン別YAMLの編集をSB3に反映するには、付属のSB3を素材フォルダーの一つ上に置き、展開先で App 4.0.59 のCLIを実行します。台詞と字幕画像を `story-text.json` から作り直すときだけ、先に `node prepare.mjs` を実行してください。画像ファイルを差し替えた場合は `install-layers.mjs` で新しい画像を素材入りSB3に反映します。背景は960×720のJPEG、人物と小物は透過PNGで用意してください。ここでは `/path/to/app` をApp 4.0.59のCLIがあるパッケージルートに置き換えます。
 
 ```sh
-node prepare.mjs
 node install-layers.mjs ../manju-kowai-4.0.sb3 ../manju-kowai-layer-base.sb3
 node /path/to/app/bin/turbowarp-kamishibai.mjs build-dsl4 \
   --embedded-source-documents --base ../manju-kowai-layer-base.sb3 \
@@ -87,6 +88,17 @@ node /path/to/app/bin/turbowarp-kamishibai.mjs build-dsl4 \
   --control-profile production --channel bundled --replace-existing
 ```
 
+ブロック台本版を作るには、上で生成したSB3を土台に、シーン別YAMLを編集可能なブロックへ変換します。親台本の include ブロックが場面別の文書を参照します。
+
+```sh
+node /path/to/app/bin/turbowarp-kamishibai.mjs author-block-dsl \
+  --input manju-kowai.k4.yml --base ../manju-kowai-edited.sb3 \
+  --output ../manju-kowai-blocks-authoring.sb3 --max-source-bytes 262144
+node /path/to/app/bin/turbowarp-kamishibai.mjs migrate-embedded-yaml \
+  --input ../manju-kowai-blocks-authoring.sb3 --output ../manju-kowai-blocks-4.0.sb3 \
+  --entry-file manju-kowai.k4.yml
+```
+
 生成元の公開タグ、コミット、配布SB3・CLI・再生ランタイムのハッシュ、認識モデルのURLとハッシュ、成果物のハッシュは [build-provenance.json](build-provenance.json) に記録しています。
 
-ポーズの判定と参加画面のソースは [pose](pose/) にあります。同梱の作品SB3から再生成する場合は、収録済みのポーズ拡張機能が使われます。拡張機能を作り直す場合は、Node.js 24 以降と `esbuild`、`@tensorflow/tfjs@4.22.0`、`@tensorflow-models/posenet@2.2.2`、`@teachablemachine/pose@0.8.6`、`@kubohiroya/turbowarp-teachable-machine@4.4.0` をインストールし、`node pose/build.mjs` を実行します。
+ポーズの判定と参加画面のソースは [pose](pose/) にあります。同梱の作品SB3から再生成する場合は、収録済みのポーズ拡張機能が使われます。拡張機能を作り直す場合は、Node.js 24 以降、ImageMagick、`esbuild`、`@tensorflow/tfjs@4.22.0`、`@tensorflow-models/posenet@2.2.2`、`@teachablemachine/pose@0.8.6`、`@kubohiroya/turbowarp-teachable-machine@4.4.0` をインストールし、`node pose/build.mjs` を実行します。

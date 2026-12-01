@@ -24,18 +24,32 @@
     "cli": {
       "filename": "kubohiroya-turbowarp-kamishibai-app-4.0.59.tgz",
       "sha256": "ac02f38a7b0c5a6ab99386fcf939d403a6429e85fd329e9742c6732d61e3fa8c"
+    },
+    "blockAuthoringRuntime": {
+      "sha256": "fb125bda7b8690a010c30935304713cc8304bcc68b96eed7d698542f20d81018",
+      "size": 3905607
     }
   },
   "outputs": [
     {
       "path": "manju-kowai-4.0.sb3",
-      "size": 28279126,
-      "sha256": "12e84d9fe52b1ff997d420a5977a980bdc4c7e6bd5ef30ca42833ea2d04c2954"
+      "size": 26253388,
+      "sha256": "6e487f3a28ba297e7ba57d966ac32d6fd7756f6c8f11f569653de8ca5cfb9d27"
     },
     {
       "path": "web/index.html",
-      "size": 44017506,
-      "sha256": "1abf91b563ef303fdba0eb841b8fed2870e9c14adf19ad73cc111bd06bf02503"
+      "size": 41653086,
+      "sha256": "e2070c1b3c6859d949d1e7151d085aeb89d4f1915445c3de780273cd40715507"
+    },
+    {
+      "path": "manju-kowai-blocks-4.0.sb3",
+      "size": 26489364,
+      "sha256": "19cf3760958251f76fdd1b3d389460f11df700856c1d401acfecd3e31f10eb75"
+    },
+    {
+      "path": "web-blocks-4.0/index.html",
+      "size": 42647540,
+      "sha256": "f509981279e0ef3d33397838fa5aabf659dcab3e071d51f20a61b072ed0476e0"
     }
   ],
   "layeredArtwork": {
@@ -56,7 +70,7 @@
   },
   "poseParticipation": {
     "extensionId": "manjupose",
-    "sha256": "1148b8137cc5328ee2031badf0345d0d89d6ced7efafdac20f551f65e17d6d69",
+    "sha256": "fb11bd85eed629954e2179c7a7942398bab05bf0bd4b45a77a9d714f3d489e3d",
     "estimator": "PoseNet MobileNetV1 0.75 stride 16",
     "modelSource": "GitHub Pages",
     "enabledByDefault": false,
@@ -117,7 +131,9 @@
           "sha256": "0bfbf35ad4b38c8192533465a8043cd15ba51fc6fac59bf3e390f9ffe7833485",
           "size": 5898000
         }
-      ]
-    }
+      ],
+      "minimumHoldSeconds": 0.3
+    },
+    "timeoutSeconds": 45
   }
 }

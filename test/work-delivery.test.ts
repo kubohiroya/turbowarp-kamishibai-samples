@@ -8,7 +8,7 @@ import {renderDeliveryRows} from '../scripts/build-site.ts';
 test('keeps heading play links and editor links matched to the delivered formats on home and detail pages', async () => {
   const catalog = await readWorksCatalog('site/works.json');
   const features = {urashimaWeb: true, urashimaDsl4Web: true, myUrashimaDsl4Web: true};
-  for (const id of ['urashima', 'my-urashima']) {
+  for (const id of ['urashima', 'my-urashima', 'manju-kowai']) {
     const work = catalog.works.find((entry) => entry.id === id)!;
     const rows = workDelivery(work)!;
     for (const detail of [false, true]) {
@@ -22,7 +22,7 @@ test('keeps heading play links and editor links matched to the delivered formats
         assert.equal(Boolean(play), Boolean(row.web));
         if (row.web) {
           assert.equal(play![1], detail ? row.web.replace(`stories/${id}/`, '') : row.web);
-          assert(heading.includes('data-capability-launch="camera"'));
+          assert.equal(heading.includes('data-capability-launch="camera"'), Boolean(work.capabilities?.camera));
         }
         assert(!card.includes('class="button"'));
         const editorLink = card.match(/class="twpe-edit-button" href="([^"]+)"/u);
@@ -64,5 +64,5 @@ test('rejects undeclared artifacts, external block scripts, and another configur
   assert.throws(() => validateWorkDelivery(badScript, work), /Block scripts must be embedded/u);
   const badWeb = structuredClone(original);
   badWeb[1]!.web = original[0]!.web;
-  assert.throws(() => validateWorkDelivery(badWeb, work), /No Web build/u);
+  assert.throws(() => validateWorkDelivery(badWeb, work), /Do not reuse a YAML Web build/u);
 });

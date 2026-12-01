@@ -580,13 +580,16 @@
       },
       "artifacts": {
         "source-yaml": {
-          "href": "stories/manju-kowai/manju-kowai.k4.yml"
+          "href": "stories/manju-kowai/manju-kowai.k4.yml",
+          "note": "親台本とシーン別YAMLは編集素材ZIPでまとめて取得できます。"
         },
         "sb3-yaml": {
-          "href": "stories/manju-kowai/manju-kowai-4.0.sb3"
+          "href": "stories/manju-kowai/manju-kowai-4.0.sb3",
+          "note": "親台本から場面別YAMLを include します。"
         },
         "sb3-blocks": {
-          "unavailableReason": "この作品はYAML台本版を配布しています。"
+          "href": "stories/manju-kowai/manju-kowai-blocks-4.0.sb3",
+          "note": "親台本の include ブロックから場面別のブロック台本を読み込みます。"
         },
         "html": {
           "href": "stories/manju-kowai/web-4.0/"
@@ -594,10 +597,16 @@
       },
       "actions": [
         {
-          "label": "Web版でプレイ",
+          "label": "YAML版で再生",
           "href": "stories/manju-kowai/web-4.0/",
           "style": "primary",
           "launch": "web"
+        },
+        {
+          "label": "ブロック台本版で再生",
+          "href": "stories/manju-kowai/web-blocks-4.0/",
+          "launch": "web",
+          "style": "secondary"
         }
       ]
     }

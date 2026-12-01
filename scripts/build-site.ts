@@ -1319,8 +1319,10 @@ ${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/manju-kowai/
 <h1>まんじゅうこわい</h1>
 <p>${escapeHtml(work.summary)} 上演時間は約3分35秒です。</p>
 <img src="card-scenes/03.webp" alt="松つぁんが袖で顔を隠して身をすくめる告白の場面" width="480" height="360">
-<p><a href="web-4.0/">Web版でプレイ</a> ／ <a href="manju-kowai-source.zip" download>編集素材ZIP</a></p>
-<p>字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、認識パネルはPCでは場面の右、縦長の画面では下に表示されます。場面全体と5クラスの認識スコアを同時に確認できます。</p>
+<p><a href="web-blocks-4.0/">ブロック台本版で再生</a> ／ <a href="manju-kowai-blocks-4.0.sb3" download>ブロック台本版SB3をダウンロード</a></p>
+<p><a href="web-4.0/">YAML版で再生</a> ／ <a href="manju-kowai-source.zip" download>編集素材ZIP</a></p>
+<p>YAML版は親台本の include で、ブロック台本版は親台本の include ブロックで場面別の台本を読み込みます。親台本とシーン別YAMLは編集素材ZIPに入っています。</p>
+<p>字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、ポーズ認識中はカメラ映像を半透明でステージ全体に重ねます。ステージ上部の見本と手順をまねます。対象のスコアが60%以上で最上位の状態が0.3秒続き、動作も成立すると上演が続きます。認識の待ち時間は準備完了から最大45秒です。</p>
 ${renderArtifactFormats(work, () => true, '', resolveHref)}
 <p>対応App <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}">${version}</a> ／ <a href="build-provenance.json">生成記録</a> ／ <a href="LICENSES.md">ライセンス</a></p>
 </main>
