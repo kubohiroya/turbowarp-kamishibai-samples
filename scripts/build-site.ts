@@ -518,6 +518,12 @@ function renderWorkCard(work: WorkCard, features: SiteFeatures): string {
   const title = titleHref
     ? `<a class="work-card__title-link" href="${escapeHtml(titleHref)}">${escapeHtml(work.title)}</a>`
     : escapeHtml(work.title);
+  const imageRights = work.thumbnail && work.thumbnail.rightsHolder !== work.rightsHolder
+    ? `／画像：${escapeHtml(work.thumbnail.rightsHolder)}`
+    : '';
+  const imageTerms = work.thumbnail
+    ? `（<a href="${escapeHtml(work.thumbnail.licenseHref)}">利用条件</a>）`
+    : '';
   const thumbnailImage = work.thumbnail
     ? `<picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="${escapeHtml(work.thumbnail!.slides[0]!.src)}">
@@ -531,7 +537,6 @@ function renderWorkCard(work: WorkCard, features: SiteFeatures): string {
               ${thumbnailImage}
             </button>
           </div>
-          <figcaption>${escapeHtml(work.thumbnail.rightsHolder)}（<a href="${escapeHtml(work.thumbnail.licenseHref)}">利用条件</a>）</figcaption>
         </figure>
 `
     : '';
@@ -540,8 +545,7 @@ ${thumbnail}        <h3>${title}</h3>
         <p class="work-card__summary">${escapeHtml(work.summary.replaceAll('DSL 4.0実行版', 'DSL4.0実行版'))}</p>
         <dl class="work-meta">
           <div><dt>更新日</dt><dd><time datetime="${work.updatedAt}">${formatDisplayDate(work.updatedAt)}</time></dd></div>
-          <div><dt>作者</dt><dd>${escapeHtml(work.creator)}</dd></div>
-          <div><dt>著作権者</dt><dd>${escapeHtml(work.rightsHolder)}</dd></div>
+          <div><dt>著作権者</dt><dd>${escapeHtml(work.rightsHolder)}${imageRights}${imageTerms}</dd></div>
         </dl>
         ${renderWorkCardActions(work, features)}
       </article>`;
@@ -620,8 +624,6 @@ export function renderRootIndex(
     .work-card__scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transition: transform .2s ease; }
     .work-card__scene-button:hover img { transform: scale(1.015); }
     .work-card__scene-button:focus-visible { outline: 4px solid #f2a33a; outline-offset: -4px; }
-    .work-card__scene figcaption { padding: .4rem 16px 0; color: var(--muted); font-size: .78rem; line-height: 1.5; }
-    .work-card__scene figcaption a { color: inherit; }
     .work-card h3 { grid-row: 2; margin: 0; font-size: 1.15rem; line-height: 1.45; }
     .work-card__title-link { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .16em; }
     .work-card__title-link:hover { text-decoration-thickness: .12em; }
@@ -630,6 +632,7 @@ export function renderRootIndex(
     .work-meta div { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: .4rem; }
     .work-meta dt { color: var(--muted); font-weight: 700; }
     .work-meta dd { min-width: 0; margin: 0; }
+    .work-meta a { color: var(--accent); text-underline-offset: .14em; }
     .work-card__actions { grid-row: 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 6px; padding-top: .65rem; border-block-start: 1px solid var(--line); }
     .work-card__action { display: flex; min-width: 0; min-height: 48px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 2px; border: 1px solid var(--line); border-radius: 8px; color: var(--accent); font-size: .8rem; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; }
     a.work-card__action:hover { background: var(--site-accent-soft, #f5e1d8); border-color: var(--accent); }
