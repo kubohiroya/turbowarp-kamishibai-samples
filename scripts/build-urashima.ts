@@ -1,3 +1,4 @@
+import {urashima3Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
@@ -12,7 +13,6 @@ import type {
   ProfileLock,
   StoryConfig,
   StoryProfileConfig,
-import {urashima3Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 } from './story-config.ts';
 
 export type {ProfileLock};

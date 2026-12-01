@@ -1,3 +1,4 @@
+import {urashima4Directory} from './urashima-packages.ts';
 import {
   createLegacyBlockDiagnosticFixture,
   editorControlClick,
@@ -5,7 +6,6 @@ import {
   loadVerifiedBlockProject,
   openBlockEditor,
   selectBlockEditorStage,
-import {urashima4Directory} from './urashima-packages.ts';
 } from './block-diagnostic-fixture.ts';
 import {canonicalDsl4ProjectStory, composeDsl4Source, readExportedDsl4Source} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';

@@ -1,3 +1,4 @@
+import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, rename, writeFile} from 'node:fs/promises';
@@ -11,7 +12,6 @@ import type {
   Dsl4InputsLock,
   Dsl4PoseModelRecord,
   MaterializedInput,
-import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 } from './dsl4.ts';
 
 export type FetchLike = (input: URL | string, init?: RequestInit) => Promise<Response>;

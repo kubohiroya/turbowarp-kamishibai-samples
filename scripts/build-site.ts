@@ -1,10 +1,10 @@
+import {copyUrashimaPublication, urashima3Directory, urashima4Directory} from './urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {copyFile, cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-import {copyUrashimaPublication, urashima3Directory, urashima4Directory} from './urashima-packages.ts';
 import {editorProjectUrl, renderEditorButton} from './editor-button.ts';
 import {assetModeLabels, scriptFormatLabels, workDelivery, type WorkDelivery} from './work-delivery.ts';
 import {readDsl4StoryConfig, readTutorialStoryConfig} from './story-config.ts';
