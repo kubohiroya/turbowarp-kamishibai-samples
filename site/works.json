@@ -516,18 +516,18 @@
           "note": "分割した言語稿と素材は作品ページを参照してください。"
         },
         "sb3-yaml": {
-          "unavailableReason": "選択肢ラベルに対応するAppの公開版での検証後に提供します。"
+          "unavailableReason": "作品ページで日・英・仏の再生用SB3を配布しています。"
         },
         "sb3-blocks": {
-          "unavailableReason": "選択肢ラベルに対応するAppの公開版での検証後に提供します。"
+          "unavailableReason": "公開準備中です。"
         },
         "html": {
-          "unavailableReason": "選択肢ラベルに対応するAppの公開版での検証後に提供します。"
+          "unavailableReason": "公開準備中です。"
         }
       },
       "actions": [
         {
-          "label": "台本と作り方を見る",
+          "label": "再生用SB3と台本を見る",
           "style": "primary",
           "href": "stories/lighthouse/"
         }

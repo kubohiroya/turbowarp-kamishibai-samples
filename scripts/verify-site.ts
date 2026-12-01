@@ -5,14 +5,18 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 import {validateBundle} from '@kubohiroya/turbowarp-kamishibai-app/builder';
+import {strFromU8, unzipSync} from 'fflate';
 import {
   NAVIGATION_CONTRACT,
   SITE_SHELL_CSS_URL,
   renderSiteNavigation,
 } from '@kubohiroya/turbowarp-kamishibai-site-navigation';
 
+import {appRuntimeIdentity, readAppRelease} from './app-dependency.ts';
+import {lighthousePlaybackLanguages, type LighthousePlaybackManifest} from './build-lighthouse.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 import {verifyMyUrashimaOutput} from './build-my-urashima.ts';
+import type {ScratchProject} from './scratch.ts';
 import type {
   FileRecord,
   MyUrashimaDsl4Manifest,
@@ -100,6 +104,34 @@ async function verifyFile(
   assert.equal(contents.length, record.size, `${description} size mismatch.`);
   assert.equal(sha256(contents), record.sha256, `${description} SHA-256 mismatch.`);
   return contents;
+}
+
+export async function verifyLighthousePlaybackPage(outputDirectory: string): Promise<void> {
+  const directory = path.join(outputDirectory, 'stories/lighthouse');
+  const [html, manifestJson, release] = await Promise.all([
+    verifyLinks(path.join(directory, 'index.html')),
+    readFile(path.join(directory, 'playback-manifest.json'), 'utf8'),
+    readAppRelease(outputDirectory),
+  ]);
+  verifyNoPlusHeader(html, 'stories/lighthouse/index.html');
+  const manifest = JSON.parse(manifestJson) as LighthousePlaybackManifest;
+  assert.deepEqual(manifest.runtime, appRuntimeIdentity(release));
+  assert.deepEqual(
+    manifest.outputs.map(({locale, path: filename}) => [locale, filename]),
+    lighthousePlaybackLanguages.map(({locale, filename}) => [locale, filename]),
+  );
+  await Promise.all(manifest.outputs.map(async (record) => {
+    assert(html.includes(`href="${record.path}" download`));
+    const bytes = await verifyFile(directory, record, `Lighthouse ${record.locale} SB3`);
+    const project = JSON.parse(strFromU8(unzipSync(bytes)['project.json']!)) as ScratchProject;
+    const compiled = project.extensionStorage?.kubohiroyakamishibai4?.components
+      ?.kubohiroyakamishibairuntime4?.compiled as {
+        story?: {localization?: {default: string; tracks: Record<string, unknown>}};
+      } | undefined;
+    const localization = compiled?.story?.localization;
+    assert.equal(localization?.default, record.locale, `${record.path} has the wrong default language.`);
+    assert.deepEqual(Object.keys(localization.tracks), [record.locale], `${record.path} must contain one language.`);
+  }));
 }
 
 async function verifyProfile(
@@ -262,6 +294,7 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
         (contents) => JSON.parse(contents) as {$id: string},
       ),
       readFile(path.join(outputDirectory, 'WORKS_POLICY.md'), 'utf8'),
+      verifyLighthousePlaybackPage(outputDirectory),
     ]);
 
   for (const filename of publishedFiles.filter((file) => file.endsWith('.html'))) {
