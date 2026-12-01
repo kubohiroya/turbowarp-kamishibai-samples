@@ -143,6 +143,9 @@ export async function verifyLighthousePlaybackPage(outputDirectory: string): Pro
     for (const actor of ['MioEyes', 'RenEyes']) {
       assert.deepEqual(costumes(actor), ['eyes-open', 'eyes-closed']);
     }
+    for (const actor of ['MioMouth', 'RenMouth']) {
+      assert.deepEqual(costumes(actor), ['mouth-closed', 'mouth-open']);
+    }
     assert.deepEqual(costumes('MioArm'), ['灯台を指差す', '胸の前で握り拳']);
     assert.deepEqual(costumes('RenArm'), ['手のひらを上に向ける', '人差し指を掲げる']);
   }
