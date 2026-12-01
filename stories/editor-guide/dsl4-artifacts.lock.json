@@ -17,13 +17,13 @@
   "sources": [
     {
       "path": "lesson-01.k4.yml",
-      "size": 2060,
-      "sha256": "a009e9973bef0093bcbe1c9baa961d5f16bf2e3c0a249c4e6a6477aa7c7c9d14"
+      "size": 2100,
+      "sha256": "85515dd63e898273dc2705e925bb5f461de889a79afcd5dbe5221813af4f0046"
     },
     {
       "path": "lesson-02.k4.yml",
-      "size": 1904,
-      "sha256": "ee93cad2aaa65300fcfd3843786b41a5a4bf95f93081adf6db1a4ae46c2d7bad"
+      "size": 1944,
+      "sha256": "6939e0a6450530035d58ce25d8fc5ffadf0ead1db491f3ddeff3abf2b8d4b958"
     },
     {
       "path": "guide.svg",
@@ -54,13 +54,13 @@
   "outputs": {
     "lesson-01": {
       "path": "editor-guide-01-4.0.sb3",
-      "size": 1462593,
-      "sha256": "897c124476d89f30088532ae539196d836d0b7a2b0b9b3715e4153f3b15d4ed3"
+      "size": 1462623,
+      "sha256": "9ab446e0be4bf7276fbac18171977bc936ac97d2dc8aa51b34b92d5930dc11db"
     },
     "lesson-02": {
       "path": "editor-guide-02-4.0.sb3",
-      "size": 1462180,
-      "sha256": "26e1bc31d5d38aad105e5cdc29eed2de8a4f65889c6b8e2889173924f2c4c2d6"
+      "size": 1462203,
+      "sha256": "88f43ef5ee6c8aef9b309576b6c98e03ccdef679081e00ad806c0d7d3234c59a"
     }
   }
 }

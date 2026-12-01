@@ -17,8 +17,8 @@
   "sources": [
     {
       "path": "main.k4.yml",
-      "size": 1352,
-      "sha256": "2ac15098c070b4968b5e546fec8eb8ddb85e48289b6f9eb62171649325eb5e14"
+      "size": 1392,
+      "sha256": "47a5f7aa239737bbac9e2ad46c2d66d00677176307361b633dbcc5321d4dfbd2"
     },
     {
       "path": "narrator.svg",
@@ -44,13 +44,13 @@
   "outputs": {
     "yaml": {
       "path": "three-visits-4.0.sb3",
-      "size": 1459239,
-      "sha256": "6d4639e22cdd1c1a0c940062d5e4f100044b1dff06e77440e5b4985d30a2d886"
+      "size": 1459263,
+      "sha256": "8d7aaa38921ea57a3767e32a3787f8f6f015648f2d69765e6b1b5f1727e9eacc"
     },
     "blocks": {
       "path": "three-visits-blocks-4.0.sb3",
-      "size": 1647861,
-      "sha256": "24e18326ab4f0d0d533c84bf71469152d8aef3302b79d18831f88880cc114b24"
+      "size": 1647886,
+      "sha256": "fba1289af104077d45e833d9ac387fd96e6eb773f1b3ff0c6e2fc8a6ae2b17d3"
     }
   },
   "web": {
@@ -59,14 +59,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "three-visits-4.0.sb3",
-      "size": 1459239,
-      "sha256": "6d4639e22cdd1c1a0c940062d5e4f100044b1dff06e77440e5b4985d30a2d886"
+      "size": 1459263,
+      "sha256": "8d7aaa38921ea57a3767e32a3787f8f6f015648f2d69765e6b1b5f1727e9eacc"
     },
     "output": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 8108659,
-      "sha256": "e03d3720b7192de6ce6336ca9a9e646923aa55b982908a29cdbd20533ca273a2"
+      "size": 8108684,
+      "sha256": "0ed80b7af49fd26de5ce8d2531997a6f5697faaa7190d2279ca3c8b6050c0cc0"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -118,14 +118,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "three-visits-blocks-4.0.sb3",
-      "size": 1647861,
-      "sha256": "24e18326ab4f0d0d533c84bf71469152d8aef3302b79d18831f88880cc114b24"
+      "size": 1647886,
+      "sha256": "fba1289af104077d45e833d9ac387fd96e6eb773f1b3ff0c6e2fc8a6ae2b17d3"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",
       "contentType": "text/html",
-      "size": 9048167,
-      "sha256": "c855c48ffbdbb98ab976c83613069485d16c661a204ccc7aa53b5528ecc9747d"
+      "size": 9048202,
+      "sha256": "f75f56bb7d06f26d5a8b01a74038bf75733d1e91385878b8fbe650762e92fe18"
     },
     "packager": {
       "package": "@turbowarp/packager",
