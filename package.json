@@ -65,7 +65,6 @@
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "3.2.5",
-    "@kubohiroya/turbowarp-kamishibai-samples-lighthouse": "workspace:*",
     "fflate": "0.8.3"
   },
   "devDependencies": {
