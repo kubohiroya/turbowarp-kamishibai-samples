@@ -1,3 +1,4 @@
+import {tekonaStoryRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
 /** Shared steps of the tekona workshop rehearsals in TurboWarp Plus Editor. */
 import assert from 'node:assert/strict';
 import {copyFile, readFile} from 'node:fs/promises';
@@ -7,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import type {BrowserContext, Page} from 'playwright';
 
 import {editorControlClick} from './block-diagnostic-fixture.ts';
-import {costumeNames, placeholderModelUrl} from '../resources/tekona-workshop/assistant/compose-participants.js';
+import {costumeNames, placeholderModelUrl} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const substituteModel = path.join(projectRoot, 'stories/urashima/pose-models/3and4');
@@ -45,7 +46,7 @@ export async function participantPictures(outputDirectory: string, images: strin
     const extension = images ? '.png' : '.svg';
     const file = path.join(outputDirectory, `${name}${extension}`);
     await copyFile(images ? path.join(images, `${name}.png`)
-      : path.join(projectRoot, `stories/tekona/assets/${fallback[name]}.svg`), file);
+      : path.join(tekonaStoryRoot, `assets/${fallback[name]}.svg`), file);
     files.push({name, file});
   }
   return files;

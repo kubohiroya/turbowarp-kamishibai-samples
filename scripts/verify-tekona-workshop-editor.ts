@@ -1,3 +1,4 @@
+import {tekonaStoryRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
 /**
  * Rehearse the assistant's workshop integration in TurboWarp Plus Editor (external YAML version):
  * open the workshop SB3, replace the seat sprite's three costumes (stand, kime, rejected), compose the story YAML
@@ -21,7 +22,7 @@ import {participantPictures, replaceCostumes, routeSubstituteModels} from './tek
 import {
   composeParticipants,
   parseSubmission,
-} from '../resources/tekona-workshop/assistant/compose-participants.js';
+} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const editorUrl = process.env.TURBOWARP_PLUS_EDITOR_URL ??
@@ -111,7 +112,7 @@ async function main() {
   const pictures = await participantPictures(outputDirectory, images);
   const storyPath = path.join(outputDirectory, 'tekona.k4.yml');
   await writeFile(storyPath, composeParticipants(
-    await readFile(path.join(projectRoot, 'stories/tekona/tekona.k4.yml'), 'utf8'), [submission]));
+    await readFile(path.join(tekonaStoryRoot, 'tekona.k4.yml'), 'utf8'), [submission]));
   const browser = await chromium.launch({
     args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
   });

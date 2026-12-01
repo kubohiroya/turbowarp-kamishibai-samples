@@ -1,12 +1,13 @@
+import {tekonaStoryRoot} from '@kubohiroya/turbowarp-kamishibai-samples-tekona';
 import {readFile} from 'node:fs/promises';
 
 import {describe, expect, it} from 'vitest';
 import {parse} from 'yaml';
 
-import {tekonaSourceModules} from '../scripts/tekona-source-modules.ts';
-import {composeSlots, placeholderModelUrl} from '../resources/tekona-workshop/assistant/compose-participants.js';
+import {tekonaSourceModules} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/source-modules';
+import {composeSlots, placeholderModelUrl} from '@kubohiroya/turbowarp-kamishibai-samples-tekona/compose-participants';
 
-const source = await readFile(new URL('../stories/tekona/tekona.k4.yml', import.meta.url), 'utf8');
+const source = await readFile(tekonaStoryRoot + 'tekona.k4.yml', 'utf8');
 
 describe('Tekona internal scene documents', () => {
   for (const slots of [0, 20]) {
@@ -35,7 +36,7 @@ describe('Tekona internal scene documents', () => {
 });
 
 const config = JSON.parse(
-  await readFile(new URL('../stories/tekona/workshop.config.json', import.meta.url), 'utf8'),
+  await readFile(tekonaStoryRoot + 'workshop.config.json', 'utf8'),
 ) as {sceneSwitches: Record<string, string>};
 
 describe('Tekona suitors switched by story constants', () => {

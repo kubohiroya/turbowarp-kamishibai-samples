@@ -41,9 +41,9 @@
       "sha256": "d9df6ae9146c19bd81e38eefce482ae0ad6fd642b5f9516afae074a0e6b1731e"
     },
     {
-      "path": "scripts/tekona-source-modules.ts",
-      "size": 3166,
-      "sha256": "fdb69335a2dab5caff93866aad5234738fab200acdf30bd5a1f207173ef4ce86"
+      "path": "source-modules.js",
+      "size": 2923,
+      "sha256": "65ee8674be6215deaba135ae135327dab6326d4742c5412339689e0bb763f40e"
     }
   ],
   "outputs": {
