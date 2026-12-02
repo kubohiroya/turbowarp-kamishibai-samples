@@ -21,6 +21,7 @@ interface Builder {
   refreshRuntime: (sourceDirectory: string) => Promise<void>;
 }
 interface Services {
+  arrangeSb3(archive: Uint8Array): Uint8Array;
   buildEditableBlockSource(
     input: string,
     sourceDirectory: string,

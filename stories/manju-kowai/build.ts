@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {zipSync} from 'fflate';
 
 import {projectRoot} from '../../scripts/app-dependency.ts';
+import {arrangeSb3} from '../../scripts/arrange-sb3.ts';
 import {buildPackagedWeb} from '../../scripts/build-packaged-web.ts';
 import {fetchSb3Assets} from '../../scripts/sb3-assets.ts';
 export {default as manjuMusicCredit} from './source/music-credit.json' with {type: 'json'};
@@ -20,7 +21,7 @@ interface Artifact {
 
 export async function buildManjuKowai(
   outputDirectory: string,
-  {fetchAssets = false}: {fetchAssets?: boolean} = {},
+  {fetchAssets = false, writeLock = false}: {fetchAssets?: boolean; writeLock?: boolean} = {},
 ): Promise<string> {
   const sourceDirectory = path.join(storyDirectory, 'source');
   const lockFilename = 'dsl4-artifacts.lock.json';
@@ -33,36 +34,44 @@ export async function buildManjuKowai(
   };
   const provenance = JSON.parse(await readFile(path.join(sourceDirectory, 'build-provenance.json'), 'utf8')) as {
     app: {version: string; commit: string};
+    outputs: Artifact[];
     poseParticipation: {modelFiles: {url: string}[]; classifier: {url: string}};
   };
   assert.equal(lock.runtime.version, provenance.app.version);
   assert.equal(lock.runtime.commit, provenance.app.commit);
   const formats = [
-    {project: lock.output, web: lock.web, outputDirectory: 'web-4.0'},
-    {project: lock.blocks, web: lock.blocksWeb, outputDirectory: 'web-blocks-4.0'},
-  ];
+    {project: 'output', web: 'web', outputDirectory: 'web-4.0'},
+    {project: 'blocks', web: 'blocksWeb', outputDirectory: 'web-blocks-4.0'},
+  ] as const;
 
   if (fetchAssets) {
     const storyPath = path.relative(projectRoot, storyDirectory).split(path.sep).join('/');
-    await fetchSb3Assets({paths: formats.map(({project}) => path.posix.join(storyPath, project.path))});
+    await fetchSb3Assets({paths: formats.map(({project}) => path.posix.join(storyPath, lock[project].path))});
   }
 
   const publicSourceFiles = [
-    'manju-kowai.k4.yml', 'build-provenance.json',
+    'manju-kowai.k4.yml',
     'assets/dialogue/next-a.svg', 'assets/dialogue/next-b.svg',
   ];
   for await (const file of glob('scene-*.k4.yml', {cwd: sourceDirectory})) publicSourceFiles.push(file);
 
   await mkdir(path.join(outputDirectory, 'assets/dialogue'), {recursive: true});
   await Promise.all([
-    ...formats.map(async ({project}) => {
+    ...formats.map(async ({project: key}) => {
+      const project = lock[key];
       const sb3 = await readFile(path.join(storyDirectory, project.path));
-      assert.equal(sb3.byteLength, project.size, `${project.path} size differs from its artifact lock.`);
-      assert.equal(createHash('sha256').update(sb3).digest('hex'), project.sha256,
-        `${project.path} differs from its artifact lock.`);
-      await writeFile(path.join(outputDirectory, project.path), sb3);
+      const arranged = arrangeSb3(sb3);
+      const record = {path: project.path, size: arranged.length, sha256: createHash('sha256').update(arranged).digest('hex')};
+      // The previous release may still be the input until the arranged SB3 is published.
+      const inputMatches = sb3.length === project.size && createHash('sha256').update(sb3).digest('hex') === project.sha256;
+      if (writeLock && inputMatches) {
+        lock[key] = record;
+      } else {
+        assert.deepEqual(record, project, `${project.path} after arrangement differs from its artifact lock.`);
+      }
+      await writeFile(path.join(outputDirectory, project.path), arranged);
     }),
-    ...[lockFilename, 'LICENSES.md', 'card-scenes.gif'].map((file) =>
+    ...['LICENSES.md', 'card-scenes.gif'].map((file) =>
       copyFile(path.join(storyDirectory, file), path.join(outputDirectory, file)),
     ),
     ...publicSourceFiles.map((file) =>
@@ -85,12 +94,10 @@ export async function buildManjuKowai(
   archive['LICENSE'] = await readFile(path.join(projectRoot, 'LICENSE'));
   archive['LICENSES.md'] = await readFile(path.join(storyDirectory, 'LICENSES.md'));
   archive['THIRD_PARTY_NOTICES.md'] = archive['pose/THIRD_PARTY_NOTICES.md']!;
-  await writeFile(path.join(outputDirectory, 'manju-kowai-source.zip'), zipSync(archive, {mtime: new Date(1980, 0, 1)}));
-
   const pose = provenance.poseParticipation;
   for (const format of formats) {
     const web = await buildPackagedWeb({
-      inputSb3Path: path.join(storyDirectory, format.project.path),
+      inputSb3Path: path.join(outputDirectory, lock[format.project].path),
       outputSampleDirectory: outputDirectory,
       rawWebConfig: {
         enabled: true,
@@ -120,14 +127,37 @@ export async function buildManjuKowai(
       },
     });
     assert(web.enabled);
-    assert.equal(web.output.path, format.web.path);
-    assert.equal(web.output.size, format.web.size);
-    assert.equal(web.output.sha256, format.web.sha256);
+    const {path: filename, size, sha256} = web.output;
+    const record = {path: filename, size, sha256};
+    if (writeLock) lock[format.web] = record;
+    else assert.deepEqual(record, lock[format.web]);
+  }
+  const outputs = formats.flatMap(({project, web}) => [lock[project], lock[web]]);
+  if (writeLock) provenance.outputs = outputs;
+  else assert.deepEqual(outputs, provenance.outputs);
+
+  const provenanceBytes = Buffer.from(`${JSON.stringify(provenance, null, 2)}\n`);
+  const lockBytes = Buffer.from(`${JSON.stringify(lock, null, 2)}\n`);
+  archive['build-provenance.json'] = provenanceBytes;
+  await Promise.all([
+    writeFile(path.join(outputDirectory, 'build-provenance.json'), provenanceBytes),
+    writeFile(path.join(outputDirectory, lockFilename), lockBytes),
+    writeFile(path.join(outputDirectory, 'manju-kowai-source.zip'), zipSync(archive, {mtime: new Date(1980, 0, 1)})),
+  ]);
+  if (writeLock) {
+    for (const {project} of formats) {
+      const {path: filename} = lock[project];
+      await copyFile(path.join(outputDirectory, filename), path.join(storyDirectory, filename));
+    }
+    await writeFile(path.join(sourceDirectory, 'build-provenance.json'), provenanceBytes);
+    await writeFile(path.join(storyDirectory, lockFilename), lockBytes);
   }
   return lock.runtime.version;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const outputDirectory = path.resolve(process.argv[2] ?? path.join(projectRoot, '.tmp/work-packages/manju-kowai'));
-  await buildManjuKowai(outputDirectory, {fetchAssets: true});
+  const args = process.argv.slice(2);
+  const output = args.find((arg) => !arg.startsWith('--'));
+  const outputDirectory = path.resolve(output ?? path.join(projectRoot, '.tmp/work-packages/manju-kowai'));
+  await buildManjuKowai(outputDirectory, {fetchAssets: true, writeLock: args.includes('--write-lock')});
 }

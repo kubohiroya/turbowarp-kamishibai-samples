@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-import {cleanUpSb3Archive, createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
+import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
@@ -98,7 +98,7 @@ export async function buildMyUrashimaWorkshopBlocks(options: {
       appRoot: options.authoring.root, entryFile: `my-urashima-${poseCount}-poses.k4.yml`,
     });
     const outputName = `my-urashima-${poseCount}-poses-blocks-4.0.sb3`;
-    const bytes = await layOutStageScripts(cleanUpSb3Archive(editableBytes).archive, {
+    const bytes = await layOutStageScripts(editableBytes, {
       layoutPath: stageLayoutPath(options.storyDirectory, outputName), writeLock: options.writeLock,
     });
     const project = JSON.parse(strFromU8(unzipSync(bytes)['project.json']!)) as ScratchProject;

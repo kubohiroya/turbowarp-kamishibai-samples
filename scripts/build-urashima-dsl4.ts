@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-import {cleanUpSb3Archive, createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
+import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {writeSb3ExtensionFormat} from '@kubohiroya/turbowarp-sb3-save-format/writer';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {parse} from 'yaml';
@@ -24,6 +24,7 @@ import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {Dsl4Limits} from './story-config.ts';
 import {ensureUrashimaDsl4Inputs} from './update-urashima-dsl4-inputs.ts';
 import {assertSameBytes} from './same-bytes.ts';
+import {arrangeSb3} from './arrange-sb3.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import {requireFresh} from './artifact-freshness.ts';
 
@@ -303,10 +304,10 @@ export async function buildUrashimaDsl4({
       {cwd: kamishibaiRoot},
     );
 
-    const canonicalBytes = await canonicalizeSb3(
+    const canonicalBytes = arrangeSb3(await canonicalizeSb3(
       builtPath,
       path.join(temporaryDirectory, 'final-source'),
-    );
+    ));
     const project = inspectProject(canonicalBytes);
     const blocksPath = path.join(temporaryDirectory, 'block-source.sb3');
     commandResult(
@@ -339,7 +340,7 @@ export async function buildUrashimaDsl4({
       migratedBlocks,
       config.runtime.version as string,
     );
-    const blocksBytes = await layOutStageScripts(cleanUpSb3Archive(embeddedBlocks).archive, {
+    const blocksBytes = await layOutStageScripts(embeddedBlocks, {
       layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput as string), writeLock,
     });
     const composed = await composeDsl4Source(sourceBytes.toString('utf8'), kamishibaiRoot, storyDirectory);

@@ -20,6 +20,7 @@ import {
   readAppRelease,
 } from "./app-dependency.ts";
 import { requireFresh } from "./artifact-freshness.ts";
+import { arrangeSb3File } from "./arrange-sb3.ts";
 import { resolveBlockAuthoringBuilder } from "./block-authoring-builder.ts";
 
 /**
@@ -358,6 +359,7 @@ export async function buildEditorGuide({
         "bundled",
         "--replace-existing",
       ]);
+      await arrangeSb3File(path.join(temporary, lesson.output));
       outputs[lesson.id] = await record(temporary, lesson.output);
     }
     const lock = {

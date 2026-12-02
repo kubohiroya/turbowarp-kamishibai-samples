@@ -4,7 +4,7 @@
   "scripts": {
     "dsl4SourceHat": {
       "x": 597,
-      "y": 64
+      "y": 248
     },
     "embedded-yaml-root": {
       "x": 48,
@@ -15,8 +15,8 @@
       "y": 184
     },
     "titleStageClick": {
-      "x": 48,
-      "y": 368
+      "x": 597,
+      "y": 64
     }
   },
   "comments": {}

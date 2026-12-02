@@ -107,9 +107,11 @@ A script-block SB3 uses the independent Stage hat `embedded YAML root [4.0] [fil
 
 Loading a block-script SB3 into the [TurboWarp-Plus-Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?twPlusYamlEditor=1&blockEditorDialogs=1&lang=ja) and allowing the embedded extension without the sandbox lets you edit the JSON of a placed block as a form, from the block's icon. Besides the eight definitions, it covers `STEPS` of `recognize actor … pose steps` and `SPEC` of `actor … say spec` and `actor … think spec`. The 11 form registrations are verified by running the embedded extension, and both works are converted back to YAML to confirm they match their original scripts. To back the form UI out, drop `blockEditorDialogs=1` from the URL; the artifacts themselves are restored by reverting this change.
 
-The canonical command for deliberately updating the DSL 4.0 SB3 files and web locks together is `pnpm update:dsl4-artifacts`. To update only the tutorial, use `pnpm update:tutorial-dsl4`.
+このリポジトリの DSL 4.0 作品を一括更新するコマンドは `pnpm update:dsl4-artifacts` です。独立公開作品の同梱版は `pnpm update:my-urashima-dsl4` と `pnpm update:tutorial-dsl4` で個別に更新します。
 
-The Stage scripts of each block-script SB3 are laid out by the editor's "Clean up Blocks". Because the editor's positions depend on the fonts of the machine running it, only these update commands open the TurboWarp-Plus-Editor (with Playwright and network access), run the clean-up, and record the result beside the SB3 as `<name>.stage-layout.json`. An ordinary build and CI apply that committed layout instead, so the rebuilt SB3 still matches the published bytes without a browser. When the App changes the Stage scripts, the recorded layout no longer applies; the build then reports the SB3 as stale until the update command records a new layout.
+作品の生成時に、Stage と各スプライトのスクリプトを SB3 Toolchain で整列します。編集・配布用 SB3 の生成記録とウェブ版は、整列済みの SB3 から作ります。DSL 3.2 の浦島太郎とわたしの浦島太郎の生成記録は、それぞれ `pnpm update:artifacts-lock` と `pnpm update:my-urashima` で更新します。
+
+`<name>.stage-layout.json` を持つブロック版では、更新時に TurboWarp Plus Editor の「きれいにする」を実行し、実際に描画した Stage の座標を記録します。通常のビルドと CI は記録済みの座標を適用します。Stage のスクリプトが変わった場合は、その作品の更新コマンドで座標と生成記録を更新します。
 
 The DSL 4.0 web builds of Urashima Tarō and my-urashima use `dsl4.web.enabled` in their own `sample.config.json` as a feature flag fixed at startup. Left unset or `false`, Packager generation and the web lock update are skipped, the checked-in lock of the working version is kept, and the published route returns to a disabled "coming soon". To publish again, set it back to `true`; the match against the kept lock is then verified again.
 

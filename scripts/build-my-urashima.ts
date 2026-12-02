@@ -6,6 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 import {buildSb3Bundle, type Sb3BundleResult} from '@kubohiroya/turbowarp-kamishibai-app/builder';
+import {arrangeSb3Bundle} from './arrange-sb3.ts';
 import {
   createDeterministicSb3,
   importSb3,
@@ -379,6 +380,7 @@ export async function buildMyUrashima(
     await assertToolchainCanonicalSb3(
       result.outputPaths[result.manifest.outputs.sb3.filename] as string,
     );
+    await arrangeSb3Bundle(result);
     const artifactLock = await createArtifactLock({
       config,
       configPath,

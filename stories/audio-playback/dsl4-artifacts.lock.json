@@ -34,13 +34,13 @@
   "outputs": {
     "yaml": {
       "path": "audio-4.0.sb3",
-      "size": 1463949,
-      "sha256": "f2f3b70535d855d607aee9ab61b845983dd1fe302fe1858645e20e87bb24762a"
+      "size": 1463953,
+      "sha256": "9513e3cead20b096171c27b6ec386840e602f2af4fb6ff33142509590cde2c4b"
     },
     "blocks": {
       "path": "audio-blocks-4.0.sb3",
-      "size": 1651490,
-      "sha256": "2f466c96319a02ce8fa5c582e5d95a86acbe5fca82d71555bb0bf73e7a33a5db"
+      "size": 1651486,
+      "sha256": "d505141eaf3df286b73cdbd00416b64f0c2c7318d523a224ff70d7d4a3376ae1"
     }
   },
   "web": {
@@ -49,8 +49,8 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "audio-4.0.sb3",
-      "size": 1463949,
-      "sha256": "f2f3b70535d855d607aee9ab61b845983dd1fe302fe1858645e20e87bb24762a"
+      "size": 1463953,
+      "sha256": "9513e3cead20b096171c27b6ec386840e602f2af4fb6ff33142509590cde2c4b"
     },
     "output": {
       "path": "web-4.0/index.html",
@@ -127,8 +127,8 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "audio-blocks-4.0.sb3",
-      "size": 1651490,
-      "sha256": "2f466c96319a02ce8fa5c582e5d95a86acbe5fca82d71555bb0bf73e7a33a5db"
+      "size": 1651486,
+      "sha256": "d505141eaf3df286b73cdbd00416b64f0c2c7318d523a224ff70d7d4a3376ae1"
     },
     "output": {
       "path": "web-blocks-4.0/index.html",

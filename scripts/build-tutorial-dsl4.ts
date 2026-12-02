@@ -22,6 +22,7 @@ import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {DependencyRecord, Dsl4StoryConfig, Dsl4Limits} from './story-config.ts';
 import {assertSameBytes} from './same-bytes.ts';
+import {arrangeSb3} from './arrange-sb3.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 
 interface SourceStructure {
@@ -476,10 +477,10 @@ export async function buildTutorialDsl4({
       ],
       {cwd: kamishibaiRoot},
     );
-    const canonicalBytes = await canonicalizeSb3(
+    const canonicalBytes = arrangeSb3(await canonicalizeSb3(
       builtPath,
       path.join(temporaryDirectory, 'canonical-source'),
-    );
+    ));
     const project = inspectProject(canonicalBytes);
     const blocksPath = path.join(temporaryDirectory, 'block-source.sb3');
     commandResult(

@@ -27,8 +27,8 @@
   },
   "output": {
     "path": "urashima-4.0.sb3",
-    "size": 11078724,
-    "sha256": "181e3d9f1f0add6c6702e764057d45826caea06bfa6c5994df7b035ca63bbbd8",
+    "size": 11078732,
+    "sha256": "ed36925e2532f312de77ca3daf23bb774d975b37ab29205fe427a2870bba2e97",
     "archiveEntryCount": 11,
     "targetNames": [
       "Stage",

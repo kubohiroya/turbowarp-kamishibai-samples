@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {parse, stringify} from 'yaml';
@@ -12,12 +12,13 @@ import {parse, stringify} from 'yaml';
 import {appBasePath, appRuntimeIdentity, readAppRelease} from './app-dependency.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
+import {arrangeSb3, arrangeSb3File} from './arrange-sb3.ts';
 import {buildPackagedWeb} from './build-packaged-web.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import type {WebConfig} from './story-config.ts';
 import {assertSameBytes} from './same-bytes.ts';
 import {requireFresh} from './artifact-freshness.ts';
-import {readExportedDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
+import {composeDsl4Source, readExportedDsl4Source} from './simplify-published-dsl4-blocks.ts';
 import {tekonaPackageRoot, tekonaSoundRoot, tekonaStoryRoot as storyRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {writeTekonaSourceModules} from 'turbowarp-kamishibai-samples-tekona/source-modules';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
@@ -123,7 +124,6 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
   const builder = preview ? {
     root: path.resolve(preview.appRoot),
     cli: path.join(path.resolve(preview.appRoot), 'bin/turbowarp-kamishibai.mjs'),
-    identity: {sourceSections: true},
     authorOptions: ['--block-sections', 'true'],
     refreshRuntime: undefined,
   } : await resolveBlockAuthoringBuilder(tekonaAppRoot, appRuntimeIdentity(release));
@@ -246,7 +246,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     await writeFile(slotManifestPath, stringify(manifest));
     const workshop = await createDeterministicSb3(imported, {allowedAssetRoots, projectAssetsPath: slotManifestPath});
     const workshopPath = path.join(temporary, tekonaWorkshopOutput);
-    await writeFile(workshopPath, addSoundtrack(workshop.archive));
+    await writeFile(workshopPath, arrangeSb3(addSoundtrack(workshop.archive)));
 
     const sourcePath = path.join(storyRoot, sourceName);
     const source = await readFile(sourcePath, 'utf8');
@@ -261,6 +261,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     );
     const yamlPath = path.join(temporary, tekonaYamlOutput);
     build(authoringRoot, storyBasePath, yamlPath);
+    await arrangeSb3File(yamlPath);
 
     // The participant template must still compose into a valid story.
     const submission = parseSubmission(sampleSubmission);
@@ -269,8 +270,11 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     await writeFile(composedPath, composeParticipants(source, [submission]));
     run(['validate-dsl4', '--input', composedPath]);
 
-    // Author one named internal document per scene, retaining false guards in the actual YAML.
-    const authoringBasePath = yamlPath;
+    // Rebuild the authoring base so its embedded file placeholders match the split graph.
+    // The player uses the YAML build above, and its workshop preview keeps the same false guards.
+    await writeTekonaSourceModules(authoringRoot, source, switches, {splitAssets: true});
+    const authoringBasePath = path.join(temporary, 'block-authoring-base.sb3');
+    build(authoringRoot, storyBasePath, authoringBasePath);
     const authoredPath = path.join(temporary, 'authored-blocks.sb3');
     run([
       'author-block-dsl',
@@ -279,9 +283,17 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       '--output', authoredPath,
       ...builder.authorOptions,
     ]);
-    await simplifyPublishedDsl4Blocks(
-      authoredPath, builder.root, builder.identity.sourceSections ?? false, storyRoot,
+    // The legacy reader collects separate configuration hats into the entry. Attach their
+    // declarations to the owning documents before the App validates and migrates them.
+    const {mergeKamishibaiConfigurationDeclarations} = await import(pathToFileURL(path.join(
+      builder.root, 'dist/dsl4/embedded-yaml-include-views.js',
+    )).href);
+    const authored = unzipSync(await readFile(authoredPath));
+    const withDocumentBodies = mergeKamishibaiConfigurationDeclarations(
+      JSON.parse(strFromU8(authored['project.json']!)),
     );
+    authored['project.json'] = strToU8(JSON.stringify(withDocumentBodies));
+    await writeFile(authoredPath, zipSync(authored, {mtime: new Date(1980, 0, 1)}));
     const blocksPath = path.join(temporary, tekonaBlocksOutput);
     await writeFile(blocksPath, await layOutStageScripts(await buildEditableBlockSource(
       authoredPath,
@@ -293,11 +305,16 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     ), {layoutPath: stageLayoutPath(preview ? destination : storyRoot, tekonaBlocksOutput), writeLock}));
     const exported = path.join(temporary, 'exported');
     const exportResult = run(['export-block-dsl', '--input', blocksPath, '--output-dir', exported, '--name', 'tekona', '--format', 'json']);
+    const project = JSON.parse(strFromU8(unzipSync(await readFile(blocksPath))['project.json']!));
+    const exportedStory = parse(await readExportedDsl4Source(exportResult, builder.root, project));
+    const authoringStory = parse(await composeDsl4Source(
+      await readFile(path.join(authoringRoot, sourceName), 'utf8'), builder.root, authoringRoot, project,
+    ));
+    assert.deepEqual(exportedStory.assets, authoringStory.assets, 'The block source must preserve every asset declaration.');
     // A switched scene whose constant is off stays in the SB3 but is not composed.
     const story = parse(source);
     assert.deepEqual(
-      Object.keys(parse(await readExportedDsl4Source(exportResult, builder.root,
-        JSON.parse(strFromU8(unzipSync(await readFile(blocksPath))['project.json']!)))).scenes),
+      Object.keys(exportedStory.scenes),
       Object.keys(story.scenes).filter((scene) =>
         switches[scene] === undefined || story.constants?.[switches[scene]] === true),
       'The block scenes must match the half-finished source.',
