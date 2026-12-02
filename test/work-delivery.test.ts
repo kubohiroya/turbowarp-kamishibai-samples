@@ -1,41 +1,32 @@
-import {urashima4Directory} from '../scripts/urashima-packages.ts';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {test} from 'vitest';
 import {readWorksCatalog} from '../scripts/works-catalog.ts';
 import {validateWorkDelivery, workDelivery} from '../scripts/work-delivery.ts';
-import {renderDeliveryRows} from '../scripts/build-site.ts';
+import {renderRootIndex} from '../scripts/catalog-render.ts';
+import {independentWorkHref} from '../scripts/independent-work-pages.ts';
 
-test('keeps heading play links and editor links matched to the delivered formats on home and detail pages', async () => {
+test('links to the work’s independent play, edit and download formats', async () => {
   const catalog = await readWorksCatalog('site/works.json');
-  const features = {urashimaWeb: true, urashimaDsl4Web: true, myUrashimaDsl4Web: true};
-  for (const id of ['urashima', 'my-urashima', 'manju-kowai']) {
-    const work = catalog.works.find((entry) => entry.id === id)!;
-    const rows = workDelivery(work)!;
-    for (const detail of [false, true]) {
-      const html = renderDeliveryRows(work, rows, features, (href) => detail ? href.replace(`stories/${id}/`, '') : href);
-      const cards = [...html.matchAll(/<section class="delivery-option"[\s\S]*?<\/section>/gu)].map(([card]) => card);
-      assert.equal(cards.length, rows.length);
-      for (const [index, row] of rows.entries()) {
-        const card = cards[index]!;
-        const heading = card.slice(0, card.indexOf('<div class="delivery-assets">'));
-        const play = heading.match(/<a class="delivery-play" href="([^"]+)" title="Web版でプレイ" aria-label="Web版でプレイ"/u);
-        assert.equal(Boolean(play), Boolean(row.web));
-        if (row.web) {
-          assert.equal(play![1], detail ? row.web.replace(`stories/${id}/`, '') : row.web);
-          assert.equal(heading.includes('data-capability-launch="camera"'), Boolean(work.capabilities?.camera));
-        }
-        assert(!card.includes('class="button"'));
-        const editorLink = card.match(/class="twpe-edit-button" href="([^"]+)"/u);
-        assert(editorLink, `${id}/${row.id} must have an editor button.`);
-        const editor = new URL(editorLink[1]!.replaceAll('&amp;', '&'));
-        assert.equal(editor.searchParams.get('project_url'), `https://kubohiroya.github.io/turbowarp-kamishibai-samples/${row.sb3}`);
-        assert.equal(editor.searchParams.get('lang'), 'ja');
-        assert.equal(editor.searchParams.get('twPlusYamlEditor'), '1');
-        const download = detail ? row.sb3.replace(`stories/${id}/`, '') : row.sb3;
-        assert(card.includes(`href="${download}" download`));
-      }
-    }
+  const html = renderRootIndex({urashimaWeb: true, urashimaDsl4Web: true, myUrashimaDsl4Web: true}, catalog);
+  for (const id of ['urashima', 'urashima-dsl32', 'my-urashima', 'manju-kowai', 'tutorial-earthquake-safety']) {
+    const work = catalog.works.find((entry) => entry.id === (id === 'urashima-dsl32' ? 'urashima' : id))!;
+    const row = id === 'urashima-dsl32'
+      ? workDelivery(work)?.find(({script}) => script.format === 'dsl32-txt')
+      : undefined;
+    const card = html.match(new RegExp(`<article[^>]*data-work-id="${id}"[^>]*>[\\s\\S]*?<\\/article>`, 'u'))?.[0];
+    assert(card, id);
+    const actions = Object.fromEntries([...card.matchAll(
+      /<a[^>]*data-work-action="(play|edit|download)"[^>]*href="([^"]+)"/gu,
+    )].map(([, action, href]) => [action, href!.replaceAll('&amp;', '&')]));
+    const player = row?.web ?? work.artifacts?.html.href;
+    const project = row?.sb3 ?? work.artifacts?.['sb3-blocks'].href;
+    assert(player && project);
+    assert.equal(actions.play, independentWorkHref(player), id);
+    assert.equal(actions.download, independentWorkHref(project), id);
+    const editor = new URL(actions.edit!);
+    assert.equal(editor.searchParams.get('project_url'), actions.download, id);
+    assert.equal(editor.searchParams.get('lang'), 'ja');
+    assert.equal(editor.searchParams.get('twPlusYamlEditor'), '1');
   }
 });
 
@@ -43,13 +34,13 @@ test('keeps external workshop YAML distinct from the embedded story Web build', 
   const catalog = await readWorksCatalog('site/works.json');
   for (const id of ['urashima', 'my-urashima']) {
     const work = catalog.works.find((entry) => entry.id === id)!;
-    const config = JSON.parse(await readFile(id === 'urashima' ? `${urashima4Directory}/sample.config.json` : `stories/${id}/sample.config.json`, 'utf8'));
     const rows = workDelivery(work)!;
     const yaml = rows.find(({script}) => script.format === 'dsl4-yaml')!;
-    assert.equal(yaml.script.mode, config.dsl4.web.scriptMode);
-    assert.equal(yaml.sb3, `stories/${id}/${config.dsl4.output}`);
-    assert.equal(yaml.web, `stories/${id}/${config.dsl4.web.outputDirectory}/`);
     const blocks = rows.find(({script}) => script.format === 'dsl4-blocks')!;
+    assert.equal(yaml.script.mode, id === 'my-urashima' ? 'external' : 'embedded');
+    assert.equal(yaml.sb3, `stories/${id}/${id}-4.0.sb3`);
+    assert.equal(yaml.web, `stories/${id}/web-4.0/`);
+    assert.equal(blocks.script.mode, 'embedded');
     assert.equal(blocks.web, id === 'my-urashima' ? 'stories/my-urashima/web-blocks-4.0/' : undefined);
     assert.equal(work.artifacts?.html.href, blocks.web ?? yaml.web);
     assert(blocks.assets.length >= 2);

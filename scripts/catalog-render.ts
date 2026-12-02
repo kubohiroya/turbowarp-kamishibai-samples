@@ -4,12 +4,11 @@ import {renderSiteHeader as renderContractSiteHeader} from '@kubohiroya/turbowar
 import {editorProjectUrl} from './editor-button.ts';
 import {independentWorkHref} from './independent-work-pages.ts';
 import {workDelivery, type WorkDelivery} from './work-delivery.ts';
-import type {MyUrashimaDsl4Manifest, SiteFeatures, SiteManifest} from './site-manifest.ts';
 import type {WorkArtifactFormat, WorkCategory, WorkEntry, WorksCatalog} from './works-catalog.ts';
 
-export const publicUrl = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples/';
+const publicUrl = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples/';
 
-export function escapeHtml(value: string): string {
+function escapeHtml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -17,7 +16,7 @@ export function escapeHtml(value: string): string {
     .replaceAll('"', '&quot;');
 }
 
-export function escapeInlineJson(value: unknown): string {
+function escapeInlineJson(value: unknown): string {
   return JSON.stringify(value)
     .replaceAll('<', '\\u003c')
     .replaceAll('>', '\\u003e')
@@ -26,12 +25,12 @@ export function escapeInlineJson(value: unknown): string {
     .replaceAll('\u2029', '\\u2029');
 }
 
-export function formatDisplayDate(value: string): string {
+function formatDisplayDate(value: string): string {
   const [year, month, day] = value.split('-').map(Number);
   return `${year}年${month}月${day}日`;
 }
 
-export function renderSiteHeader(assetPrefix: string, pathname = '/turbowarp-kamishibai-samples/'): string {
+function renderSiteHeader(assetPrefix: string, pathname = '/turbowarp-kamishibai-samples/'): string {
   return renderContractSiteHeader({
     assetBase: assetPrefix,
     site: 'turbowarp-kamishibai-samples',
@@ -39,7 +38,7 @@ export function renderSiteHeader(assetPrefix: string, pathname = '/turbowarp-kam
   });
 }
 
-export function renderSiteFooter(assetPrefix: string): string {
+function renderSiteFooter(assetPrefix: string): string {
   return `<footer class="site-footer" data-site-footer-version="1">
   <div class="site-footer__inner">
     <a class="site-footer__brand" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">
@@ -55,7 +54,7 @@ export function renderSiteFooter(assetPrefix: string): string {
 </footer>`;
 }
 
-export function renderCapabilityLaunchStyles(): string {
+function renderCapabilityLaunchStyles(): string {
   return `    .work-formats { margin: .75rem 0; }
     .work-formats h4 { margin: 0 0 .25rem; font-size: .95rem; }
     .work-formats ul { margin: 0; padding-left: 1.2rem; font-size: .9rem; }
@@ -75,7 +74,7 @@ export function renderCapabilityLaunchStyles(): string {
  * Keep camera acquisition in the player document, where the stream will be used.
  * The link also works without JavaScript.
  */
-export function renderCapabilityLaunchScript(): string {
+function renderCapabilityLaunchScript(): string {
   return `<script>
   (() => {
     for (const link of document.querySelectorAll('a[data-capability-launch]')) {
@@ -203,16 +202,13 @@ function renderWorkCategory(
     </section>`;
 }
 
-export function renderRootIndex(
-  manifest: SiteManifest,
-  myDsl4Manifest: MyUrashimaDsl4Manifest,
-  worksCatalog: WorksCatalog,
-): string {
-  const features: SiteFeatures = {
-    urashimaWeb: manifest.web.enabled,
-    urashimaDsl4Web: manifest.dsl4Web.enabled,
-    myUrashimaDsl4Web: myDsl4Manifest.web.enabled,
-  };
+export interface SiteFeatures {
+  urashimaWeb: boolean;
+  urashimaDsl4Web: boolean;
+  myUrashimaDsl4Web: boolean;
+}
+
+export function renderRootIndex(features: SiteFeatures, worksCatalog: WorksCatalog): string {
   const listedWorks = worksCatalog.works
     .filter(({id}) => !['audio-playback', 'three-visits'].includes(id))
     .flatMap((work): WorkCard[] => {

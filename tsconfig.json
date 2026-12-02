@@ -20,5 +20,5 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": ["scripts", "test", "types", "vite.config.ts"]
+  "include": ["scripts", "test", "vite.config.ts"]
 }

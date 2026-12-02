@@ -1,17 +1,5 @@
 node_modules/
 dist/
 .tmp/
-/packages/turbowarp-kamishibai-samples-tekona/stories/tekona/assets/music/
-/tmp/
 .DS_Store
 .idea/
-# Teachable Machine seat projects contain photos and an update token (tekona workshop)
-seat-*.tm
-
-# SB3 files are GitHub Release assets recorded in sb3-assets.json; pnpm sb3:fetch downloads them.
-/stories/**/*.sb3
-# The App's own base SB3 per release; pnpm sb3:fetch downloads the pinned one from app-release.json.
-/app-base/
-
-# Generated excerpts from the separately licensed Manju BGM.
-/stories/manju-kowai/source/assets/music/

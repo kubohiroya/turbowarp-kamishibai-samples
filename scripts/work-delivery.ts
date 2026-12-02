@@ -12,12 +12,12 @@ export interface WorkDelivery {
   note?: string;
 }
 
-export const assetModeLabels = {
+const assetModeLabels = {
   external: '外部URL参照',
   internal: '内部パス参照（同梱ファイル）',
   project: 'コスチューム・背景・音',
 } as const;
-export const scriptFormatLabels = {
+const scriptFormatLabels = {
   'dsl4-yaml': 'DSL4.0 YAML台本',
   'dsl4-blocks': 'DSL4.0 ブロック台本',
   'dsl32-txt': 'DSL3.2 TXT台本',
