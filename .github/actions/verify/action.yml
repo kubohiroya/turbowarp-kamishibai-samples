@@ -41,6 +41,13 @@ runs:
         manju_commit=$(node -e "process.stdout.write(require('./stories/manju-kowai/dsl4-artifacts.lock.json').runtime.commit)")
         printf 'manju-commit=%s\n' "$manju_commit" >> "$GITHUB_OUTPUT"
         printf 'TURBOWARP_KAMISHIBAI_MANJU_APP_ROOT=%s/.tmp/turbowarp-kamishibai-app-manju\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        if [[ -f packages/turbowarp-kamishibai-samples-tekona/stories/tekona/app-release.json ]]; then
+          tekona_commit=$(node -e "process.stdout.write(require('./packages/turbowarp-kamishibai-samples-tekona/stories/tekona/app-release.json').commit)")
+          if [[ "$tekona_commit" != "$commit" ]]; then
+            printf 'tekona-commit=%s\n' "$tekona_commit" >> "$GITHUB_OUTPUT"
+            printf 'TURBOWARP_KAMISHIBAI_TEKONA_APP_ROOT=%s/.tmp/turbowarp-kamishibai-app-tekona\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          fi
+        fi
     - uses: actions/checkout@v7
       with:
         repository: kubohiroya/turbowarp-kamishibai-app
@@ -52,6 +59,12 @@ runs:
         repository: kubohiroya/turbowarp-kamishibai-app
         ref: ${{ steps.pin.outputs.manju-commit }}
         path: .tmp/turbowarp-kamishibai-app-manju
+    - uses: actions/checkout@v7
+      if: steps.pin.outputs.tekona-commit != ''
+      with:
+        repository: kubohiroya/turbowarp-kamishibai-app
+        ref: ${{ steps.pin.outputs.tekona-commit }}
+        path: .tmp/turbowarp-kamishibai-app-tekona
     - uses: pnpm/action-setup@v6
     - uses: actions/setup-node@v7
       with:
@@ -77,6 +90,12 @@ runs:
       run: pnpm run build:lib
     - shell: bash
       working-directory: .tmp/turbowarp-kamishibai-app-manju
+      run: |
+        pnpm install --frozen-lockfile
+        pnpm run build:lib
+    - if: steps.pin.outputs.tekona-commit != ''
+      shell: bash
+      working-directory: .tmp/turbowarp-kamishibai-app-tekona
       run: |
         pnpm install --frozen-lockfile
         pnpm run build:lib

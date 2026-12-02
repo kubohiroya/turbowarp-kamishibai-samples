@@ -210,3 +210,7 @@ node scripts/build-tekona.ts --write-lock \
 防人が手児奈に求婚する真間の井の場面は、旅立ちの前の夕暮れとする。背景は `MamaWellDusk`（`assets/ambient/mama-well-dusk-still.svg`）で、昼の `MamaWell` の空を、家族の別れと同じ低い雲の夕暮れの空（静止画）に替え、遠くの海と入江も暗い空を映す青暗い色にした。地面・家・井戸・松と手前で揺れる葦も夕闇の青紫へ寄せて暗くし、葦はこの場面だけ夕暮れの絵（`mama-well-dusk-reeds-01`〜`16`）を使う。伏屋から立ちのぼる煙は、この場面だけ描かない。ほかの求婚者は昼の `MamaWell` のまま。生成元は `backdrops.cjs` の `mama-well-dusk` と `ambient.cjs`。
 
 アバンタイトルは `AvantDusk` を背景に、白いコウノトリが夕暮れの水面から飛び立つ。人物や家を入れず、既存9枚の鳥の絵と飛行の速度・高度変化を維持する。背景の生成元は `avant-dusk.cjs`。
+
+### BGMを含めて再生成する
+
+開始ボタンを押すと「Nature」をループ再生し、嵐のあとの入江で「Soundscape」にクロスフェードして終演まで流します。入手先と曲の前後の無音を短くする設定は `music-credit.json` にあります。Pixabayから原曲を取得し、FFmpegが使える環境で `node prepare-music.mjs /path/to/nature.mp3 /path/to/soundscape.mp3` を実行すると、入力を照合し、上演用の音源を `assets/music/` に生成します。

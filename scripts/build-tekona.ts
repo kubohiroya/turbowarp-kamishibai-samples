@@ -20,7 +20,9 @@ import {requireFresh} from './artifact-freshness.ts';
 import {readExportedDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import {tekonaPackageRoot, tekonaSoundRoot, tekonaStoryRoot as storyRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {writeTekonaSourceModules} from 'turbowarp-kamishibai-samples-tekona/source-modules';
-import {strFromU8, unzipSync} from 'fflate';
+import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
+import {installLoopedMusic} from './install-looped-music.mjs';
+import musicCredit from '../packages/turbowarp-kamishibai-samples-tekona/stories/tekona/music-credit.json' with {type: 'json'};
 import {
   checkSubmission,
   composeParticipants,
@@ -112,14 +114,19 @@ interface TekonaPreview {
 export async function buildTekona({writeLock = false, outputDirectory, preview}: {
   writeLock?: boolean; outputDirectory?: string; preview?: TekonaPreview;
 } = {}) {
-  const release = await readAppRelease();
+  const release = await readAppRelease(storyRoot);
+  const defaults = await readAppRelease();
+  const tekonaAppRoot = release.commit === defaults.commit ? undefined : (
+    process.env.TURBOWARP_KAMISHIBAI_TEKONA_APP_ROOT ??
+    path.join(projectRoot, '.tmp/turbowarp-kamishibai-app-tekona')
+  );
   const builder = preview ? {
     root: path.resolve(preview.appRoot),
     cli: path.join(path.resolve(preview.appRoot), 'bin/turbowarp-kamishibai.mjs'),
     identity: {sourceSections: true},
     authorOptions: ['--block-sections', 'true'],
     refreshRuntime: undefined,
-  } : await resolveBlockAuthoringBuilder();
+  } : await resolveBlockAuthoringBuilder(tekonaAppRoot, appRuntimeIdentity(release));
   const packageJson = JSON.parse(await readFile(path.join(builder.root, 'package.json'), 'utf8'));
   if (!preview) assert.equal(packageJson.version, release.version);
   const basePath = preview ? path.resolve(preview.basePath) : appBasePath(release.version);
@@ -154,6 +161,46 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       '--replace-existing',
     ]);
   try {
+    const actorNames = ['TekonaNatureMusic', 'TekonaSoundscapeMusic'] as const;
+    let released: ReturnType<typeof unzipSync> | undefined;
+    const musicPaths = await Promise.all(musicCredit.tracks.map(async (track, index) => {
+      const local = path.join(storyRoot, track.file);
+      let bytes = writeLock ? await readFile(local).catch(error => {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+        return undefined;
+      }) : undefined;
+      if (!bytes) {
+        released ??= unzipSync(await readFile(path.join(artifactRoot, tekonaYamlOutput)));
+        const project = JSON.parse(strFromU8(released['project.json']!)) as {
+          targets: {name: string; sounds: {md5ext: string}[]}[];
+        };
+        const sound = project.targets.find(target => target.name === actorNames[index])?.sounds[0];
+        assert(sound, `The released Tekona SB3 does not contain ${track.title}. Run prepare-music.mjs.`);
+        assert(released[sound.md5ext], `The released Tekona SB3 is missing ${sound.md5ext}.`);
+        bytes = Buffer.from(released[sound.md5ext]);
+      }
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), track.encodedSha256,
+        `${track.title}: the soundtrack does not match music-credit.json.`);
+      const filename = path.join(temporary, path.basename(track.file));
+      await writeFile(filename, bytes);
+      return filename;
+    }));
+    const addSoundtrack = (original: Uint8Array) => {
+      const archive = unzipSync(original);
+      const project = JSON.parse(strFromU8(archive['project.json']!));
+      const [nature, soundscape] = musicCredit.tracks;
+      installLoopedMusic(archive, project, [{
+        actor: actorNames[0], title: nature!.title, file: musicPaths[0]!,
+        duration: nature!.seconds, volume: 30, start: 'tekonaNatureStart',
+        stops: [{event: 'tekonaSoundscapeStart', seconds: 1.6}, {event: 'tekonaMusicFinish', seconds: 0.8}],
+      }, {
+        actor: actorNames[1], title: soundscape!.title, file: musicPaths[1]!,
+        duration: soundscape!.seconds, volume: 26, start: 'tekonaSoundscapeStart', fadeIn: 1.6,
+        stops: [{event: 'tekonaMusicFinish', seconds: 0.8, stopAll: true}],
+      }]);
+      archive['project.json'] = strToU8(JSON.stringify(project));
+      return zipSync(archive, {mtime: new Date(1980, 0, 1)});
+    };
     const imported = path.join(temporary, 'base-source');
     await importSb3({inputPath: basePath, outputDirectory: imported});
     const allowedAssetRoots = [
@@ -166,7 +213,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       projectAssetsPath: path.join(storyRoot, projectAssetsName),
     });
     const storyBasePath = path.join(temporary, 'story-base.sb3');
-    await writeFile(storyBasePath, storyBase.archive);
+    await writeFile(storyBasePath, addSoundtrack(storyBase.archive));
 
     // Workshop base: one sprite SuitorNN per seat, with placeholder costumes stand/kime/rejected.
     const config = JSON.parse(await readFile(path.join(storyRoot, workshopConfigName), 'utf8')) as WorkshopConfig;
@@ -199,7 +246,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     await writeFile(slotManifestPath, stringify(manifest));
     const workshop = await createDeterministicSb3(imported, {allowedAssetRoots, projectAssetsPath: slotManifestPath});
     const workshopPath = path.join(temporary, tekonaWorkshopOutput);
-    await writeFile(workshopPath, workshop.archive);
+    await writeFile(workshopPath, addSoundtrack(workshop.archive));
 
     const sourcePath = path.join(storyRoot, sourceName);
     const source = await readFile(sourcePath, 'utf8');
@@ -279,7 +326,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
         ].map((name) => record(builder.root, name)))} : {}),
       },
       sources: [
-        ...(await Promise.all([sourceName, projectAssetsName, ...dialogueAssets]
+        ...(await Promise.all([sourceName, projectAssetsName, 'app-release.json', 'music-credit.json', ...dialogueAssets]
           .map((name) => record(storyRoot, name)))),
         await record(tekonaPackageRoot, composeModule),
         await record(tekonaPackageRoot, composeTemplate),
@@ -380,6 +427,8 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
       for (const name of [
         'README.md',
         'LICENSES.md',
+        'music-credit.json',
+        'prepare-music.mjs',
         sourceName,
         projectAssetsName,
         workshopConfigName,

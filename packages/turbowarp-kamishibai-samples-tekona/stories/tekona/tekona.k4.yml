@@ -485,6 +485,7 @@ recognition:
 scenes:
   # アバンタイトル：再生直後、夕暮れの入江を背景に、水辺からコウノトリが飛び立ち、旋回しながら奥へ遠ざかる
   avant:
+    - broadcastMessageAndWait: tekonaNatureStart
     - transition: {effect: fadeOut, seconds: 0.5}
     - AmbientBirds.animate:
         to:
@@ -3144,6 +3145,7 @@ scenes:
         background: true
     - Tekona.show: {skin: tekona-stand, x: 0, y: -75, scale: 60}
     - transition: {effect: fadeUp, seconds: 1}
+    - broadcastMessageAndWait: tekonaSoundscapeStart
     - Narration.show: {skin: TextPlaceholder, x: 0, y: 140, scale: 100}
     - Narration.setText:
         text: |-
@@ -3438,3 +3440,11 @@ scenes:
     - wait: 4
     - Narration.setText: {text: おしまい, style: title}
     - wait: 3
+    - Narration.setText:
+        text: |-
+          音楽
+          「Nature」「Soundscape」
+          by BerryDeep via Pixabay
+        style: narration
+    - wait: 3.2
+    - broadcastMessageAndWait: tekonaMusicFinish

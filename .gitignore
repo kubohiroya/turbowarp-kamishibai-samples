@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .tmp/
+/packages/turbowarp-kamishibai-samples-tekona/stories/tekona/assets/music/
 /tmp/
 .DS_Store
 .idea/
