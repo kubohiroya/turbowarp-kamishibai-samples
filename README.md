@@ -107,7 +107,7 @@ A script-block SB3 uses the independent Stage hat `embedded YAML root [4.0] [fil
 
 Loading a block-script SB3 into the [TurboWarp-Plus-Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?twPlusYamlEditor=1&blockEditorDialogs=1&lang=ja) and allowing the embedded extension without the sandbox lets you edit the JSON of a placed block as a form, from the block's icon. Besides the eight definitions, it covers `STEPS` of `recognize actor … pose steps` and `SPEC` of `actor … say spec` and `actor … think spec`. The 11 form registrations are verified by running the embedded extension, and both works are converted back to YAML to confirm they match their original scripts. To back the form UI out, drop `blockEditorDialogs=1` from the URL; the artifacts themselves are restored by reverting this change.
 
-The canonical command for deliberately updating the DSL 4.0 SB3 files and web locks together is `pnpm update:dsl4-artifacts`. To update only the tutorial, use `pnpm update:tutorial-dsl4`.
+このリポジトリの DSL 4.0 作品を一括更新するコマンドは `pnpm update:dsl4-artifacts` です。独立公開作品の同梱版は `pnpm update:my-urashima-dsl4` と `pnpm update:tutorial-dsl4` で個別に更新します。
 
 作品の生成時に、Stage と各スプライトのスクリプトを SB3 Toolchain で整列します。編集・配布用 SB3 の生成記録とウェブ版は、整列済みの SB3 から作ります。DSL 3.2 の浦島太郎とわたしの浦島太郎の生成記録は、それぞれ `pnpm update:artifacts-lock` と `pnpm update:my-urashima` で更新します。
 

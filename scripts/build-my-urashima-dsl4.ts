@@ -23,6 +23,7 @@ import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {buildMyUrashimaDialogueBase, buildMyUrashimaWorkshopBlocks, type WorkshopBlockRecord} from './build-my-urashima-workshop-blocks.ts';
 import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames} from './my-urashima-workshop.ts';
 import {buildPackagedWeb, type PackagedWeb} from './build-packaged-web.ts';
+import {buildWebLock} from './update-dsl4-web-artifacts.ts';
 import type {ScratchProject, ScratchTarget} from './scratch.ts';
 import {assertSameBytes} from './same-bytes.ts';
 import {arrangeSb3} from './arrange-sb3.ts';
@@ -437,7 +438,9 @@ export async function buildMyUrashimaDsl4({
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const result = await buildMyUrashimaDsl4({writeLock: process.argv.includes('--write-lock')});
+  const writeLock = process.argv.includes('--write-lock');
+  const result = await buildMyUrashimaDsl4({writeLock});
+  if (writeLock) await buildWebLock('my-urashima');
   process.stdout.write(
     `Built ${path.relative(projectRoot, result.outputPath)} (${result.artifactLock.output.size} bytes, sha256 ${result.artifactLock.output.sha256}).\n`,
   );
