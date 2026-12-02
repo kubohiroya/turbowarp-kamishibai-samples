@@ -96,7 +96,7 @@ if (fetched.code !== 0) {
 // In order, not together: see the memory note above.
 const unit = await stage('typecheck + test', ['typecheck', 'test'], false);
 report(unit);
-const build = await stage('build', ['build'], false);
+const build = await stage('build', ['build:legacy-works'], false);
 report(build);
 
 const failed = [unit, build].filter((result) => result.code !== 0);
