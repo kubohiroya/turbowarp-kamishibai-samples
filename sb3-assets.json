@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "stories/audio-playback/audio-4.0.sb3",
-      "size": 1463949,
-      "sha256": "f2f3b70535d855d607aee9ab61b845983dd1fe302fe1858645e20e87bb24762a",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-edfe0b1e/audio-4.0.sb3",
+      "size": 1463953,
+      "sha256": "9513e3cead20b096171c27b6ec386840e602f2af4fb6ff33142509590cde2c4b",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/audio-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -15,9 +15,9 @@
     },
     {
       "path": "stories/audio-playback/audio-blocks-4.0.sb3",
-      "size": 1651490,
-      "sha256": "2f466c96319a02ce8fa5c582e5d95a86acbe5fca82d71555bb0bf73e7a33a5db",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-edfe0b1e/audio-blocks-4.0.sb3",
+      "size": 1651486,
+      "sha256": "d505141eaf3df286b73cdbd00416b64f0c2c7318d523a224ff70d7d4a3376ae1",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/audio-blocks-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -26,9 +26,9 @@
     },
     {
       "path": "stories/editor-guide/editor-guide-01-4.0.sb3",
-      "size": 1462623,
-      "sha256": "9ab446e0be4bf7276fbac18171977bc936ac97d2dc8aa51b34b92d5930dc11db",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-edfe0b1e/editor-guide-01-4.0.sb3",
+      "size": 1462620,
+      "sha256": "f1dcf535f117481ffcc545f37f988282a5347811520bf004393e307165622ac9",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/editor-guide-01-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -38,8 +38,8 @@
     {
       "path": "stories/editor-guide/editor-guide-02-4.0.sb3",
       "size": 1462203,
-      "sha256": "88f43ef5ee6c8aef9b309576b6c98e03ccdef679081e00ad806c0d7d3234c59a",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-edfe0b1e/editor-guide-02-4.0.sb3",
+      "sha256": "a71d5b3aa70a9ab466147fc46b6411fd5dcf79afe05b52e96ef4b06cca53f7c9",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/editor-guide-02-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -48,9 +48,9 @@
     },
     {
       "path": "stories/manju-kowai/manju-kowai-4.0.sb3",
-      "size": 29671221,
-      "sha256": "fd3626c69012d7cdd2b1134a01d083a1076ab57a1a6ae379c0ff1888738a7fd5",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-cd8f4853/manju-kowai-4.0.sb3",
+      "size": 29671234,
+      "sha256": "30be12b9c99ef233acb3ee96cc44e5dda2e9bce2f3974474f5817d26cf92d6d0",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/manju-kowai-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.69",
@@ -59,9 +59,9 @@
     },
     {
       "path": "stories/manju-kowai/manju-kowai-blocks-4.0.sb3",
-      "size": 29899657,
-      "sha256": "d7f5fb52ba694ea2d33b76569652c692adc5e1f684b32aeb80774da48102b9fd",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-cd8f4853/manju-kowai-blocks-4.0.sb3",
+      "size": 29899679,
+      "sha256": "9614ea763f167a2299a194151533d0d5c5a345fb8fb0da8272dc3b33913e2416",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/manju-kowai-blocks-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.69",
@@ -103,9 +103,9 @@
     },
     {
       "path": "stories/my-urashima/my-urashima-4.0.sb3",
-      "size": 10988524,
-      "sha256": "25d5468956f8915f6a2bf911761a24d320e950968cd5eafe5dc9c7aa5685ab4c",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-e87ebc52/my-urashima-4.0.sb3",
+      "size": 10988528,
+      "sha256": "64d31ca08ac0fc13ff41242ac938a6f0ee93510389603dc0d0eb1751832de496",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/my-urashima-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -125,15 +125,15 @@
     },
     {
       "path": "stories/my-urashima/my-urashima.sb3",
-      "size": 9883609,
-      "sha256": "467bed0e958e54a79674684b9745aaebbfb32f4ce298821a89618da1c42865e3",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261123-f1b5c7c4/my-urashima.sb3"
+      "size": 9883526,
+      "sha256": "acb5a3e922ee99e4f44c630485c18f60028a91107ed67e0ea8caa8a0a6fdbf8a",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/my-urashima.sb3"
     },
     {
       "path": "stories/tekona/tekona-4.0.sb3",
-      "size": 6392452,
-      "sha256": "297bf16b759eb7a01c954a32bb5fb6b957251783e3e1a8b4c81dd6deeb105ce7",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-7647f389/tekona-4.0.sb3",
+      "size": 6392470,
+      "sha256": "b8d27318727cdf2f1a6bbfe3f7f9ed1355ccca9950f022cc4105d58bc0967978",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/tekona-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.69",
@@ -142,9 +142,9 @@
     },
     {
       "path": "stories/tekona/tekona-blocks-4.0.sb3",
-      "size": 6612973,
-      "sha256": "d3659e580fbabb710cc8584e36ce3d6b16f5544425936065ba723de4fcbe6011",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-7647f389/tekona-blocks-4.0.sb3",
+      "size": 6614704,
+      "sha256": "94b98e475e2e442f9560c38765a09b1bf8823c742501ca44237a33e518a89477",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/tekona-blocks-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.69",
@@ -153,9 +153,9 @@
     },
     {
       "path": "stories/tekona/tekona-workshop-4.0.sb3",
-      "size": 6529857,
-      "sha256": "d389e91b63a6b6b197c65dc964637b5fa1e918c59bceb675c09e157f922b0287",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-7647f389/tekona-workshop-4.0.sb3",
+      "size": 6529875,
+      "sha256": "c004ae72f7ee6eaadf703bdf65372541bdb3227a1f6698ce178bcce785559286",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/tekona-workshop-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.69",
@@ -164,9 +164,9 @@
     },
     {
       "path": "stories/tekona/tekona-workshop-blocks-4.0.sb3",
-      "size": 6612973,
-      "sha256": "d3659e580fbabb710cc8584e36ce3d6b16f5544425936065ba723de4fcbe6011",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-7647f389/tekona-workshop-blocks-4.0.sb3",
+      "size": 6614704,
+      "sha256": "94b98e475e2e442f9560c38765a09b1bf8823c742501ca44237a33e518a89477",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/tekona-workshop-blocks-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.69",
@@ -175,9 +175,9 @@
     },
     {
       "path": "stories/three-visits/three-visits-4.0.sb3",
-      "size": 1459263,
-      "sha256": "8d7aaa38921ea57a3767e32a3787f8f6f015648f2d69765e6b1b5f1727e9eacc",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-edfe0b1e/three-visits-4.0.sb3",
+      "size": 1459262,
+      "sha256": "8c223f47958114c66c0ea6f5fb8da680a921bdd91ad51645f7f7ef2c5338a129",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/three-visits-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -186,9 +186,9 @@
     },
     {
       "path": "stories/three-visits/three-visits-blocks-4.0.sb3",
-      "size": 1647886,
-      "sha256": "fba1289af104077d45e833d9ac387fd96e6eb773f1b3ff0c6e2fc8a6ae2b17d3",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-edfe0b1e/three-visits-blocks-4.0.sb3",
+      "size": 1647887,
+      "sha256": "f5c5d93855c331ffab13085df120e482f3fd2744a19b9aafc989bdc9fe954a7b",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/three-visits-blocks-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -197,9 +197,9 @@
     },
     {
       "path": "stories/tutorial/tutorial-4.0.sb3",
-      "size": 7468513,
-      "sha256": "0568505221b32acd3841e9069c1790f1147197502a1534766454e87c763fc42f",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-e814bb75/tutorial-4.0.sb3",
+      "size": 7468512,
+      "sha256": "b4c1f1e9e3883f8ed970374802e28b43dbb5301f2b777ade1ce12a325070240c",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/tutorial-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -208,9 +208,9 @@
     },
     {
       "path": "stories/tutorial/tutorial-blocks-4.0.sb3",
-      "size": 7648877,
-      "sha256": "385a407531f948a2dcd57fa547ef5c47dc2dd3ea247f916e505a594379fa590a",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-e814bb75/tutorial-blocks-4.0.sb3",
+      "size": 7648871,
+      "sha256": "20719cc2f6902d65c118bb43e2254596a77e3278de21c156ad68fe9783d158a1",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/tutorial-blocks-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
@@ -225,9 +225,9 @@
     },
     {
       "path": "stories/urashima/urashima-4.0.sb3",
-      "size": 11078724,
-      "sha256": "181e3d9f1f0add6c6702e764057d45826caea06bfa6c5994df7b035ca63bbbd8",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261201-e87ebc52/urashima-4.0.sb3",
+      "size": 11078732,
+      "sha256": "ed36925e2532f312de77ca3daf23bb774d975b37ab29205fe427a2870bba2e97",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-48343ea2/urashima-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
         "version": "4.0.68",
