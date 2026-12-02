@@ -12,3 +12,6 @@ seat-*.tm
 /stories/**/*.sb3
 # The App's own base SB3 per release; pnpm sb3:fetch downloads the pinned one from app-release.json.
 /app-base/
+
+# Generated excerpts from the separately licensed Manju BGM.
+/stories/manju-kowai/source/assets/music/

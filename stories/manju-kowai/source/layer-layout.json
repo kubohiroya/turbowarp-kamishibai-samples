@@ -121,6 +121,9 @@
   },
   "confession": {
     "folder": "03-confession",
+    "initialPoses": {
+      "Matsu": "assets/layers/02-frights/matsu.png"
+    },
     "layers": [
       {
         "actor": "Andon",

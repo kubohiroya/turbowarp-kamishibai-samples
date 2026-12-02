@@ -264,6 +264,11 @@ assets:
     target: WallShadows
     name: WallShadowsConfession
     bitmapResolution: 2
+  WallShadowsConfessionInitial:
+    kind: costume
+    target: WallShadows
+    file: assets/layers/03-confession/wall-shadows-initial.png
+    bitmapResolution: 2
   AndonConfession:
     kind: costume
     target: Andon
@@ -288,6 +293,11 @@ assets:
     kind: costume
     target: Matsu
     name: MatsuConfession
+    bitmapResolution: 2
+  MatsuConfessionInitial:
+    kind: costume
+    target: Matsu
+    file: assets/layers/02-frights/matsu.png
     bitmapResolution: 2
   ConfessionLayered:
     kind: backdrop
@@ -325,6 +335,11 @@ assets:
     kind: costume
     target: Caption
     file: assets/subtitles/line-3-6.png
+    bitmapResolution: 2
+  Vertical3Line7:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-7.png
     bitmapResolution: 2
   WallShadowsPrank:
     kind: costume
@@ -465,22 +480,7 @@ assets:
     kind: backdrop
     file: assets/subtitles/left-05-discovery.jpg
     bitmapResolution: 2
-  PrankOutgoingHidden:
-    kind: costume
-    target: TransitionOverlay
-    file: assets/subtitles/crossfade-04-prank.jpg
-    bitmapResolution: 2
-  PrankOutgoingIntertitle:
-    kind: costume
-    target: TransitionOverlay
-    file: assets/subtitles/crossfade-04-prank.jpg
-    bitmapResolution: 2
-  PrankOutgoingLeft:
-    kind: costume
-    target: TransitionOverlay
-    file: assets/subtitles/left-crossfade-04-prank.jpg
-    bitmapResolution: 2
-  PrankOutgoingBubble:
+  PrankOutgoingFull:
     kind: costume
     target: TransitionOverlay
     file: assets/subtitles/crossfade-04-prank.jpg
@@ -489,6 +489,11 @@ assets:
     kind: costume
     target: TransitionOverlay
     file: assets/subtitles/bottom-crossfade-04-prank.jpg
+    bitmapResolution: 2
+  PrankOutgoingLeft:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/left-crossfade-04-prank.jpg
     bitmapResolution: 2
   Vertical5Line2:
     kind: costume
@@ -618,6 +623,7 @@ cover:
   backdrop: Cover
 variables:
   captionMode: Bottom
+  captionLayout: Bottom
   poseClassKichi: Kichi
   poseClassHachi: Hachi
   poseClassKuma: Kuma
@@ -646,6 +652,12 @@ textStyles:
     color: "#FFF1D8"
     font: serif
     size: 135
+    align: center
+  credits:
+    background: "#00000000"
+    color: "#FFF1D8"
+    font: sans-serif
+    size: 108
     align: center
 bubbleStyles:
   Dialogue:

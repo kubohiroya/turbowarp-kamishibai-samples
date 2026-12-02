@@ -12,7 +12,7 @@ import {requireFresh} from './artifact-freshness.ts';
 import {buildAudioPlayback} from './build-audio-playback.ts';
 import {buildLighthousePlayback, lighthousePlaybackFilename, lighthouseSourceRoot} from './build-lighthouse.ts';
 import {buildThreeVisits} from './build-three-visits.ts';
-import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
+import {buildManjuKowai, manjuMusicCredit} from 'turbowarp-kamishibai-samples-manju-kowai';
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
 import {buildTekona} from './build-tekona.ts';
 import tekonaMusicCredit from '../packages/turbowarp-kamishibai-samples-tekona/stories/tekona/music-credit.json' with {type: 'json'};
@@ -1280,8 +1280,13 @@ ${renderSiteHeader('../../', '/turbowarp-kamishibai-samples/stories/manju-kowai/
 <p><a href="web-blocks-4.0/">ブロック台本版で再生</a> ／ <a href="manju-kowai-blocks-4.0.sb3" download>ブロック台本版SB3をダウンロード</a></p>
 <p><a href="web-4.0/">YAML版で再生</a> ／ <a href="manju-kowai-source.zip" download>編集素材ZIP</a></p>
 <p>YAML版は親台本の include で、ブロック台本版は親台本の include ブロックで場面別の台本を読み込みます。親台本とシーン別YAMLは編集素材ZIPに入っています。</p>
-<p>字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、ポーズ認識中はカメラ映像を半透明でステージ全体に重ねます。ステージ上部の見本と手順をまねます。対象のスコアが60%以上で最上位の状態が0.3秒続き、動作も成立すると上演が続きます。認識の待ち時間は準備完了から最大45秒です。</p>
+<p>字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、ポーズ認識中はカメラ映像を半透明でステージ全体に重ねます。ステージ上部の見本と手順をまねます。対象クラスが最上位で、スコアが60%以上の状態が0.3秒続くと上演が続きます。骨格による動作検出も表示します。認識の待ち時間は準備完了から最大45秒です。</p>
 ${renderArtifactFormats(work, () => true, '', resolveHref)}
+<section aria-labelledby="manju-music-heading">
+<h2 id="manju-music-heading">音楽</h2>
+<p>「<a href="${escapeHtml(manjuMusicCredit.sourceUrl)}">${escapeHtml(manjuMusicCredit.title)}</a>」 by <a href="${escapeHtml(manjuMusicCredit.creatorUrl)}">${escapeHtml(manjuMusicCredit.creator)}</a> via Pixabay</p>
+<p><a href="${escapeHtml(manjuMusicCredit.licenseUrl)}">${escapeHtml(manjuMusicCredit.licenseName)}</a></p>
+</section>
 <p>対応App <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}">${version}</a> ／ <a href="build-provenance.json">生成記録</a> ／ <a href="LICENSES.md">ライセンス</a></p>
 </main>
 ${renderSiteFooter('../../')}</body></html>`;

@@ -1,7 +1,7 @@
 import * as tf from '@tensorflow/tfjs';
 import {MobileNet, PoseNet} from '@tensorflow-models/posenet';
 import {CustomPoseNet} from '@teachablemachine/pose';
-import {bestPosePrediction, createGestureRecognizer, createPoseHold, poseHoldMs, poseScoreThreshold, prompts} from './gestures.mjs';
+import {bestPosePrediction, createGestureRecognizer, createPoseAttempt, poseHoldMs, poseKeypointConfidence, poseScoreThreshold, prompts} from './gestures.mjs';
 
 const modelAssets = __MANJU_POSENET_ASSETS__;
 const guideImages = __MANJU_POSE_GUIDE_IMAGES__;
@@ -90,6 +90,74 @@ function button(text) {
   return node;
 }
 
+const subtitleButtons = new Set(['ModeBottom', 'ModeBubble', 'ModeLeft', 'ModeIntertitle', 'ModeHidden']);
+
+function trackSubtitleHover(renderer, runtime) {
+  const canvas = renderer?.canvas;
+  if (!canvas || typeof renderer.pick !== 'function') return;
+  const originalCursor = canvas.style.cursor;
+  const restoreCursor = () => { canvas.style.cursor = originalCursor; };
+  const updateCursor = event => {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = (event.clientX - rect.left) * canvas.clientWidth / rect.width;
+    const y = (event.clientY - rect.top) * canvas.clientHeight / rect.height;
+    const hit = renderer.pick(x, y);
+    const isChoice = runtime.targets.some(target => target.visible &&
+      target.drawableID === hit && subtitleButtons.has(target.getName()));
+    canvas.style.cursor = isChoice ? 'pointer' : originalCursor;
+  };
+  canvas.addEventListener('pointermove', updateCursor);
+  canvas.addEventListener('pointerleave', restoreCursor);
+  return () => {
+    canvas.removeEventListener('pointermove', updateCursor);
+    canvas.removeEventListener('pointerleave', restoreCursor);
+    restoreCursor();
+  };
+}
+
+function createCameraToggle() {
+  const control = button('');
+  control.style.cssText += 'display:flex;align-items:center;gap:.48em;max-width:100%;min-height:44px;padding:.38em .58em;text-align:left;line-height:1.15;';
+  control.setAttribute('aria-label', 'カメラでポーズ参加');
+  const ns = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(ns, 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.style.cssText = 'width:1.72em;height:1.72em;flex:none;';
+  const outline = document.createElementNS(ns, 'path');
+  outline.setAttribute('d', 'M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2l5-3v12l-5-3v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z');
+  const slash = document.createElementNS(ns, 'path');
+  slash.setAttribute('d', 'M3 3 21 21');
+  slash.dataset.manjuCameraOffMark = 'true';
+  for (const path of [outline, slash]) {
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.8');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+  }
+  icon.append(outline, slash);
+  const labels = element('span', '', 'display:grid;gap:.18em;min-width:0;');
+  const title = element('span', 'カメラでポーズ参加', 'overflow-wrap:anywhere;');
+  const label = element('strong', '', 'font-size:.8em;');
+  labels.append(title, label);
+  control.append(icon, labels);
+
+  const update = state => {
+    const on = state === 'on';
+    control.dataset.manjuCameraState = state;
+    control.setAttribute('aria-pressed', String(on));
+    control.setAttribute('aria-busy', String(state === 'starting'));
+    control.style.background = on ? '#b9e8c0' : '#f3d4a6';
+    control.style.color = on ? '#154b30' : '#402c25';
+    slash.style.display = on ? 'none' : '';
+    label.textContent = on ? 'オン' : state === 'starting' ? '準備中…' : 'オフ';
+  };
+  update('off');
+  return {control, update};
+}
+
 const scoreLabels = ['吉', '八', '熊', '松つぁん', 'どれでもない'];
 const scoreCheckLabel = `対象 ${poseScoreThreshold * 100}%`;
 const checkStyle = 'border:1px solid;padding:.22em .58em;border-radius:.45em;white-space:nowrap;font-weight:700;';
@@ -139,7 +207,56 @@ function updateCheck(node, text, state) {
   Object.assign(node.style, stateColors[state]);
 }
 
-function updatePoseFeedback(feedback, target, predictions, motion, held = false) {
+const previewSurface = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);';
+const poseBones = [
+  ['leftEar', 'leftEye'], ['leftEye', 'nose'], ['nose', 'rightEye'], ['rightEye', 'rightEar'],
+  ['leftShoulder', 'rightShoulder'], ['leftHip', 'rightHip'],
+  ...['left', 'right'].flatMap(side => [
+    ['Shoulder', 'Elbow'], ['Elbow', 'Wrist'], ['Shoulder', 'Hip'], ['Hip', 'Knee'], ['Knee', 'Ankle'],
+  ].map(parts => parts.map(part => side + part))),
+];
+
+function drawPoseBones(canvas, video, pose) {
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const {videoWidth, videoHeight} = video;
+  if (videoWidth && videoHeight && (canvas.width !== videoWidth || canvas.height !== videoHeight)) {
+    // The canvas and video use the same crop and mirror. PoseNet returns
+    // source-pixel coordinates when estimatePose is called without flipping.
+    canvas.width = videoWidth;
+    canvas.height = videoHeight;
+  }
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  const points = new Map((pose?.keypoints ?? [])
+    .filter(({score, position}) => score >= poseKeypointConfidence &&
+      Number.isFinite(position.x) && Number.isFinite(position.y))
+    .map(({part, position}) => [part, position]));
+  if (!points.size) return;
+
+  const weight = Math.max(2, canvas.height / 165);
+  context.lineWidth = weight;
+  context.lineCap = 'round';
+  context.strokeStyle = '#72ffe3';
+  context.fillStyle = '#fff8dc';
+  context.shadowColor = '#15261f';
+  context.shadowBlur = weight * 1.5;
+  context.beginPath();
+  for (const [start, end] of poseBones) {
+    const a = points.get(start);
+    const b = points.get(end);
+    if (!a || !b) continue;
+    context.moveTo(a.x, a.y);
+    context.lineTo(b.x, b.y);
+  }
+  context.stroke();
+  for (const {x, y} of points.values()) {
+    context.beginPath();
+    context.arc(x, y, weight * 1.35, 0, 2 * Math.PI);
+    context.fill();
+  }
+}
+
+function updatePoseFeedback(feedback, target, predictions, {recognized = false, motionDetected} = {}) {
   const probabilities = new Map(predictions?.map(({className, probability}) => [className, probability]));
   const best = predictions && bestPosePrediction(predictions);
   const targetScore = probabilities.get(target);
@@ -147,10 +264,8 @@ function updatePoseFeedback(feedback, target, predictions, motion, held = false)
   const wrong = best && best.className !== target && best.probability >= poseScoreThreshold;
   const targetLeading = scorePassed && best?.className === target;
   const seconds = poseHoldMs / 1000;
-  if (held && motion) {
+  if (recognized) {
     updateCheck(feedback.result, '✓ 判定成功', 'pass');
-  } else if (held) {
-    updateCheck(feedback.result, '✓ 対象ポーズを認識 · 見本の動作を続ける', 'pass');
   } else if (targetLeading) {
     updateCheck(feedback.result, `◉ 対象ポーズ · ${seconds}秒キープ`, 'pending');
   } else if (wrong) {
@@ -162,11 +277,11 @@ function updatePoseFeedback(feedback, target, predictions, motion, held = false)
     updateCheck(feedback.result, 'カメラ・認識を準備中', 'waiting');
   }
   updateCheck(feedback.scoreCheck,
-    `${scoreCheckLabel} ${targetScore === undefined ? '待機' : held ? '✓ 保持' : targetLeading ? '保持中' : '未達'}`,
-    targetScore === undefined ? 'waiting' : held ? 'pass' : 'pending');
+    `${scoreCheckLabel} ${targetScore === undefined ? '待機' : recognized ? '✓ 保持' : targetLeading ? '保持中' : '未達'}`,
+    targetScore === undefined ? 'waiting' : recognized ? 'pass' : 'pending');
   updateCheck(feedback.motionCheck,
-    `動作 ${motion === undefined ? '待機' : motion ? '✓ 成立' : '未成立'}`,
-    motion === undefined ? 'waiting' : motion ? 'pass' : 'pending');
+    `動作（骨格） ${motionDetected === undefined ? '待機' : motionDetected ? '✓ 検出' : '未検出'}`,
+    motionDetected ? 'pass' : 'waiting');
 
   for (const {label, card, value, fill, marker} of feedback.cards) {
     const isTarget = label === target;
@@ -174,7 +289,7 @@ function updatePoseFeedback(feedback, target, predictions, motion, held = false)
     const score = probabilities.get(label);
     const text = score === undefined ? '—' : `${Math.floor(score * 100)}%`;
     if (value.textContent !== text) value.textContent = text;
-    const color = isWrong ? stateColors.wrong : isTarget && held ? stateColors.pass : null;
+    const color = isWrong ? stateColors.wrong : isTarget && recognized ? stateColors.pass : null;
     fill.style.transform = `scaleX(${score ?? 0})`;
     fill.style.background = color?.borderColor ?? (isTarget ? '#ffe097' : '#b89d85');
     marker.style.display = isTarget ? 'block' : 'none';
@@ -260,7 +375,11 @@ class ManjuPose {
     video.setAttribute('aria-hidden', 'true');
     video.muted = true;
     video.playsInline = true;
-    video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);';
+    video.style.cssText = previewSurface;
+    const bones = document.createElement('canvas');
+    bones.dataset.manjuPoseBones = 'true';
+    bones.setAttribute('aria-hidden', 'true');
+    bones.style.cssText = previewSurface;
 
     const guide = element('div', '', 'position:absolute;top:3%;left:50%;transform:translateX(-50%);width:min(94%,620px);max-height:70%;box-sizing:border-box;container-type:inline-size;display:grid;gap:.28em;overflow:auto;overscroll-behavior:contain;pointer-events:auto;padding:.38em .6em;color:#fff1dd;background:rgba(34,23,17,.83);border:1px solid #c5a67e;border-radius:.6em;font:500 clamp(12px,2vw,19px) system-ui,sans-serif;');
     guide.dataset.manjuPoseGuide = 'true';
@@ -280,8 +399,8 @@ class ManjuPose {
     const controls = element('div', '', 'display:flex;align-items:center;justify-content:space-between;gap:.5em;');
     controls.append(feedback.checks, skip);
     guide.append(example, feedback.result, controls, feedback.scores);
-    panel.append(video, guide);
-    this.preview = {panel, video, picture, title, steps, feedback};
+    panel.append(video, bones, guide);
+    this.preview = {panel, video, bones, picture, title, steps, feedback};
     this.showPreviewPanel(false);
     parent.append(panel);
     return video;
@@ -289,12 +408,13 @@ class ManjuPose {
 
   showPreviewPanel(visible) {
     if (!this.preview) return;
-    const {panel, video} = this.preview;
+    const {panel, video, bones} = this.preview;
     // Keep the muted video attached and playing while the prompt is hidden.
     panel.style.opacity = visible ? '1' : '0';
     panel.inert = !visible;
     if (!visible) {
       video.style.opacity = '0';
+      drawPoseBones(bones, video);
       delete panel.dataset.manjuPoseGate;
       delete panel.dataset.manjuPoseRecognized;
     }
@@ -364,43 +484,43 @@ class ManjuPose {
     this.classifier = {url: MODEL_URL, classes: JSON.parse(CLASSES)};
     const parent = this.mount();
     if (!parent) return;
-    const wrapper = element('div', '', 'position:absolute;left:5%;bottom:8%;z-index:5;max-width:43%;font:600 clamp(9px,2vw,17px) system-ui,sans-serif;color:#fff1dd;');
+    const wrapper = element('div', '', 'position:absolute;left:5%;bottom:5%;z-index:5;max-width:42%;font:600 clamp(11px,2.35vw,21px) system-ui,sans-serif;color:#fff1dd;');
     wrapper.dataset.manjuPoseOffer = 'true';
-    const control = button('カメラでポーズ参加　オフ');
-    control.setAttribute('aria-pressed', 'false');
+    const {control, update} = createCameraToggle();
     const status = element('div', '', 'margin-top:.4em;');
     status.setAttribute('role', 'status');
     wrapper.append(control, status);
     parent.append(wrapper);
     this.offerPanel = wrapper;
+    this.stopSubtitleHover = trackSubtitleHover(this.runtime.renderer, this.runtime);
     control.addEventListener('click', () => {
       // Give the existing stage number shortcuts the keyboard again.
       control.blur();
       if (this.ready) {
         this.releaseCamera();
-        control.textContent = 'カメラでポーズ参加　オフ';
-        control.setAttribute('aria-pressed', 'false');
+        update('off');
         status.textContent = '';
         return;
       }
-      control.textContent = 'カメラを準備中…';
+      update('starting');
       const operation = this.requestCamera();
       this.ready = operation;
       operation.then(accepted => {
         if (this.ready !== operation || !accepted) return;
-        control.textContent = 'カメラでポーズ参加　オン';
-        control.setAttribute('aria-pressed', 'true');
+        update('on');
         void this.poseModel().catch(() => {});
       }).catch(() => {
         if (this.ready !== operation) return;
         this.releaseCamera();
-        control.textContent = 'カメラでポーズ参加　オフ';
+        update('off');
         status.textContent = 'カメラなしで上演できます。';
       });
     });
   }
 
   hideOffer() {
+    this.stopSubtitleHover?.();
+    this.stopSubtitleHover = null;
     this.offerPanel?.remove();
     this.offerPanel = null;
   }
@@ -422,19 +542,19 @@ class ManjuPose {
     });
     const duringStartup = pending => Promise.race([pending, stopped, startupDeadline]);
     const tryGesture = createGestureRecognizer(actor);
-    const holdPose = createPoseHold(expectedClass);
+    const poseAttempt = createPoseAttempt(expectedClass);
     const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
     try {
       if (!await duringStartup(this.ready) || signal.aborted) return;
       preview = this.preview;
       if (!preview) return;
-      const {panel, video, picture, title, steps, feedback} = preview;
+      const {panel, video, bones, picture, title, steps, feedback} = preview;
       panel.dataset.manjuPoseGate = actor;
       title.textContent = prompt.title;
       picture.src = guideImages[actor];
       picture.alt = prompt.title + 'の見本';
       steps.replaceChildren(...prompt.steps.map(step => element('li', step, '')));
-      updatePoseFeedback(feedback, expectedClass, undefined, undefined);
+      updatePoseFeedback(feedback, expectedClass);
       this.showPreviewPanel(true);
       if (!this.stream?.getVideoTracks().some(track => track.readyState === 'live')) {
         throw new Error('The pose camera stream ended.');
@@ -450,12 +570,14 @@ class ManjuPose {
       while (!signal.aborted) {
         const frame = await Promise.race([model.estimatePose(video, false), stopped]);
         if (!frame || signal.aborted) break;
-        const motion = tryGesture(frame.pose, performance.now());
+        drawPoseBones(bones, video, frame.pose);
+        const now = performance.now();
+        const detectedMotion = tryGesture(frame.pose, now);
         const predictions = await Promise.race([model.predict(frame.posenetOutput), stopped]);
         if (!predictions || signal.aborted) break;
-        const held = holdPose(predictions, performance.now());
-        updatePoseFeedback(feedback, expectedClass, predictions, motion, held);
-        if (motion && held) {
+        const attempt = poseAttempt(predictions, detectedMotion, now);
+        updatePoseFeedback(feedback, expectedClass, predictions, attempt);
+        if (attempt.recognized) {
           panel.dataset.manjuPoseRecognized = 'true';
           await Promise.race([wait(450), stopped]);
           break;
@@ -464,7 +586,7 @@ class ManjuPose {
       }
     } catch {
       if (!signal.aborted && preview) {
-        updatePoseFeedback(preview.feedback, expectedClass, undefined, undefined);
+        updatePoseFeedback(preview.feedback, expectedClass);
         updateCheck(preview.feedback.result, previewReady
           ? 'ポーズ認識を開始できないため先へ進みます。'
           : 'カメラ映像を表示できないため先へ進みます。', 'wrong');

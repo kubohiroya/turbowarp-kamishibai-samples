@@ -1,0 +1,14 @@
+{
+  "title": "One Croquette Riddim",
+  "creator": "irieweb537",
+  "sourceUrl": "https://pixabay.com/music/reggae-one-croquette-riddim-127848/",
+  "creatorUrl": "https://pixabay.com/users/irieweb537-6305891/",
+  "licenseName": "Pixabay Content License",
+  "licenseUrl": "https://pixabay.com/service/license-summary/",
+  "sourceSha256": "aefcb989f38d6f1f1c083ed812082df867b7508aaf2fa2d08d6dbb2861445df8",
+  "loop": {
+    "file": "assets/music/theme.mp3",
+    "start": 0.69,
+    "seconds": 230.1
+  }
+}

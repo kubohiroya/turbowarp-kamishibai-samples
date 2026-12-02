@@ -217,9 +217,15 @@
         "seconds": 6
       },
       {
-        "text": "松「ま、ま、ま……\nまんじゅうが、こわい！」",
+        "text": "松「ま、ま、ま……」",
         "kind": "dialogue",
-        "seconds": 6,
+        "seconds": 2
+      },
+      {
+        "text": "松「まんじゅうが、こわい！」",
+        "kind": "dialogue",
+        "seconds": 4,
+        "revealPoses": true,
         "reaction": "Matsu"
       },
       {
@@ -453,7 +459,8 @@
       {
         "text": "松「熱いお茶が、一杯こわい」",
         "kind": "dialogue",
-        "seconds": 8
+        "seconds": 8,
+        "revealProp": "Tea"
       },
       {
         "text": "長屋に笑い声がひびいて、\n湯のみの湯気が、ほそくのぼりました。",

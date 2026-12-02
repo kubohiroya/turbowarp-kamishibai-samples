@@ -5,8 +5,10 @@ export const prompts = {
   Matsu: {title: 'まんじゅうをこわがる松', steps: ['片手で袖を口元まで上げる', '顔を隠して身をすくめる']},
 };
 
+export const poseKeypointConfidence = 0.30;
+
 function frameFrom(pose) {
-  const joints = new Map((pose?.keypoints ?? []).filter(point => point.score >= 0.30)
+  const joints = new Map((pose?.keypoints ?? []).filter(point => point.score >= poseKeypointConfidence)
     .map(({part, position}) => [part, position]));
   const left = joints.get('leftShoulder');
   const right = joints.get('rightShoulder');
@@ -32,12 +34,17 @@ function frameFrom(pose) {
 
 const between = (value, first, last) => value >= first && value <= last;
 const nearNeck = hand => hand && Math.abs(hand.x) < 0.55 && between(hand.y, -0.48, 0.20);
+const visibleEyes = eyes => eyes.filter(Boolean);
 
 function mouthPosition(nose, [leftEye, rightEye]) {
   if (nose) return {x: nose.x, y: nose.y + 0.13};
   // A sleeve can hide the nose. Visible eyes provide a reference before falling back to the shoulders.
-  if (leftEye && rightEye) {
-    return {x: (leftEye.x + rightEye.x) / 2, y: (leftEye.y + rightEye.y) / 2 + 0.24};
+  const eyes = visibleEyes([leftEye, rightEye]);
+  if (eyes.length) {
+    return {
+      x: eyes.length === 2 ? (eyes[0].x + eyes[1].x) / 2 : eyes[0].x * 0.5,
+      y: eyes.reduce((total, eye) => total + eye.y, 0) / eyes.length + 0.24,
+    };
   }
   return {x: 0, y: -0.38};
 }
@@ -45,14 +52,14 @@ function mouthPosition(nose, [leftEye, rightEye]) {
 function coversMouth(wrist, elbow, mouth) {
   if (!wrist || wrist.y > -0.12 || Math.abs(wrist.x - mouth.x) > 0.52) return false;
   const verticalOffset = Math.abs(wrist.y - mouth.y);
-  // When the sleeve obscures the elbow, require a tighter match at the face.
-  return elbow ? verticalOffset <= 0.26 && elbow.y - wrist.y >= 0.10 : verticalOffset <= 0.18;
+  // Both a level forearm across the mouth and a raised sleeve are valid. When
+  // the elbow is missing, require a tighter match at the face.
+  return verticalOffset <= (elbow ? 0.26 : 0.18);
 }
 
 export function createGestureRecognizer(actor) {
   if (!Object.hasOwn(prompts, actor)) throw new TypeError('Unknown gesture actor: ' + actor);
   const samples = [[], []];
-  let neck = [null, null];
   let heldSince = null;
   let neutral = null;
   const held = (active, time) => {
@@ -77,7 +84,6 @@ export function createGestureRecognizer(actor) {
     if (!frame) {
       samples[0] = [];
       samples[1] = [];
-      neck = [null, null];
       heldSince = null;
       return false;
     }
@@ -88,11 +94,13 @@ export function createGestureRecognizer(actor) {
       )).some(Boolean);
     }
     if (actor === 'Hachi') {
+      const headY = nose?.y ?? visibleEyes(eyes)[0]?.y;
       return hands.map((hand, index) => {
-        neck[index] = nearNeck(hand) ? (neck[index] ?? time) : null;
         const other = hands[1 - index];
-        const raised = neck[index] !== null && time - neck[index] >= 160 && nose && other &&
-          Math.abs(other.x) < 1.10 && other.y < nose.y - 0.20;
+        // The sweep already requires a continuous neck-hand position for at
+        // least 175 ms. Capture the start of the sweep as soon as that hand lands.
+        const raised = nearNeck(hand) && headY !== undefined && other &&
+          Math.abs(other.x) < 1.10 && other.y < headY - 0.20;
         return sweep(index, raised ? other : null, time, 0.18);
       }).some(Boolean);
     }
@@ -134,5 +142,19 @@ export function createPoseHold(expected) {
     }
     startedAt ??= now;
     return now - startedAt >= poseHoldMs;
+  };
+}
+
+// Keep brief motions visible in the guide independently of classifier acceptance.
+export function createPoseAttempt(expected) {
+  const holdPose = createPoseHold(expected);
+  const motionGraceMs = 1200;
+  let lastMotionAt = null;
+  return (predictions, motion, now) => {
+    if (motion) lastMotionAt = now;
+    return {
+      recognized: holdPose(predictions, now),
+      motionDetected: lastMotionAt !== null && now - lastMotionAt <= motionGraceMs,
+    };
   };
 }
