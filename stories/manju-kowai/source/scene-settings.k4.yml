@@ -31,4 +31,21 @@ scenes:
     - broadcastMessageAndWait: manjuPoseOffer
     - broadcastMessageAndWait: manjuSubtitleSettings
     - broadcastMessageAndWait: manjuPoseCloseOffer
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+        then:
+          - setVariable:
+              name: captionLayout
+              value: Bottom
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+              then:
+                - setVariable:
+                    name: captionLayout
+                    value: Left
+              else:
+                - setVariable:
+                    name: captionLayout
+                    value: Full
     - goto: opening

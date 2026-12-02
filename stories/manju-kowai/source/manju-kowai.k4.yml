@@ -480,22 +480,7 @@ assets:
     kind: backdrop
     file: assets/subtitles/left-05-discovery.jpg
     bitmapResolution: 2
-  PrankOutgoingHidden:
-    kind: costume
-    target: TransitionOverlay
-    file: assets/subtitles/crossfade-04-prank.jpg
-    bitmapResolution: 2
-  PrankOutgoingIntertitle:
-    kind: costume
-    target: TransitionOverlay
-    file: assets/subtitles/crossfade-04-prank.jpg
-    bitmapResolution: 2
-  PrankOutgoingLeft:
-    kind: costume
-    target: TransitionOverlay
-    file: assets/subtitles/left-crossfade-04-prank.jpg
-    bitmapResolution: 2
-  PrankOutgoingBubble:
+  PrankOutgoingFull:
     kind: costume
     target: TransitionOverlay
     file: assets/subtitles/crossfade-04-prank.jpg
@@ -504,6 +489,11 @@ assets:
     kind: costume
     target: TransitionOverlay
     file: assets/subtitles/bottom-crossfade-04-prank.jpg
+    bitmapResolution: 2
+  PrankOutgoingLeft:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/left-crossfade-04-prank.jpg
     bitmapResolution: 2
   Vertical5Line2:
     kind: costume
@@ -633,6 +623,7 @@ cover:
   backdrop: Cover
 variables:
   captionMode: Bottom
+  captionLayout: Bottom
   poseClassKichi: Kichi
   poseClassHachi: Hachi
   poseClassKuma: Kuma

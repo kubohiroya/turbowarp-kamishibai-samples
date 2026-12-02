@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
-import {stringify} from 'yaml';
+import {Document, isMap, visit} from 'yaml';
 import musicCredit from './music-credit.json' with {type: 'json'};
 import {layerBackdropName, layerCostumeName, pngSize} from './install-layers.mjs';
 import {renderWallShadows, wallShadowActor, wallShadowLayer} from './wall-shadows.mjs';
@@ -100,12 +100,18 @@ const show = (actor, skin, x, y, scale = 100) => ({[`${actor}.show`]: {skin, x, 
 const bringToFront = actor => ({[`${actor}.setLayer`]: 'front'});
 const hide = actor => ({[`${actor}.hide`]: {}});
 const setText = (text, style) => ({'Caption.setText': {text, style}});
-const condition = (mode, then, otherwise) => ({
+const captionModeIs = mode => ({
+  compare: {left: {variable: 'captionMode'}, operator: '==', right: mode},
+});
+const setLayout = value => ({setVariable: {name: 'captionLayout', value}});
+const conditional = (condition, then, otherwise) => ({
   if: {
-    condition: {compare: {left: {variable: 'captionMode'}, operator: '==', right: mode}},
-    then, ...(otherwise ? {else: otherwise} : {}),
+    condition, then, ...(otherwise ? {else: otherwise} : {}),
   }
 });
+const condition = (mode, then, otherwise) => conditional(captionModeIs(mode), then, otherwise);
+const ref = (scope, field) => ({ref: `${scope}.${field}`});
+const each = (as, items, actions) => ({forEach: {as, items, do: actions}});
 const overlayActor = 'TransitionOverlay';
 const transparency = value => ({[`${overlayActor}.setTransparency`]: value});
 const showOverlay = (skin, initialTransparency) => [
@@ -140,26 +146,36 @@ const bubbleStyles = {
   ),
 };
 
-function speechActions(scene, cue, motion) {
-  if (cue.kind === 'narration') {
-    return [show('Caption','CaptionBlank',0,130),bringToFront('Caption'),setText(cue.text,'narration'),
-      ...motion,wait(cue.seconds),hide('Caption')];
-  }
+function narrationActions(text, seconds, motion = []) {
+  return [show('Caption','CaptionBlank',0,130),bringToFront('Caption'),setText(text,'narration'),
+    ...motion,wait(seconds),hide('Caption')];
+}
+
+function dialogueLines(scene, cue) {
   const lines = [];
   for (const line of cue.text.split('\n')) {
     const speaker = /^([松吉八熊])「(.*)$/.exec(line);
     if (speaker) lines.push({name: speaker[1], text: speaker[2]});
     else lines.at(-1).text += '\n' + line;
   }
-  return lines.flatMap(line => {
+  return lines.map(line => {
     // Authored anchors use the illustration's top-left as the origin.
     const [x, y] = scene.voices[line.name].anchor;
-    return [show('Voice','VoiceBlank',x-240,180-y),
-      ...(speakerIds[line.name] === cue.reaction ? motion : []),
-      {'Voice.say': {text: line.text.replaceAll('\n','').replace(/」$/u,''), seconds:cue.seconds / lines.length,
-        styles:[voiceStyleName(scene, line.name)], waitFor: 'advance'}},
-      hide('Voice')];
+    return {speaker: speakerIds[line.name], text: line.text.replaceAll('\n','').replace(/」$/u,''),
+      x: x - 240, y: 180 - y, seconds: cue.seconds / lines.length,
+      style: voiceStyleName(scene, line.name)};
   });
+}
+
+function sayLine({x, y, text, seconds, style}, motion = []) {
+  return [show('Voice','VoiceBlank',x,y), ...motion,
+    {'Voice.say': {text, seconds, styles: [style], waitFor: 'advance'}}, hide('Voice')];
+}
+
+function speechActions(scene, cue, motion) {
+  return cue.kind === 'narration'
+    ? narrationActions(cue.text, cue.seconds, motion)
+    : dialogueLines(scene, cue).flatMap(line => sayLine(line, line.speaker === cue.reaction ? motion : []));
 }
 
 prepareStaticImages();
@@ -244,13 +260,12 @@ function artworkPose(layer, mode) {
   return {...layer, x: layer.x * ratio + frame.x, y: layer.y * ratio + frame.y, scale: layer.scale * ratio};
 }
 
-function showLayer(layer, mode) {
-  const {actor, skin, x, y, scale} = artworkPose(layer, mode);
+function showLayer(actor, {skin, x, y, scale, shadowX, shadowY}) {
   const actions = [show(actor, skin, x, y, scale), bringToFront(actor)];
   if (actor === wallShadowActor) {
     actions.push({[`${actor}.setTransparency`]: 0}, {
       [`${actor}.animate`]: {
-        to: {x: x + 1.4, y: y + .6, transparency: 22},
+        to: {x: shadowX, y: shadowY, transparency: 22},
         seconds: 3.2, easing: 'easeInOut', repeat: 20, alternate: true, background: true,
       },
     });
@@ -258,8 +273,47 @@ function showLayer(layer, mode) {
   return actions;
 }
 
-function layerActions(background, layers, mode) {
-  return [stage(background), ...layers.flatMap(layer => showLayer(layer, mode))];
+function placement(layer, mode) {
+  const {skin, x, y, scale} = artworkPose(layer, mode);
+  return {skin, x, y, scale, ...(layer.actor === wallShadowActor ? {shadowX: x + 1.4, shadowY: y + .6} : {})};
+}
+
+function showCaptionLayout(layers, backdrops) {
+  // Each DSL 4.0 list row can hold up to 32 scalar values.
+  const groups = [[]];
+  let columns = backdrops ? 2 : 1;
+  for (const layer of layers) {
+    const {skin, ...position} = placement(layer);
+    const fields = Object.keys(position);
+    if (columns + fields.length > 32) {
+      groups.push([]);
+      columns = 1;
+    }
+    groups.at(-1).push({layer, skin, fields});
+    columns += fields.length;
+  }
+  const matches = {compare: {left: {variable: 'captionLayout'}, operator: '==', right: ref('layout', 'mode')}};
+  return groups.map((group, index) => {
+    const changesBackdrop = index === 0 && backdrops;
+    const rows = ['Bottom', 'Left', 'Full'].map(mode => {
+      const row = {mode, ...(changesBackdrop ? {backdrop: backdrops[mode]} : {})};
+      for (const {layer, fields} of group) {
+        const position = placement(layer, mode);
+        for (const field of fields) row[layer.actor + '_' + field] = position[field];
+      }
+      return row;
+    });
+    const actions = group.flatMap(({layer, skin, fields}) => showLayer(layer.actor, {
+      skin,
+      ...Object.fromEntries(fields.map(field => [field, ref('layout', layer.actor + '_' + field)])),
+    }));
+    if (changesBackdrop) actions.unshift(stage(ref('layout', 'backdrop')));
+    return each('layout', rows, [conditional(matches, actions)]);
+  });
+}
+
+function showFullArtwork(backdrop, layers) {
+  return [stage(backdrop), ...layers.flatMap(layer => showLayer(layer.actor, placement(layer)))];
 }
 
 function prepareClosingPicture(scene, backgroundFile, layers) {
@@ -278,7 +332,7 @@ function prepareClosingPicture(scene, backgroundFile, layers) {
   magick(path.join(root, backgroundFile), ...composite, '-sampling-factor', '4:4:4', '-quality', '94',
     '-strip', path.join(generated, layeredPicture));
   const full = 'assets/subtitles/' + layeredPicture;
-  const pictures = {Bubble: full, Intertitle: full, Hidden: full};
+  const pictures = {Full: full};
   for (const [mode, frame] of Object.entries(captionArtwork)) {
     const file = mode.toLowerCase() + '-' + layeredPicture;
     fitCaptionArtwork(path.join(root, full), frame, file);
@@ -288,12 +342,16 @@ function prepareClosingPicture(scene, backgroundFile, layers) {
 }
 
 function showClosingPicture(scene, pictures) {
-  return modes.reduceRight((otherwise, [mode]) => {
+  const skins = Object.fromEntries(Object.entries(pictures).map(([mode, file]) => {
     const skin = scene.asset + 'Outgoing' + mode;
-    assets[skin] = costume(overlayActor, pictures[mode], 2);
-    const actions = showOverlay(skin, 0);
-    return otherwise.length ? [condition(mode, actions, otherwise)] : actions;
-  }, []);
+    assets[skin] = costume(overlayActor, file, 2);
+    return [mode, skin];
+  }));
+  return [
+    condition('Bottom', showOverlay(skins.Bottom, 0), [
+      condition('Left', showOverlay(skins.Left, 0), showOverlay(skins.Full, 0)),
+    ]),
+  ];
 }
 
 function reactionActions(cue, layers, mode) {
@@ -319,6 +377,55 @@ function reactionActions(cue, layers, mode) {
   });
 }
 
+function captionActions(cue, cardArtwork, speech, motions = {}) {
+  const {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds} = cue;
+  const {bottom = [], left = [], full = []} = motions;
+  const bottomCue = [show('Caption','CaptionBlank',0,-146), setText(text,kind), ...bottom];
+  const leftCue = [show('Caption',verticalSkin,-192,0), ...left];
+  const intertitleCue = [
+    ...cardArtwork.hide, stage('Intertitle'), show('Caption','CaptionBlank',0,0),
+    setText(text,'intertitle'), wait(cardSeconds), hide('Caption'),
+    ...cardArtwork.restore, ...full, wait(remainingSeconds),
+  ];
+  return condition('Bubble', speech, [
+    condition('Intertitle', intertitleCue, [
+      condition('Bottom', bottomCue, [condition('Left', leftCue, full)]),
+      wait(seconds),
+      conditional({any: ['Bottom', 'Left'].map(captionModeIs)}, [hide('Caption')]),
+    ]),
+  ]);
+}
+
+function sharedCaptions(scene, cues, cardArtwork) {
+  const maxLines = Math.max(...cues.map(cue => cue.kind === 'dialogue' ? dialogueLines(scene, cue).length : 0));
+  const cueRef = field => ref('cue', field);
+  const display = Object.fromEntries(
+    ['text', 'kind', 'seconds', 'verticalSkin', 'cardSeconds', 'remainingSeconds'].map(field => [field, cueRef(field)]),
+  );
+  const fields = ['text', 'x', 'y', 'seconds', 'style'];
+  const bubble = Array.from({length: maxLines}, (_, index) => {
+    const line = 'line' + (index + 1);
+    const actions = sayLine(Object.fromEntries(fields.map(field => [field, cueRef(line + '_' + field)])));
+    return index === 0 ? actions : [conditional(cueRef(line + '_visible'), actions)];
+  }).flat();
+  const sampleSpeaker = Object.keys(scene.voices)[0];
+  const rows = cues.map(({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}) => {
+    const row = {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds};
+    const lines = kind === 'dialogue' ? dialogueLines(scene, {text, seconds}) : [];
+    for (let index = 0; index < maxLines; index++) {
+      const prefix = 'line' + (index + 1) + '_';
+      if (index > 0) row[prefix + 'visible'] = index < lines.length;
+      const line = lines[index] ?? {text, x: 0, y: 0, seconds, style: voiceStyleName(scene, sampleSpeaker)};
+      for (const field of fields) row[prefix + field] = line[field];
+    }
+    return row;
+  });
+  return each('cue', rows, [captionActions(display, cardArtwork, [
+    conditional({compare: {left: display.kind, operator: '==', right: 'narration'}},
+      narrationActions(display.text, display.seconds), bubble),
+  ])]);
+}
+
 for (const [mode,,,y] of modes) {
   const actor = 'Mode' + mode;
   const skin = actor + 'Skin';
@@ -330,6 +437,9 @@ sections.settings.push(
   {broadcastMessageAndWait:'manjuPoseOffer'},
   {broadcastMessageAndWait:'manjuSubtitleSettings'},
   {broadcastMessageAndWait:'manjuPoseCloseOffer'},
+  condition('Bottom', [setLayout('Bottom')], [
+    condition('Left', [setLayout('Left')], [setLayout('Full')]),
+  ]),
   {goto:'opening'},
 );
 sections.opening = [stage('Cover'),wait(3),{goto:scenes[0].id}];
@@ -362,12 +472,12 @@ for (const [index, scene] of scenes.entries()) {
     fitCaptionArtwork(fitInput, captionArtwork[mode], file);
     assets[asset] = backdrop('assets/subtitles/'+file);
   }
-  const fullArtwork = () => layerActions(background, visibleLayers());
+  const fullArtwork = () => showFullArtwork(background, visibleLayers());
   const defaultArtwork = () => layered ? fullArtwork() : [stage(original)];
-  const sceneActions = [
-    condition('Bottom', layered ? layerActions(bottom, visibleLayers(), 'Bottom') : [stage(bottom)], [
-      condition('Left', layered ? layerActions(left, visibleLayers(), 'Left') : [stage(left)],
-        layered ? fullArtwork() : [condition('Bubble', fullArtwork(), defaultArtwork())]),
+  const backdrops = {Bottom: bottom, Left: left, Full: layered ? background : original};
+  const sceneActions = layered ? showCaptionLayout(visibleLayers(), backdrops) : [
+    condition('Bottom', [stage(bottom)], [
+      condition('Left', [stage(left)], [condition('Bubble', fullArtwork(), defaultArtwork())]),
     ]),
   ];
   if (scene.openingBlackout) {
@@ -382,24 +492,43 @@ for (const [index, scene] of scenes.entries()) {
     sceneActions.unshift(...showClosingPicture(scenes[index - 1], outgoingPictures));
     sceneActions.push(bringToFront(overlayActor), fadeOverlay(0, 100, scene.entryCrossfadeSeconds), hide(overlayActor));
   }
+  const cardArtwork = () => ({
+    hide: layered ? visibleLayers().map(({actor}) => hide(actor)) : [],
+    restore: defaultArtwork(),
+  });
+  let captionRun = [];
+  function emitCaptionRun() {
+    if (captionRun.length === 1) {
+      const [cue] = captionRun;
+      sceneActions.push(captionActions(cue, cardArtwork(), speechActions(scene, cue, [])));
+    } else if (captionRun.length > 1) {
+      sceneActions.push(sharedCaptions(scene, captionRun, cardArtwork()));
+    }
+    captionRun = [];
+  }
   for (const [cueIndex, cue] of scene.cues.entries()) {
     if (!cue.text) {
+      emitCaptionRun();
       sceneActions.push(wait(cue.seconds));
       continue;
     }
-    const caption = `Vertical${index+1}Line${cueIndex+1}`;
+    const verticalSkin = `Vertical${index+1}Line${cueIndex+1}`;
     const image = `line-${index+1}-${cueIndex+1}.png`;
     verticalCaption(cue.text, path.join(generated,image));
-    assets[caption] = costume('Caption', 'assets/subtitles/'+image,2);
-    const cardHold = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
+    assets[verticalSkin] = costume('Caption', 'assets/subtitles/'+image,2);
+    const cardSeconds = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
+    const timedCue = {...cue, verticalSkin, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
+    if (!cue.revealProp && !cue.revealPoses && !cue.reaction && !cue.sandalHop && !cue.imagination) {
+      captionRun.push(timedCue);
+      continue;
+    }
+    emitCaptionRun();
     if (cue.revealProp) {
       const prop = layers.find(layer => layer.actor === cue.revealProp);
       if (!prop) throw new Error(`Unknown revealed prop: ${cue.revealProp}`);
       hiddenProps.delete(prop.actor);
       sceneActions.push(
-        condition('Bottom', showLayer(prop, 'Bottom'), [
-          condition('Left', showLayer(prop, 'Left'), showLayer(prop)),
-        ]),
+        ...showCaptionLayout([prop]),
         // Let the revealed artwork get a frame before the line or text card.
         wait(0.2),
       );
@@ -413,28 +542,17 @@ for (const [index, scene] of scenes.entries()) {
       sceneActions.push(wait(0.2));
     }
     const fullMotion = reactionActions(cue, layers);
-    const bottomCue = [show('Caption','CaptionBlank',0,-146), setText(cue.text,cue.kind),
-      ...reactionActions(cue, layers, 'Bottom'), wait(cue.seconds), hide('Caption')];
-    const leftCue = [show('Caption',caption,-192,0),
-      ...reactionActions(cue, layers, 'Left'), wait(cue.seconds), hide('Caption')];
-    const cardCue = [
-      ...(layered ? visibleLayers().map(({actor}) => hide(actor)) : []),
-      stage('Intertitle'), show('Caption','CaptionBlank',0,0),
-      setText(cue.text,'intertitle'), wait(cardHold), hide('Caption'),
-      ...defaultArtwork(), ...fullMotion, wait(cue.seconds-cardHold),
-    ];
     sceneActions.push(
-      condition('Bottom',bottomCue,[
-        condition('Bubble',speechActions(scene, cue, fullMotion),[
-          condition('Left',leftCue,[
-            condition('Intertitle', cardCue, [...fullMotion, wait(cue.seconds)])
-          ])
-        ])
-      ])
+      captionActions(timedCue, cardArtwork(), speechActions(scene, cue, fullMotion), {
+        bottom: reactionActions(cue, layers, 'Bottom'),
+        left: reactionActions(cue, layers, 'Left'),
+        full: fullMotion,
+      }),
     );
     if (cue.reaction) sceneActions.push({broadcastMessageAndWait:'manjuPose'+cue.reaction});
     if (cue.imagination) sceneActions.push(...imaginationActions(cue.imagination));
   }
+  emitCaptionRun();
 
   const nextScene = scenes[index + 1];
   if (nextScene?.openingBlackout) {
@@ -465,6 +583,7 @@ const story = {
   assets, actors, cover:{backdrop:'Cover'},
   variables: {
     captionMode: 'Bottom',
+    captionLayout: 'Bottom',
     poseClassKichi: 'Kichi',
     poseClassHachi: 'Hachi',
     poseClassKuma: 'Kuma',
@@ -477,8 +596,18 @@ const story = {
 };
 const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
 const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
-for (const [id, actions] of Object.entries(sections)) {
-  const module = {scenes:{[id]:actions}};
-  writeFileSync(path.join(root,'scene-'+id+'.k4.yml'),generatedHeader + stringify(module,yamlOptions));
+function writeYaml(file, content) {
+  const document = new Document(content, yamlOptions);
+  visit(document, {
+    Map(_, map) {
+      if (map.items.length === 1 && map.has('ref')) map.flow = true;
+      const compare = map.get('compare');
+      if (map.items.length === 1 && isMap(compare)) map.flow = true;
+    },
+  });
+  writeFileSync(path.join(root, file), generatedHeader + document.toString(yamlOptions));
 }
-writeFileSync(path.join(root,'manju-kowai.k4.yml'),generatedHeader + stringify(story,yamlOptions));
+for (const [id, actions] of Object.entries(sections)) {
+  writeYaml('scene-'+id+'.k4.yml', {scenes:{[id]:actions}});
+}
+writeYaml('manju-kowai.k4.yml', story);
