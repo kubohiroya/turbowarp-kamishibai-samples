@@ -46,11 +46,24 @@ jobs:
           commit=$(node -e "process.stdout.write(require('./app-release.json').commit)")
           printf 'commit=%s\n' "$commit" >> "$GITHUB_OUTPUT"
           printf 'Pinned builder commit: %s\n' "$commit"
+          if [[ -f packages/turbowarp-kamishibai-samples-tekona/stories/tekona/app-release.json ]]; then
+            tekona_commit=$(node -e "process.stdout.write(require('./packages/turbowarp-kamishibai-samples-tekona/stories/tekona/app-release.json').commit)")
+            if [[ "$tekona_commit" != "$commit" ]]; then
+              printf 'tekona-commit=%s\n' "$tekona_commit" >> "$GITHUB_OUTPUT"
+              printf 'TURBOWARP_KAMISHIBAI_TEKONA_APP_ROOT=%s/.tmp/turbowarp-kamishibai-app-tekona\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+            fi
+          fi
       - uses: actions/checkout@v7
         with:
           repository: kubohiroya/turbowarp-kamishibai-app
           ref: ${{ steps.pin.outputs.commit }}
           path: .tmp/turbowarp-kamishibai-app
+      - uses: actions/checkout@v7
+        if: steps.pin.outputs.tekona-commit != ''
+        with:
+          repository: kubohiroya/turbowarp-kamishibai-app
+          ref: ${{ steps.pin.outputs.tekona-commit }}
+          path: .tmp/turbowarp-kamishibai-app-tekona
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -66,6 +79,11 @@ jobs:
         run: pnpm install --frozen-lockfile
       - working-directory: .tmp/turbowarp-kamishibai-app
         run: pnpm run build:lib
+      - if: steps.pin.outputs.tekona-commit != ''
+        working-directory: .tmp/turbowarp-kamishibai-app-tekona
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build:lib
       # Updating lays out the Stage scripts in the published Plus Editor, which needs a browser.
       - if: inputs.update != ''
         run: pnpm exec playwright install --with-deps chromium

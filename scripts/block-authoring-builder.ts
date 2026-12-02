@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {strFromU8, unzipSync} from 'fflate';
 
 import {urashima4Directory} from './urashima-packages.ts';
-import {appBasePath} from './app-dependency.ts';
+import {appBasePath, type appRuntimeIdentity} from './app-dependency.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 
 import {assertBlockSourceRuntimeWrapper} from './build-dsl4-block-source.ts';
@@ -62,13 +62,17 @@ export function replaceBlockSourceRuntime(
 }
 
 /** Use the same published release for the base, playback CLI and authoring CLI. */
-export async function resolveBlockAuthoringBuilder(rootOverride?: string) {
+export async function resolveBlockAuthoringBuilder(
+  rootOverride?: string,
+  runtimeOverride?: ReturnType<typeof appRuntimeIdentity>,
+) {
   const projectRoot = path.resolve(import.meta.dirname, '..');
   const config = await readDsl4StoryConfig(urashima4Directory);
+  const runtime = runtimeOverride ?? config.runtime;
   const identity: BlockAuthoringIdentity = {
     ...config.blockAuthoring,
-    repository: config.runtime.repository,
-    commit: config.runtime.commit,
+    repository: runtime.repository,
+    commit: runtime.commit,
   };
   assert.match(identity.commit, /^[0-9a-f]{40}$/u);
   const sourceSections = identity.sourceSections ?? false;
@@ -96,10 +100,10 @@ export async function resolveBlockAuthoringBuilder(rootOverride?: string) {
   let pendingSources: Promise<{base: string; replacement: string}> | undefined;
   async function runtimeSources() {
     const bytes = await readFile(
-      appBasePath(config.runtime.version as string, projectRoot),
+      appBasePath(runtime.version as string, projectRoot),
     );
-    assert.equal(bytes.length, config.runtime.baseSize);
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), config.runtime.baseSha256);
+    assert.equal(bytes.length, runtime.baseSize);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), runtime.baseSha256);
     const baseProject = JSON.parse(strFromU8(unzipSync(bytes)['project.json']!)) as {
       extensionURLs: Record<string, string>;
     };

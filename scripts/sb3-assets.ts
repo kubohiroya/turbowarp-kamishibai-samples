@@ -28,6 +28,7 @@ import {readStoryArtifactRecords} from './story-artifact-records.ts';
 export const manifestFilename = 'sb3-assets.json';
 export const repository = 'kubohiroya/turbowarp-kamishibai-samples';
 const storiesDirectory = 'stories';
+const tekonaAppDirectory = 'packages/turbowarp-kamishibai-samples-tekona/stories/tekona';
 
 export interface Sb3Asset {
   path: string;
@@ -107,15 +108,20 @@ export async function writeSb3Manifest(manifest: Sb3Manifest, root = projectRoot
 /** Every file the working tree needs: the recorded ones and the App's base. */
 export async function expectedSb3Assets(root = projectRoot): Promise<Sb3Asset[]> {
   const manifest = await readSb3Manifest(root);
-  const app = await readAppRelease(root);
+  const defaults = await readAppRelease(root);
+  const tekona = await readAppRelease(path.join(root, tekonaAppDirectory)).catch(error => {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    return defaults;
+  });
+  const releases = tekona.version === defaults.version ? [defaults] : [defaults, tekona];
   return [
     ...manifest.files,
-    {
+    ...releases.map(app => ({
       path: appBaseRelativePath(app.version),
       size: app.artifact.size,
       sha256: app.artifact.sha256,
       url: app.artifact.url,
-    },
+    })),
   ];
 }
 
