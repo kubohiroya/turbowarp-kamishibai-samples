@@ -9,7 +9,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-import {cleanUpSb3Archive, createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
+import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
@@ -25,6 +25,7 @@ import {createMyUrashimaDialogueSource, myUrashimaDialogueFrames} from './my-ura
 import {buildPackagedWeb, type PackagedWeb} from './build-packaged-web.ts';
 import type {ScratchProject, ScratchTarget} from './scratch.ts';
 import {assertSameBytes} from './same-bytes.ts';
+import {arrangeSb3} from './arrange-sb3.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import type {
@@ -250,10 +251,10 @@ export async function buildMyUrashimaDsl4({
     });
     const intermediatePath = path.join(temporaryDirectory, 'with-assets.sb3');
     await writeFile(intermediatePath, withAssets.archive);
-    const canonicalBytes = await canonicalizeSb3(
+    const canonicalBytes = arrangeSb3(await canonicalizeSb3(
       intermediatePath,
       path.join(temporaryDirectory, 'canonical-source'),
-    );
+    ));
     const project = inspectProject(
       canonicalBytes,
       assetEntries.map(([id]) => id),
@@ -295,7 +296,7 @@ export async function buildMyUrashimaDsl4({
     const editableBytes = await migrateEditableBlockSource(legacyBlocksBytes, {
       appRoot: blockAuthoring.root, entryFile: path.basename(sourcePath),
     });
-    const blocksBytes = await layOutStageScripts(cleanUpSb3Archive(editableBytes).archive, {
+    const blocksBytes = await layOutStageScripts(editableBytes, {
       layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput), writeLock,
     });
     const blocksArchive = unzipSync(new Uint8Array(blocksBytes));

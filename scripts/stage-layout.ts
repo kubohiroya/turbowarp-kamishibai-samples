@@ -16,6 +16,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 
+import {arrangeSb3} from './arrange-sb3.ts';
 import type {ScratchProject} from './scratch.ts';
 
 // The same fixed timestamp as the SB3 toolchain's deterministic archives (local 1980-01-01).
@@ -141,7 +142,7 @@ export function stageLayoutPath(directory: string, sb3Name: string): string {
  * Clean up the Stage scripts of `bytes`. With `writeLock` the editor lays them out and the layout
  * is recorded at `layoutPath`; otherwise the recorded layout is applied.
  *
- * A recorded layout that is missing or no longer fits leaves the scripts where the App put them
+ * A recorded layout that is missing or no longer fits keeps the compact layout of the archive
  * and says so. The rebuilt SB3 then differs from the published one, and the builder's own
  * freshness check reports that, honouring an allowance for stale artifacts if one is in effect.
  */
@@ -150,16 +151,17 @@ export async function layOutStageScripts(
   {layoutPath, writeLock}: {layoutPath: string; writeLock: boolean},
 ): Promise<Buffer> {
   const label = path.basename(layoutPath).replace(/\.stage-layout\.json$/u, '.sb3');
+  const arranged = arrangeSb3(bytes);
   if (writeLock) {
-    const layout = await measureStageLayout(bytes, label);
+    const layout = await measureStageLayout(arranged, label);
     await writeFile(layoutPath, `${JSON.stringify(layout, null, 2)}\n`);
-    return applyStageLayout(bytes, layout, label);
+    return applyStageLayout(arranged, layout, label);
   }
   try {
-    return applyStageLayout(bytes, JSON.parse(await readFile(layoutPath, 'utf8')) as StageLayout, label);
+    return applyStageLayout(arranged, JSON.parse(await readFile(layoutPath, 'utf8')) as StageLayout, label);
   } catch (error) {
     process.stderr.write(`${label}: Stage layout not applied (${
       error instanceof Error ? error.message.split('\n')[0] : String(error)}).\n`);
-    return Buffer.from(bytes);
+    return arranged;
   }
 }

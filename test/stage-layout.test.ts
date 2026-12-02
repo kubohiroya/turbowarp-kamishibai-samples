@@ -6,6 +6,7 @@ import {afterEach, test, vi} from 'vitest';
 
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 
+import {arrangeSb3} from '../scripts/arrange-sb3.ts';
 import {applyStageLayout, layOutStageScripts, stageLayoutPath, type StageLayout} from '../scripts/stage-layout.ts';
 
 const roots: string[] = [];
@@ -58,7 +59,7 @@ test('refuses a layout recorded for other scripts', () => {
   assert.throws(() => applyStageLayout(sb3(), {...layout, scripts}, 'sample.sb3'), /no longer match/u);
 });
 
-test('verification applies the recorded layout, or leaves the scripts in place without one', async () => {
+test('verification arranges sprites and applies a recorded Stage layout', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'stage-layout-'));
   roots.push(root);
   const layoutPath = stageLayoutPath(root, 'sample-blocks-4.0.sb3');
@@ -66,10 +67,11 @@ test('verification applies the recorded layout, or leaves the scripts in place w
   const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 
   const input = sb3();
-  assert.deepEqual(await layOutStageScripts(input, {layoutPath, writeLock: false}), Buffer.from(input));
+  const arranged = arrangeSb3(input);
+  assert.deepEqual(await layOutStageScripts(input, {layoutPath, writeLock: false}), arranged);
   assert.match(String(stderr.mock.calls[0]![0]), /sample-blocks-4\.0\.sb3: Stage layout not applied/u);
 
   await writeFile(layoutPath, JSON.stringify(layout));
   assert.deepEqual(await layOutStageScripts(input, {layoutPath, writeLock: false}),
-    applyStageLayout(input, layout, 'sample-blocks-4.0.sb3'));
+    applyStageLayout(arranged, layout, 'sample-blocks-4.0.sb3'));
 });

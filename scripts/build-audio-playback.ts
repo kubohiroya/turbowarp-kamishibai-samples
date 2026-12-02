@@ -11,6 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {appBasePath, appRuntimeIdentity, readAppRelease} from './app-dependency.ts';
 import {requireFresh} from './artifact-freshness.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
+import {arrangeSb3File} from './arrange-sb3.ts';
 import {buildPackagedWeb} from './build-packaged-web.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import type {WebConfig} from './story-config.ts';
@@ -95,6 +96,7 @@ export async function buildAudioPlayback({
       await readFile(path.join(temporary, blocksName)),
       {appRoot: builder.root, entryFile: 'main.k4.yml'},
     ), {layoutPath: stageLayoutPath(storyRoot, blocksName), writeLock}));
+    await arrangeSb3File(path.join(temporary, yamlName));
     const webConfig: WebConfig = {
       enabled: true,
       inputProfile: 'dsl4-offline',

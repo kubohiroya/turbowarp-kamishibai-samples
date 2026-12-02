@@ -13,29 +13,29 @@
     "editor": {
       "outputName": "_urashima",
       "sb3": {
-        "size": 9809915,
-        "sha256": "e11021c1ca20697328a40f6854f6c40ea60f301001153017f74ad522474e41e5"
+        "size": 9809836,
+        "sha256": "a421d0baf3315704577e624c7baad825a075a963bea16c815ebf832ff5a7977b"
       },
       "script": {
         "size": 8729,
         "sha256": "584b84fc5550c401839002aed0f6fe2d0cc2ac41971926f36ed2589a8132f93a"
       },
       "manifest": {
-        "sha256": "1168e5ea2bdd83435b93472462bf819dae51d16e72fb2b175aa64b902ee50b38"
+        "sha256": "f4d1444261dc49dec78d680dfb25090a3888b3f3c1ada724ed646ce5e4bf89f7"
       }
     },
     "player": {
       "outputName": "urashima",
       "sb3": {
-        "size": 9812362,
-        "sha256": "58b84cbcf3a5e82bcfadaa1887b0b5ee7c327b94e6a95bc8b35b7971387c7260"
+        "size": 9812262,
+        "sha256": "226d041fd9ebc6265fab805c706489f82871a555fb762f9e6942db7764d57547"
       },
       "script": {
         "size": 8729,
         "sha256": "584b84fc5550c401839002aed0f6fe2d0cc2ac41971926f36ed2589a8132f93a"
       },
       "manifest": {
-        "sha256": "7e37644a3311d95250937468333595d261897193ca35774442a64747cc188b37"
+        "sha256": "5148cad789995faef17144393f16e5ce2952e30ff46afea9b73b445c341a4309"
       }
     }
   },
@@ -47,8 +47,8 @@
     "input": {
       "profile": "player",
       "path": "urashima.sb3",
-      "size": 9812362,
-      "sha256": "58b84cbcf3a5e82bcfadaa1887b0b5ee7c327b94e6a95bc8b35b7971387c7260"
+      "size": 9812262,
+      "sha256": "226d041fd9ebc6265fab805c706489f82871a555fb762f9e6942db7764d57547"
     },
     "output": {
       "path": "web/index.html",

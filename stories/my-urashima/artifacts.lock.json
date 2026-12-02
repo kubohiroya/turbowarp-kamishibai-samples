@@ -67,8 +67,8 @@
     "outputName": "my-urashima",
     "sb3": {
       "filename": "my-urashima.sb3",
-      "sha256": "467bed0e958e54a79674684b9745aaebbfb32f4ce298821a89618da1c42865e3",
-      "size": 9883609
+      "sha256": "acb5a3e922ee99e4f44c630485c18f60028a91107ed67e0ea8caa8a0a6fdbf8a",
+      "size": 9883526
     },
     "script": {
       "filename": "my-urashima.txt",
@@ -78,7 +78,7 @@
     "manifest": {
       "filename": "my-urashima.manifest.json",
       "size": 30169,
-      "sha256": "fe88263475b65937cdf346b46285df4eb7cae5a0cfd9143633952ad015e37b5e"
+      "sha256": "c47a11955b30175f8906b844cac1625340f38f42f369af7f187a9595807eec4d"
     }
   }
 }

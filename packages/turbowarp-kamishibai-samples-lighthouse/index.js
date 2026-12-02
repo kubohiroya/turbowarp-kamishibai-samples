@@ -209,14 +209,14 @@ async function buildLighthouseBlocks(
   ]);
   const output = path.join(directory, blockProjectFilename);
   const baseArchive = await readFile(built);
-  const blockArchive = await services.buildEditableBlockSource(
+  const blockArchive = services.arrangeSb3(await services.buildEditableBlockSource(
     authored,
     path.join(directory, 'blocks-source'),
     baseArchive,
     builder.refreshRuntime,
     builder.root,
     'main.k4.yml',
-  );
+  ));
   await writeFile(output, blockArchive);
   const exportResult = execFileSync(
     process.execPath,
@@ -293,8 +293,9 @@ export async function buildLighthouseFromBase({
     ]);
     const player = path.join(temporary, lighthousePlaybackFilename);
     run([...buildArgs, '--embedded-source-documents', '--output', player]);
-    const web = await services.packageWeb(player, temporary, title);
+    await writeFile(player, services.arrangeSb3(await readFile(player)));
     await buildLighthouseBlocks(basePath, temporary, builder, services, run);
+    const web = await services.packageWeb(player, temporary, title);
     const results = [lighthousePlaybackFilename, blockProjectFilename, web];
     await mkdir(path.join(outputDirectory, 'web'), {recursive: true});
     return await Promise.all(

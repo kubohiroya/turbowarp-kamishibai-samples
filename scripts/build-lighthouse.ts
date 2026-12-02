@@ -17,6 +17,7 @@ import {
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
 import {buildPackagedWeb} from './build-packaged-web.ts';
+import {arrangeSb3} from './arrange-sb3.ts';
 import {
   canonicalDsl4ProjectStory,
   readExportedDsl4Source,
@@ -30,6 +31,7 @@ export {
 } from 'turbowarp-kamishibai-samples-lighthouse';
 
 const services = {
+  arrangeSb3,
   buildEditableBlockSource,
   canonicalDsl4ProjectStory,
   readExportedDsl4Source,

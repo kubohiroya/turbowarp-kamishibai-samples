@@ -12,6 +12,7 @@ import {parse, stringify} from 'yaml';
 import {appBasePath, appRuntimeIdentity, readAppRelease} from './app-dependency.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
+import {arrangeSb3, arrangeSb3File} from './arrange-sb3.ts';
 import {buildPackagedWeb} from './build-packaged-web.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import type {WebConfig} from './story-config.ts';
@@ -245,7 +246,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     await writeFile(slotManifestPath, stringify(manifest));
     const workshop = await createDeterministicSb3(imported, {allowedAssetRoots, projectAssetsPath: slotManifestPath});
     const workshopPath = path.join(temporary, tekonaWorkshopOutput);
-    await writeFile(workshopPath, addSoundtrack(workshop.archive));
+    await writeFile(workshopPath, arrangeSb3(addSoundtrack(workshop.archive)));
 
     const sourcePath = path.join(storyRoot, sourceName);
     const source = await readFile(sourcePath, 'utf8');
@@ -260,6 +261,7 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
     );
     const yamlPath = path.join(temporary, tekonaYamlOutput);
     build(authoringRoot, storyBasePath, yamlPath);
+    await arrangeSb3File(yamlPath);
 
     // The participant template must still compose into a valid story.
     const submission = parseSubmission(sampleSubmission);

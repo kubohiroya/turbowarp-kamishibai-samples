@@ -191,8 +191,8 @@
   "outputs": {
     "sb3": {
       "path": "tutorial-4.0.sb3",
-      "size": 7468513,
-      "sha256": "0568505221b32acd3841e9069c1790f1147197502a1534766454e87c763fc42f",
+      "size": 7468512,
+      "sha256": "b4c1f1e9e3883f8ed970374802e28b43dbb5301f2b777ade1ce12a325070240c",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",
@@ -201,8 +201,8 @@
     },
     "sb3Blocks": {
       "path": "tutorial-blocks-4.0.sb3",
-      "size": 7648877,
-      "sha256": "385a407531f948a2dcd57fa547ef5c47dc2dd3ea247f916e505a594379fa590a",
+      "size": 7648871,
+      "sha256": "20719cc2f6902d65c118bb43e2254596a77e3278de21c156ad68fe9783d158a1",
       "archiveEntryCount": 11,
       "targetNames": [
         "Stage",

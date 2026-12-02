@@ -43,8 +43,11 @@ function resultSummary(result: PackagedWeb): string {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const urashima = await buildWebLock('urashima');
+  const [urashima, myUrashima] = await Promise.all([
+    buildWebLock('urashima'),
+    buildWebLock('my-urashima'),
+  ]);
   process.stdout.write(
-    `Locked DSL 4.0 Web artifacts: urashima ${resultSummary(urashima)}.\n`,
+    `Locked DSL 4.0 Web artifacts: urashima ${resultSummary(urashima)}, my-urashima ${resultSummary(myUrashima)}.\n`,
   );
 }

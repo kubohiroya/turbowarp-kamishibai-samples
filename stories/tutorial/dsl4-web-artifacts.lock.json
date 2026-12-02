@@ -4,8 +4,8 @@
   "input": {
     "profile": "dsl4-offline",
     "path": "tutorial-4.0.sb3",
-    "size": 7468513,
-    "sha256": "0568505221b32acd3841e9069c1790f1147197502a1534766454e87c763fc42f"
+    "size": 7468512,
+    "sha256": "b4c1f1e9e3883f8ed970374802e28b43dbb5301f2b777ade1ce12a325070240c"
   },
   "output": {
     "path": "web-4.0/index.html",

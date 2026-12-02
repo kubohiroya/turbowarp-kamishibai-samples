@@ -15,6 +15,8 @@ import type {
   StoryProfileConfig,
 } from './story-config.ts';
 
+import {arrangeSb3Bundle} from './arrange-sb3.ts';
+
 export type {ProfileLock};
 
 const sampleDirectory = urashima3Directory;
@@ -130,14 +132,14 @@ export async function buildUrashima(
       Object.entries(config.profiles).map(
         async ([profile, profileConfig]): Promise<[string, Sb3BundleResult]> => [
           profile,
-          await buildSb3Bundle({
+          await arrangeSb3Bundle(await buildSb3Bundle({
             baseSb3: baseSb3Path,
             sourceScript: path.join(sampleDirectory, config.sourceScript),
             assetManifest: path.join(sampleDirectory, config.assetManifest),
             outputDirectory,
             outputName: profileConfig.outputName,
             profile,
-          }),
+          })),
         ],
       ),
     ),
