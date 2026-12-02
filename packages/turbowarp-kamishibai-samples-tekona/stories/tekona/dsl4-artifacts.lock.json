@@ -64,11 +64,6 @@
       "path": "source-modules.js",
       "size": 2923,
       "sha256": "65ee8674be6215deaba135ae135327dab6326d4742c5412339689e0bb763f40e"
-    },
-    {
-      "path": "stories/manju-kowai/source/install-looped-music.mjs",
-      "size": 3985,
-      "sha256": "a93fd97774c8757253d2a2f8495c03db985d8526d48c4f92064adcfbd8daea73"
     }
   ],
   "outputs": {

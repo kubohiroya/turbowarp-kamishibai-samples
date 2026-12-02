@@ -21,7 +21,7 @@ import {readExportedDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-pu
 import {tekonaPackageRoot, tekonaSoundRoot, tekonaStoryRoot as storyRoot} from 'turbowarp-kamishibai-samples-tekona';
 import {writeTekonaSourceModules} from 'turbowarp-kamishibai-samples-tekona/source-modules';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
-import {installLoopedMusic} from '../stories/manju-kowai/source/install-looped-music.mjs';
+import {installLoopedMusic} from './install-looped-music.mjs';
 import musicCredit from '../packages/turbowarp-kamishibai-samples-tekona/stories/tekona/music-credit.json' with {type: 'json'};
 import {
   checkSubmission,
@@ -332,7 +332,6 @@ export async function buildTekona({writeLock = false, outputDirectory, preview}:
         await record(tekonaPackageRoot, composeTemplate),
         await record(storyRoot, workshopConfigName),
         await record(tekonaPackageRoot, 'source-modules.js'),
-        await record(projectRoot, 'stories/manju-kowai/source/install-looped-music.mjs'),
       ],
       outputs: {
         workshop: await record(temporary, tekonaWorkshopOutput),
