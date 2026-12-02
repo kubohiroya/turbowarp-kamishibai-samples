@@ -21,7 +21,7 @@ import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {readWorksCatalog, type WorkEntry} from './works-catalog.ts';
-import {createMyUrashimaDialogueSource} from './my-urashima-workshop.ts';
+import {hasWorkCompatibilitySnapshot} from './independent-work-pages.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -51,7 +51,9 @@ function roundTrippableWorks(works: readonly WorkEntry[]) {
     if (work.id === 'tekona' || work.id === 'lighthouse') return [];
     const sourceHref = work.artifacts?.['source-yaml']?.href;
     const blocksHref = work.artifacts?.['sb3-blocks']?.href;
-    return sourceHref && blocksHref ? [{work, sourceHref, blocksHref}] : [];
+    return sourceHref && blocksHref && !hasWorkCompatibilitySnapshot(sourceHref)
+      ? [{work, sourceHref, blocksHref}]
+      : [];
   });
 }
 
@@ -86,9 +88,7 @@ export async function verifyDsl4BlockSourceRoundTrip({
 }: {kamishibaiRoot?: string} = {}): Promise<BlockSourceRoundTrip[]> {
   const {root: defaultAppRoot} = await resolveBlockAuthoringBuilder(rootOverride);
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
-  const tutorialConfig = await readDsl4StoryConfig(path.join(projectRoot, 'stories/tutorial'));
-  const works = [...catalog.works, tutorialConfig.work as unknown as WorkEntry];
-  const candidates = roundTrippableWorks(works);
+  const candidates = roundTrippableWorks(catalog.works);
   assert(
     candidates.length > 0,
     'No work declares both a YAML source and a block source SB3; the round trip would check nothing.',
@@ -99,7 +99,6 @@ export async function verifyDsl4BlockSourceRoundTrip({
   try {
     for (const {work, sourceHref, blocksHref} of candidates) {
       const source = await readAuthoredSource(sourceHref);
-      if (work.id === 'my-urashima') source.text = createMyUrashimaDialogueSource(source.text);
       const kamishibaiRoot = work.id === 'manju-kowai' ? await manjuAuthoringRoot(sourceHref) : defaultAppRoot;
       const builderCli = path.join(kamishibaiRoot, 'bin/turbowarp-kamishibai.mjs');
       const archive = unzipSync(new Uint8Array(await readFile(path.join(projectRoot, blocksHref))));

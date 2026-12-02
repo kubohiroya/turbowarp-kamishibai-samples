@@ -16,8 +16,6 @@ import {buildManjuKowai, manjuMusicCredit} from 'turbowarp-kamishibai-samples-ma
 import {buildEditorGuide, editorGuideStartUrl} from './build-editor-guide.ts';
 import {buildTekona} from './build-tekona.ts';
 import {tekonaWorkshopRoot} from 'turbowarp-kamishibai-samples-tekona';
-import {buildMyUrashima} from './build-my-urashima.ts';
-import {buildMyUrashimaDsl4} from './build-my-urashima-dsl4.ts';
 import {buildUrashima} from './build-urashima.ts';
 import {buildUrashimaDsl4} from './build-urashima-dsl4.ts';
 import {buildPackagedWeb} from './build-packaged-web.ts';
@@ -26,12 +24,9 @@ import {
   renderSiteHeader as renderContractSiteHeader,
 } from '@kubohiroya/turbowarp-kamishibai-site-navigation';
 
-import {
-  buildTutorialDsl4,
-  createTutorialPublicSurfaces,
-  type TutorialPublicSurfaces,
-} from './build-tutorial-dsl4.ts';
-import {refreshChangedStoryArtifacts} from './refresh-story-artifacts.ts';
+import type {TutorialPublicSurfaces} from './build-tutorial-dsl4.ts';
+import {refreshUrashimaArtifacts} from './refresh-story-artifacts.ts';
+import {independentWorkHref} from './independent-work-pages.ts';
 import {verifyTutorialCandidate} from './verify-tutorial-dsl4.ts';
 import {verifyPublishedSite} from './verify-site.ts';
 import {
@@ -64,11 +59,11 @@ const mySourceDirectory = path.join(projectRoot, 'stories/my-urashima');
 const tutorialSourceDirectory = path.join(projectRoot, 'stories/tutorial');
 const siteDirectory = path.join(projectRoot, 'site');
 const outputDirectory = path.join(projectRoot, 'dist');
-const tutorialCandidateOutputDirectory = path.join(projectRoot, 'tmp/tutorial-candidate');
 const outputSampleDirectory = path.join(outputDirectory, 'stories/urashima');
 const myOutputSampleDirectory = path.join(outputDirectory, 'stories/my-urashima');
 const tutorialOutputDirectory = path.join(outputDirectory, 'stories/tutorial');
 const publicUrl = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples/';
+const legacyPages = path.join(projectRoot, 'compat/independent-work-pages');
 const worksCatalogPath = path.join(siteDirectory, 'works.json');
 const worksSchemaPath = path.join(siteDirectory, 'works.schema.json');
 
@@ -487,10 +482,12 @@ type WorkCard = WorkEntry & { dsl32?: WorkDelivery };
 function renderWorkCardActions(work: WorkCard, features: SiteFeatures): string {
   const availableHref = (format: WorkArtifactFormat | undefined) =>
     format && (!format.requires || features[format.requires] === true) ? format.href : undefined;
-  const playHref = work.dsl32
+  const localPlayHref = work.dsl32
     ? availableHref(work.actions.find(({launch, href}) => launch === 'web' && href === work.dsl32?.web))
     : availableHref(work.artifacts?.html);
-  const projectHref = work.dsl32?.sb3 ?? availableHref(work.artifacts?.['sb3-blocks']);
+  const localProjectHref = work.dsl32?.sb3 ?? availableHref(work.artifacts?.['sb3-blocks']);
+  const playHref = localPlayHref && independentWorkHref(localPlayHref);
+  const projectHref = localProjectHref && independentWorkHref(localProjectHref);
   const projectFormat = work.dsl32 ? 'DSL3.2 TXT台本入りSB3' : 'ブロック台本版';
   const editorHref = projectHref ? editorProjectUrl(new URL(projectHref, publicUrl).href) : undefined;
   const actions = [
@@ -516,7 +513,7 @@ ${actions.map(({id, label, format, href, extra, icon}) => {
 function renderWorkCard(work: WorkCard, features: SiteFeatures): string {
   const titleHref = work.detailHref ?? work.actions.find(({external}) => external)?.href;
   const title = titleHref
-    ? `<a class="work-card__title-link" href="${escapeHtml(titleHref)}">${escapeHtml(work.title)}</a>`
+    ? `<a class="work-card__title-link" href="${escapeHtml(independentWorkHref(titleHref))}">${escapeHtml(work.title)}</a>`
     : escapeHtml(work.title);
   const imageRights = work.thumbnail && work.thumbnail.rightsHolder !== work.rightsHolder
     ? `／画像：${escapeHtml(work.thumbnail.rightsHolder)}`
@@ -1383,19 +1380,15 @@ export async function buildTekonaPage(work: WorkEntry, siteRoot: string) {
 
 
 export async function buildSite() {
-  await refreshChangedStoryArtifacts();
+  await refreshUrashimaArtifacts();
   const [
     worksCatalog,
     images,
     sounds,
     dsl4Config,
     dsl4WebLock,
-    myDsl4Config,
-    myDsl4WebLock,
-    tutorialArtifactLock,
     tutorialConfig,
-    tutorialWebLock,
-    tutorialPublicSurfaces,
+    myDsl4Manifest,
   ] = await Promise.all([
     readWorksCatalog(worksCatalogPath),
     assetRecords(path.join(urashima4Directory, 'assets/images'), 'images'),
@@ -1404,28 +1397,15 @@ export async function buildSite() {
     readFile(path.join(urashima4Directory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
       JSON.parse,
     ),
-    readDsl4StoryConfig(mySourceDirectory),
-    readFile(path.join(mySourceDirectory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
-      JSON.parse,
-    ),
-    readFile(path.join(tutorialSourceDirectory, 'dsl4-artifacts.lock.json'), 'utf8').then(
-      JSON.parse,
-    ),
-    readTutorialStoryConfig(tutorialSourceDirectory),
-    readFile(path.join(tutorialSourceDirectory, 'dsl4-web-artifacts.lock.json'), 'utf8').then(
-      JSON.parse,
-    ),
-    readFile(path.join(tutorialSourceDirectory, 'public-surfaces.json'), 'utf8').then(
-      JSON.parse,
-    ),
+    readTutorialStoryConfig(tutorialSourceDirectory, legacyPages),
+    readFile(path.join(legacyPages, 'my-urashima/dsl4-manifest.json'), 'utf8')
+      .then((contents) => JSON.parse(contents) as MyUrashimaDsl4Manifest),
   ]);
   if (images.length !== 26 || sounds.length !== 22) {
     throw new Error(`Unexpected Urashima asset counts: ${images.length} images, ${sounds.length} sounds.`);
   }
   const urashimaWork = worksCatalog.works.find(({id}) => id === 'urashima');
   if (!urashimaWork) throw new Error('urashima is missing from the works catalog.');
-  const myUrashimaWork = worksCatalog.works.find(({id}) => id === 'my-urashima');
-  if (!myUrashimaWork) throw new Error('my-urashima is missing from the works catalog.');
   const catalogWithTutorial = validateWorksCatalog({
     ...structuredClone(worksCatalog),
     works: [...structuredClone(worksCatalog.works), tutorialConfig.work],
@@ -1435,9 +1415,7 @@ export async function buildSite() {
     : worksCatalog;
 
   await rm(outputDirectory, {recursive: true, force: true});
-  await rm(tutorialCandidateOutputDirectory, {recursive: true, force: true});
   await mkdir(path.dirname(outputSampleDirectory), {recursive: true});
-  await mkdir(tutorialCandidateOutputDirectory, {recursive: true});
   await mkdir(path.join(outputDirectory, 'licenses'), {recursive: true});
   await copyFile(path.join(projectRoot, 'app-release.json'), path.join(outputDirectory, 'app-release.json'));
   await Promise.all([
@@ -1451,6 +1429,7 @@ export async function buildSite() {
       `${await readFile(SITE_SHELL_CSS_URL, 'utf8')}\n${await readFile(path.join(siteDirectory, 'editor-button.css'), 'utf8')}`,
     ),
     copyFile(worksSchemaPath, path.join(outputDirectory, 'works.schema.json')),
+    copyFile(path.join(siteDirectory, 'independent-work-pages.json'), path.join(outputDirectory, 'independent-work-pages.json')),
     copyFile(
       path.join(siteDirectory, 'CARD_SCENES.md'),
       path.join(outputDirectory, 'CARD_SCENES.md'),
@@ -1459,36 +1438,31 @@ export async function buildSite() {
   ]);
   await copyUrashimaPublication(outputSampleDirectory);
   await cp(mySourceDirectory, myOutputSampleDirectory, {recursive: true});
+  await cp(path.join(legacyPages, 'my-urashima'), myOutputSampleDirectory, {recursive: true});
+  if (tutorialConfig.publication.enabled) {
+    await mkdir(tutorialOutputDirectory, {recursive: true});
+    const legacyTutorialFiles = [
+      'README.md', 'LICENSES.md', 'card-scenes.gif', 'card-scenes', tutorialConfig.source,
+      tutorialConfig.artifactsLock, tutorialConfig.webArtifactsLock, tutorialConfig.publicSurfaces,
+      tutorialConfig.output, tutorialConfig.blocksOutput, tutorialConfig.archives.starter, tutorialConfig.archives.additionKit,
+    ];
+    await Promise.all(legacyTutorialFiles.map((filename) => cp(
+      path.join(tutorialSourceDirectory, filename), path.join(tutorialOutputDirectory, filename), {recursive: true},
+    )));
+    await cp(path.join(legacyPages, 'tutorial'), tutorialOutputDirectory, {recursive: true});
+  }
   const {artifactsLock, config, results} = await buildUrashima(outputSampleDirectory);
   // verifyArtifacts の既定値が true なので、ロックは必ず読み込まれている。
   assert(artifactsLock?.storyDate, 'The Urashima artifact lock must record a story date.');
   assert(artifactsLock.profiles, 'The Urashima artifact lock must record profile digests.');
   assert(artifactsLock.web, 'The Urashima artifact lock must record its Web artifacts.');
-  const myUrashimaBuild = await buildMyUrashima(myOutputSampleDirectory);
-  assert(
-    myUrashimaBuild.artifactLock.storyDate,
-    'The my-urashima artifact lock must record a story date.',
-  );
   assert.equal(
     urashimaWork.updatedAt,
     artifactsLock.storyDate.value,
     'The Urashima card update date differs from its story date.',
   );
-  assert.equal(
-    myUrashimaWork.updatedAt,
-    myUrashimaBuild.artifactLock.storyDate.value,
-    'The my-urashima card update date differs from its story date.',
-  );
   const dsl4Build = await buildUrashimaDsl4({
     publishedOutputPath: path.join(outputSampleDirectory, dsl4Config.output),
-    verifyCommittedOutput: false,
-  });
-  const myDsl4Build = await buildMyUrashimaDsl4({
-    publishedOutputPath: path.join(myOutputSampleDirectory, myDsl4Config.output),
-    verifyCommittedOutput: false,
-  });
-  const tutorialBuild = await buildTutorialDsl4({
-    publishedOutputDirectory: tutorialCandidateOutputDirectory,
     verifyCommittedOutput: false,
   });
   const [
@@ -1527,28 +1501,6 @@ export async function buildSite() {
     dsl4Config.web,
     dsl4WebLock,
     'Urashima DSL 4.0 Web',
-  );
-  const myDsl4Web = await buildPackagedWeb({
-    inputSb3Path: myDsl4Build.outputPath,
-    outputSampleDirectory: myOutputSampleDirectory,
-    rawWebConfig: myDsl4Config.web,
-  });
-  verifyConfiguredWebBuild(
-    myDsl4Web,
-    myDsl4Config.web,
-    myDsl4WebLock,
-    'my-urashima DSL 4.0 Web',
-  );
-  const tutorialWeb = await buildPackagedWeb({
-    inputSb3Path: tutorialBuild.outputPath,
-    outputSampleDirectory: tutorialCandidateOutputDirectory,
-    rawWebConfig: tutorialConfig.web,
-  });
-  verifyConfiguredWebBuild(
-    tutorialWeb,
-    tutorialConfig.web,
-    tutorialWebLock,
-    'tutorial DSL 4.0 Web',
   );
   const assets = [...images, ...sounds];
   const manifest = {
@@ -1590,19 +1542,6 @@ export async function buildSite() {
       .map((asset) => asset.path),
     assets,
   };
-  requireFresh(() =>
-    assert.deepEqual(
-      createTutorialPublicSurfaces(tutorialConfig, tutorialArtifactLock, tutorialWebLock),
-      tutorialPublicSurfaces,
-      'Tutorial public-surfaces.json is stale; run pnpm update:tutorial-dsl4.',
-    ),
-  );
-  const myDsl4Manifest = {
-    ...myDsl4Build.artifactLock,
-    sample: 'my-urashima',
-    publicUrl: `${publicUrl}stories/my-urashima/`,
-    web: myDsl4Web,
-  };
   if (sha256(sourceScript) !== sourceScriptRecord.sha256) {
     throw new Error('Source script changed while building the site.');
   }
@@ -1630,74 +1569,6 @@ export async function buildSite() {
     renderSampleIndex(manifest, urashimaWork),
     'utf8',
   );
-  await writeFile(
-    path.join(myOutputSampleDirectory, 'dsl4-manifest.json'),
-    `${JSON.stringify(myDsl4Manifest, null, 2)}\n`,
-    'utf8',
-  );
-  await writeFile(
-    path.join(myOutputSampleDirectory, 'index.html'),
-    renderMyUrashimaIndex(myUrashimaWork, myDsl4Manifest, myUrashimaBuild.artifactLock),
-    'utf8',
-  );
-
-  if (tutorialConfig.publication.enabled) {
-    await mkdir(tutorialOutputDirectory, {recursive: true});
-    await Promise.all([
-      ...[
-        'README.md',
-        'LICENSES.md',
-        'card-scenes.gif',
-        tutorialConfig.source,
-        tutorialConfig.artifactsLock,
-        tutorialConfig.webArtifactsLock,
-        tutorialConfig.publicSurfaces,
-      ].map((filename) =>
-        copyFile(
-          path.join(tutorialSourceDirectory, filename),
-          path.join(tutorialOutputDirectory, filename),
-        ),
-      ),
-      ...[
-        tutorialConfig.output,
-        tutorialConfig.blocksOutput,
-        tutorialConfig.archives.starter,
-        tutorialConfig.archives.additionKit,
-      ].map((filename) =>
-        copyFile(
-          path.join(tutorialCandidateOutputDirectory, filename),
-          path.join(tutorialOutputDirectory, filename),
-        ),
-      ),
-      cp(
-        path.join(tutorialSourceDirectory, 'card-scenes'),
-        path.join(tutorialOutputDirectory, 'card-scenes'),
-        {recursive: true},
-      ),
-      mkdir(path.join(tutorialOutputDirectory, tutorialConfig.web.outputDirectory), {
-        recursive: true,
-      }).then(() =>
-        copyFile(
-          path.join(
-            tutorialCandidateOutputDirectory,
-            tutorialConfig.web.outputDirectory,
-            tutorialConfig.web.outputFilename,
-          ),
-          path.join(
-            tutorialOutputDirectory,
-            tutorialConfig.web.outputDirectory,
-            tutorialConfig.web.outputFilename,
-          ),
-        ),
-      ),
-    ]);
-    await writeFile(
-      path.join(tutorialOutputDirectory, 'index.html'),
-      renderTutorialIndex(tutorialConfig.work, tutorialPublicSurfaces),
-      'utf8',
-    );
-  }
-
   const lighthouseWork = worksCatalog.works.find(({id}) => id === 'lighthouse');
   assert(lighthouseWork, 'lighthouse is missing from the works catalog.');
   await buildLighthousePage(lighthouseWork, path.join(outputDirectory, 'stories/lighthouse'));
@@ -1741,7 +1612,7 @@ export async function buildSite() {
   await buildTekonaPage(tekonaWork, outputDirectory);
 
   await verifyTutorialCandidate({
-    candidateOutputDirectory: tutorialCandidateOutputDirectory,
+    candidateOutputDirectory: tutorialOutputDirectory,
     outputDirectory,
     projectRoot,
   });

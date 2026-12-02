@@ -27,20 +27,29 @@ async function readJson(filePath: string): Promise<ArtifactsLock> {
   return JSON.parse(await readFile(filePath, 'utf8')) as ArtifactsLock;
 }
 
-export async function prepareStoryDates({
-  clock = new Date(),
-}: {clock?: Date} = {}): Promise<StoryDatePlans> {
+async function prepareUrashimaStoryDate(clock: Date): Promise<StoryDatePlan> {
   const sourcePath = path.join(urashimaDirectory, 'source.txt');
-  const [source, urashimaLock, myUrashimaLock] = await Promise.all([
+  const [source, urashimaLock] = await Promise.all([
     readFile(sourcePath, 'utf8'),
     readJson(path.join(urashimaDirectory, 'artifacts.lock.json')),
-    readJson(path.join(myUrashimaDirectory, 'artifacts.lock.json')),
   ]);
   const urashima = planStoryDate(source, urashimaLock.storyDate, clock);
   if (urashima.scriptChanged) {
     await writeFile(sourcePath, urashima.script, 'utf8');
   }
+  return urashima;
+}
 
+export async function refreshUrashimaArtifacts(): Promise<void> {
+  const plan = await prepareUrashimaStoryDate(new Date());
+  if (plan.contentChanged || plan.scriptChanged) await updateUrashimaArtifactsLock();
+}
+
+export async function prepareStoryDates({
+  clock = new Date(),
+}: {clock?: Date} = {}): Promise<StoryDatePlans> {
+  const myUrashimaLock = await readJson(path.join(myUrashimaDirectory, 'artifacts.lock.json'));
+  const urashima = await prepareUrashimaStoryDate(clock);
   const derivedSource = await deriveMyUrashimaSource();
   const myUrashima = planStoryDate(derivedSource, myUrashimaLock.storyDate, clock);
   return {myUrashima, urashima};
