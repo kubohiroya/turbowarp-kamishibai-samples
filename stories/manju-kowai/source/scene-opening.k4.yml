@@ -1,6 +1,0 @@
-# Generated from story-text.json by prepare.mjs.
-scenes:
-  opening:
-    - stage: Cover
-    - wait: 3
-    - goto: gathering

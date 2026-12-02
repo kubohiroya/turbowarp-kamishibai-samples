@@ -6,10 +6,8 @@ import path from 'node:path';
 
 import {SITE_SHELL_CSS_URL} from '@kubohiroya/turbowarp-kamishibai-site-navigation';
 import legacy from '../site/legacy-publication.json' with {type: 'json'};
-import {renderRootIndex} from './catalog-render.ts';
-import type {MyUrashimaDsl4Manifest, SiteManifest} from './site-manifest.ts';
-import {readTutorialStoryConfig} from './story-config.ts';
-import {readWorksCatalog, validateWorksCatalog} from './works-catalog.ts';
+import {renderRootIndex, type SiteFeatures} from './catalog-render.ts';
+import {readWorksCatalog} from './works-catalog.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const site = path.join(root, 'site');
@@ -60,17 +58,20 @@ async function verifyLegacyPublication(source: string): Promise<void> {
 
 const snapshot = await checkoutLegacyPublication();
 await verifyLegacyPublication(snapshot);
-const [catalog, tutorial, urashima, myUrashima] = await Promise.all([
+type WebAvailability = {enabled: boolean};
+
+const [works, urashima, myUrashima] = await Promise.all([
   readWorksCatalog(path.join(site, 'works.json')),
-  readTutorialStoryConfig(path.join(root, 'stories/tutorial'), path.join(root, 'compat/independent-work-pages')),
   readFile(path.join(snapshot, 'stories/urashima/manifest.json'), 'utf8').then(
-    contents => JSON.parse(contents) as SiteManifest),
+    contents => JSON.parse(contents) as {web: WebAvailability; dsl4Web: WebAvailability}),
   readFile(path.join(snapshot, 'stories/my-urashima/dsl4-manifest.json'), 'utf8').then(
-    contents => JSON.parse(contents) as MyUrashimaDsl4Manifest),
+    contents => JSON.parse(contents) as {web: WebAvailability}),
 ]);
-const works = tutorial.publication.enabled
-  ? validateWorksCatalog({...catalog, works: [...catalog.works, tutorial.work]})
-  : catalog;
+const features: SiteFeatures = {
+  urashimaWeb: urashima.web.enabled,
+  urashimaDsl4Web: urashima.dsl4Web.enabled,
+  myUrashimaDsl4Web: myUrashima.web.enabled,
+};
 
 const stage = await mkdtemp(path.join(temporaryRoot, 'catalog-'));
 try {
@@ -80,7 +81,7 @@ try {
       'independent-work-pages.json'].map(name => copyFile(path.join(site, name), path.join(stage, name))),
     ...['LICENSE', 'WORKS_POLICY.md'].map(name => copyFile(path.join(root, name), path.join(stage, name))),
     writeFile(path.join(stage, '.nojekyll'), ''),
-    writeFile(path.join(stage, 'index.html'), renderRootIndex(urashima, myUrashima, works)),
+    writeFile(path.join(stage, 'index.html'), renderRootIndex(features, works)),
     writeFile(path.join(stage, 'works.json'), `${JSON.stringify(works, null, 2)}\n`),
     writeFile(path.join(stage, 'site-shell.css'),
       `${await readFile(SITE_SHELL_CSS_URL, 'utf8')}\n${await readFile(path.join(site, 'editor-button.css'), 'utf8')}`),

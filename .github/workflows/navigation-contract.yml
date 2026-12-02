@@ -8,16 +8,16 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
-      - "scripts/build-site.ts"
-      - "scripts/verify-site.ts"
+      - "scripts/catalog-render.ts"
+      - "scripts/build-catalog.ts"
       - ".github/workflows/navigation-contract.yml"
   pull_request:
     paths:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
-      - "scripts/build-site.ts"
-      - "scripts/verify-site.ts"
+      - "scripts/catalog-render.ts"
+      - "scripts/build-catalog.ts"
       - ".github/workflows/navigation-contract.yml"
 
 permissions:
