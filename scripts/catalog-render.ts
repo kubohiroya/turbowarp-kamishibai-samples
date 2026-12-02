@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 import {renderSiteHeader as renderContractSiteHeader} from '@kubohiroya/turbowarp-kamishibai-site-navigation';
 import {editorProjectUrl} from './editor-button.ts';
-import {independentWorkHref} from './independent-work-pages.ts';
+import {independentWorkDetailHref, independentWorkHref} from './independent-work-pages.ts';
 import {workDelivery, type WorkDelivery} from './work-delivery.ts';
 import type {WorkArtifactFormat, WorkCategory, WorkEntry, WorksCatalog} from './works-catalog.ts';
 
@@ -151,7 +151,7 @@ ${actions.map(({id, label, format, href, extra, icon}) => {
 function renderWorkCard(work: WorkCard, features: SiteFeatures): string {
   const titleHref = work.detailHref ?? work.actions.find(({external}) => external)?.href;
   const title = titleHref
-    ? `<a class="work-card__title-link" href="${escapeHtml(independentWorkHref(titleHref))}">${escapeHtml(work.title)}</a>`
+    ? `<a class="work-card__title-link" href="${escapeHtml(independentWorkDetailHref(titleHref))}">${escapeHtml(work.title)}</a>`
     : escapeHtml(work.title);
   const imageRights = work.thumbnail && work.thumbnail.rightsHolder !== work.rightsHolder
     ? `／画像：${escapeHtml(work.thumbnail.rightsHolder)}`
