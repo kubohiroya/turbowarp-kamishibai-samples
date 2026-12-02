@@ -2,12 +2,14 @@ export function tekonaSourceModules(
   source: string,
   entryPath?: string,
   switches?: Readonly<Record<string, string>>,
+  options?: {splitAssets?: boolean},
 ): Record<string, string>;
 
 export function writeTekonaSourceModules(
   directory: string,
   source: string,
   switches?: Readonly<Record<string, string>>,
+  options?: {splitAssets?: boolean},
 ): Promise<void>;
 
 export function countDisabledPoseBlocks(project: {

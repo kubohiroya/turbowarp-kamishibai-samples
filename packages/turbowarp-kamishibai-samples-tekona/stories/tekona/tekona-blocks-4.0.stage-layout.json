@@ -11,87 +11,163 @@
       "y": 64
     },
     "dsl4SourceHat10": {
-      "x": 10974,
+      "x": 6900,
       "y": 64
     },
     "dsl4SourceHat11": {
-      "x": 12028,
+      "x": 7539,
       "y": 64
     },
     "dsl4SourceHat12": {
-      "x": 13088,
+      "x": 8220,
       "y": 64
     },
     "dsl4SourceHat13": {
-      "x": 14148,
+      "x": 8819,
       "y": 64
     },
     "dsl4SourceHat14": {
-      "x": 15195,
+      "x": 9443,
       "y": 64
     },
     "dsl4SourceHat15": {
-      "x": 16283,
+      "x": 10077,
       "y": 64
     },
     "dsl4SourceHat16": {
-      "x": 17337,
+      "x": 10667,
       "y": 64
     },
     "dsl4SourceHat17": {
-      "x": 18385,
+      "x": 11269,
       "y": 64
     },
     "dsl4SourceHat18": {
-      "x": 19430,
+      "x": 11878,
       "y": 64
     },
     "dsl4SourceHat19": {
-      "x": 20477,
+      "x": 12385,
       "y": 64
     },
     "dsl4SourceHat2": {
-      "x": 2450,
+      "x": 2099,
       "y": 64
     },
     "dsl4SourceHat20": {
-      "x": 21565,
+      "x": 13056,
       "y": 64
     },
     "dsl4SourceHat21": {
-      "x": 22625,
+      "x": 14073,
       "y": 64
     },
     "dsl4SourceHat22": {
-      "x": 23685,
+      "x": 15199,
+      "y": 64
+    },
+    "dsl4SourceHat23": {
+      "x": 16250,
+      "y": 64
+    },
+    "dsl4SourceHat24": {
+      "x": 17310,
+      "y": 64
+    },
+    "dsl4SourceHat25": {
+      "x": 18370,
+      "y": 64
+    },
+    "dsl4SourceHat26": {
+      "x": 19430,
+      "y": 64
+    },
+    "dsl4SourceHat27": {
+      "x": 20478,
+      "y": 64
+    },
+    "dsl4SourceHat28": {
+      "x": 21538,
+      "y": 64
+    },
+    "dsl4SourceHat29": {
+      "x": 22598,
       "y": 64
     },
     "dsl4SourceHat3": {
-      "x": 3575,
+      "x": 2655,
+      "y": 64
+    },
+    "dsl4SourceHat30": {
+      "x": 23651,
+      "y": 64
+    },
+    "dsl4SourceHat31": {
+      "x": 24711,
+      "y": 64
+    },
+    "dsl4SourceHat32": {
+      "x": 25771,
+      "y": 64
+    },
+    "dsl4SourceHat33": {
+      "x": 26818,
+      "y": 64
+    },
+    "dsl4SourceHat34": {
+      "x": 27906,
+      "y": 64
+    },
+    "dsl4SourceHat35": {
+      "x": 28961,
+      "y": 64
+    },
+    "dsl4SourceHat36": {
+      "x": 30008,
+      "y": 64
+    },
+    "dsl4SourceHat37": {
+      "x": 31053,
+      "y": 64
+    },
+    "dsl4SourceHat38": {
+      "x": 32101,
+      "y": 64
+    },
+    "dsl4SourceHat39": {
+      "x": 33188,
       "y": 64
     },
     "dsl4SourceHat4": {
-      "x": 4627,
+      "x": 3351,
+      "y": 64
+    },
+    "dsl4SourceHat40": {
+      "x": 34248,
+      "y": 64
+    },
+    "dsl4SourceHat41": {
+      "x": 35308,
       "y": 64
     },
     "dsl4SourceHat5": {
-      "x": 5687,
+      "x": 3933,
       "y": 64
     },
     "dsl4SourceHat6": {
-      "x": 6747,
+      "x": 4486,
       "y": 64
     },
     "dsl4SourceHat7": {
-      "x": 7807,
+      "x": 5066,
       "y": 64
     },
     "dsl4SourceHat8": {
-      "x": 8854,
+      "x": 5657,
       "y": 64
     },
     "dsl4SourceHat9": {
-      "x": 9914,
+      "x": 6301,
       "y": 64
     },
     "embedded-yaml-root": {
