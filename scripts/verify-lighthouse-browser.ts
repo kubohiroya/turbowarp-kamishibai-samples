@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdir, readFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import path from 'node:path';
-import {chromium, type Page} from 'playwright';
+import {chromium, type Locator, type Page} from 'playwright';
 import {parse} from 'yaml';
 
 import {
@@ -98,32 +98,67 @@ async function caption(page: Page, text: string, prefixOnly = false) {
   );
 }
 
-async function watchOpeningCaption(page: Page) {
-  const positions = await page.evaluate(
-    (selector) =>
-      new Promise<number[]>((resolve) => {
+async function startAndWatchOpeningCaption(
+  page: Page,
+  start: Locator,
+  prefix: string,
+  scenario: string,
+) {
+  // Register before the click so the browser observes the opening from its first frame.
+  const observation = await page.evaluateHandle(
+    ({selector, prefix}) => ({
+      result: new Promise<{positions: number[]; lastText: string}>((resolve) => {
         const positions: number[] = [];
-        const deadline = performance.now() + 3_000;
-        let previousText: string | null = null;
-        const sample = () => {
-          const line = document.querySelector(selector);
-          const text = line?.textContent ?? null;
-          if (line && text && text !== previousText) {
-            positions.push(line.getBoundingClientRect().left);
+        let lastText = '';
+        let previousText = '';
+        let frame = 0;
+        let timeout = window.setTimeout(finish, 12_000);
+
+        function finish() {
+          window.clearTimeout(timeout);
+          cancelAnimationFrame(frame);
+          resolve({positions, lastText});
+        }
+
+        function sample() {
+          const lines = [...document.querySelectorAll(selector)];
+          const firstLine = lines[0];
+          // A line may stop changing as the rest of the caption wraps below it.
+          const text = lines
+            .map((line) => line.textContent ?? '')
+            .join('')
+            .replace(/\s/gu, '');
+          if (text) lastText = text;
+          if (firstLine && text !== previousText && text.startsWith(prefix)) {
+            if (positions.length === 0) {
+              window.clearTimeout(timeout);
+              timeout = window.setTimeout(finish, 3_000);
+            }
+            positions.push(firstLine.getBoundingClientRect().left);
             previousText = text;
           }
-          if (positions.length >= 4 || performance.now() >= deadline) {
-            resolve(positions);
-          } else {
-            requestAnimationFrame(sample);
-          }
-        };
-        sample();
+          if (positions.length === 4) finish();
+          else frame = requestAnimationFrame(sample);
+        }
+        frame = requestAnimationFrame(sample);
       }),
-    captionLine,
+    }),
+    {selector: captionLine, prefix: prefix.replace(/\s/gu, '')},
   );
-  assert.equal(positions.length, 4, 'Expected four distinct character reveal frames.');
-  return positions;
+  try {
+    await start.click();
+    const {positions, lastText} = await observation.evaluate(
+      ({result}) => result,
+    );
+    assert.equal(
+      positions.length,
+      4,
+      `${scenario} should reveal four opening caption frames for ${JSON.stringify(prefix)} (last caption: ${JSON.stringify(lastText)}).`,
+    );
+    return positions;
+  } finally {
+    await observation.dispose();
+  }
 }
 
 async function waitForCast(page: Page, names: string[]) {
@@ -262,14 +297,14 @@ try {
               };
             }
           });
-          await start.click();
           const first = lines.crossroads!.lightOut!.subtitle;
-          await caption(
+          const speakerEnd = first.indexOf(':');
+          const openingPositions = await startAndWatchOpeningCaption(
             page,
-            first.slice(0, first.indexOf(':') > 0 ? first.indexOf(':') : 2),
-            true,
+            start,
+            first.slice(0, speakerEnd > 0 ? speakerEnd : 2),
+            `${locale} ${route}`,
           );
-          const openingPositions = await watchOpeningCaption(page);
           const mouths = ['MioMouth', 'RenMouth'];
           let renClosed: number | undefined;
           let mioClosed: number | undefined;
