@@ -72,11 +72,11 @@ export async function verifyTutorialCandidate(
   const projectRoot = options.projectRoot ?? defaultProjectRoot;
   const storyDirectory = path.join(projectRoot, 'stories/tutorial');
   const candidateOutputDirectory =
-    options.candidateOutputDirectory ?? path.join(projectRoot, 'tmp/tutorial-candidate');
+    options.candidateOutputDirectory ?? path.join(projectRoot, 'dist/stories/tutorial');
   const outputDirectory = options.outputDirectory ?? path.join(projectRoot, 'dist');
   const [config, artifactLock, webLock, publicSurfaces, finalSource, starterSource, addition] =
     await Promise.all([
-      readDsl4StoryConfig(storyDirectory),
+      readDsl4StoryConfig(storyDirectory, path.join(projectRoot, 'compat/independent-work-pages')),
       readJson<TutorialArtifactLock>(path.join(storyDirectory, 'dsl4-artifacts.lock.json')),
       readJson<PackagedWebResult>(path.join(storyDirectory, 'dsl4-web-artifacts.lock.json')),
       readJson<PublicSurfaces>(path.join(storyDirectory, 'public-surfaces.json')),

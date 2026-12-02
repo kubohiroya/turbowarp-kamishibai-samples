@@ -1,3 +1,4 @@
+import {independentWorkHref} from './independent-work-pages.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {access, readFile, readdir, stat} from 'node:fs/promises';
@@ -752,17 +753,17 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
     assert.doesNotMatch(card, /<details\b|<figcaption\b|class="delivery-groups"/u);
     const playTag = card.match(/<(?:a|span)[^>]*data-work-action="play"[^>]*>/u)?.[0];
     assert(playTag);
-    assert.equal(playTag.match(/href="([^"]+)"/u)?.[1], play);
+    assert.equal(playTag.match(/href="([^"]+)"/u)?.[1], play && independentWorkHref(play));
     assert.equal(playTag.includes('aria-disabled="true"'), !play);
     if (play) await access(path.resolve(outputDirectory, play, 'index.html'));
     assert(project, `Missing editable project for ${id}`);
-    assert(card.includes(`href="${project}" download>`));
+    assert(card.includes(`href="${independentWorkHref(project)}" download>`));
     const editHref = card.match(/<a[^>]*data-work-action="edit"[^>]*href="([^"]+)"/u)?.[1];
     assert(editHref, `Missing editor link for ${id}`);
     const editor = new URL(editHref.replaceAll('&amp;', '&'));
     assert.equal(editor.origin + editor.pathname, 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html');
     assert.equal(editor.searchParams.get('twPlusYamlEditor'), '1');
-    assert.equal(editor.searchParams.get('project_url'), `https://kubohiroya.github.io/turbowarp-kamishibai-samples/${project}`);
+    assert.equal(editor.searchParams.get('project_url'), new URL(independentWorkHref(project), "https://kubohiroya.github.io/turbowarp-kamishibai-samples/").href);
   }
   const urashimaCard = workCards.get('urashima')!;
   const urashima32Card = workCards.get('urashima-dsl32')!;
@@ -825,7 +826,7 @@ export async function verifyPublishedSite(options: VerifyPublishedSiteOptions = 
   assert(urashimaCard.includes('loading="lazy" decoding="async"'));
   assert(urashimaCard.includes('<dt>著作権者</dt><dd>Hiroya Kuboおよび個別素材の権利者（<a href="CARD_SCENES.md">利用条件</a>）</dd>'));
   const myUrashimaCard = workCards.get('my-urashima')!;
-  assert(myUrashimaCard.includes('href="stories/my-urashima/">my-urashima（ワークショップにおける作業用）</a>'));
+  assert(myUrashimaCard.includes(`href="${independentWorkHref('stories/my-urashima/')}">my-urashima（ワークショップにおける作業用）</a>`));
   assert(myUrashimaCard.includes('src="stories/my-urashima/card-scenes.gif"'));
   assert(myUrashimaCard.includes('data-scene-gallery="my-urashima"'));
   assert(rootIndex.includes('src="stories/tutorial/card-scenes.gif"'));
