@@ -121,15 +121,20 @@ async function startAndWatchOpeningCaption(
         }
 
         function sample() {
-          const line = document.querySelector(selector);
-          const text = line?.textContent?.replace(/\s/gu, '') ?? '';
+          const lines = [...document.querySelectorAll(selector)];
+          const firstLine = lines[0];
+          // A line may stop changing as the rest of the caption wraps below it.
+          const text = lines
+            .map((line) => line.textContent ?? '')
+            .join('')
+            .replace(/\s/gu, '');
           if (text) lastText = text;
-          if (line && text !== previousText && text.startsWith(prefix)) {
+          if (firstLine && text !== previousText && text.startsWith(prefix)) {
             if (positions.length === 0) {
               window.clearTimeout(timeout);
               timeout = window.setTimeout(finish, 3_000);
             }
-            positions.push(line.getBoundingClientRect().left);
+            positions.push(firstLine.getBoundingClientRect().left);
             previousText = text;
           }
           if (positions.length === 4) finish();
