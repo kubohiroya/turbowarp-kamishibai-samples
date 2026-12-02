@@ -1,0 +1,44 @@
+kamishibai: "4.0"
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
+assets:
+  DialogueNextA: {kind: image, file: next-a.svg}
+  DialogueNextB: {kind: image, file: next-b.svg}
+  Instructions: {kind: backdrop, file: instructions.svg}
+  NarratorIdle: {kind: costume, target: Narrator, file: narrator.svg}
+actors:
+  Narrator: NarratorIdle
+bubbleStyles:
+  Dialogue:
+    textStyle: default
+    visualStyle: NORMAL
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
+
+scenes:
+  visits:
+    - stage: Instructions
+    - Narrator.show: {skin: NarratorIdle, x: 0, y: -40, scale: 70}
+    - forEach:
+        as: visit
+        items:
+          - { name: 長兄, kind: false }
+          - { name: 次兄, kind: false }
+          - { name: 末弟, kind: true }
+        do:
+          - Narrator.say: { text: { ref: visit.name }, seconds: 1.5, styles: [Dialogue], waitFor: advance }
+          - if:
+              condition: { ref: visit.kind }
+              then:
+                - Narrator.say: { text: 贈り物, seconds: 1.5, styles: [Dialogue], waitFor: advance }
+              else:
+                - Narrator.say: { text: 何もなし, seconds: 1.5, styles: [Dialogue], waitFor: advance }

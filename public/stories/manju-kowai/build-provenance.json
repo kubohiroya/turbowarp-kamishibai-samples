@@ -1,0 +1,139 @@
+{
+  "dsl": "4.0",
+  "app": {
+    "version": "4.0.69",
+    "tag": "v4.0.69",
+    "commit": "9a622b9e658c7c422eac8e05abb602a9d69312c5",
+    "sourceIdentity": "sha256:f9be7a1af6f67098e6f79b1a386723592cacbd0472b4cc7aaa6f45fdce566ddb",
+    "releaseUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.69",
+    "publishedAt": "2026-12-01T22:24:47Z",
+    "baseSb3": {
+      "filename": "kamishibai-4.0.69.sb3",
+      "sha256": "bde0b188808260b819447c610058a962d33137695885422eec3648ed83348689",
+      "size": 1641283,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.69/kamishibai-4.0.69.sb3"
+    },
+    "metadataSource": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.69/kamishibai-4.0.69.release-metadata.json",
+    "playbackRuntime": {
+      "file": "kamishibai-playback.js",
+      "profile": "playback",
+      "sha256": "f76bcbf3dac2aa4dc2a55fdfccce1490093aaa8412c3e51d8168a154fe21f581",
+      "size": 3385407,
+      "sourceArchive": "kubohiroya-turbowarp-kamishibai-app-4.0.69.tgz"
+    },
+    "cli": {
+      "filename": "kubohiroya-turbowarp-kamishibai-app-4.0.69.tgz",
+      "sha256": "109d52690dfa3c183536d18f26c5f3105e0472602c3a0127f467a8a10670cfea"
+    },
+    "blockAuthoringRuntime": {
+      "sha256": "bffd3b1ad6bfdc97d61ead6cae420b04718e3ccc8735a7a9fa821763c6bd7ce9",
+      "size": 3918607
+    }
+  },
+  "outputs": [
+    {
+      "path": "manju-kowai-4.0.sb3",
+      "size": 29671221,
+      "sha256": "fd3626c69012d7cdd2b1134a01d083a1076ab57a1a6ae379c0ff1888738a7fd5"
+    },
+    {
+      "path": "web-4.0/index.html",
+      "size": 45947099,
+      "sha256": "9cb182b1ed03446a97cd7ef208a729afefca5695bc2aed8400fdb3580b46878a"
+    },
+    {
+      "path": "manju-kowai-blocks-4.0.sb3",
+      "size": 29899657,
+      "sha256": "d7f5fb52ba694ea2d33b76569652c692adc5e1f684b32aeb80774da48102b9fd"
+    },
+    {
+      "path": "web-blocks-4.0/index.html",
+      "size": 46935727,
+      "sha256": "8c199505d7e34c3800f0146d8b07b43742afde2471b8f8e55da427595edd2123"
+    }
+  ],
+  "layeredArtwork": {
+    "mode": "Bubble",
+    "backdrops": 6,
+    "characterPoses": 24,
+    "props": 10
+  },
+  "imaginationCuts": {
+    "scene": "frights",
+    "subjects": [
+      "snake",
+      "spider",
+      "raijin"
+    ],
+    "backdrop": "assets/imagination/gradient.jpg",
+    "distinctFrames": 9
+  },
+  "poseParticipation": {
+    "extensionId": "manjupose",
+    "sha256": "fb11bd85eed629954e2179c7a7942398bab05bf0bd4b45a77a9d714f3d489e3d",
+    "estimator": "PoseNet MobileNetV1 0.75 stride 16",
+    "modelSource": "GitHub Pages",
+    "enabledByDefault": false,
+    "gestures": [
+      "Kichi",
+      "Hachi",
+      "Kuma",
+      "Matsu"
+    ],
+    "modelManifest": "@kubohiroya/turbowarp-teachable-machine@4.4.0",
+    "modelFiles": [
+      {
+        "name": "model-stride16.json",
+        "url": "https://kubohiroya.github.io/turbowarp-teachable-machine/dist/posenet/mobilenet-v1-075-stride16/model-stride16.json",
+        "size": 49720,
+        "sha256": "dd63bf2d3b983e8c80020749f135164beda00a33374c8a7be230b9598f24f798"
+      },
+      {
+        "name": "group1-shard1of2.bin",
+        "url": "https://kubohiroya.github.io/turbowarp-teachable-machine/dist/posenet/mobilenet-v1-075-stride16/group1-shard1of2.bin",
+        "size": 4194304,
+        "sha256": "ce6afc62f89782d43139fab76c641b281a82dee2cd2759aa036c4b28aea16439"
+      },
+      {
+        "name": "group1-shard2of2.bin",
+        "url": "https://kubohiroya.github.io/turbowarp-teachable-machine/dist/posenet/mobilenet-v1-075-stride16/group1-shard2of2.bin",
+        "size": 838476,
+        "sha256": "2a35b8cfb86eb50928931e03dc30c0972fdd375f148b177ee40676b81a17692d"
+      }
+    ],
+    "classifier": {
+      "provider": "Teachable Machine",
+      "url": "https://teachablemachine.withgoogle.com/models/j-sxs6FA-/",
+      "classes": [
+        "Kichi",
+        "Hachi",
+        "Kuma",
+        "Matsu",
+        "Other"
+      ],
+      "scoreThreshold": 0.6,
+      "verifiedFiles": [
+        {
+          "name": "metadata.json",
+          "url": "https://teachablemachine.withgoogle.com/models/j-sxs6FA-/metadata.json",
+          "sha256": "f2b6318e4df02f58efdf160dbd47aa3f1d54215d2fd1da59eb1908e89aeefd9c",
+          "size": 359
+        },
+        {
+          "name": "model.json",
+          "url": "https://teachablemachine.withgoogle.com/models/j-sxs6FA-/model.json",
+          "sha256": "912011beddd0a4f2431cee47f37031ff96568be3a46a63c4b87e810e1cd8d58a",
+          "size": 1535
+        },
+        {
+          "name": "model.weights.bin",
+          "url": "https://teachablemachine.withgoogle.com/models/j-sxs6FA-/model.weights.bin",
+          "sha256": "0bfbf35ad4b38c8192533465a8043cd15ba51fc6fac59bf3e390f9ffe7833485",
+          "size": 5898000
+        }
+      ],
+      "minimumHoldSeconds": 0.3
+    },
+    "timeoutSeconds": 45
+  }
+}

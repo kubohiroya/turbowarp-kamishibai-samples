@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "blockWorkshop": {
+    "slots": 20,
+    "sampleModelUrl": "https://sqs.prof.cuc.ac.jp/kamishibai/20260630/6and7/",
+    "slotModelUrls": {},
+    "slotCostumes": {
+      "stand": "assets/newcomer-stand.svg",
+      "kime": "assets/newcomer-kime.svg",
+      "rejected": "assets/newcomer-rejected.svg"
+    }
+  },
+  "sceneSwitches": {
+    "ryoshi": "useRyoshi",
+    "utabito": "useUtabito",
+    "hataori": "useHataori",
+    "gunji": "useGunji",
+    "sakimori": "useSakimori"
+  }
+}

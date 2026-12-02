@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "runtime": {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.68",
+    "commit": "7e93fe0325cc3469f0b9bd42cdfe2c33f4279db5",
+    "basePath": "app-base/kamishibai-4.0.68.sb3",
+    "baseSourceIdentity": "sha256:3b328c7d9b1dfc27b8319fc879a7b3f46bd0c8158af6e2b911291bb1ba1e9e9a",
+    "baseSize": 1643418,
+    "baseSha256": "f43156fb5167b9b45c5763a77d4438d9b91510b8140bf1f09ad57ccabb12a6ac"
+  },
+  "builder": {
+    "package": "@kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.68",
+    "commit": "7e93fe0325cc3469f0b9bd42cdfe2c33f4279db5"
+  },
+  "sources": [
+    {
+      "path": "lesson-01.k4.yml",
+      "size": 2100,
+      "sha256": "85515dd63e898273dc2705e925bb5f461de889a79afcd5dbe5221813af4f0046"
+    },
+    {
+      "path": "lesson-02.k4.yml",
+      "size": 1944,
+      "sha256": "6939e0a6450530035d58ce25d8fc5ffadf0ead1db491f3ddeff3abf2b8d4b958"
+    },
+    {
+      "path": "guide.svg",
+      "size": 757,
+      "sha256": "65672e26cd74148d756a92a7288ab6c37b99034c11dd5dc84cdc77a74ded1fba"
+    },
+    {
+      "path": "practice.svg",
+      "size": 446,
+      "sha256": "426f4a24a4d9badb192be6c9fe76d1437c50876cf3f3225f1fb9f811b9525cf7"
+    },
+    {
+      "path": "backdrop.svg",
+      "size": 683,
+      "sha256": "63447a814d1101cb2a66e186d2182f4dbc1535da0713f092050eeb1228db789c"
+    },
+    {
+      "path": "next-a.svg",
+      "size": 130,
+      "sha256": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a"
+    },
+    {
+      "path": "next-b.svg",
+      "size": 130,
+      "sha256": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b"
+    }
+  ],
+  "outputs": {
+    "lesson-01": {
+      "path": "editor-guide-01-4.0.sb3",
+      "size": 1462623,
+      "sha256": "9ab446e0be4bf7276fbac18171977bc936ac97d2dc8aa51b34b92d5930dc11db"
+    },
+    "lesson-02": {
+      "path": "editor-guide-02-4.0.sb3",
+      "size": 1462203,
+      "sha256": "88f43ef5ee6c8aef9b309576b6c98e03ccdef679081e00ad806c0d7d3234c59a"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "generator": "TurboWarp Plus editor workspace.cleanUp()",
+  "scripts": {
+    "dsl4SourceHat": {
+      "x": 629,
+      "y": 64
+    },
+    "dsl4SourceHat1": {
+      "x": 629,
+      "y": 1592
+    },
+    "dsl4SourceHat10": {
+      "x": 3789,
+      "y": 1232
+    },
+    "dsl4SourceHat2": {
+      "x": 629,
+      "y": 2424
+    },
+    "dsl4SourceHat3": {
+      "x": 1682,
+      "y": 64
+    },
+    "dsl4SourceHat4": {
+      "x": 1682,
+      "y": 1376
+    },
+    "dsl4SourceHat5": {
+      "x": 1682,
+      "y": 3136
+    },
+    "dsl4SourceHat6": {
+      "x": 2736,
+      "y": 64
+    },
+    "dsl4SourceHat7": {
+      "x": 2736,
+      "y": 1176
+    },
+    "dsl4SourceHat8": {
+      "x": 2736,
+      "y": 1984
+    },
+    "dsl4SourceHat9": {
+      "x": 3789,
+      "y": 64
+    },
+    "embedded-yaml-root": {
+      "x": 48,
+      "y": 64
+    },
+    "titleFlag": {
+      "x": 48,
+      "y": 184
+    },
+    "titleStageClick": {
+      "x": 48,
+      "y": 368
+    }
+  },
+  "comments": {}
+}

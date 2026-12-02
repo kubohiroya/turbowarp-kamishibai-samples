@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TurboWarp紙芝居 公式サンプル 浦島太郎">
+  <title>浦島太郎 | TurboWarp紙芝居 作品ライブラリ</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../site-shell.css">
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; --ink: #243247; --muted: #526176; --canvas: #f5f7fa; --accent: #963f2f; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    main { max-width: 1320px; margin: auto; padding: 40px 24px 72px; }
+    .local-nav { margin-bottom: 32px; }
+    a { color: var(--accent); }
+    .artifact-groups { display: grid; gap: 18px; margin: 28px 0; }
+    .artifact-group { padding: 20px; border: 1px solid #d8e0e8; border-radius: 12px; background: #ffffff; }
+    .artifact-group h2 { margin-top: 0; }
+    .artifact-group p { line-height: 1.7; }
+    .artifact-sizes { margin: 16px 0; padding-left: 1.4rem; color: var(--muted); }
+    .artifact-sizes data { color: var(--ink); font-weight: 700; }
+    .work-meta { display: grid; gap: .65rem; margin: 1.25rem 0; }
+    .work-meta div { display: grid; grid-template-columns: minmax(7.5rem, auto) 1fr; gap: .75rem; }
+    .work-meta dt { color: var(--muted); font-weight: 700; }
+    .work-meta dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+    .button { display: inline-block; padding: 10px 14px; border-radius: 8px; background: var(--accent); color: white; text-decoration: none; font-weight: 700; }
+    .button.secondary { border: 1px solid var(--accent); background: white; color: var(--accent); }
+    .button:disabled { cursor: not-allowed; opacity: .55; }
+    .work-formats { margin: .75rem 0; }
+    .work-formats h4 { margin: 0 0 .25rem; font-size: .95rem; }
+    .work-formats ul { margin: 0; padding-left: 1.2rem; font-size: .9rem; }
+    .work-formats__note { display: block; opacity: .8; }
+    .work-formats__unavailable { opacity: .8; }
+    .capability-note { margin: .5rem 0; font-size: .9rem; }
+    .capability-gate { width: min(440px, calc(100vw - 48px)); padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper, white); color: var(--ink); box-sizing: border-box; }
+    .capability-gate::backdrop { background: rgb(15 23 42 / 45%); }
+    .capability-gate h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .capability-gate p { margin: 0 0 20px; line-height: 1.7; }
+    .capability-gate__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .capability-gate .button { min-height: 44px; box-sizing: border-box; font: inherit; font-weight: 700; cursor: pointer; }
+    li { margin: .45rem 0; }
+    small { color: var(--muted); }
+    code { overflow-wrap: anywhere; }
+
+    .work-media { margin: 32px 0; padding: 22px; border: 1px solid var(--line, #d8e0e8); border-radius: 14px; background: var(--paper, #ffffff); box-shadow: 0 8px 24px rgb(89 61 43 / 8%); }
+    .work-media h2 { margin: 0; }
+    .work-media__intro { margin: .45rem 0 1.25rem; color: var(--muted); line-height: 1.7; }
+    .work-media__grid { display: grid; grid-template-columns: minmax(210px, .58fr) minmax(0, 1.42fr); gap: 20px; align-items: start; }
+    .work-media__animation { min-width: 0; margin: 0; }
+    .work-media__animation-frame { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #111; }
+    .work-media__animation picture, .work-media__animation img { display: block; width: 100%; height: 100%; }
+    .work-media__animation img { object-fit: cover; object-position: center 55%; }
+    .work-media__animation figcaption { padding-top: .65rem; color: var(--muted); font-size: .82rem; line-height: 1.55; }
+    .work-media__animation figcaption a { color: inherit; }
+    .work-carousel { min-width: 0; }
+    .work-carousel__stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; overflow: hidden; border-radius: 10px; background: #171311; color: white; }
+    .work-carousel__slide { display: grid; min-width: 0; margin: 0; grid-template-rows: auto minmax(2.8rem, auto); }
+    .work-carousel__image { display: block; width: 100%; aspect-ratio: 16 / 9; background: #050505; object-fit: contain; }
+    .work-carousel__caption { display: flex; justify-content: space-between; gap: 16px; padding: .7rem .8rem .8rem; color: #f4eee8; line-height: 1.45; }
+    .work-carousel__counter { flex: 0 0 auto; color: #c8b8ac; font-variant-numeric: tabular-nums; }
+    .work-carousel__nav { width: 36px; height: 54px; margin: 4px; padding: 0; border: 1px solid rgb(255 255 255 / 35%); border-radius: 9px; background: rgb(255 255 255 / 10%); color: white; cursor: pointer; font-size: 1.8rem; line-height: 1; }
+    .work-carousel__nav:hover { background: rgb(255 255 255 / 20%); }
+    .work-carousel__nav:focus-visible, .work-carousel__tab:focus-visible { outline: 3px solid #f2a33a; outline-offset: 2px; }
+    .work-carousel__tabs { display: flex; gap: 8px; margin-top: 10px; padding: 3px 2px; overflow-x: auto; }
+    .work-carousel__tab { width: 88px; min-width: 64px; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 7px; background: #171311; cursor: pointer; opacity: .62; }
+    .work-carousel__tab[aria-selected="true"] { border-color: var(--accent); opacity: 1; }
+    .work-carousel__tab img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .work-carousel__status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 720px) {
+      .work-media { padding: 18px; }
+      .work-media__grid { grid-template-columns: 1fr; }
+      .work-carousel__tab { width: 78px; }
+    }
+    @media (max-width: 460px) {
+      .work-media { margin-inline: -8px; padding: 14px; }
+      .work-carousel__stage { grid-template-columns: 38px minmax(0, 1fr) 38px; }
+      .work-carousel__nav { width: 32px; height: 48px; margin: 3px; }
+      .work-carousel__caption { display: block; font-size: .9rem; }
+      .work-carousel__counter { display: block; margin-top: .2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .work-carousel { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">本文へ移動</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">
+      <img class="site-brand__symbol" src="../../favicon.png" width="40" height="40" alt="">
+      <span>TurboWarp紙芝居</span>
+    </a>
+    <nav class="site-nav" aria-label="サイトナビゲーション" data-navigation-contract-version="2.0.0">
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">トップ</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/">ドキュメント</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/workshops/">ワークショップ</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/" aria-current="page">作品</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/downloads/">ダウンロード</a>
+    </nav>
+    <a class="site-repository" href="https://github.com/kubohiroya/turbowarp-kamishibai-samples" target="_blank" rel="noopener" aria-label="turbowarp-kamishibai-samplesをGitHubで開く" title="turbowarp-kamishibai-samplesをGitHubで開く">
+      <svg class="site-repository__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+      </svg>
+    </a>
+  </div>
+</header>
+<main id="main-content">
+  <nav class="local-nav" aria-label="作品内ナビゲーション"><a href="../../">作品一覧へ戻る</a></nav>
+  <h1>浦島太郎</h1>
+  <p>DSL 3.2の実行用成果物と、台本・画像・音声・ポーズモデルを組み込んだDSL4.0実行版を区別して公開しています。</p>
+  <dl class="work-meta">
+    <div><dt>更新日</dt><dd><time datetime="2026-08-16">2026年8月16日</time></dd></div>
+    <div><dt>対応DSL</dt><dd>3.2／4.0</dd></div>
+    <div><dt>掲載形態</dt><dd>当サイトで配布</dd></div>
+    <div><dt>ライセンス・利用条件</dt><dd><a href="LICENSES.md">MPL-2.0、CC BY-SA 2.0ほか</a></dd></div>
+  </dl>
+  <section class="work-media" aria-labelledby="urashima-media-heading">
+    <h2 id="urashima-media-heading">作品の場面紹介</h2>
+    <p class="work-media__intro">GIFアニメのサムネイルと、4枚のスクリーンショットで作品の流れを紹介します。</p>
+    <div class="work-media__grid">
+      <figure class="work-media__animation">
+        <div class="work-media__animation-frame">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="card-scenes/01.webp">
+            <img src="card-scenes.gif" alt="浦島太郎が亀と出会う浜辺、海中、竜宮城、玉手箱の4場面が切り替わるアニメーション" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption>GIFアニメ：Hiroya Kuboおよび個別素材の権利者（<a href="../../CARD_SCENES.md">利用条件</a>）</figcaption>
+      </figure>
+      <div class="work-carousel" data-work-carousel="urashima" role="region" aria-roledescription="カルーセル" aria-label="浦島太郎のスクリーンショット">
+        <div class="work-carousel__stage">
+          <button class="work-carousel__nav" type="button" data-work-carousel-previous aria-label="前の場面">‹</button>
+          <figure class="work-carousel__slide" id="urashima-carousel-slide" role="tabpanel" aria-labelledby="urashima-carousel-tab-1">
+            <img class="work-carousel__image" data-work-carousel-image src="card-scenes/01.webp" alt="浜辺で亀を見つけて近づく浦島太郎" decoding="async">
+            <figcaption class="work-carousel__caption">
+              <span data-work-carousel-caption>浜辺で亀を見つける</span>
+              <span class="work-carousel__counter" aria-hidden="true" data-work-carousel-counter>1 / 4</span>
+            </figcaption>
+          </figure>
+          <button class="work-carousel__nav" type="button" data-work-carousel-next aria-label="次の場面">›</button>
+        </div>
+        <div class="work-carousel__tabs" role="tablist" aria-label="スクリーンショットを選択">
+        <button class="work-carousel__tab" id="urashima-carousel-tab-1" type="button" role="tab" aria-controls="urashima-carousel-slide" aria-selected="true" tabindex="0" data-work-carousel-index="0" aria-label="1枚目：浜辺で亀を見つける">
+          <img src="card-scenes/01.webp" alt="" loading="lazy" decoding="async">
+        </button>
+        <button class="work-carousel__tab" id="urashima-carousel-tab-2" type="button" role="tab" aria-controls="urashima-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="1" aria-label="2枚目：亀に乗って竜宮城へ">
+          <img src="card-scenes/02.webp" alt="" loading="lazy" decoding="async">
+        </button>
+        <button class="work-carousel__tab" id="urashima-carousel-tab-3" type="button" role="tab" aria-controls="urashima-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="2" aria-label="3枚目：乙姫の歓迎">
+          <img src="card-scenes/03.webp" alt="" loading="lazy" decoding="async">
+        </button>
+        <button class="work-carousel__tab" id="urashima-carousel-tab-4" type="button" role="tab" aria-controls="urashima-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="3" aria-label="4枚目：玉手箱を受け取る">
+          <img src="card-scenes/04.webp" alt="" loading="lazy" decoding="async">
+        </button>
+        </div>
+        <span class="work-carousel__status" role="status" aria-live="polite" data-work-carousel-status>1 / 4：浜辺で亀を見つける</span>
+        <script type="application/json" data-work-carousel-data>[{"src":"card-scenes/01.webp","alt":"浜辺で亀を見つけて近づく浦島太郎","caption":"浜辺で亀を見つける"},{"src":"card-scenes/02.webp","alt":"海中で亀の背中に乗って竜宮城へ向かう浦島太郎","caption":"亀に乗って竜宮城へ"},{"src":"card-scenes/03.webp","alt":"竜宮城で乙姫に歓迎される浦島太郎","caption":"乙姫の歓迎"},{"src":"card-scenes/04.webp","alt":"竜宮城で乙姫から玉手箱を受け取る浦島太郎","caption":"玉手箱を受け取る"}]</script>
+      </div>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-work-carousel="urashima"]');
+      const slides = JSON.parse(root.querySelector('[data-work-carousel-data]').textContent);
+      const image = root.querySelector('[data-work-carousel-image]');
+      const caption = root.querySelector('[data-work-carousel-caption]');
+      const counter = root.querySelector('[data-work-carousel-counter]');
+      const status = root.querySelector('[data-work-carousel-status]');
+      const panel = root.querySelector('[role="tabpanel"]');
+      const tabs = [...root.querySelectorAll('[data-work-carousel-index]')];
+      let activeIndex = 0;
+
+      function render(index, focusTab = false) {
+        activeIndex = (index + slides.length) % slides.length;
+        const slide = slides[activeIndex];
+        image.src = slide.src;
+        image.alt = slide.alt;
+        caption.textContent = slide.caption;
+        counter.textContent = String(activeIndex + 1) + ' / ' + String(slides.length);
+        status.textContent = String(activeIndex + 1) + ' / ' + String(slides.length) + '：' + slide.caption;
+        for (const [tabIndex, tab] of tabs.entries()) {
+          const selected = tabIndex === activeIndex;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) panel.setAttribute('aria-labelledby', tab.id);
+          if (selected && focusTab) tab.focus();
+        }
+      }
+
+      root.querySelector('[data-work-carousel-previous]').addEventListener('click', () => render(activeIndex - 1));
+      root.querySelector('[data-work-carousel-next]').addEventListener('click', () => render(activeIndex + 1));
+      for (const [index, tab] of tabs.entries()) tab.addEventListener('click', () => render(index));
+      root.addEventListener('keydown', (event) => {
+        const destinations = {
+          ArrowLeft: activeIndex - 1,
+          ArrowRight: activeIndex + 1,
+          Home: 0,
+          End: slides.length - 1,
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        render(destinations[event.key], true);
+      });
+    })();
+  </script>        <p class="capability-note">この作品ではカメラを使います。Web版を開いた後、ブラウザがカメラの使用許可を求めたら、許可してください。</p>
+<div class="delivery-groups"><section class="delivery-group" id="dsl4"><h4>DSL4.0</h4><div class="delivery-options"><section class="delivery-option" data-delivery-id="yaml-embedded" data-script-format="dsl4-yaml" data-script-mode="embedded">
+      <div class="delivery-option__heading"><div class="delivery-option__title"><h5>DSL4.0 YAML台本</h5><a class="delivery-play" href="web-4.0/" title="Web版でプレイ" aria-label="Web版でプレイ" data-capability-launch="camera"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></a></div><p class="delivery-script-mode">台本の持ち方：組み込み</p></div>
+      <div class="delivery-assets"><p class="delivery-assets__label">アセットの持ち方</p><dl><div><dt>画像・音声・認識モデル</dt><dd>内部パス参照（同梱ファイル）</dd></div></dl></div>
+      
+      <div class="delivery-actions"><div class="delivery-launch-actions"><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples%2Fstories%2Furashima%2Furashima-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a></div><div class="delivery-downloads"><a class="work-download" href="urashima-4.0.sb3" download>SB3をダウンロード</a><a class="work-download" href="urashima.k4.yml" download>DSL4.0 YAML台本をダウンロード</a></div></div>
+    </section><section class="delivery-option" data-delivery-id="blocks-embedded" data-script-format="dsl4-blocks" data-script-mode="embedded">
+      <div class="delivery-option__heading"><div class="delivery-option__title"><h5>DSL4.0 ブロック台本</h5></div><p class="delivery-script-mode">台本の持ち方：組み込み</p></div>
+      <div class="delivery-assets"><p class="delivery-assets__label">アセットの持ち方</p><dl><div><dt>画像・音声</dt><dd>コスチューム・背景・音</dd></div><div><dt>認識モデル</dt><dd>内部パス参照（同梱ファイル）</dd></div></dl></div>
+      
+      <div class="delivery-actions"><div class="delivery-launch-actions"><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples%2Fstories%2Furashima%2Furashima-blocks-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a></div><div class="delivery-downloads"><a class="work-download" href="urashima-blocks-4.0.sb3" download>ブロック台本SB3をダウンロード</a><span class="delivery-source-note">（台本はSB3にブロックとして埋め込まれています）</span></div></div>
+    </section></div></section><section class="delivery-group" id="dsl32"><h4>DSL3.2 TXT台本</h4><div class="delivery-options"><section class="delivery-option" data-delivery-id="txt-embedded" data-script-format="dsl32-txt" data-script-mode="embedded">
+      <div class="delivery-option__heading"><div class="delivery-option__title"><h5>DSL3.2 TXT台本</h5><a class="delivery-play" href="web/" title="Web版でプレイ" aria-label="Web版でプレイ" data-capability-launch="camera"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></a></div><p class="delivery-script-mode">台本の持ち方：組み込み</p></div>
+      <div class="delivery-assets"><p class="delivery-assets__label">アセットの持ち方</p><dl><div><dt>画像・音声</dt><dd>コスチューム・背景・音</dd></div><div><dt>認識モデル</dt><dd>外部URL参照</dd></div></dl></div>
+      
+      <div class="delivery-actions"><div class="delivery-launch-actions"><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples%2Fstories%2Furashima%2Furashima.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a></div><div class="delivery-downloads"><a class="work-download" href="urashima.sb3" download>SB3をダウンロード</a><a class="work-download" href="urashima.txt" download>DSL3.2 TXT台本をダウンロード</a></div></div>
+    </section></div></section></div>
+  <p>DSL3.2 TXT台本を別ファイルから読み込む場合：<a class="work-download" href="_urashima.sb3" download>外部TXT台本読込用SB3をダウンロード</a></p>
+  <details><summary>ファイルサイズ・生成情報</summary>      <ul class="artifact-sizes" aria-label="DSL 3.2成果物のファイルサイズ">
+        <li>Web版ファイル: <data value="15824094">15.8 MB（15,824,094 bytes）</data></li>
+        <li>台本ファイル: <data value="8729">8.7 KB（8,729 bytes）</data></li>
+        <li>作品ファイル（SB3）: <data value="9812362">9.8 MB（9,812,362 bytes）</data></li>
+        <li>作品ファイル（SB3・編集用）: <data value="9809915">9.8 MB（9,809,915 bytes）</data></li>
+      </ul>      <ul class="artifact-sizes" aria-label="DSL 4.0成果物のファイルサイズ">
+        <li>Web版ファイル: <data value="19918785">19.9 MB（19,918,785 bytes）</data></li>
+        <li>台本ファイル（YAML）: <data value="7569">7.6 KB（7,569 bytes）</data></li>
+        <li>作品ファイル（SB3）: <data value="11078724">11.1 MB（11,078,724 bytes）</data></li>
+      </ul>
+    <p><a href="manifest.json">manifest</a> ／ <a href="LICENSES.md">ライセンス</a></p>
+  </details>
+  <p>作品ファイル（SB3）SHA-256: <code>58b84cbcf3a5e82bcfadaa1887b0b5ee7c327b94e6a95bc8b35b7971387c7260</code></p>
+  <p>作品ファイル（SB3・編集用）SHA-256: <code>e11021c1ca20697328a40f6854f6c40ea60f301001153017f74ad522474e41e5</code></p>
+  <p>DSL4.0 作品ファイル（SB3）SHA-256: <code>181e3d9f1f0add6c6702e764057d45826caea06bfa6c5994df7b035ca63bbbd8</code></p>
+  <p>DSL 4.0 Web版 SHA-256: <code>7bb8fd6d5b448780dbe7b59c9fee492ed06c0bf5e17039b18a8bda193add92df</code></p>
+  <p>Web版 SHA-256: <code>b04f3de08ef5934b79c240190fcc7c28ff956888b8cb168d176a76de2d0ba7b4</code></p>
+  <h2>成果物プロファイル</h2>
+  <ul>
+    <li><code>generic</code>: <code>base/kamishibai.sb3</code> — 台本・物語固有アセット非埋め込みの汎用雛形</li>
+    <li><code>editor</code>: <code>_urashima.sb3</code> — 台本非埋め込み・アセット埋め込みの編集用</li>
+    <li><code>player</code>: <code>urashima.sb3</code> — 台本・アセット埋め込みの再生用</li>
+    <li><code>dsl4-offline</code>: <code>urashima-4.0.sb3</code> — DSL 4.0台本・46アセット・実行基盤埋め込みの作品再生用（ポーズモデル3組は公開サイトから配信）</li>
+  </ul>
+  <h2>元アセット</h2>
+  <p>画像26件、音声22件（組み込み対象44件）。ファイル名はScratchの <code>md5ext</code> 名です。</p>
+  <ul>
+      <li><a href="assets/images/04b206e9ecf2c990d9f440612578406c.png"><code>assets/images/04b206e9ecf2c990d9f440612578406c.png</code></a> <small>10,885 bytes</small></li>
+      <li><a href="assets/images/0ebda7a9a60220820caad99718852f63.png"><code>assets/images/0ebda7a9a60220820caad99718852f63.png</code></a> <small>9,244 bytes</small></li>
+      <li><a href="assets/images/2f2c5e8a10a5e8ea162340c44d8c64cc.png"><code>assets/images/2f2c5e8a10a5e8ea162340c44d8c64cc.png</code></a> <small>10,737 bytes</small></li>
+      <li><a href="assets/images/34dc7c981812db18f26fae2d7c4a3032.png"><code>assets/images/34dc7c981812db18f26fae2d7c4a3032.png</code></a> <small>9,683 bytes</small></li>
+      <li><a href="assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png"><code>assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png</code></a> <small>13,262 bytes</small></li>
+      <li><a href="assets/images/47282ff0f7047c6fab9c94b531abf721.png"><code>assets/images/47282ff0f7047c6fab9c94b531abf721.png</code></a> <small>382,632 bytes</small></li>
+      <li><a href="assets/images/47a3f4dc8ef6daef91623e54ee109cd9.png"><code>assets/images/47a3f4dc8ef6daef91623e54ee109cd9.png</code></a> <small>972,749 bytes</small></li>
+      <li><a href="assets/images/55e6e813b850dcdaa5048d1adf23445b.png"><code>assets/images/55e6e813b850dcdaa5048d1adf23445b.png</code></a> <small>13,793 bytes</small></li>
+      <li><a href="assets/images/5addf20c0b4eaaffaf25b43f89aacbe6.png"><code>assets/images/5addf20c0b4eaaffaf25b43f89aacbe6.png</code></a> <small>10,478 bytes</small></li>
+      <li><a href="assets/images/5ce0a5f82c1a73d33c37ed75283799d9.png"><code>assets/images/5ce0a5f82c1a73d33c37ed75283799d9.png</code></a> <small>9,620 bytes</small></li>
+      <li><a href="assets/images/5d3b41e97d0e31d26ab923deafe6664d.png"><code>assets/images/5d3b41e97d0e31d26ab923deafe6664d.png</code></a> <small>14,602 bytes</small></li>
+      <li><a href="assets/images/6e5100ae8618327d33dd25283b9538f5.png"><code>assets/images/6e5100ae8618327d33dd25283b9538f5.png</code></a> <small>15,558 bytes</small></li>
+      <li><a href="assets/images/93393d4256c7651095f509e7beede6f7.png"><code>assets/images/93393d4256c7651095f509e7beede6f7.png</code></a> <small>575,791 bytes</small></li>
+      <li><a href="assets/images/93498a96129dbd581f52776ab23a0a46.png"><code>assets/images/93498a96129dbd581f52776ab23a0a46.png</code></a> <small>19,175 bytes</small></li>
+      <li><a href="assets/images/9a8cf053f6169ea9b530a852ab62c5a0.png"><code>assets/images/9a8cf053f6169ea9b530a852ab62c5a0.png</code></a> <small>13,593 bytes</small></li>
+      <li><a href="assets/images/a3989cb8ade50e902eca361fb039eb9e.png"><code>assets/images/a3989cb8ade50e902eca361fb039eb9e.png</code></a> <small>1,237,457 bytes</small></li>
+      <li><a href="assets/images/b556a0d2cffad420a17b8ebecfae6548.png"><code>assets/images/b556a0d2cffad420a17b8ebecfae6548.png</code></a> <small>12,971 bytes</small></li>
+      <li><a href="assets/images/b6c18d2f3df8b5d12e2b6a529109fec2.svg"><code>assets/images/b6c18d2f3df8b5d12e2b6a529109fec2.svg</code></a> <small>147 bytes</small></li>
+      <li><a href="assets/images/cb0680dde39f37183cf6a036c1ba9d84.png"><code>assets/images/cb0680dde39f37183cf6a036c1ba9d84.png</code></a> <small>1,611,867 bytes</small></li>
+      <li><a href="assets/images/ce4422b05e0ecb3983a54bb7f6cff375.png"><code>assets/images/ce4422b05e0ecb3983a54bb7f6cff375.png</code></a> <small>12,168 bytes</small></li>
+      <li><a href="assets/images/d2823262fff990e461b9949e365d69e7.png"><code>assets/images/d2823262fff990e461b9949e365d69e7.png</code></a> <small>12,239 bytes</small></li>
+      <li><a href="assets/images/eb776c9010f3e8cb37c996ed28ced040.png"><code>assets/images/eb776c9010f3e8cb37c996ed28ced040.png</code></a> <small>1,451,811 bytes</small></li>
+      <li><a href="assets/images/ecb9fee0c3fd0360315be4d364b7172a.png"><code>assets/images/ecb9fee0c3fd0360315be4d364b7172a.png</code></a> <small>8,374 bytes</small></li>
+      <li><a href="assets/images/f17a928d2b84a862897355d764b27ea7.png"><code>assets/images/f17a928d2b84a862897355d764b27ea7.png</code></a> <small>1,484,573 bytes</small></li>
+      <li><a href="assets/images/f937d1f9c7834e9523c54d4eb501eb34.png"><code>assets/images/f937d1f9c7834e9523c54d4eb501eb34.png</code></a> <small>9,324 bytes</small></li>
+      <li><a href="assets/images/ffacdc18383a2965ed75755fd74ace0e.png"><code>assets/images/ffacdc18383a2965ed75755fd74ace0e.png</code></a> <small>9,971 bytes</small></li>
+      <li><a href="assets/sounds/02283e47a05e37d03a26eda444f331aa.mp3"><code>assets/sounds/02283e47a05e37d03a26eda444f331aa.mp3</code></a> <small>6,313 bytes</small></li>
+      <li><a href="assets/sounds/12e6c84f065d6a8b651e8fbb4b246e2a.mp3"><code>assets/sounds/12e6c84f065d6a8b651e8fbb4b246e2a.mp3</code></a> <small>20,942 bytes</small></li>
+      <li><a href="assets/sounds/13561fa02a628ea56859f72a90a3bfab.mp3"><code>assets/sounds/13561fa02a628ea56859f72a90a3bfab.mp3</code></a> <small>80,710 bytes</small></li>
+      <li><a href="assets/sounds/26bc2918f3516ee760f6f31c23d61e11.mp3"><code>assets/sounds/26bc2918f3516ee760f6f31c23d61e11.mp3</code></a> <small>236,608 bytes</small></li>
+      <li><a href="assets/sounds/3dc51a6cfa6c4078aeeafb5db54b0290.mp3"><code>assets/sounds/3dc51a6cfa6c4078aeeafb5db54b0290.mp3</code></a> <small>155,942 bytes</small></li>
+      <li><a href="assets/sounds/439f8657b1cb684019a48463e05efa8b.mp3"><code>assets/sounds/439f8657b1cb684019a48463e05efa8b.mp3</code></a> <small>8,403 bytes</small></li>
+      <li><a href="assets/sounds/579156750e1ce25b2a829780df2598e6.mp3"><code>assets/sounds/579156750e1ce25b2a829780df2598e6.mp3</code></a> <small>23,449 bytes</small></li>
+      <li><a href="assets/sounds/72a029d02f38062e3d3eecc5605b2289.mp3"><code>assets/sounds/72a029d02f38062e3d3eecc5605b2289.mp3</code></a> <small>62,319 bytes</small></li>
+      <li><a href="assets/sounds/94a18e35af30d118a139d0394d38f32d.mp3"><code>assets/sounds/94a18e35af30d118a139d0394d38f32d.mp3</code></a> <small>155,524 bytes</small></li>
+      <li><a href="assets/sounds/953ecfbb79d1974cf8a510922f3cc97d.mp3"><code>assets/sounds/953ecfbb79d1974cf8a510922f3cc97d.mp3</code></a> <small>77,366 bytes</small></li>
+      <li><a href="assets/sounds/98e221fee9f4930b018496fb3a266687.mp3"><code>assets/sounds/98e221fee9f4930b018496fb3a266687.mp3</code></a> <small>35,152 bytes</small></li>
+      <li><a href="assets/sounds/9a3d3c59ddb24028da478eb5f4fe3217.mp3"><code>assets/sounds/9a3d3c59ddb24028da478eb5f4fe3217.mp3</code></a> <small>6,313 bytes</small></li>
+      <li><a href="assets/sounds/9bdabd397aac6305ceb80899c7b2ae78.mp3"><code>assets/sounds/9bdabd397aac6305ceb80899c7b2ae78.mp3</code></a> <small>73,604 bytes</small></li>
+      <li><a href="assets/sounds/9d01505050dea4f782cd59635bcbab63.mp3"><code>assets/sounds/9d01505050dea4f782cd59635bcbab63.mp3</code></a> <small>21,359 bytes</small></li>
+      <li><a href="assets/sounds/ab4760e0c9f0db6d1f5e83e3a0e9bf4f.mp3"><code>assets/sounds/ab4760e0c9f0db6d1f5e83e3a0e9bf4f.mp3</code></a> <small>43,929 bytes</small></li>
+      <li><a href="assets/sounds/b3dde1b18eefc1b833889cfb0166347e.mp3"><code>assets/sounds/b3dde1b18eefc1b833889cfb0166347e.mp3</code></a> <small>117,072 bytes</small></li>
+      <li><a href="assets/sounds/c28fb91feabdce6f882cbe8a6130c9c8.mp3"><code>assets/sounds/c28fb91feabdce6f882cbe8a6130c9c8.mp3</code></a> <small>33,480 bytes</small></li>
+      <li><a href="assets/sounds/c8531feaf9e1e7342d1171961d8443aa.mp3"><code>assets/sounds/c8531feaf9e1e7342d1171961d8443aa.mp3</code></a> <small>7,149 bytes</small></li>
+      <li><a href="assets/sounds/cfc75b8ec10d522a49e754cee372fcb9.mp3"><code>assets/sounds/cfc75b8ec10d522a49e754cee372fcb9.mp3</code></a> <small>79,874 bytes</small></li>
+      <li><a href="assets/sounds/e4ee886bed15fe374cf8faf73ea423f4.mp3"><code>assets/sounds/e4ee886bed15fe374cf8faf73ea423f4.mp3</code></a> <small>180,602 bytes</small></li>
+      <li><a href="assets/sounds/edef7e21a863bd400323a8a84359724b.mp3"><code>assets/sounds/edef7e21a863bd400323a8a84359724b.mp3</code></a> <small>10,075 bytes</small></li>
+      <li><a href="assets/sounds/ff3775a2cc22c7c87eb8b851ed650efe.mp3"><code>assets/sounds/ff3775a2cc22c7c87eb8b851ed650efe.mp3</code></a> <small>8,403 bytes</small></li>
+  </ul>
+  <h2>Web版のクレジット</h2>
+  <p>Web版は <a href="https://packager.turbowarp.org/">TurboWarp Packager</a> 3.13.0 で生成しています。PackagerはMPL-2.0で提供され、ライセンスと同梱ランタイムのクレジットは<a href="LICENSES.md">ライセンス情報</a>および生成HTML内で確認できます。</p>
+</main>
+<script>
+  (() => {
+    for (const link of document.querySelectorAll('a[data-capability-launch]')) {
+      link.addEventListener('click', (event) => {
+        const gate = document.createElement('dialog');
+        if (typeof gate.showModal !== 'function') return;
+        event.preventDefault();
+        gate.className = 'capability-gate';
+        gate.setAttribute('aria-labelledby', 'capability-gate-title');
+        const title = document.createElement('h2');
+        title.id = 'capability-gate-title';
+        title.textContent = 'カメラを使う作品です';
+        const message = document.createElement('p');
+        message.textContent = 'Web版を開いた後、ブラウザがカメラの使用許可を求めたら、許可してください。';
+        const start = document.createElement('a');
+        start.className = 'button';
+        start.href = link.href;
+        start.textContent = 'Web版でプレイ';
+        const cancel = document.createElement('button');
+        cancel.className = 'button secondary';
+        cancel.type = 'button';
+        cancel.textContent = 'やめる';
+        cancel.addEventListener('click', () => gate.close());
+        gate.addEventListener('close', () => {
+          gate.remove();
+          link.focus();
+        });
+        const actions = document.createElement('div');
+        actions.className = 'capability-gate__actions';
+        actions.append(start, cancel);
+        gate.append(title, message, actions);
+        document.body.append(gate);
+        gate.showModal();
+        start.focus();
+      });
+    }
+  })();
+  </script>
+<footer class="site-footer" data-site-footer-version="1">
+  <div class="site-footer__inner">
+    <a class="site-footer__brand" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">
+      <img class="site-footer__symbol" src="../../favicon.png" width="36" height="36" alt="">
+      <span>TurboWarp紙芝居</span>
+    </a>
+    <div class="site-footer__legal">
+      <p>© 2026 Hiroya Kubo</p>
+      <p class="site-footer__notice">各文書・作品・素材には個別の利用条件が適用されます。</p>
+      <a class="site-footer__rights" href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/licenses/">ライセンス・権利表示</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

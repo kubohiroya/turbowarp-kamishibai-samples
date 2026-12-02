@@ -1,0 +1,26 @@
+{
+  "creator": "BerryDeep",
+  "creatorUrl": "https://pixabay.com/users/berrydeep-54750654/",
+  "licenseUrl": "https://pixabay.com/service/license-summary/",
+  "tracks": [
+    {
+      "title": "Nature",
+      "url": "https://pixabay.com/music/ambient-nature-643452/",
+      "sourceSha256": "f75d98b1dee88f6fbbe461933ffa4818f223801822c4001de500a85bcfc3fe75",
+      "file": "assets/music/nature.mp3",
+      "start": 0,
+      "seconds": 141.62,
+      "encodedSha256": "f38d0b1b151b51dda32aea73e3400515a5895feb11bcd04f6c0d695554367711"
+    },
+    {
+      "title": "Soundscape",
+      "url": "https://pixabay.com/music/ambient-soundscape-643451/",
+      "sourceSha256": "fa1adf48b4afb5310b33e64414f47b291e45c52c431382b46c6b3df1f9f18afd",
+      "licenseCertificateUrl": "https://pixabay.com/music/643451/license/",
+      "file": "assets/music/soundscape.mp3",
+      "start": 0.56,
+      "seconds": 119.48,
+      "encodedSha256": "fc44192d2f764fedff6f78372701e0034fff85969e77cf12ae360e320de3e714"
+    }
+  ]
+}

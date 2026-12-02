@@ -1,0 +1,2356 @@
+# TurboWarp紙芝居 DSL 4.0「手児奈」のSB3へ追加するスプライトと素材。
+# tekona.k4.yml は、ここで登録した背景・コスチューム・音を名前で参照します。
+# 求婚者は1人1スプライトで、コスチューム名は stand（立ち絵）・kime（決めポーズ）・rejected（断られたポーズ）にそろえます。
+# 参加者の枠のスプライト Suitor01〜 は、scripts/build-tekona.ts が workshop.config.json に従って加えます。
+# 画像はすべて assets/ のSVG仮素材です（MPL-2.0: LICENSES.md）。
+formatVersion: 1
+sprites:
+  Tekona:
+    layerOrder: 1
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Sato:
+    layerOrder: 2
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Kokufu:
+    layerOrder: 3
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Miyako:
+    layerOrder: 4
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  # 考証メモ4章の#4〜#8（4.2〜4.6）。場面の順にならべる
+  Ryoshi:
+    layerOrder: 5
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Utabito:
+    layerOrder: 6
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Hataori:
+    layerOrder: 7
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Gunji:
+    layerOrder: 8
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Sakimori:
+    layerOrder: 9
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  # アバンタイトルで水辺から飛び立つコウノトリ（コスチューム stork-1〜stork-9 を切り替える）
+  Stork:
+    layerOrder: 10
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  # 点景：夕げの煙（コスチューム kemuri-1・kemuri-2 を交互に切り替えて揺らす）
+  Kemuri:
+    layerOrder: 11
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  # 点景：入江のにほ鳥（カイツブリ）。nio-1 浮かぶ・nio-2 潜る・nio-3 水の輪
+  Nio:
+    layerOrder: 12
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  # 点景：秋に渡ってくる雁の列（kari-1・kari-2 で羽ばたく）
+  Kari:
+    layerOrder: 13
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Narration:
+    layerOrder: 14
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  TitleHeading:
+    layerOrder: 15
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  AmbientBirds:
+    layerOrder: 16
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Reeds1:
+    layerOrder: 17
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Storm:
+    layerOrder: 20
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+  Farewell:
+    layerOrder: 21
+    visible: false
+    x: 0
+    y: 0
+    size: 100
+    direction: 90
+    draggable: false
+    rotationStyle: all around
+    volume: 100
+assets:
+  TitleCard:
+    kind: backdrop
+    file: assets/title-card.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  MamaWell:
+    kind: backdrop
+    file: assets/ambient/mama-well-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 真間の井の背景に、防人の家族の別れ（SakimoriDeparture）と同じ夕暮れの空を重ねたもの。防人の告白だけに使う
+  MamaWellDusk:
+    kind: backdrop
+    file: assets/ambient/mama-well-dusk-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  InletSunset:
+    kind: backdrop
+    file: assets/ambient/inlet-sunset-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  Tsugihashi:
+    kind: backdrop
+    file: assets/ambient/tsugihashi-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 凪いだ近海で、丸木舟から網を打つ男たち
+  Ryo:
+    kind: backdrop
+    file: assets/ambient/ryo-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 遠浅の浜で、貝や海藻をとってかごに集める女と子どもたち
+  Hama:
+    kind: backdrop
+    file: assets/ambient/hama-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 遠浅の浜から人物（女と子ども）を除いたもの。漁師の求婚の場面だけに使う
+  HamaEmpty:
+    kind: backdrop
+    file: assets/ambient/hama-empty-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 真間の井で水をくみ、話して笑い合う女たち・老女・子どもたち
+  IdoBata:
+    kind: backdrop
+    file: assets/ido-bata.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 建設中の国府の柱のたもとで、木簡を広げて工事の進み具合を話し合う役人と大工の棟梁
+  Kokuga:
+    kind: backdrop
+    file: assets/kokuga.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 従者が引く馬に乗った都の貴族が、入江の低い板橋をわたる。中景に浜で働く女たち、遠景の丘に建設中の国府
+  Uma:
+    kind: backdrop
+    file: assets/ambient/uma-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 自然の点景：水辺の石の上で甲羅干しをする親亀と子亀
+  Kame:
+    kind: backdrop
+    file: assets/ambient/kame-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 丘の上で国分寺を建設する場面（遠景に金堂の屋根をつくる労務者、手前に仏像を彫る仏師）
+  Kokubunji:
+    kind: backdrop
+    file: assets/kokubunji.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # アバンタイトルの無地の背景（コウノトリだけを見せる）
+  AvantBlank:
+    kind: backdrop
+    file: assets/avant-blank.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 点景（考証メモ 2.6・6章）：人物の出ない短いカットの背景
+  # 夜明けの入江：国府台の上から、朝もやの入江・砂州・里を見下ろす
+  Yoake:
+    kind: backdrop
+    file: assets/ambient/yoake-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 真間の井の寄り：井の字の木の枠と、空を映す清水、曲物のつるべ
+  IdoMizu:
+    kind: backdrop
+    file: assets/ido-mizu.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 夕げの煙：日暮れの里の伏屋
+  Yugure:
+    kind: backdrop
+    file: assets/ambient/yugure-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 春：水を張った田と苗、入江の若い葦
+  Haru:
+    kind: backdrop
+    file: assets/ambient/haru-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 夏：入道雲と玉藻のなびく入江
+  Natsu:
+    kind: backdrop
+    file: assets/ambient/natsu-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 秋：実った葛飾早稲の田と稲束、すすき
+  Aki:
+    kind: backdrop
+    file: assets/ambient/aki-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 冬の嵐の夜：波のとどろく入江。左手前の岸に手児奈が立つ
+  Arashi:
+    kind: backdrop
+    file: assets/arashi.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tekona-stand:
+    kind: costume
+    target: Tekona
+    file: assets/tekona-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  tekona-refuse:
+    kind: costume
+    target: Tekona
+    file: assets/tekona-refuse.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  tekona-resolve:
+    kind: costume
+    target: Tekona
+    file: assets/tekona-resolve.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  sato-stand:
+    kind: costume
+    target: Sato
+    name: stand
+    file: assets/sato-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  sato-kime:
+    kind: costume
+    target: Sato
+    name: kime
+    file: assets/sato-kime.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  sato-rejected:
+    kind: costume
+    target: Sato
+    name: rejected
+    file: assets/sato-rejected.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  kokufu-stand:
+    kind: costume
+    target: Kokufu
+    name: stand
+    file: assets/kokufu-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  kokufu-kime:
+    kind: costume
+    target: Kokufu
+    name: kime
+    file: assets/kokufu-kime.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  kokufu-rejected:
+    kind: costume
+    target: Kokufu
+    name: rejected
+    file: assets/kokufu-rejected.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  miyako-stand:
+    kind: costume
+    target: Miyako
+    name: stand
+    file: assets/miyako-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  miyako-kime:
+    kind: costume
+    target: Miyako
+    name: kime
+    file: assets/miyako-kime.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  miyako-rejected:
+    kind: costume
+    target: Miyako
+    name: rejected
+    file: assets/miyako-rejected.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  # 入江の漁師
+  ryoshi-stand:
+    kind: costume
+    target: Ryoshi
+    name: stand
+    file: assets/ryoshi-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  ryoshi-kime:
+    kind: costume
+    target: Ryoshi
+    name: kime
+    file: assets/ryoshi-kime.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  ryoshi-rejected:
+    kind: costume
+    target: Ryoshi
+    name: rejected
+    file: assets/ryoshi-rejected.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  # 歌の上手な若者
+  utabito-stand:
+    kind: costume
+    target: Utabito
+    name: stand
+    file: assets/utabito-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  utabito-kime:
+    kind: costume
+    target: Utabito
+    name: kime
+    file: assets/utabito-kime.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  utabito-rejected:
+    kind: costume
+    target: Utabito
+    name: rejected
+    file: assets/utabito-rejected.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  # 機織りの名人の若者
+  hataori-stand:
+    kind: costume
+    target: Hataori
+    name: stand
+    file: assets/hataori-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  hataori-kime:
+    kind: costume
+    target: Hataori
+    name: kime
+    file: assets/hataori-kime.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  hataori-rejected:
+    kind: costume
+    target: Hataori
+    name: rejected
+    file: assets/hataori-rejected.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  # 郡司の息子
+  gunji-stand:
+    kind: costume
+    target: Gunji
+    name: stand
+    file: assets/gunji-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  gunji-kime:
+    kind: costume
+    target: Gunji
+    name: kime
+    file: assets/gunji-kime.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  gunji-rejected:
+    kind: costume
+    target: Gunji
+    name: rejected
+    file: assets/gunji-rejected.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  # 防人に出る若者
+  sakimori-stand:
+    kind: costume
+    target: Sakimori
+    name: stand
+    file: assets/sakimori-stand.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  sakimori-kime:
+    kind: costume
+    target: Sakimori
+    name: kime
+    file: assets/sakimori-kime.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  sakimori-rejected:
+    kind: costume
+    target: Sakimori
+    name: rejected
+    file: assets/sakimori-rejected.svg
+    rotationCenterX: 120
+    rotationCenterY: 190
+    license: "MPL-2.0: LICENSES.md"
+  # コウノトリが飛び立つ9枚。回転の中心は3枚目までの足もとの水面（画像の左上から198, 210）
+  stork-1:
+    kind: costume
+    target: Stork
+    file: assets/stork-1.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  stork-2:
+    kind: costume
+    target: Stork
+    file: assets/stork-2.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  stork-3:
+    kind: costume
+    target: Stork
+    file: assets/stork-3.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  stork-4:
+    kind: costume
+    target: Stork
+    file: assets/stork-4.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  stork-5:
+    kind: costume
+    target: Stork
+    file: assets/stork-5.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  stork-6:
+    kind: costume
+    target: Stork
+    file: assets/stork-6.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  stork-7:
+    kind: costume
+    target: Stork
+    file: assets/stork-7.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  stork-8:
+    kind: costume
+    target: Stork
+    file: assets/stork-8.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  stork-9:
+    kind: costume
+    target: Stork
+    file: assets/stork-9.svg
+    rotationCenterX: 198
+    rotationCenterY: 210
+    license: "MPL-2.0: LICENSES.md"
+  kemuri-1:
+    kind: costume
+    target: Kemuri
+    file: assets/kemuri-1.svg
+    rotationCenterX: 60
+    rotationCenterY: 156
+    license: "MPL-2.0: LICENSES.md"
+  kemuri-2:
+    kind: costume
+    target: Kemuri
+    file: assets/kemuri-2.svg
+    rotationCenterX: 60
+    rotationCenterY: 156
+    license: "MPL-2.0: LICENSES.md"
+  nio-1:
+    kind: costume
+    target: Nio
+    file: assets/nio-1.svg
+    rotationCenterX: 50
+    rotationCenterY: 46
+    license: "MPL-2.0: LICENSES.md"
+  nio-2:
+    kind: costume
+    target: Nio
+    file: assets/nio-2.svg
+    rotationCenterX: 50
+    rotationCenterY: 46
+    license: "MPL-2.0: LICENSES.md"
+  nio-3:
+    kind: costume
+    target: Nio
+    file: assets/nio-3.svg
+    rotationCenterX: 50
+    rotationCenterY: 46
+    license: "MPL-2.0: LICENSES.md"
+  kari-1:
+    kind: costume
+    target: Kari
+    file: assets/kari-1.svg
+    rotationCenterX: 80
+    rotationCenterY: 45
+    license: "MPL-2.0: LICENSES.md"
+  kari-2:
+    kind: costume
+    target: Kari
+    file: assets/kari-2.svg
+    rotationCenterX: 80
+    rotationCenterY: 45
+    license: "MPL-2.0: LICENSES.md"
+  TextPlaceholder:
+    kind: costume
+    target: Narration
+    file: assets/text-placeholder.svg
+    rotationCenterX: 1
+    rotationCenterY: 1
+    license: "MPL-2.0: LICENSES.md"
+  TitleHeadingPlaceholder:
+    kind: costume
+    target: TitleHeading
+    file: assets/text-placeholder.svg
+    rotationCenterX: 1
+    rotationCenterY: 1
+    license: "MPL-2.0: LICENSES.md"
+  # Sound effects are shared with the Urashima sample (MPL-2.0).
+  Goal Cheer:
+    kind: sound
+    file: ../urashima/assets/sounds/72a029d02f38062e3d3eecc5605b2289.mp3
+    license: "MPL-2.0: ../urashima/LICENSES.md"
+  Crowd Gasp:
+    kind: sound
+    file: ../urashima/assets/sounds/12e6c84f065d6a8b651e8fbb4b246e2a.mp3
+    license: "MPL-2.0: ../urashima/LICENSES.md"
+
+  hama-birds:
+    kind: costume
+    target: AmbientBirds
+    file: assets/ambient/hama-birds.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-birds:
+    kind: costume
+    target: AmbientBirds
+    file: assets/ambient/haru-birds.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-birds:
+    kind: costume
+    target: AmbientBirds
+    file: assets/ambient/inlet-sunset-birds.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  ryo-birds:
+    kind: costume
+    target: AmbientBirds
+    file: assets/ambient/ryo-birds.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  TitleCardWind:
+    kind: backdrop
+    file: assets/ambient/title-card-still.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-birds:
+    kind: costume
+    target: AmbientBirds
+    file: assets/ambient/yoake-birds.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-birds:
+    kind: costume
+    target: AmbientBirds
+    file: assets/ambient/yugure-birds.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-01:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-02:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-03:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-04:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-05:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-06:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-07:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-08:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-09:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-10:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-11:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-12:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-13:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-14:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-15:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  storm-16:
+    kind: costume
+    target: Storm
+    file: assets/ambient/storm-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+
+  WindBlank:
+    kind: costume
+    target: Reeds1
+    file: assets/text-placeholder.svg
+    rotationCenterX: 1
+    rotationCenterY: 1
+    license: "MPL-2.0: LICENSES.md"
+  StormBlank:
+    kind: costume
+    target: Storm
+    file: assets/text-placeholder.svg
+    rotationCenterX: 1
+    rotationCenterY: 1
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  aki-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/aki-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  haru-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/haru-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  inlet-sunset-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/inlet-sunset-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  kame-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/kame-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  # 夕暮れの真間の井（MamaWellDusk）の葦。防人の告白の場面だけで使う
+  mama-well-dusk-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  mama-well-dusk-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/mama-well-dusk-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  natsu-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/natsu-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  title-card-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/title-card-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  tsugihashi-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/tsugihashi-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  uma-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/uma-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yoake-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yoake-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-01:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-02:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-03:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-04:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-05:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-06:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-07:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-08:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-09:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-10:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-11:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-12:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-13:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-14:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-15:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  yugure-reeds-16:
+    kind: costume
+    target: Reeds1
+    file: assets/ambient/yugure-reeds-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+
+  SakimoriDeparture:
+    kind: backdrop
+    file: assets/sakimori-departure.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+
+  FarewellBlank:
+    kind: costume
+    target: Farewell
+    file: assets/text-placeholder.svg
+    rotationCenterX: 1
+    rotationCenterY: 1
+    license: "MPL-2.0: LICENSES.md"
+  departure-01:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-01.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-02:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-02.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-03:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-03.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-04:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-04.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-05:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-05.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-06:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-06.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-07:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-07.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-08:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-08.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-09:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-09.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-10:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-10.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-11:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-11.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-12:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-12.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-13:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-13.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-14:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-14.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-15:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-15.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+  departure-16:
+    kind: costume
+    target: Farewell
+    file: assets/ambient/departure-16.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"
+
+  AvantDusk:
+    kind: backdrop
+    file: assets/avant-dusk.svg
+    rotationCenterX: 240
+    rotationCenterY: 180
+    license: "MPL-2.0: LICENSES.md"

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#102943"/><stop offset="1" stop-color="#5F777F"/></linearGradient></defs>
+ <rect width="480" height="360" fill="url(#g)"/><circle cx="427" cy="42" r="24" fill="#FFC582"/>
+ <path d="M0 170 82 114 152 162 234 135 309 181 409 132 480 166V360H0Z" fill="#14363D"/>
+ <path d="M0 211 150 177 261 210 419 176 480 206V360H0Z" fill="#1E474A"/>
+ <path d="M228 179 268 179 373 360H104Z" fill="#76918A"/><path d="M239 215 253 215 291 360H185Z" fill="#FFC582" opacity=".25"/>
+ <circle cx="120" cy="65" r="2" fill="#FFF0CB"/><circle cx="220" cy="47" r="2" fill="#FFF0CB"/><circle cx="310" cy="90" r="2" fill="#FFF0CB"/>
+ <g id="lighthouse">
+  <path d="M228 186H268L263 143H234Z" fill="#E9CDAA" stroke="#213647" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M228 186H238L242 144H234Z" fill="#BA9E84"/>
+  <path d="M245 186v-12a4 4 0 0 1 8 0v12m-4-22v-5" fill="#394957" stroke="#394957" stroke-width="2" stroke-linecap="round"/>
+  <path d="M233 124H264V144H233Z" fill="#283D50" stroke="#213647" stroke-width="1.6"/>
+  <path d="M243 125v18m11-18v18" stroke="#587484" stroke-width="1.4"/>
+  <path d="M228 124 248 105 269 124Z" fill="#B75A55" stroke="#213647" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M230 144H267" stroke="#213647" stroke-width="2" stroke-linecap="round"/>
+ </g>
+</svg>

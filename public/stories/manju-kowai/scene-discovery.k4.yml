@@ -1,0 +1,512 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  discovery:
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+        then:
+          - TransitionOverlay.setTransparency: 0
+          - TransitionOverlay.show:
+              skin: PrankOutgoingBottom
+              x: 0
+              y: 0
+              scale: 100
+          - TransitionOverlay.setLayer: front
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+              then:
+                - TransitionOverlay.setTransparency: 0
+                - TransitionOverlay.show:
+                    skin: PrankOutgoingLeft
+                    x: 0
+                    y: 0
+                    scale: 100
+                - TransitionOverlay.setLayer: front
+              else:
+                - TransitionOverlay.setTransparency: 0
+                - TransitionOverlay.show:
+                    skin: PrankOutgoingFull
+                    x: 0
+                    y: 0
+                    scale: 100
+                - TransitionOverlay.setLayer: front
+    - forEach:
+        as: layout
+        items:
+          - mode: Bottom
+            backdrop: DiscoveryBottom
+            WallShadows_x: 0
+            WallShadows_y: 33
+            WallShadows_scale: 81.66666666666667
+            WallShadows_shadowX: 1.4
+            WallShadows_shadowY: 33.6
+            Andon_x: 169.45833333333334
+            Andon_y: -11.421971252566735
+            Andon_scale: 17.104722792607802
+            FoldedQuilt_x: 159.65833333333333
+            FoldedQuilt_y: -47.88122549019607
+            FoldedQuilt_scale: 24.74019607843137
+            Hachi_x: -109.43333333333334
+            Hachi_y: 23.94298245614035
+            Hachi_scale: 30.701754385964907
+            Kuma_x: -68.6
+            Kuma_y: -8.885738831615122
+            Kuma_scale: 36.37113402061856
+            Kichi_x: -118.41666666666667
+            Kichi_y: -14.976819923371636
+            Kichi_scale: 35.67049808429119
+            Door_x: -187.01666666666665
+            Door_y: 30.66893203883496
+            Door_scale: 74.53074433656958
+            Matsu_x: 71.05
+            Matsu_y: 7.081578947368428
+            Matsu_scale: 50.56759545923633
+            BittenBun_x: 48.18333333333333
+            BittenBun_y: 39.54294117647059
+            BittenBun_scale: 6.725490196078431
+          - mode: Left
+            backdrop: DiscoveryLeft
+            WallShadows_x: 48
+            WallShadows_y: 0
+            WallShadows_scale: 80
+            WallShadows_shadowX: 49.4
+            WallShadows_shadowY: 0.6
+            Andon_x: 214
+            Andon_y: -43.51540041067762
+            Andon_scale: 16.755646817248458
+            FoldedQuilt_x: 204.4
+            FoldedQuilt_y: -79.23058823529412
+            FoldedQuilt_scale: 24.235294117647058
+            Hachi_x: -59.2
+            Hachi_y: -8.872180451127821
+            Hachi_scale: 30.075187969924812
+            Kuma_x: -19.200000000000003
+            Kuma_y: -41.03092783505155
+            Kuma_scale: 35.62886597938145
+            Kichi_x: -68
+            Kichi_y: -46.99770114942528
+            Kichi_scale: 34.94252873563219
+            Door_x: -135.20000000000002
+            Door_y: -2.283495145631059
+            Door_scale: 73.00970873786409
+            Matsu_x: 117.60000000000001
+            Matsu_y: -25.38947368421052
+            Matsu_scale: 49.53560371517028
+            BittenBun_x: 95.2
+            BittenBun_y: 6.409411764705883
+            BittenBun_scale: 6.588235294117647
+          - mode: Full
+            backdrop: DiscoveryLayered
+            WallShadows_x: 0
+            WallShadows_y: 0
+            WallShadows_scale: 100
+            WallShadows_shadowX: 1.4
+            WallShadows_shadowY: 0.6
+            Andon_x: 207.5
+            Andon_y: -54.394250513347025
+            Andon_scale: 20.944558521560573
+            FoldedQuilt_x: 195.5
+            FoldedQuilt_y: -99.03823529411764
+            FoldedQuilt_scale: 30.294117647058822
+            Hachi_x: -134
+            Hachi_y: -11.090225563909776
+            Hachi_scale: 37.59398496240601
+            Kuma_x: -84
+            Kuma_y: -51.28865979381443
+            Kuma_scale: 44.53608247422681
+            Kichi_x: -145
+            Kichi_y: -58.7471264367816
+            Kichi_scale: 43.67816091954023
+            Door_x: -229
+            Door_y: -2.854368932038824
+            Door_scale: 91.2621359223301
+            Matsu_x: 87
+            Matsu_y: -31.73684210526315
+            Matsu_scale: 61.91950464396285
+            BittenBun_x: 59
+            BittenBun_y: 8.011764705882353
+            BittenBun_scale: 8.235294117647058
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+              then:
+                - stage: { ref: layout.backdrop }
+                - WallShadows.show:
+                    skin: WallShadowsDiscovery
+                    x: { ref: layout.WallShadows_x }
+                    y: { ref: layout.WallShadows_y }
+                    scale: { ref: layout.WallShadows_scale }
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: { ref: layout.WallShadows_shadowX }
+                      y: { ref: layout.WallShadows_shadowY }
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonDiscovery
+                    x: { ref: layout.Andon_x }
+                    y: { ref: layout.Andon_y }
+                    scale: { ref: layout.Andon_scale }
+                - Andon.setLayer: front
+                - FoldedQuilt.show:
+                    skin: FoldedQuiltDiscovery
+                    x: { ref: layout.FoldedQuilt_x }
+                    y: { ref: layout.FoldedQuilt_y }
+                    scale: { ref: layout.FoldedQuilt_scale }
+                - FoldedQuilt.setLayer: front
+                - Hachi.show:
+                    skin: HachiDiscovery
+                    x: { ref: layout.Hachi_x }
+                    y: { ref: layout.Hachi_y }
+                    scale: { ref: layout.Hachi_scale }
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaDiscovery
+                    x: { ref: layout.Kuma_x }
+                    y: { ref: layout.Kuma_y }
+                    scale: { ref: layout.Kuma_scale }
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiDiscovery
+                    x: { ref: layout.Kichi_x }
+                    y: { ref: layout.Kichi_y }
+                    scale: { ref: layout.Kichi_scale }
+                - Kichi.setLayer: front
+                - Door.show:
+                    skin: DoorDiscovery
+                    x: { ref: layout.Door_x }
+                    y: { ref: layout.Door_y }
+                    scale: { ref: layout.Door_scale }
+                - Door.setLayer: front
+                - Matsu.show:
+                    skin: MatsuDiscovery
+                    x: { ref: layout.Matsu_x }
+                    y: { ref: layout.Matsu_y }
+                    scale: { ref: layout.Matsu_scale }
+                - Matsu.setLayer: front
+                - BittenBun.show:
+                    skin: BittenBunDiscovery
+                    x: { ref: layout.BittenBun_x }
+                    y: { ref: layout.BittenBun_y }
+                    scale: { ref: layout.BittenBun_scale }
+                - BittenBun.setLayer: front
+    - forEach:
+        as: layout
+        items:
+          - mode: Bottom
+            EmptyTray_x: 0.4083333333333333
+            EmptyTray_y: -85.41666666666667
+            EmptyTray_scale: 42.98245614035088
+          - mode: Left
+            EmptyTray_x: 48.4
+            EmptyTray_y: -116
+            EmptyTray_scale: 42.10526315789474
+          - mode: Full
+            EmptyTray_x: 0.5
+            EmptyTray_y: -145
+            EmptyTray_scale: 52.63157894736842
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+              then:
+                - EmptyTray.show:
+                    skin: EmptyTrayDiscovery
+                    x: { ref: layout.EmptyTray_x }
+                    y: { ref: layout.EmptyTray_y }
+                    scale: { ref: layout.EmptyTray_scale }
+                - EmptyTray.setLayer: front
+    - TransitionOverlay.setLayer: front
+    - TransitionOverlay.setTransparency:
+        from: 0
+        to: 100
+        seconds: 1.35
+    - TransitionOverlay.hide: {}
+    - wait: 3
+    - forEach:
+        as: cue
+        items:
+          - text: |-
+              松「ああ、こわい、こわい！
+              こわいのを、ひとつ片づけよう」
+            kind: dialogue
+            seconds: 6
+            verticalSkin: Vertical5Line2
+            cardSeconds: 3.4
+            remainingSeconds: 2.6
+            line1_text: ああ、こわい、こわい！こわいのを、ひとつ片づけよう
+            line1_x: 107
+            line1_y: 78
+            line1_seconds: 6
+            line1_style: discoveryMatsu
+            line2_visible: false
+            line2_text: |-
+              松「ああ、こわい、こわい！
+              こわいのを、ひとつ片づけよう」
+            line2_x: 0
+            line2_y: 0
+            line2_seconds: 6
+            line2_style: discoveryMatsu
+          - text: |-
+              松「むぐむぐ。ああ、まだこわい。
+              もうひとつ。……むぐむぐ」
+            kind: dialogue
+            seconds: 6
+            verticalSkin: Vertical5Line3
+            cardSeconds: 3.4
+            remainingSeconds: 2.6
+            line1_text: むぐむぐ。ああ、まだこわい。もうひとつ。……むぐむぐ
+            line1_x: 107
+            line1_y: 78
+            line1_seconds: 6
+            line1_style: discoveryMatsu
+            line2_visible: false
+            line2_text: |-
+              松「むぐむぐ。ああ、まだこわい。
+              もうひとつ。……むぐむぐ」
+            line2_x: 0
+            line2_y: 0
+            line2_seconds: 6
+            line2_style: discoveryMatsu
+          - text: |-
+              戸のすき間から、三人がのぞきます。
+              お盆に残っていたのは、食べかすばかり。
+            kind: narration
+            seconds: 8
+            verticalSkin: Vertical5Line4
+            cardSeconds: 3.4
+            remainingSeconds: 4.6
+            line1_text: |-
+              戸のすき間から、三人がのぞきます。
+              お盆に残っていたのは、食べかすばかり。
+            line1_x: 0
+            line1_y: 0
+            line1_seconds: 8
+            line1_style: discoveryMatsu
+            line2_visible: false
+            line2_text: |-
+              戸のすき間から、三人がのぞきます。
+              お盆に残っていたのは、食べかすばかり。
+            line2_x: 0
+            line2_y: 0
+            line2_seconds: 8
+            line2_style: discoveryMatsu
+          - text: |-
+              吉「おい！　こわいって言ったろう！」
+              八「こりゃあ、こっちが一杯食ったな」
+            kind: dialogue
+            seconds: 7
+            verticalSkin: Vertical5Line5
+            cardSeconds: 3.4
+            remainingSeconds: 3.6
+            line1_text: おい！　こわいって言ったろう！
+            line1_x: -148
+            line1_y: 24
+            line1_seconds: 3.5
+            line1_style: discoveryKichi
+            line2_visible: true
+            line2_text: こりゃあ、こっちが一杯食ったな
+            line2_x: -122
+            line2_y: 60
+            line2_seconds: 3.5
+            line2_style: discoveryHachi
+          - text: |-
+              熊「松つぁん。本当にこわいものを、
+              今度こそ、言ってみな」
+            kind: dialogue
+            seconds: 6
+            verticalSkin: Vertical5Line6
+            cardSeconds: 3.4
+            remainingSeconds: 2.6
+            line1_text: 松つぁん。本当にこわいものを、今度こそ、言ってみな
+            line1_x: -84
+            line1_y: 31
+            line1_seconds: 6
+            line1_style: discoveryKuma
+            line2_visible: false
+            line2_text: |-
+              熊「松つぁん。本当にこわいものを、
+              今度こそ、言ってみな」
+            line2_x: 0
+            line2_y: 0
+            line2_seconds: 6
+            line2_style: discoveryMatsu
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+              then:
+                - if:
+                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 130
+                          scale: 100
+                      - Caption.setLayer: front
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: narration
+                      - wait: { ref: cue.seconds }
+                      - Caption.hide: {}
+                    else:
+                      - Voice.show:
+                          skin: VoiceBlank
+                          x: { ref: cue.line1_x }
+                          y: { ref: cue.line1_y }
+                          scale: 100
+                      - Voice.say:
+                          text: { ref: cue.line1_text }
+                          seconds: { ref: cue.line1_seconds }
+                          styles:
+                            - { ref: cue.line1_style }
+                          waitFor: advance
+                      - Voice.hide: {}
+                      - if:
+                          condition: { ref: cue.line2_visible }
+                          then:
+                            - Voice.show:
+                                skin: VoiceBlank
+                                x: { ref: cue.line2_x }
+                                y: { ref: cue.line2_y }
+                                scale: 100
+                            - Voice.say:
+                                text: { ref: cue.line2_text }
+                                seconds: { ref: cue.line2_seconds }
+                                styles:
+                                  - { ref: cue.line2_style }
+                                waitFor: advance
+                            - Voice.hide: {}
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+                    then:
+                      - WallShadows.hide: {}
+                      - Andon.hide: {}
+                      - FoldedQuilt.hide: {}
+                      - Hachi.hide: {}
+                      - Kuma.hide: {}
+                      - Kichi.hide: {}
+                      - Door.hide: {}
+                      - Matsu.hide: {}
+                      - BittenBun.hide: {}
+                      - EmptyTray.hide: {}
+                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: intertitle
+                      - wait: { ref: cue.cardSeconds }
+                      - Caption.hide: {}
+                      - stage: DiscoveryLayered
+                      - WallShadows.show:
+                          skin: WallShadowsDiscovery
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - WallShadows.setLayer: front
+                      - WallShadows.setTransparency: 0
+                      - WallShadows.animate:
+                          to:
+                            x: 1.4
+                            y: 0.6
+                            transparency: 22
+                          seconds: 3.2
+                          easing: easeInOut
+                          repeat: 20
+                          alternate: true
+                          background: true
+                      - Andon.show:
+                          skin: AndonDiscovery
+                          x: 207.5
+                          y: -54.394250513347025
+                          scale: 20.944558521560573
+                      - Andon.setLayer: front
+                      - FoldedQuilt.show:
+                          skin: FoldedQuiltDiscovery
+                          x: 195.5
+                          y: -99.03823529411764
+                          scale: 30.294117647058822
+                      - FoldedQuilt.setLayer: front
+                      - Hachi.show:
+                          skin: HachiDiscovery
+                          x: -134
+                          y: -11.090225563909776
+                          scale: 37.59398496240601
+                      - Hachi.setLayer: front
+                      - Kuma.show:
+                          skin: KumaDiscovery
+                          x: -84
+                          y: -51.28865979381443
+                          scale: 44.53608247422681
+                      - Kuma.setLayer: front
+                      - Kichi.show:
+                          skin: KichiDiscovery
+                          x: -145
+                          y: -58.7471264367816
+                          scale: 43.67816091954023
+                      - Kichi.setLayer: front
+                      - Door.show:
+                          skin: DoorDiscovery
+                          x: -229
+                          y: -2.854368932038824
+                          scale: 91.2621359223301
+                      - Door.setLayer: front
+                      - Matsu.show:
+                          skin: MatsuDiscovery
+                          x: 87
+                          y: -31.73684210526315
+                          scale: 61.91950464396285
+                      - Matsu.setLayer: front
+                      - BittenBun.show:
+                          skin: BittenBunDiscovery
+                          x: 59
+                          y: 8.011764705882353
+                          scale: 8.235294117647058
+                      - BittenBun.setLayer: front
+                      - EmptyTray.show:
+                          skin: EmptyTrayDiscovery
+                          x: 0.5
+                          y: -145
+                          scale: 52.63157894736842
+                      - EmptyTray.setLayer: front
+                      - wait: { ref: cue.remainingSeconds }
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                          then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: -146
+                                scale: 100
+                            - Caption.setText:
+                                text: { ref: cue.text }
+                                style: { ref: cue.kind }
+                          else:
+                            - if:
+                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                                then:
+                                  - Caption.show:
+                                      skin: { ref: cue.verticalSkin }
+                                      x: -192
+                                      y: 0
+                                      scale: 100
+                                else: []
+                      - wait: { ref: cue.seconds }
+                      - if:
+                          condition:
+                            any:
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.hide: {}

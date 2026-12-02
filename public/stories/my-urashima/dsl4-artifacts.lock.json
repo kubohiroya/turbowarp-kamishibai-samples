@@ -1,0 +1,624 @@
+{
+  "workshopBlocks": [
+    {
+      "poseCount": 2,
+      "path": "my-urashima-2-poses-blocks-4.0.sb3",
+      "size": 11015854,
+      "sha256": "88b3ef69ae3846637e9e3ba4eecf8e81be22ca57d55faabd2142886bec8c681e",
+      "sourceSha256": "24d387eb4e8496cf1aa44622b574f111a03975de5f1f413ff8d0677c27253ac6"
+    },
+    {
+      "poseCount": 3,
+      "path": "my-urashima-3-poses-blocks-4.0.sb3",
+      "size": 11015935,
+      "sha256": "a2e808077ea166e584ce544a16c51c1dcf2396361ef1870822c95019adf01e2e",
+      "sourceSha256": "9bf1f3724fbd37b2ba674da1dace1229db7c694ac00448526848f5e9d1eb9e83"
+    },
+    {
+      "poseCount": 4,
+      "path": "my-urashima-4-poses-blocks-4.0.sb3",
+      "size": 11016138,
+      "sha256": "f70082f05005f246343a15060f4b4bdbea42c565fa32607b72f5a2d08fa54a2a",
+      "sourceSha256": "fc9859eb36974c66534f4dc0b91bc22976af4ab1ae1cb91a90a5b63928f24584"
+    }
+  ],
+  "formatVersion": 1,
+  "runtime": {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.68",
+    "commit": "7e93fe0325cc3469f0b9bd42cdfe2c33f4279db5",
+    "basePath": "app-base/kamishibai-4.0.68.sb3",
+    "baseSourceIdentity": "sha256:3b328c7d9b1dfc27b8319fc879a7b3f46bd0c8158af6e2b911291bb1ba1e9e9a",
+    "baseSize": 1643418,
+    "baseSha256": "f43156fb5167b9b45c5763a77d4438d9b91510b8140bf1f09ad57ccabb12a6ac"
+  },
+  "blockAuthoring": {
+    "sourceSections": true,
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+    "commit": "7e93fe0325cc3469f0b9bd42cdfe2c33f4279db5"
+  },
+  "blocksOutput": {
+    "path": "my-urashima-blocks-4.0.sb3",
+    "size": 11015220,
+    "sha256": "a7eb5d3f5c5cfc237140a8b7cca8a18e7b0381b78f4a9bc9041c6457eb823e3c",
+    "archiveEntryCount": 52,
+    "targetNames": [
+      "Stage",
+      "Urashima",
+      "Turtle",
+      "Princess",
+      "Fish",
+      "Narration"
+    ]
+  },
+  "blocksWeb": {
+    "enabled": true,
+    "publicPath": "web-blocks-4.0/",
+    "input": {
+      "profile": "dsl4-workshop",
+      "path": "my-urashima-blocks-4.0.sb3",
+      "size": 11015220,
+      "sha256": "a7eb5d3f5c5cfc237140a8b7cca8a18e7b0381b78f4a9bc9041c6457eb823e3c"
+    },
+    "output": {
+      "path": "web-blocks-4.0/index.html",
+      "contentType": "text/html",
+      "size": 20768028,
+      "sha256": "35fd0af0a7ab8adcc29852de3356c6141d4856b1e4252f9f6698967b281d4a9c"
+    },
+    "packager": {
+      "package": "@turbowarp/packager",
+      "version": "3.13.0",
+      "options": {
+        "target": "html",
+        "autoplay": true,
+        "app": {
+          "windowTitle": "my-urashima DSL 4.0 | TurboWarp紙芝居"
+        },
+        "cloudVariables": {
+          "mode": "disabled"
+        },
+        "bakeExtensions": true,
+        "packagedRuntime": false
+      },
+      "projectExtensions": [
+        {
+          "id": "kubohiroyakamishibai4",
+          "source": "input-sb3-data-url",
+          "sha256": "c7b67ad9e8d0d0870c391aad91504fd41fe203954850d0c7109c6158ce661e1c"
+        }
+      ],
+      "scratchRender": {
+        "repository": "kubohiroya/scratch-render",
+        "commit": "1fa6cc7d23e12aabf8db16e8e3ce400538f44165",
+        "upstreamPullRequest": 21,
+        "readbackContext": "willReadFrequently"
+      }
+    },
+    "scriptMode": "embedded",
+    "assets": "embedded-project",
+    "audioUnlock": {
+      "enabled": true,
+      "events": [
+        "pointerdown",
+        "pointerup",
+        "touchend",
+        "mousedown",
+        "click",
+        "keydown"
+      ],
+      "lifecycleEvents": [
+        "visibilitychange",
+        "pageshow"
+      ],
+      "verification": {
+        "strategy": "state-and-clock",
+        "clockCheckDelayMs": 250,
+        "primesOutput": true
+      }
+    },
+    "allowedOnlineDependencies": [
+      {
+        "urlPrefix": "https://sqs.prof.cuc.ac.jp/kamishibai/20260630/",
+        "purpose": "ワークショップ台本で指定するTeachable Machine Poseモデル"
+      }
+    ],
+    "runtimeCapabilities": [
+      {
+        "capability": "camera",
+        "purpose": "Teachable Machine拡張によるポーズ認識"
+      },
+      {
+        "capability": "audio",
+        "purpose": "組み込み済み音声の再生"
+      }
+    ],
+    "reproducibility": {
+      "runs": 2,
+      "identical": true
+    }
+  },
+  "sb3Toolchain": {
+    "package": "@kubohiroya/sb3-toolchain",
+    "version": "0.28.0"
+  },
+  "source": {
+    "path": "my-urashima.k4.yml",
+    "size": 13488,
+    "sha256": "c5053eda498e3b6b121a8a64ad8df75d04598148feade427ffb01c769a359fd9"
+  },
+  "dialogueFrames": [
+    {
+      "path": "next-a.svg",
+      "size": 130,
+      "sha256": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a"
+    },
+    {
+      "path": "next-b.svg",
+      "size": 130,
+      "sha256": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b"
+    }
+  ],
+  "projectAssets": {
+    "manifest": {
+      "path": "project-assets-dsl4.yml",
+      "size": 10410,
+      "sha256": "c40bf959970549f3cd4966a5bddd2dfdfd7d072e4a19fd5f71b5809161783020"
+    },
+    "files": [
+      {
+        "id": "Beach1",
+        "kind": "backdrop",
+        "source": {
+          "path": "../urashima/assets/images/eb776c9010f3e8cb37c996ed28ced040.png",
+          "size": 1451811,
+          "sha256": "d16403cbed2b8d931dd7ad4cf2328cfdc0ad52e7ae888824ba7dd4d128438fe9"
+        }
+      },
+      {
+        "id": "Beach2",
+        "kind": "backdrop",
+        "source": {
+          "path": "../urashima/assets/images/a3989cb8ade50e902eca361fb039eb9e.png",
+          "size": 1237457,
+          "sha256": "224f2cf4d6a384bb6f48a3e0725536a2d329adc6c50d1c3573dc9555fbe6117c"
+        }
+      },
+      {
+        "id": "Clock Ticking",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/13561fa02a628ea56859f72a90a3bfab.mp3",
+          "size": 80710,
+          "sha256": "506e842289d2c3497ae148a1ab7ef9442109d5c079076e3528a38b79cd131585"
+        }
+      },
+      {
+        "id": "Crowd Gasp",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/12e6c84f065d6a8b651e8fbb4b246e2a.mp3",
+          "size": 20942,
+          "sha256": "ebf0918dd69dab9ed323a2e75b8d9efe0e8f659aefc1ef7dda29abec1f5d9fb8"
+        }
+      },
+      {
+        "id": "Dragon Castle",
+        "kind": "backdrop",
+        "source": {
+          "path": "../urashima/assets/images/cb0680dde39f37183cf6a036c1ba9d84.png",
+          "size": 1611867,
+          "sha256": "5107c938d825f45d04a37943ae49b3767e6d26e80efc054eb1fe9423dde3ca29"
+        }
+      },
+      {
+        "id": "Drum Funky",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/c28fb91feabdce6f882cbe8a6130c9c8.mp3",
+          "size": 33480,
+          "sha256": "b404131549c340da59660be3226131367031f1783a78a1f808f682713b05f819"
+        }
+      },
+      {
+        "id": "End",
+        "kind": "backdrop",
+        "source": {
+          "path": "../urashima/assets/images/47a3f4dc8ef6daef91623e54ee109cd9.png",
+          "size": 972749,
+          "sha256": "728ac621230d821f2183815c89c391a8eb6a7c24ad250502ff5080e7b0c1f114"
+        }
+      },
+      {
+        "id": "Fish1",
+        "kind": "costume",
+        "target": "Fish",
+        "source": {
+          "path": "../urashima/assets/images/ecb9fee0c3fd0360315be4d364b7172a.png",
+          "size": 8374,
+          "sha256": "af282da46052d1c636c833e7e76c58f8db98faa0b2faa1db8e759d62a8426118"
+        }
+      },
+      {
+        "id": "Fish2",
+        "kind": "costume",
+        "target": "Fish",
+        "source": {
+          "path": "../urashima/assets/images/ffacdc18383a2965ed75755fd74ace0e.png",
+          "size": 9971,
+          "sha256": "fb97ee812f53d0859af6bdd0a0989c047f8e00651b84f87ad895ff8c7939d3de"
+        }
+      },
+      {
+        "id": "Goal Cheer",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/72a029d02f38062e3d3eecc5605b2289.mp3",
+          "size": 62319,
+          "sha256": "cdc7e63421bd60c79e61e977a0889553be71d4540a6212972a49d161370c6d0d"
+        }
+      },
+      {
+        "id": "Gong",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/953ecfbb79d1974cf8a510922f3cc97d.mp3",
+          "size": 77366,
+          "sha256": "2694f534a2b8c37747f242b9323ca81942191f2adcd1f5db5a4225b96c3c344a"
+        }
+      },
+      {
+        "id": "Guitar Chords2",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/b3dde1b18eefc1b833889cfb0166347e.mp3",
+          "size": 117072,
+          "sha256": "2d952f8112d1a2320f5933f7450ac46f38a40341d4f79cd26f725ae5c390746a"
+        }
+      },
+      {
+        "id": "Jump",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/02283e47a05e37d03a26eda444f331aa.mp3",
+          "size": 6313,
+          "sha256": "ed9b0ce39b080a49f792de76774326a586676f67d0b180b4833ff79c09222935"
+        }
+      },
+      {
+        "id": "Lo Geh Tabla",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/579156750e1ce25b2a829780df2598e6.mp3",
+          "size": 23449,
+          "sha256": "2ff8c5dc94a492a70542b2d95a299f0d78dc3cf754e581e8843ad0cd14a9037d"
+        }
+      },
+      {
+        "id": "Lo Gliss Tabla",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/9a3d3c59ddb24028da478eb5f4fe3217.mp3",
+          "size": 6313,
+          "sha256": "04333eaeba44ea7f7900b0e85e67c7e4b499e3ff4c5b2ad6b01f33a5dfbac119"
+        }
+      },
+      {
+        "id": "Low Conga",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/c8531feaf9e1e7342d1171961d8443aa.mp3",
+          "size": 7149,
+          "sha256": "2180333d0c921f5fc65c32c98259a9e747fe124b11c7e4f3b3d77d20dfa62c0b"
+        }
+      },
+      {
+        "id": "Medieval1",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/3dc51a6cfa6c4078aeeafb5db54b0290.mp3",
+          "size": 155942,
+          "sha256": "0d600d7be53fc8b22d8e69f9495e8712e6c9b6e1949a0fc20ba1625d6ed3977f"
+        }
+      },
+      {
+        "id": "Medieval2",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/26bc2918f3516ee760f6f31c23d61e11.mp3",
+          "size": 236608,
+          "sha256": "bce7ea84b1e23e44d2df9f133581c0b02bb84c9ff84b8266f5749dcff7e7c82a"
+        }
+      },
+      {
+        "id": "Ocean",
+        "kind": "backdrop",
+        "source": {
+          "path": "../urashima/assets/images/f17a928d2b84a862897355d764b27ea7.png",
+          "size": 1484573,
+          "sha256": "daee38b7bc3dc3ba24d336cd33b44443200e154f1546fd3332bd01871f5759b5"
+        }
+      },
+      {
+        "id": "Ocean Wave",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/9bdabd397aac6305ceb80899c7b2ae78.mp3",
+          "size": 73604,
+          "sha256": "905d6f935ea6c48ef58d893115a4bc55c73d051f551f8d9215f74365c1fef4b3"
+        }
+      },
+      {
+        "id": "Odesong",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/94a18e35af30d118a139d0394d38f32d.mp3",
+          "size": 155524,
+          "sha256": "4e4ce55aa96a44893573cddb4a458b3513f8de1c336639c815469abca4c869b7"
+        }
+      },
+      {
+        "id": "Princess",
+        "kind": "costume",
+        "target": "Princess",
+        "source": {
+          "path": "assets/Princess-720.png",
+          "size": 92889,
+          "sha256": "aefb045b41322faf9dc2c8117141362206ff5dcfcf6ef9b660c3f2709ab5a178"
+        }
+      },
+      {
+        "id": "Rip",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/edef7e21a863bd400323a8a84359724b.mp3",
+          "size": 10075,
+          "sha256": "b3d2d269e571ca28bb5a0130e6521423a1add7f6ca0abd0de44274a2db7fc297"
+        }
+      },
+      {
+        "id": "Sewing Machine",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/cfc75b8ec10d522a49e754cee372fcb9.mp3",
+          "size": 79874,
+          "sha256": "dd200be1df9bd82d62599c3e127e6f8867a63ba58d80c5a8375f61a798224cd5"
+        }
+      },
+      {
+        "id": "Smoke",
+        "kind": "backdrop",
+        "source": {
+          "path": "../urashima/assets/images/93393d4256c7651095f509e7beede6f7.png",
+          "size": 575791,
+          "sha256": "7227b4957a3bc3a67648fcfde4f390b1a9524c0d461bccdbfced0c7868d3e4c0"
+        }
+      },
+      {
+        "id": "Splash",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/98e221fee9f4930b018496fb3a266687.mp3",
+          "size": 35152,
+          "sha256": "0514fa5ad43d69c39486f7ecc5d0cf3b2d2ec2f81904b499883b08d6b629a488"
+        }
+      },
+      {
+        "id": "Squeaky Toy",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/439f8657b1cb684019a48463e05efa8b.mp3",
+          "size": 8403,
+          "sha256": "1b90fdb3898da8828d28ac77aca24404901d074fc62ad250c98ca4d995ad16b2"
+        }
+      },
+      {
+        "id": "Squish Pop",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/ff3775a2cc22c7c87eb8b851ed650efe.mp3",
+          "size": 8403,
+          "sha256": "e0b8aea723012ae42ed88d1f28b2413dac4eeae8f074c8caf4f5dd05d38d08d2"
+        }
+      },
+      {
+        "id": "Stars",
+        "kind": "backdrop",
+        "source": {
+          "path": "../urashima/assets/images/47282ff0f7047c6fab9c94b531abf721.png",
+          "size": 382632,
+          "sha256": "e241528275a253d03ea42be0ee1abfef28e508f82ceb29e4e485947c244b6b61"
+        }
+      },
+      {
+        "id": "TextPlaceholder",
+        "kind": "costume",
+        "target": "Narration",
+        "name": "ui-placeholder",
+        "source": {
+          "path": "../urashima/assets/images/b6c18d2f3df8b5d12e2b6a529109fec2.svg",
+          "size": 147,
+          "sha256": "d39fb34d8ce63322d9fb0a0151e525cf4ac6e7a45c05e016d738fbdece38ba71"
+        }
+      },
+      {
+        "id": "Turtle",
+        "kind": "costume",
+        "target": "Turtle",
+        "source": {
+          "path": "../urashima/assets/images/b556a0d2cffad420a17b8ebecfae6548.png",
+          "size": 12971,
+          "sha256": "5a0453a5fa35ce55ad7ba06122e983432d8c796af6fb88860a76e46ef90d3cfa"
+        }
+      },
+      {
+        "id": "Urashima-box-1",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/f937d1f9c7834e9523c54d4eb501eb34.png",
+          "size": 9324,
+          "sha256": "6c7287266f1bc13b681e8c9d584499c3d90cacb3c246658a127f6ca539ecee2b"
+        }
+      },
+      {
+        "id": "Urashima-box-2",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/0ebda7a9a60220820caad99718852f63.png",
+          "size": 9244,
+          "sha256": "098cae109cfa0d5558dd9c113b57d22e456cf7f6337400327dc9fa117695ac3c"
+        }
+      },
+      {
+        "id": "Urashima-dance-1",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/d2823262fff990e461b9949e365d69e7.png",
+          "size": 12239,
+          "sha256": "e6336bf7dbc733f116d93af5cafd0818f4aa30d9bb7c8ee967779f1d8c940389"
+        }
+      },
+      {
+        "id": "Urashima-dance-2",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/6e5100ae8618327d33dd25283b9538f5.png",
+          "size": 15558,
+          "sha256": "45e616158d384f96c6412d2d562e043648c2708f718590a81e7639d70911b4b7"
+        }
+      },
+      {
+        "id": "Urashima-help-1",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/5addf20c0b4eaaffaf25b43f89aacbe6.png",
+          "size": 10478,
+          "sha256": "25e456aa5cd6e9113957823ccee38860a599b3d74f226fde90f22b0e00abd8c0"
+        }
+      },
+      {
+        "id": "Urashima-old-1",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/55e6e813b850dcdaa5048d1adf23445b.png",
+          "size": 13793,
+          "sha256": "ba2bb29fd7bb878ba8263a2efaf8fcf135fb82e88291856ffe71b82c1f192c63"
+        }
+      },
+      {
+        "id": "Urashima-old-2",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/04b206e9ecf2c990d9f440612578406c.png",
+          "size": 10885,
+          "sha256": "fc29da869e0f61649002eba831295ce2f5d58a9184f2a7045ab86f8ae3ec83e0"
+        }
+      },
+      {
+        "id": "Urashima-open-1",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/34dc7c981812db18f26fae2d7c4a3032.png",
+          "size": 9683,
+          "sha256": "7972c734cc8ea4ad311f27ac791db40b39b1e6f52fabc1aeac559649af5142bc"
+        }
+      },
+      {
+        "id": "Urashima-open-2",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/5ce0a5f82c1a73d33c37ed75283799d9.png",
+          "size": 9620,
+          "sha256": "7b535a0150195b626f333adfe8d24f86241d8cea219a944709f1da0e9544859f"
+        }
+      },
+      {
+        "id": "Urashima-open-3",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png",
+          "size": 13262,
+          "sha256": "f1fc1cc85ae6906be7ca012608271447e72c6f93261e3923680b95e2978688fc"
+        }
+      },
+      {
+        "id": "Urashima-ride-1",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/ce4422b05e0ecb3983a54bb7f6cff375.png",
+          "size": 12168,
+          "sha256": "10c13758106a7644d23d582b964077f8fa13701197c4035bd15a1ce756a0ae14"
+        }
+      },
+      {
+        "id": "Urashima-ride-2",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/5d3b41e97d0e31d26ab923deafe6664d.png",
+          "size": 14602,
+          "sha256": "34c0369665944b8f1682ac20eac7af5af6f02b1c5c1b510b5fa0fe5cf44fc86f"
+        }
+      },
+      {
+        "id": "Urashima-surprised",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/2f2c5e8a10a5e8ea162340c44d8c64cc.png",
+          "size": 10737,
+          "sha256": "a73266d1025547d4376cf52aeb60417bdd3bfd6403c3a66ff57ac1eb4b9b17f9"
+        }
+      },
+      {
+        "id": "Urashima-walk-1",
+        "kind": "costume",
+        "target": "Urashima",
+        "source": {
+          "path": "../urashima/assets/images/9a8cf053f6169ea9b530a852ab62c5a0.png",
+          "size": 13593,
+          "sha256": "617bdabd94e214551ce06b32acc67e5fb3eeb77b84e1c56b9a445f79e79f2919"
+        }
+      },
+      {
+        "id": "Xylo2",
+        "kind": "sound",
+        "source": {
+          "path": "../urashima/assets/sounds/e4ee886bed15fe374cf8faf73ea423f4.mp3",
+          "size": 180602,
+          "sha256": "650bceafec172c7e845d5d531d658d64d10a9be2f5bdcd339f11adadcd997944"
+        }
+      }
+    ]
+  },
+  "output": {
+    "path": "my-urashima-4.0.sb3",
+    "size": 10988524,
+    "sha256": "25d5468956f8915f6a2bf911761a24d320e950968cd5eafe5dc9c7aa5685ab4c",
+    "archiveEntryCount": 52,
+    "targetNames": [
+      "Stage",
+      "Urashima",
+      "Turtle",
+      "Princess",
+      "Fish",
+      "Narration"
+    ],
+    "stageBackdropCount": 11,
+    "stageSoundCount": 20,
+    "princessCostumes": [
+      "Princess"
+    ]
+  }
+}

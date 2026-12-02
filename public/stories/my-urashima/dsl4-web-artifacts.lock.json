@@ -1,0 +1,91 @@
+{
+  "enabled": true,
+  "publicPath": "web-4.0/",
+  "input": {
+    "profile": "dsl4-workshop",
+    "path": "my-urashima-4.0.sb3",
+    "size": 10988524,
+    "sha256": "25d5468956f8915f6a2bf911761a24d320e950968cd5eafe5dc9c7aa5685ab4c"
+  },
+  "output": {
+    "path": "web-4.0/index.html",
+    "contentType": "text/html",
+    "size": 20734556,
+    "sha256": "bb1cb31f9d32312667f5be91e179ce83de2d402eee819ea324f50d7d24e34237"
+  },
+  "packager": {
+    "package": "@turbowarp/packager",
+    "version": "3.13.0",
+    "options": {
+      "target": "html",
+      "autoplay": true,
+      "app": {
+        "windowTitle": "my-urashima DSL 4.0 | TurboWarp紙芝居"
+      },
+      "cloudVariables": {
+        "mode": "disabled"
+      },
+      "bakeExtensions": true,
+      "packagedRuntime": false
+    },
+    "projectExtensions": [
+      {
+        "id": "kubohiroyakamishibai4",
+        "source": "input-sb3-data-url",
+        "sha256": "fa5f60cc9ed449c8246ee9ff89c48726ca367cd0b0a7bbec3d903d870c7b9853"
+      }
+    ],
+    "scratchRender": {
+      "repository": "kubohiroya/scratch-render",
+      "commit": "1fa6cc7d23e12aabf8db16e8e3ce400538f44165",
+      "upstreamPullRequest": 21,
+      "readbackContext": "willReadFrequently"
+    }
+  },
+  "scriptMode": "external",
+  "assets": "embedded-project",
+  "audioUnlock": {
+    "enabled": true,
+    "events": [
+      "pointerdown",
+      "pointerup",
+      "touchend",
+      "mousedown",
+      "click",
+      "keydown"
+    ],
+    "lifecycleEvents": [
+      "visibilitychange",
+      "pageshow"
+    ],
+    "verification": {
+      "strategy": "state-and-clock",
+      "clockCheckDelayMs": 250,
+      "primesOutput": true
+    }
+  },
+  "allowedOnlineDependencies": [
+    {
+      "urlPrefix": "https://sqs.prof.cuc.ac.jp/kamishibai/20260630/",
+      "purpose": "ワークショップ台本で指定するTeachable Machine Poseモデル"
+    }
+  ],
+  "runtimeCapabilities": [
+    {
+      "capability": "file-picker",
+      "purpose": "DSL 4.0 YAMLを開く"
+    },
+    {
+      "capability": "camera",
+      "purpose": "Teachable Machine拡張によるポーズ認識"
+    },
+    {
+      "capability": "audio",
+      "purpose": "組み込み済み音声の再生"
+    }
+  ],
+  "reproducibility": {
+    "runs": 2,
+    "identical": true
+  }
+}

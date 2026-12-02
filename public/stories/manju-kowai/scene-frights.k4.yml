@@ -1,0 +1,934 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  frights:
+    - forEach:
+        as: layout
+        items:
+          - mode: Bottom
+            backdrop: FrightsBottom
+            WallShadows_x: 0
+            WallShadows_y: 33
+            WallShadows_scale: 81.66666666666667
+            WallShadows_shadowX: 1.4
+            WallShadows_shadowY: 33.6
+            Hachi_x: -43.28333333333333
+            Hachi_y: 1.0190423162583535
+            Hachi_scale: 42.197475872308836
+            Kuma_x: 37.56666666666666
+            Kuma_y: -13.354000000000006
+            Kuma_scale: 38.54666666666666
+            Kichi_x: -127.80833333333334
+            Kichi_y: -15.490548204158785
+            Kichi_scale: 43.534971644612476
+            Matsu_x: 129.85
+            Matsu_y: -10.309677419354827
+            Matsu_scale: 46.102150537634415
+            Andon_x: 9.8
+            Andon_y: -61.82388774811773
+            Andon_scale: 20.123203285420942
+          - mode: Left
+            backdrop: FrightsLeft
+            WallShadows_x: 48
+            WallShadows_y: 0
+            WallShadows_scale: 80
+            WallShadows_shadowX: 49.4
+            WallShadows_shadowY: 0.6
+            Hachi_x: 5.599999999999994
+            Hachi_y: -31.328285077951
+            Hachi_scale: 41.336302895322945
+            Kuma_x: 84.80000000000001
+            Kuma_y: -45.40800000000001
+            Kuma_scale: 37.76
+            Kichi_x: -77.2
+            Kichi_y: -47.50094517958412
+            Kichi_scale: 42.646502835538755
+            Matsu_x: 175.2
+            Matsu_y: -42.42580645161289
+            Matsu_scale: 45.161290322580655
+            Andon_x: 57.6
+            Andon_y: -92.88870636550308
+            Andon_scale: 19.71252566735113
+          - mode: Full
+            backdrop: FrightsLayered
+            WallShadows_x: 0
+            WallShadows_y: 0
+            WallShadows_scale: 100
+            WallShadows_shadowX: 1.4
+            WallShadows_shadowY: 0.6
+            Hachi_x: -53
+            Hachi_y: -39.16035634743875
+            Hachi_scale: 51.67037861915368
+            Kuma_x: 46
+            Kuma_y: -56.760000000000005
+            Kuma_scale: 47.199999999999996
+            Kichi_x: -156.5
+            Kichi_y: -59.37618147448015
+            Kichi_scale: 53.30812854442344
+            Matsu_x: 159
+            Matsu_y: -53.032258064516114
+            Matsu_scale: 56.451612903225815
+            Andon_x: 12
+            Andon_y: -116.11088295687885
+            Andon_scale: 24.64065708418891
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+              then:
+                - stage: { ref: layout.backdrop }
+                - WallShadows.show:
+                    skin: WallShadowsFrights
+                    x: { ref: layout.WallShadows_x }
+                    y: { ref: layout.WallShadows_y }
+                    scale: { ref: layout.WallShadows_scale }
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: { ref: layout.WallShadows_shadowX }
+                      y: { ref: layout.WallShadows_shadowY }
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Hachi.show:
+                    skin: HachiFrights
+                    x: { ref: layout.Hachi_x }
+                    y: { ref: layout.Hachi_y }
+                    scale: { ref: layout.Hachi_scale }
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaFrights
+                    x: { ref: layout.Kuma_x }
+                    y: { ref: layout.Kuma_y }
+                    scale: { ref: layout.Kuma_scale }
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiFrights
+                    x: { ref: layout.Kichi_x }
+                    y: { ref: layout.Kichi_y }
+                    scale: { ref: layout.Kichi_scale }
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuFrights
+                    x: { ref: layout.Matsu_x }
+                    y: { ref: layout.Matsu_y }
+                    scale: { ref: layout.Matsu_scale }
+                - Matsu.setLayer: front
+                - Andon.show:
+                    skin: AndonFrights
+                    x: { ref: layout.Andon_x }
+                    y: { ref: layout.Andon_y }
+                    scale: { ref: layout.Andon_scale }
+                - Andon.setLayer: front
+    - wait: 1
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Voice.show:
+              skin: VoiceBlank
+              x: -158
+              y: 19
+              scale: 100
+          - Kichi.animate:
+              to:
+                x: -149.5
+                y: -58.37618147448015
+                scale: 54.8007561436673
+              seconds: 0.16
+              easing: easeInOut
+              repeat: 5
+              alternate: true
+              background: true
+          - Voice.say:
+              text: よせよせ、蛇はごめんだ！ほら、こうやって曲がるだろ？
+              seconds: 6
+              styles:
+                - frightsKichi
+              waitFor: advance
+          - Voice.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - WallShadows.hide: {}
+                - Hachi.hide: {}
+                - Kuma.hide: {}
+                - Kichi.hide: {}
+                - Matsu.hide: {}
+                - Andon.hide: {}
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    text: |-
+                      吉「よせよせ、蛇はごめんだ！
+                      ほら、こうやって曲がるだろ？」
+                    style: intertitle
+                - wait: 3.4
+                - Caption.hide: {}
+                - stage: FrightsLayered
+                - WallShadows.show:
+                    skin: WallShadowsFrights
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Hachi.show:
+                    skin: HachiFrights
+                    x: -53
+                    y: -39.16035634743875
+                    scale: 51.67037861915368
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaFrights
+                    x: 46
+                    y: -56.760000000000005
+                    scale: 47.199999999999996
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiFrights
+                    x: -156.5
+                    y: -59.37618147448015
+                    scale: 53.30812854442344
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuFrights
+                    x: 159
+                    y: -53.032258064516114
+                    scale: 56.451612903225815
+                - Matsu.setLayer: front
+                - Andon.show:
+                    skin: AndonFrights
+                    x: 12
+                    y: -116.11088295687885
+                    scale: 24.64065708418891
+                - Andon.setLayer: front
+                - Kichi.animate:
+                    to:
+                      x: -149.5
+                      y: -58.37618147448015
+                      scale: 54.8007561436673
+                    seconds: 0.16
+                    easing: easeInOut
+                    repeat: 5
+                    alternate: true
+                    background: true
+                - wait: 2.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -146
+                          scale: 100
+                      - Caption.setText:
+                          text: |-
+                            吉「よせよせ、蛇はごめんだ！
+                            ほら、こうやって曲がるだろ？」
+                          style: dialogue
+                      - Kichi.animate:
+                          to:
+                            x: -122.09166666666667
+                            y: -14.673881537492118
+                            scale: 44.753950850661624
+                          seconds: 0.16
+                          easing: easeInOut
+                          repeat: 5
+                          alternate: true
+                          background: true
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.show:
+                                skin: Vertical2Line2
+                                x: -192
+                                y: 0
+                                scale: 100
+                            - Kichi.animate:
+                                to:
+                                  x: -71.60000000000001
+                                  y: -46.700945179584124
+                                  scale: 43.84060491493384
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                          else:
+                            - Kichi.animate:
+                                to:
+                                  x: -149.5
+                                  y: -58.37618147448015
+                                  scale: 54.8007561436673
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                - wait: 6
+                - if:
+                    condition:
+                      any:
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                    then:
+                      - Caption.hide: {}
+    - broadcastMessageAndWait: manjuPoseKichi
+    - ImagineBackdrop.show:
+        skin: ImagineGradient
+        x: 0
+        y: 0
+        scale: 100
+    - ImagineBackdrop.setLayer: front
+    - ImagineFigure.show:
+        skin: ImagineSnake1
+        x: 0
+        y: 0
+        scale: 100
+    - ImagineFigure.setLayer: front
+    - wait: 0.32
+    - ImagineFigure.show:
+        skin: ImagineSnake2
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.32
+    - ImagineFigure.show:
+        skin: ImagineSnake3
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.32
+    - ImagineFigure.show:
+        skin: ImagineSnake2
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.46
+    - ImagineFigure.hide: {}
+    - ImagineBackdrop.hide: {}
+    - wait: 0.24
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Voice.show:
+              skin: VoiceBlank
+              x: -54
+              y: 47
+              scale: 100
+          - Hachi.animate:
+              to:
+                y: -32.16035634743875
+                scale: 52.96213808463252
+              seconds: 0.18
+              easing: easeInOut
+              repeat: 5
+              alternate: true
+              background: true
+          - Voice.say:
+              text: おれは蜘蛛だ。糸が一本、首にさわっただけでも、ひゃあっ！
+              seconds: 7
+              styles:
+                - frightsHachi
+              waitFor: advance
+          - Voice.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - WallShadows.hide: {}
+                - Hachi.hide: {}
+                - Kuma.hide: {}
+                - Kichi.hide: {}
+                - Matsu.hide: {}
+                - Andon.hide: {}
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    text: |-
+                      八「おれは蜘蛛だ。糸が一本、
+                      首にさわっただけでも、ひゃあっ！」
+                    style: intertitle
+                - wait: 3.4
+                - Caption.hide: {}
+                - stage: FrightsLayered
+                - WallShadows.show:
+                    skin: WallShadowsFrights
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Hachi.show:
+                    skin: HachiFrights
+                    x: -53
+                    y: -39.16035634743875
+                    scale: 51.67037861915368
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaFrights
+                    x: 46
+                    y: -56.760000000000005
+                    scale: 47.199999999999996
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiFrights
+                    x: -156.5
+                    y: -59.37618147448015
+                    scale: 53.30812854442344
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuFrights
+                    x: 159
+                    y: -53.032258064516114
+                    scale: 56.451612903225815
+                - Matsu.setLayer: front
+                - Andon.show:
+                    skin: AndonFrights
+                    x: 12
+                    y: -116.11088295687885
+                    scale: 24.64065708418891
+                - Andon.setLayer: front
+                - Hachi.animate:
+                    to:
+                      y: -32.16035634743875
+                      scale: 52.96213808463252
+                    seconds: 0.18
+                    easing: easeInOut
+                    repeat: 5
+                    alternate: true
+                    background: true
+                - wait: 3.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -146
+                          scale: 100
+                      - Caption.setText:
+                          text: |-
+                            八「おれは蜘蛛だ。糸が一本、
+                            首にさわっただけでも、ひゃあっ！」
+                          style: dialogue
+                      - Hachi.animate:
+                          to:
+                            y: 6.73570898292502
+                            scale: 43.25241276911655
+                          seconds: 0.18
+                          easing: easeInOut
+                          repeat: 5
+                          alternate: true
+                          background: true
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.show:
+                                skin: Vertical2Line3
+                                x: -192
+                                y: 0
+                                scale: 100
+                            - Hachi.animate:
+                                to:
+                                  y: -25.728285077951
+                                  scale: 42.369710467706014
+                                seconds: 0.18
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                          else:
+                            - Hachi.animate:
+                                to:
+                                  y: -32.16035634743875
+                                  scale: 52.96213808463252
+                                seconds: 0.18
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                - wait: 7
+                - if:
+                    condition:
+                      any:
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                    then:
+                      - Caption.hide: {}
+    - broadcastMessageAndWait: manjuPoseHachi
+    - ImagineBackdrop.show:
+        skin: ImagineGradient
+        x: 0
+        y: 0
+        scale: 100
+    - ImagineBackdrop.setLayer: front
+    - ImagineFigure.show:
+        skin: ImagineSpider2
+        x: 0
+        y: 0
+        scale: 100
+    - ImagineFigure.setLayer: front
+    - wait: 0.34
+    - ImagineFigure.show:
+        skin: ImagineSpider1
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.28
+    - ImagineFigure.show:
+        skin: ImagineSpider3
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.3
+    - ImagineFigure.show:
+        skin: ImagineSpider1
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.44
+    - ImagineFigure.hide: {}
+    - ImagineBackdrop.hide: {}
+    - wait: 0.24
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Voice.show:
+              skin: VoiceBlank
+              x: 61
+              y: 29
+              scale: 100
+          - Kuma.animate:
+              to:
+                x: 53
+              seconds: 0.22
+              easing: easeInOut
+              repeat: 5
+              alternate: true
+              background: true
+          - Kuma.animate:
+              to:
+                y: -51.760000000000005
+                scale: 48.4272
+              seconds: 0.22
+              easing: easeInOut
+              repeat: 5
+              alternate: true
+              background: true
+              delaySeconds: 0.11
+          - Voice.say:
+              text: お、おれは雷。鳴る前から、もうへそを押さえちまう
+              seconds: 6
+              styles:
+                - frightsKuma
+              waitFor: advance
+          - Voice.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - WallShadows.hide: {}
+                - Hachi.hide: {}
+                - Kuma.hide: {}
+                - Kichi.hide: {}
+                - Matsu.hide: {}
+                - Andon.hide: {}
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    text: |-
+                      熊「お、おれは雷。鳴る前から、
+                      もうへそを押さえちまう」
+                    style: intertitle
+                - wait: 3.4
+                - Caption.hide: {}
+                - stage: FrightsLayered
+                - WallShadows.show:
+                    skin: WallShadowsFrights
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Hachi.show:
+                    skin: HachiFrights
+                    x: -53
+                    y: -39.16035634743875
+                    scale: 51.67037861915368
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaFrights
+                    x: 46
+                    y: -56.760000000000005
+                    scale: 47.199999999999996
+                - Kuma.setLayer: front
+                - Kichi.show:
+                    skin: KichiFrights
+                    x: -156.5
+                    y: -59.37618147448015
+                    scale: 53.30812854442344
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuFrights
+                    x: 159
+                    y: -53.032258064516114
+                    scale: 56.451612903225815
+                - Matsu.setLayer: front
+                - Andon.show:
+                    skin: AndonFrights
+                    x: 12
+                    y: -116.11088295687885
+                    scale: 24.64065708418891
+                - Andon.setLayer: front
+                - Kuma.animate:
+                    to:
+                      x: 53
+                    seconds: 0.22
+                    easing: easeInOut
+                    repeat: 5
+                    alternate: true
+                    background: true
+                - Kuma.animate:
+                    to:
+                      y: -51.760000000000005
+                      scale: 48.4272
+                    seconds: 0.22
+                    easing: easeInOut
+                    repeat: 5
+                    alternate: true
+                    background: true
+                    delaySeconds: 0.11
+                - wait: 2.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -146
+                          scale: 100
+                      - Caption.setText:
+                          text: |-
+                            熊「お、おれは雷。鳴る前から、
+                            もうへそを押さえちまう」
+                          style: dialogue
+                      - Kuma.animate:
+                          to:
+                            x: 43.28333333333333
+                          seconds: 0.22
+                          easing: easeInOut
+                          repeat: 5
+                          alternate: true
+                          background: true
+                      - Kuma.animate:
+                          to:
+                            y: -9.270666666666674
+                            scale: 39.54888
+                          seconds: 0.22
+                          easing: easeInOut
+                          repeat: 5
+                          alternate: true
+                          background: true
+                          delaySeconds: 0.11
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.show:
+                                skin: Vertical2Line4
+                                x: -192
+                                y: 0
+                                scale: 100
+                            - Kuma.animate:
+                                to:
+                                  x: 90.4
+                                seconds: 0.22
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                            - Kuma.animate:
+                                to:
+                                  y: -41.40800000000001
+                                  scale: 38.74176
+                                seconds: 0.22
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                                delaySeconds: 0.11
+                          else:
+                            - Kuma.animate:
+                                to:
+                                  x: 53
+                                seconds: 0.22
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                            - Kuma.animate:
+                                to:
+                                  y: -51.760000000000005
+                                  scale: 48.4272
+                                seconds: 0.22
+                                easing: easeInOut
+                                repeat: 5
+                                alternate: true
+                                background: true
+                                delaySeconds: 0.11
+                - wait: 6
+                - if:
+                    condition:
+                      any:
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                    then:
+                      - Caption.hide: {}
+    - broadcastMessageAndWait: manjuPoseKuma
+    - ImagineBackdrop.show:
+        skin: ImagineGradient
+        x: 0
+        y: 0
+        scale: 100
+    - ImagineBackdrop.setLayer: front
+    - ImagineFigure.show:
+        skin: ImagineRaijin1
+        x: 0
+        y: 0
+        scale: 100
+    - ImagineFigure.setLayer: front
+    - wait: 0.42
+    - ImagineFigure.show:
+        skin: ImagineRaijin2
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.17
+    - ImagineFigure.show:
+        skin: ImagineRaijin3
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.34
+    - ImagineFigure.show:
+        skin: ImagineRaijin1
+        x: 0
+        y: 0
+        scale: 100
+    - wait: 0.52
+    - ImagineFigure.hide: {}
+    - ImagineBackdrop.hide: {}
+    - wait: 0.24
+    - forEach:
+        as: cue
+        items:
+          - text: |-
+              行灯の火がちらり。三人ともびくり。
+              松つぁんだけが、鼻で笑います。
+            kind: narration
+            seconds: 7
+            verticalSkin: Vertical2Line5
+            cardSeconds: 3.4
+            remainingSeconds: 3.6
+            line1_text: |-
+              行灯の火がちらり。三人ともびくり。
+              松つぁんだけが、鼻で笑います。
+            line1_x: 0
+            line1_y: 0
+            line1_seconds: 7
+            line1_style: frightsKichi
+          - text: |-
+              松「おもしろいねえ。こわいものってのは
+              人によって、ずいぶん違うもんだ」
+            kind: dialogue
+            seconds: 7
+            verticalSkin: Vertical2Line6
+            cardSeconds: 3.4
+            remainingSeconds: 3.6
+            line1_text: おもしろいねえ。こわいものってのは人によって、ずいぶん違うもんだ
+            line1_x: 181
+            line1_y: 48
+            line1_seconds: 7
+            line1_style: frightsMatsu
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+              then:
+                - if:
+                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 130
+                          scale: 100
+                      - Caption.setLayer: front
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: narration
+                      - wait: { ref: cue.seconds }
+                      - Caption.hide: {}
+                    else:
+                      - Voice.show:
+                          skin: VoiceBlank
+                          x: { ref: cue.line1_x }
+                          y: { ref: cue.line1_y }
+                          scale: 100
+                      - Voice.say:
+                          text: { ref: cue.line1_text }
+                          seconds: { ref: cue.line1_seconds }
+                          styles:
+                            - { ref: cue.line1_style }
+                          waitFor: advance
+                      - Voice.hide: {}
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+                    then:
+                      - WallShadows.hide: {}
+                      - Hachi.hide: {}
+                      - Kuma.hide: {}
+                      - Kichi.hide: {}
+                      - Matsu.hide: {}
+                      - Andon.hide: {}
+                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: intertitle
+                      - wait: { ref: cue.cardSeconds }
+                      - Caption.hide: {}
+                      - stage: FrightsLayered
+                      - WallShadows.show:
+                          skin: WallShadowsFrights
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - WallShadows.setLayer: front
+                      - WallShadows.setTransparency: 0
+                      - WallShadows.animate:
+                          to:
+                            x: 1.4
+                            y: 0.6
+                            transparency: 22
+                          seconds: 3.2
+                          easing: easeInOut
+                          repeat: 20
+                          alternate: true
+                          background: true
+                      - Hachi.show:
+                          skin: HachiFrights
+                          x: -53
+                          y: -39.16035634743875
+                          scale: 51.67037861915368
+                      - Hachi.setLayer: front
+                      - Kuma.show:
+                          skin: KumaFrights
+                          x: 46
+                          y: -56.760000000000005
+                          scale: 47.199999999999996
+                      - Kuma.setLayer: front
+                      - Kichi.show:
+                          skin: KichiFrights
+                          x: -156.5
+                          y: -59.37618147448015
+                          scale: 53.30812854442344
+                      - Kichi.setLayer: front
+                      - Matsu.show:
+                          skin: MatsuFrights
+                          x: 159
+                          y: -53.032258064516114
+                          scale: 56.451612903225815
+                      - Matsu.setLayer: front
+                      - Andon.show:
+                          skin: AndonFrights
+                          x: 12
+                          y: -116.11088295687885
+                          scale: 24.64065708418891
+                      - Andon.setLayer: front
+                      - wait: { ref: cue.remainingSeconds }
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                          then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: -146
+                                scale: 100
+                            - Caption.setText:
+                                text: { ref: cue.text }
+                                style: { ref: cue.kind }
+                          else:
+                            - if:
+                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                                then:
+                                  - Caption.show:
+                                      skin: { ref: cue.verticalSkin }
+                                      x: -192
+                                      y: 0
+                                      scale: 100
+                                else: []
+                      - wait: { ref: cue.seconds }
+                      - if:
+                          condition:
+                            any:
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.hide: {}

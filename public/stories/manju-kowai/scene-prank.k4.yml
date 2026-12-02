@@ -1,0 +1,444 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  prank:
+    - stage: Blackout
+    - wait: 0.8
+    - TransitionOverlay.setTransparency: 100
+    - TransitionOverlay.show:
+        skin: FadeWhite
+        x: 0
+        y: 0
+        scale: 100
+    - TransitionOverlay.setLayer: front
+    - TransitionOverlay.setTransparency:
+        from: 100
+        to: 0
+        seconds: 0.6
+    - forEach:
+        as: layout
+        items:
+          - mode: Bottom
+            backdrop: PrankBottom
+            WallShadows_x: 0
+            WallShadows_y: 33
+            WallShadows_scale: 81.66666666666667
+            WallShadows_shadowX: 1.4
+            WallShadows_shadowY: 33.6
+            Andon_x: 169.45833333333334
+            Andon_y: -13.055304585900068
+            Andon_scale: 17.104722792607802
+            Hachi_x: -112.29166666666667
+            Hachi_y: 29.733333333333334
+            Hachi_scale: 36.029411764705884
+            Kuma_x: -47.775
+            Kuma_y: 9.96917922948074
+            Kuma_scale: 28.726968174204355
+            Pillow_x: -143.73333333333332
+            Pillow_y: -61.733333333333334
+            Pillow_scale: 15.555555555555555
+            Kichi_x: 96.77499999999999
+            Kichi_y: -10.952879901960777
+            Kichi_scale: 40.59313725490196
+            Matsu_x: -59.61666666666667
+            Matsu_y: -56.115147058823524
+            Matsu_scale: 70.13725490196077
+            Quilt_x: 2.45
+            Quilt_y: -74.59823529411764
+            Quilt_scale: 63.8921568627451
+            BunTray_x: 124.95
+            BunTray_y: -52.34166666666667
+            BunTray_scale: 19.146730462519933
+          - mode: Left
+            backdrop: PrankLeft
+            WallShadows_x: 48
+            WallShadows_y: 0
+            WallShadows_scale: 80
+            WallShadows_shadowX: 49.4
+            WallShadows_shadowY: 0.6
+            Andon_x: 214
+            Andon_y: -45.11540041067762
+            Andon_scale: 16.755646817248458
+            Hachi_x: -62
+            Hachi_y: -3.2
+            Hachi_scale: 35.294117647058826
+            Kuma_x: 1.1999999999999957
+            Kuma_y: -22.560804020100502
+            Kuma_scale: 28.14070351758794
+            Pillow_x: -92.80000000000001
+            Pillow_y: -92.80000000000001
+            Pillow_scale: 15.238095238095239
+            Kichi_x: 142.8
+            Kichi_y: -43.055882352941175
+            Kichi_scale: 39.76470588235294
+            Matsu_x: -10.400000000000006
+            Matsu_y: -87.29647058823531
+            Matsu_scale: 68.70588235294117
+            Quilt_x: 50.4
+            Quilt_y: -105.40235294117647
+            Quilt_scale: 62.58823529411765
+            BunTray_x: 170.4
+            BunTray_y: -83.60000000000001
+            BunTray_scale: 18.75598086124402
+          - mode: Full
+            backdrop: PrankLayered
+            WallShadows_x: 0
+            WallShadows_y: 0
+            WallShadows_scale: 100
+            WallShadows_shadowX: 1.4
+            WallShadows_shadowY: 0.6
+            Andon_x: 207.5
+            Andon_y: -56.394250513347025
+            Andon_scale: 20.944558521560573
+            Hachi_x: -137.5
+            Hachi_y: -4
+            Hachi_scale: 44.11764705882353
+            Kuma_x: -58.5
+            Kuma_y: -28.201005025125625
+            Kuma_scale: 35.175879396984925
+            Pillow_x: -176
+            Pillow_y: -116
+            Pillow_scale: 19.047619047619047
+            Kichi_x: 118.5
+            Kichi_y: -53.819852941176464
+            Kichi_scale: 49.705882352941174
+            Matsu_x: -73
+            Matsu_y: -109.12058823529412
+            Matsu_scale: 85.88235294117646
+            Quilt_x: 3
+            Quilt_y: -131.75294117647059
+            Quilt_scale: 78.23529411764706
+            BunTray_x: 153
+            BunTray_y: -104.5
+            BunTray_scale: 23.444976076555022
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+              then:
+                - stage: { ref: layout.backdrop }
+                - WallShadows.show:
+                    skin: WallShadowsPrank
+                    x: { ref: layout.WallShadows_x }
+                    y: { ref: layout.WallShadows_y }
+                    scale: { ref: layout.WallShadows_scale }
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: { ref: layout.WallShadows_shadowX }
+                      y: { ref: layout.WallShadows_shadowY }
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonPrank
+                    x: { ref: layout.Andon_x }
+                    y: { ref: layout.Andon_y }
+                    scale: { ref: layout.Andon_scale }
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiPrank
+                    x: { ref: layout.Hachi_x }
+                    y: { ref: layout.Hachi_y }
+                    scale: { ref: layout.Hachi_scale }
+                - Hachi.setLayer: front
+                - Kuma.show:
+                    skin: KumaPrank
+                    x: { ref: layout.Kuma_x }
+                    y: { ref: layout.Kuma_y }
+                    scale: { ref: layout.Kuma_scale }
+                - Kuma.setLayer: front
+                - Pillow.show:
+                    skin: PillowPrank
+                    x: { ref: layout.Pillow_x }
+                    y: { ref: layout.Pillow_y }
+                    scale: { ref: layout.Pillow_scale }
+                - Pillow.setLayer: front
+                - Kichi.show:
+                    skin: KichiPrank
+                    x: { ref: layout.Kichi_x }
+                    y: { ref: layout.Kichi_y }
+                    scale: { ref: layout.Kichi_scale }
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuPrank
+                    x: { ref: layout.Matsu_x }
+                    y: { ref: layout.Matsu_y }
+                    scale: { ref: layout.Matsu_scale }
+                - Matsu.setLayer: front
+                - Quilt.show:
+                    skin: QuiltPrank
+                    x: { ref: layout.Quilt_x }
+                    y: { ref: layout.Quilt_y }
+                    scale: { ref: layout.Quilt_scale }
+                - Quilt.setLayer: front
+                - BunTray.show:
+                    skin: BunTrayPrank
+                    x: { ref: layout.BunTray_x }
+                    y: { ref: layout.BunTray_y }
+                    scale: { ref: layout.BunTray_scale }
+                - BunTray.setLayer: front
+    - TransitionOverlay.setLayer: front
+    - TransitionOverlay.setTransparency:
+        from: 0
+        to: 100
+        seconds: 1.4
+    - TransitionOverlay.hide: {}
+    - wait: 1.2
+    - forEach:
+        as: cue
+        items:
+          - text: |-
+              三人は小銭を出し合い、表通りで
+              蒸したてのまんじゅうを買いました。
+            kind: narration
+            seconds: 7
+            verticalSkin: Vertical4Line2
+            cardSeconds: 3.4
+            remainingSeconds: 3.6
+            line1_text: |-
+              三人は小銭を出し合い、表通りで
+              蒸したてのまんじゅうを買いました。
+            line1_x: 0
+            line1_y: 0
+            line1_seconds: 7
+            line1_style: prankHachi
+            line2_visible: false
+            line2_text: |-
+              三人は小銭を出し合い、表通りで
+              蒸したてのまんじゅうを買いました。
+            line2_x: 0
+            line2_y: 0
+            line2_seconds: 7
+            line2_style: prankHachi
+          - text: |-
+              八「戸はそっと。畳も鳴らすなよ」
+              熊「おい、おまえの腹が鳴ったぞ」
+            kind: dialogue
+            seconds: 7
+            verticalSkin: Vertical4Line3
+            cardSeconds: 3.4
+            remainingSeconds: 3.6
+            line1_text: 戸はそっと。畳も鳴らすなよ
+            line1_x: -121
+            line1_y: 76
+            line1_seconds: 3.5
+            line1_style: prankHachi
+            line2_visible: true
+            line2_text: おい、おまえの腹が鳴ったぞ
+            line2_x: -54
+            line2_y: 37
+            line2_seconds: 3.5
+            line2_style: prankKuma
+          - text: |-
+              吉が、枕もとにお盆をすべらせます。
+              まんじゅうは、くずれそうなほど山盛り。
+            kind: narration
+            seconds: 8
+            verticalSkin: Vertical4Line4
+            cardSeconds: 3.4
+            remainingSeconds: 4.6
+            line1_text: |-
+              吉が、枕もとにお盆をすべらせます。
+              まんじゅうは、くずれそうなほど山盛り。
+            line1_x: 0
+            line1_y: 0
+            line1_seconds: 8
+            line1_style: prankHachi
+            line2_visible: false
+            line2_text: |-
+              吉が、枕もとにお盆をすべらせます。
+              まんじゅうは、くずれそうなほど山盛り。
+            line2_x: 0
+            line2_y: 0
+            line2_seconds: 8
+            line2_style: prankHachi
+          - text: |-
+              吉「しめしめ。どんな顔をするかな」
+              熊「しっ。起きるぞ、耳をすませ」
+            kind: dialogue
+            seconds: 7
+            verticalSkin: Vertical4Line5
+            cardSeconds: 3.4
+            remainingSeconds: 3.6
+            line1_text: しめしめ。どんな顔をするかな
+            line1_x: 142
+            line1_y: 28
+            line1_seconds: 3.5
+            line1_style: prankKichi
+            line2_visible: true
+            line2_text: しっ。起きるぞ、耳をすませ
+            line2_x: -54
+            line2_y: 37
+            line2_seconds: 3.5
+            line2_style: prankKuma
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+              then:
+                - if:
+                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 130
+                          scale: 100
+                      - Caption.setLayer: front
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: narration
+                      - wait: { ref: cue.seconds }
+                      - Caption.hide: {}
+                    else:
+                      - Voice.show:
+                          skin: VoiceBlank
+                          x: { ref: cue.line1_x }
+                          y: { ref: cue.line1_y }
+                          scale: 100
+                      - Voice.say:
+                          text: { ref: cue.line1_text }
+                          seconds: { ref: cue.line1_seconds }
+                          styles:
+                            - { ref: cue.line1_style }
+                          waitFor: advance
+                      - Voice.hide: {}
+                      - if:
+                          condition: { ref: cue.line2_visible }
+                          then:
+                            - Voice.show:
+                                skin: VoiceBlank
+                                x: { ref: cue.line2_x }
+                                y: { ref: cue.line2_y }
+                                scale: 100
+                            - Voice.say:
+                                text: { ref: cue.line2_text }
+                                seconds: { ref: cue.line2_seconds }
+                                styles:
+                                  - { ref: cue.line2_style }
+                                waitFor: advance
+                            - Voice.hide: {}
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+                    then:
+                      - WallShadows.hide: {}
+                      - Andon.hide: {}
+                      - Hachi.hide: {}
+                      - Kuma.hide: {}
+                      - Pillow.hide: {}
+                      - Kichi.hide: {}
+                      - Matsu.hide: {}
+                      - Quilt.hide: {}
+                      - BunTray.hide: {}
+                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: intertitle
+                      - wait: { ref: cue.cardSeconds }
+                      - Caption.hide: {}
+                      - stage: PrankLayered
+                      - WallShadows.show:
+                          skin: WallShadowsPrank
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - WallShadows.setLayer: front
+                      - WallShadows.setTransparency: 0
+                      - WallShadows.animate:
+                          to:
+                            x: 1.4
+                            y: 0.6
+                            transparency: 22
+                          seconds: 3.2
+                          easing: easeInOut
+                          repeat: 20
+                          alternate: true
+                          background: true
+                      - Andon.show:
+                          skin: AndonPrank
+                          x: 207.5
+                          y: -56.394250513347025
+                          scale: 20.944558521560573
+                      - Andon.setLayer: front
+                      - Hachi.show:
+                          skin: HachiPrank
+                          x: -137.5
+                          y: -4
+                          scale: 44.11764705882353
+                      - Hachi.setLayer: front
+                      - Kuma.show:
+                          skin: KumaPrank
+                          x: -58.5
+                          y: -28.201005025125625
+                          scale: 35.175879396984925
+                      - Kuma.setLayer: front
+                      - Pillow.show:
+                          skin: PillowPrank
+                          x: -176
+                          y: -116
+                          scale: 19.047619047619047
+                      - Pillow.setLayer: front
+                      - Kichi.show:
+                          skin: KichiPrank
+                          x: 118.5
+                          y: -53.819852941176464
+                          scale: 49.705882352941174
+                      - Kichi.setLayer: front
+                      - Matsu.show:
+                          skin: MatsuPrank
+                          x: -73
+                          y: -109.12058823529412
+                          scale: 85.88235294117646
+                      - Matsu.setLayer: front
+                      - Quilt.show:
+                          skin: QuiltPrank
+                          x: 3
+                          y: -131.75294117647059
+                          scale: 78.23529411764706
+                      - Quilt.setLayer: front
+                      - BunTray.show:
+                          skin: BunTrayPrank
+                          x: 153
+                          y: -104.5
+                          scale: 23.444976076555022
+                      - BunTray.setLayer: front
+                      - wait: { ref: cue.remainingSeconds }
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                          then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: -146
+                                scale: 100
+                            - Caption.setText:
+                                text: { ref: cue.text }
+                                style: { ref: cue.kind }
+                          else:
+                            - if:
+                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                                then:
+                                  - Caption.show:
+                                      skin: { ref: cue.verticalSkin }
+                                      x: -192
+                                      y: 0
+                                      scale: 100
+                                else: []
+                      - wait: { ref: cue.seconds }
+                      - if:
+                          condition:
+                            any:
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.hide: {}
+    - wait: 3

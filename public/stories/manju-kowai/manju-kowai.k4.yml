@@ -1,0 +1,853 @@
+# Generated from story-text.json by prepare.mjs.
+kamishibai: "4.0"
+titleScreen:
+  title: まんじゅうこわい
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
+assets:
+  Cover:
+    kind: backdrop
+    file: assets/cover.jpg
+    bitmapResolution: 2
+  SubtitleSettings:
+    kind: backdrop
+    file: assets/subtitles/settings.jpg
+    bitmapResolution: 2
+  PoseClassifier:
+    kind: recognitionModel
+    delivery: remote
+    loading: lazy
+    retention: story
+    source:
+      url: https://teachablemachine.withgoogle.com/models/j-sxs6FA-/
+  Intertitle:
+    kind: backdrop
+    file: assets/subtitles/intertitle.jpg
+    bitmapResolution: 2
+  Blackout:
+    kind: backdrop
+    file: assets/subtitles/blackout.png
+    bitmapResolution: 2
+  FadeBlack:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/blackout.png
+    bitmapResolution: 2
+  FadeWhite:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/whiteout.png
+    bitmapResolution: 2
+  CaptionBlank:
+    kind: costume
+    target: Caption
+    file: assets/caption.svg
+  VoiceBlank:
+    kind: costume
+    target: Voice
+    file: assets/caption.svg
+  DialogueNextA:
+    kind: image
+    file: assets/dialogue/next-a.svg
+  DialogueNextB:
+    kind: image
+    file: assets/dialogue/next-b.svg
+  ImagineGradient:
+    kind: costume
+    target: ImagineBackdrop
+    name: ImagineGradient
+    bitmapResolution: 2
+  ImagineSnake1:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSnake1
+    bitmapResolution: 2
+  ImagineSnake2:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSnake2
+    bitmapResolution: 2
+  ImagineSnake3:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSnake3
+    bitmapResolution: 2
+  ImagineSpider2:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSpider2
+    bitmapResolution: 2
+  ImagineSpider1:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSpider1
+    bitmapResolution: 2
+  ImagineSpider3:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSpider3
+    bitmapResolution: 2
+  ImagineRaijin1:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineRaijin1
+    bitmapResolution: 2
+  ImagineRaijin2:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineRaijin2
+    bitmapResolution: 2
+  ImagineRaijin3:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineRaijin3
+    bitmapResolution: 2
+  ModeBottomSkin:
+    kind: costume
+    target: ModeBottom
+    file: assets/subtitles/mode-bottom.png
+    bitmapResolution: 2
+  ModeBubbleSkin:
+    kind: costume
+    target: ModeBubble
+    file: assets/subtitles/mode-bubble.png
+    bitmapResolution: 2
+  ModeLeftSkin:
+    kind: costume
+    target: ModeLeft
+    file: assets/subtitles/mode-left.png
+    bitmapResolution: 2
+  ModeIntertitleSkin:
+    kind: costume
+    target: ModeIntertitle
+    file: assets/subtitles/mode-intertitle.png
+    bitmapResolution: 2
+  ModeHiddenSkin:
+    kind: costume
+    target: ModeHidden
+    file: assets/subtitles/mode-hidden.png
+    bitmapResolution: 2
+  HachiGathering:
+    kind: costume
+    target: Hachi
+    name: HachiGathering
+    bitmapResolution: 2
+  KichiGathering:
+    kind: costume
+    target: Kichi
+    name: KichiGathering
+    bitmapResolution: 2
+  KumaGathering:
+    kind: costume
+    target: Kuma
+    name: KumaGathering
+    bitmapResolution: 2
+  MatsuGathering:
+    kind: costume
+    target: Matsu
+    name: MatsuGathering
+    bitmapResolution: 2
+  SandalGathering:
+    kind: costume
+    target: Sandal
+    name: SandalGathering
+    bitmapResolution: 2
+  HeldSandalGathering:
+    kind: costume
+    target: HeldSandal
+    name: HeldSandalGathering
+    bitmapResolution: 2
+  GatheringLayered:
+    kind: backdrop
+    name: GatheringLayered
+    bitmapResolution: 2
+  GatheringBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-01-gathering.jpg
+    bitmapResolution: 2
+  GatheringLeft:
+    kind: backdrop
+    file: assets/subtitles/left-01-gathering.jpg
+    bitmapResolution: 2
+  Vertical1Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-1-2.png
+    bitmapResolution: 2
+  Vertical1Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-1-3.png
+    bitmapResolution: 2
+  Vertical1Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-1-4.png
+    bitmapResolution: 2
+  Vertical1Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-1-5.png
+    bitmapResolution: 2
+  WallShadowsFrights:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsFrights
+    bitmapResolution: 2
+  HachiFrights:
+    kind: costume
+    target: Hachi
+    name: HachiFrights
+    bitmapResolution: 2
+  KumaFrights:
+    kind: costume
+    target: Kuma
+    name: KumaFrights
+    bitmapResolution: 2
+  KichiFrights:
+    kind: costume
+    target: Kichi
+    name: KichiFrights
+    bitmapResolution: 2
+  MatsuFrights:
+    kind: costume
+    target: Matsu
+    name: MatsuFrights
+    bitmapResolution: 2
+  AndonFrights:
+    kind: costume
+    target: Andon
+    name: AndonFrights
+    bitmapResolution: 2
+  FrightsLayered:
+    kind: backdrop
+    name: FrightsLayered
+    bitmapResolution: 2
+  FrightsBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-02-frights.jpg
+    bitmapResolution: 2
+  FrightsLeft:
+    kind: backdrop
+    file: assets/subtitles/left-02-frights.jpg
+    bitmapResolution: 2
+  Vertical2Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-2.png
+    bitmapResolution: 2
+  Vertical2Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-3.png
+    bitmapResolution: 2
+  Vertical2Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-4.png
+    bitmapResolution: 2
+  Vertical2Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-5.png
+    bitmapResolution: 2
+  Vertical2Line6:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-6.png
+    bitmapResolution: 2
+  WallShadowsConfession:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsConfession
+    bitmapResolution: 2
+  WallShadowsConfessionInitial:
+    kind: costume
+    target: WallShadows
+    file: assets/layers/03-confession/wall-shadows-initial.png
+    bitmapResolution: 2
+  AndonConfession:
+    kind: costume
+    target: Andon
+    name: AndonConfession
+    bitmapResolution: 2
+  HachiConfession:
+    kind: costume
+    target: Hachi
+    name: HachiConfession
+    bitmapResolution: 2
+  KumaConfession:
+    kind: costume
+    target: Kuma
+    name: KumaConfession
+    bitmapResolution: 2
+  KichiConfession:
+    kind: costume
+    target: Kichi
+    name: KichiConfession
+    bitmapResolution: 2
+  MatsuConfession:
+    kind: costume
+    target: Matsu
+    name: MatsuConfession
+    bitmapResolution: 2
+  MatsuConfessionInitial:
+    kind: costume
+    target: Matsu
+    file: assets/layers/02-frights/matsu.png
+    bitmapResolution: 2
+  ConfessionLayered:
+    kind: backdrop
+    name: ConfessionLayered
+    bitmapResolution: 2
+  ConfessionBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-03-confession.jpg
+    bitmapResolution: 2
+  ConfessionLeft:
+    kind: backdrop
+    file: assets/subtitles/left-03-confession.jpg
+    bitmapResolution: 2
+  Vertical3Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-2.png
+    bitmapResolution: 2
+  Vertical3Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-3.png
+    bitmapResolution: 2
+  Vertical3Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-4.png
+    bitmapResolution: 2
+  Vertical3Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-5.png
+    bitmapResolution: 2
+  Vertical3Line6:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-6.png
+    bitmapResolution: 2
+  Vertical3Line7:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-7.png
+    bitmapResolution: 2
+  WallShadowsPrank:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsPrank
+    bitmapResolution: 2
+  AndonPrank:
+    kind: costume
+    target: Andon
+    name: AndonPrank
+    bitmapResolution: 2
+  HachiPrank:
+    kind: costume
+    target: Hachi
+    name: HachiPrank
+    bitmapResolution: 2
+  KumaPrank:
+    kind: costume
+    target: Kuma
+    name: KumaPrank
+    bitmapResolution: 2
+  PillowPrank:
+    kind: costume
+    target: Pillow
+    name: PillowPrank
+    bitmapResolution: 2
+  KichiPrank:
+    kind: costume
+    target: Kichi
+    name: KichiPrank
+    bitmapResolution: 2
+  MatsuPrank:
+    kind: costume
+    target: Matsu
+    name: MatsuPrank
+    bitmapResolution: 2
+  QuiltPrank:
+    kind: costume
+    target: Quilt
+    name: QuiltPrank
+    bitmapResolution: 2
+  BunTrayPrank:
+    kind: costume
+    target: BunTray
+    name: BunTrayPrank
+    bitmapResolution: 2
+  PrankLayered:
+    kind: backdrop
+    name: PrankLayered
+    bitmapResolution: 2
+  PrankBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-04-prank.jpg
+    bitmapResolution: 2
+  PrankLeft:
+    kind: backdrop
+    file: assets/subtitles/left-04-prank.jpg
+    bitmapResolution: 2
+  Vertical4Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-4-2.png
+    bitmapResolution: 2
+  Vertical4Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-4-3.png
+    bitmapResolution: 2
+  Vertical4Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-4-4.png
+    bitmapResolution: 2
+  Vertical4Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-4-5.png
+    bitmapResolution: 2
+  WallShadowsDiscovery:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsDiscovery
+    bitmapResolution: 2
+  AndonDiscovery:
+    kind: costume
+    target: Andon
+    name: AndonDiscovery
+    bitmapResolution: 2
+  FoldedQuiltDiscovery:
+    kind: costume
+    target: FoldedQuilt
+    name: FoldedQuiltDiscovery
+    bitmapResolution: 2
+  HachiDiscovery:
+    kind: costume
+    target: Hachi
+    name: HachiDiscovery
+    bitmapResolution: 2
+  KumaDiscovery:
+    kind: costume
+    target: Kuma
+    name: KumaDiscovery
+    bitmapResolution: 2
+  KichiDiscovery:
+    kind: costume
+    target: Kichi
+    name: KichiDiscovery
+    bitmapResolution: 2
+  DoorDiscovery:
+    kind: costume
+    target: Door
+    name: DoorDiscovery
+    bitmapResolution: 2
+  MatsuDiscovery:
+    kind: costume
+    target: Matsu
+    name: MatsuDiscovery
+    bitmapResolution: 2
+  BittenBunDiscovery:
+    kind: costume
+    target: BittenBun
+    name: BittenBunDiscovery
+    bitmapResolution: 2
+  EmptyTrayDiscovery:
+    kind: costume
+    target: EmptyTray
+    name: EmptyTrayDiscovery
+    bitmapResolution: 2
+  DiscoveryLayered:
+    kind: backdrop
+    name: DiscoveryLayered
+    bitmapResolution: 2
+  DiscoveryBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-05-discovery.jpg
+    bitmapResolution: 2
+  DiscoveryLeft:
+    kind: backdrop
+    file: assets/subtitles/left-05-discovery.jpg
+    bitmapResolution: 2
+  PrankOutgoingFull:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/crossfade-04-prank.jpg
+    bitmapResolution: 2
+  PrankOutgoingBottom:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/bottom-crossfade-04-prank.jpg
+    bitmapResolution: 2
+  PrankOutgoingLeft:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/left-crossfade-04-prank.jpg
+    bitmapResolution: 2
+  Vertical5Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-5-2.png
+    bitmapResolution: 2
+  Vertical5Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-5-3.png
+    bitmapResolution: 2
+  Vertical5Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-5-4.png
+    bitmapResolution: 2
+  Vertical5Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-5-5.png
+    bitmapResolution: 2
+  Vertical5Line6:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-5-6.png
+    bitmapResolution: 2
+  WallShadowsTea:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsTea
+    bitmapResolution: 2
+  AndonTea:
+    kind: costume
+    target: Andon
+    name: AndonTea
+    bitmapResolution: 2
+  HachiTea:
+    kind: costume
+    target: Hachi
+    name: HachiTea
+    bitmapResolution: 2
+  KichiTea:
+    kind: costume
+    target: Kichi
+    name: KichiTea
+    bitmapResolution: 2
+  MatsuTea:
+    kind: costume
+    target: Matsu
+    name: MatsuTea
+    bitmapResolution: 2
+  KumaTea:
+    kind: costume
+    target: Kuma
+    name: KumaTea
+    bitmapResolution: 2
+  TeaTea:
+    kind: costume
+    target: Tea
+    name: TeaTea
+    bitmapResolution: 2
+  EmptyTrayTea:
+    kind: costume
+    target: EmptyTray
+    name: EmptyTrayTea
+    bitmapResolution: 2
+  TeaLayered:
+    kind: backdrop
+    name: TeaLayered
+    bitmapResolution: 2
+  TeaBottom:
+    kind: backdrop
+    file: assets/subtitles/bottom-06-tea.jpg
+    bitmapResolution: 2
+  TeaLeft:
+    kind: backdrop
+    file: assets/subtitles/left-06-tea.jpg
+    bitmapResolution: 2
+  Vertical6Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-6-2.png
+    bitmapResolution: 2
+  Vertical6Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-6-3.png
+    bitmapResolution: 2
+  Vertical6Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-6-4.png
+    bitmapResolution: 2
+  Vertical6Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-6-5.png
+    bitmapResolution: 2
+actors:
+  Caption: CaptionBlank
+  Voice: VoiceBlank
+  TransitionOverlay: FadeBlack
+  ImagineBackdrop: ImagineGradient
+  ImagineFigure: ImagineSnake1
+  ModeBottom: ModeBottomSkin
+  ModeBubble: ModeBubbleSkin
+  ModeLeft: ModeLeftSkin
+  ModeIntertitle: ModeIntertitleSkin
+  ModeHidden: ModeHiddenSkin
+  Hachi: HachiGathering
+  Kichi: KichiGathering
+  Kuma: KumaGathering
+  Matsu: MatsuGathering
+  Sandal: SandalGathering
+  HeldSandal: HeldSandalGathering
+  WallShadows: WallShadowsFrights
+  Andon: AndonFrights
+  Pillow: PillowPrank
+  Quilt: QuiltPrank
+  BunTray: BunTrayPrank
+  FoldedQuilt: FoldedQuiltDiscovery
+  Door: DoorDiscovery
+  BittenBun: BittenBunDiscovery
+  EmptyTray: EmptyTrayDiscovery
+  Tea: TeaTea
+cover:
+  backdrop: Cover
+variables:
+  captionMode: Bottom
+  captionLayout: Bottom
+  poseClassKichi: Kichi
+  poseClassHachi: Hachi
+  poseClassKuma: Kuma
+  poseClassMatsu: Matsu
+  poseClassOther: Other
+textStyles:
+  narration:
+    background: "#251B17"
+    color: "#FFF1D8"
+    font: sans-serif
+    size: 115
+    align: center
+  dialogue:
+    background: "#251B17"
+    color: "#FFFBF3"
+    font: sans-serif
+    size: 115
+    align: center
+  bubble:
+    color: "#251B17"
+    font: sans-serif
+    size: 95
+    align: center
+  intertitle:
+    background: "#00000000"
+    color: "#FFF1D8"
+    font: serif
+    size: 135
+    align: center
+  credits:
+    background: "#00000000"
+    color: "#FFF1D8"
+    font: sans-serif
+    size: 108
+    align: center
+bubbleStyles:
+  Dialogue:
+    textStyle: bubble
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames:
+        - DialogueNextA
+        - DialogueNextB
+      frameIntervalSeconds: 0.24
+  gatheringKichi:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 14
+    tailLength: 19
+    maxWidth: 235
+    offset:
+      - 0
+      - 5
+  gatheringHachi:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 7
+    tailLength: 18
+    maxWidth: 235
+    offset:
+      - 0
+      - 5
+  frightsKichi:
+    styles:
+      - Dialogue
+    placement: 12
+    distance: 25
+    tailLength: 48
+    maxWidth: 235
+    offset:
+      - 46
+      - 5
+  frightsHachi:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 18
+    tailLength: 27
+    maxWidth: 235
+    offset:
+      - 0
+      - 5
+  frightsKuma:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 23
+    tailLength: 40
+    maxWidth: 235
+    offset:
+      - 0
+      - 5
+  frightsMatsu:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 17
+    tailLength: 27
+    maxWidth: 235
+    offset:
+      - -75
+      - 5
+  confessionKichi:
+    styles:
+      - Dialogue
+    placement: 12
+    distance: 28
+    tailLength: 53
+    maxWidth: 235
+    offset:
+      - 4
+      - 5
+  confessionKuma:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 46
+    tailLength: 54
+    maxWidth: 235
+    offset:
+      - 0
+      - 5
+  confessionMatsu:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 7
+    tailLength: 18
+    maxWidth: 235
+    offset:
+      - -68
+      - 5
+  prankHachi:
+    styles:
+      - Dialogue
+    placement: 12
+    distance: 7
+    tailLength: 18
+    maxWidth: 235
+    offset:
+      - 20
+      - 5
+  prankKuma:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 20
+    tailLength: 35
+    maxWidth: 235
+    offset:
+      - 0
+      - 5
+  prankKichi:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 23
+    tailLength: 41
+    maxWidth: 235
+    offset:
+      - -32
+      - 5
+  discoveryMatsu:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 7
+    tailLength: 18
+    maxWidth: 235
+    offset:
+      - -6
+      - 5
+  discoveryKichi:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 25
+    tailLength: 47
+    maxWidth: 235
+    offset:
+      - 16
+      - 5
+  discoveryHachi:
+    styles:
+      - Dialogue
+    placement: 12
+    distance: 14
+    tailLength: 18
+    maxWidth: 235
+    offset:
+      - 19
+      - 5
+  discoveryKuma:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 22
+    tailLength: 39
+    maxWidth: 235
+    offset:
+      - 0
+      - 5
+  teaMatsu:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 8
+    tailLength: 18
+    maxWidth: 235
+    offset:
+      - 0
+      - 5
+include:
+  - scene-settings.k4.yml
+  - scene-opening.k4.yml
+  - scene-gathering.k4.yml
+  - scene-frights.k4.yml
+  - scene-confession.k4.yml
+  - scene-prank.k4.yml
+  - scene-discovery.k4.yml
+  - scene-tea.k4.yml

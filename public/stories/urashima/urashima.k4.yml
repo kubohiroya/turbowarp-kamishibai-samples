@@ -1,0 +1,284 @@
+kamishibai: "4.0"
+controls:
+  keymaps:
+    production:
+      Space: rehearsal.skipPose
+      ArrowRight: rehearsal.skipAction
+      ArrowDown: rehearsal.skipScene
+    rehearsal:
+      Space: rehearsal.skipPose
+      ArrowRight: rehearsal.skipAction
+      ArrowDown: rehearsal.skipScene
+assets:
+  DialogueNextA:
+    kind: image
+    file: assets/dialogue/next-a.svg
+  DialogueNextB:
+    kind: image
+    file: assets/dialogue/next-b.svg
+  Urashima-walk-1:
+    kind: costume
+    target: Urashima
+    file: assets/images/9a8cf053f6169ea9b530a852ab62c5a0.png
+    bitmapResolution: 1
+  Urashima-help-1:
+    kind: costume
+    target: Urashima
+    file: assets/images/5addf20c0b4eaaffaf25b43f89aacbe6.png
+    bitmapResolution: 1
+  Urashima-dance-1:
+    kind: costume
+    target: Urashima
+    file: assets/images/d2823262fff990e461b9949e365d69e7.png
+    bitmapResolution: 1
+  Urashima-dance-2:
+    kind: costume
+    target: Urashima
+    file: assets/images/6e5100ae8618327d33dd25283b9538f5.png
+    bitmapResolution: 1
+  Urashima-ride-1:
+    kind: costume
+    target: Urashima
+    file: assets/images/ce4422b05e0ecb3983a54bb7f6cff375.png
+    bitmapResolution: 1
+  Urashima-ride-2:
+    kind: costume
+    target: Urashima
+    file: assets/images/5d3b41e97d0e31d26ab923deafe6664d.png
+    bitmapResolution: 1
+  Urashima-box-1:
+    kind: costume
+    target: Urashima
+    file: assets/images/f937d1f9c7834e9523c54d4eb501eb34.png
+    bitmapResolution: 1
+  Urashima-box-2:
+    kind: costume
+    target: Urashima
+    file: assets/images/0ebda7a9a60220820caad99718852f63.png
+    bitmapResolution: 1
+  Urashima-surprised:
+    kind: costume
+    target: Urashima
+    file: assets/images/2f2c5e8a10a5e8ea162340c44d8c64cc.png
+    bitmapResolution: 1
+  Urashima-open-1:
+    kind: costume
+    target: Urashima
+    file: assets/images/34dc7c981812db18f26fae2d7c4a3032.png
+    bitmapResolution: 1
+  Urashima-open-2:
+    kind: costume
+    target: Urashima
+    file: assets/images/5ce0a5f82c1a73d33c37ed75283799d9.png
+    bitmapResolution: 1
+  Urashima-open-3:
+    kind: costume
+    target: Urashima
+    file: assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png
+    bitmapResolution: 1
+  Urashima-old-1:
+    kind: costume
+    target: Urashima
+    file: assets/images/55e6e813b850dcdaa5048d1adf23445b.png
+    bitmapResolution: 1
+  Urashima-old-2:
+    kind: costume
+    target: Urashima
+    file: assets/images/04b206e9ecf2c990d9f440612578406c.png
+    bitmapResolution: 1
+  Turtle:
+    kind: costume
+    target: Turtle
+    file: assets/images/b556a0d2cffad420a17b8ebecfae6548.png
+    bitmapResolution: 1
+  Princess:
+    kind: costume
+    target: Princess
+    file: assets/images/93498a96129dbd581f52776ab23a0a46.png
+    bitmapResolution: 1
+  Fish1:
+    kind: costume
+    target: Fish
+    file: assets/images/ecb9fee0c3fd0360315be4d364b7172a.png
+    bitmapResolution: 1
+  Fish2:
+    kind: costume
+    target: Fish
+    file: assets/images/ffacdc18383a2965ed75755fd74ace0e.png
+    bitmapResolution: 1
+  Beach1:
+    kind: backdrop
+    file: assets/images/eb776c9010f3e8cb37c996ed28ced040.png
+    bitmapResolution: 2
+  Beach2:
+    kind: backdrop
+    file: assets/images/a3989cb8ade50e902eca361fb039eb9e.png
+    bitmapResolution: 2
+  Ocean:
+    kind: backdrop
+    file: assets/images/f17a928d2b84a862897355d764b27ea7.png
+    bitmapResolution: 2
+  Dragon Castle:
+    kind: backdrop
+    file: assets/images/cb0680dde39f37183cf6a036c1ba9d84.png
+    bitmapResolution: 2
+  Smoke:
+    kind: backdrop
+    file: assets/images/93393d4256c7651095f509e7beede6f7.png
+    bitmapResolution: 2
+  End:
+    kind: backdrop
+    file: assets/images/47a3f4dc8ef6daef91623e54ee109cd9.png
+    bitmapResolution: 2
+  Stars:
+    kind: backdrop
+    file: assets/images/47282ff0f7047c6fab9c94b531abf721.png
+    bitmapResolution: 2
+  Guitar Chords2:
+    kind: sound
+    file: assets/sounds/b3dde1b18eefc1b833889cfb0166347e.mp3
+  Rip:
+    kind: sound
+    file: assets/sounds/edef7e21a863bd400323a8a84359724b.mp3
+  Squish Pop:
+    kind: sound
+    file: assets/sounds/ff3775a2cc22c7c87eb8b851ed650efe.mp3
+  Squeaky Toy:
+    kind: sound
+    file: assets/sounds/439f8657b1cb684019a48463e05efa8b.mp3
+  Jump:
+    kind: sound
+    file: assets/sounds/02283e47a05e37d03a26eda444f331aa.mp3
+  Odesong:
+    kind: sound
+    file: assets/sounds/94a18e35af30d118a139d0394d38f32d.mp3
+  Splash:
+    kind: sound
+    file: assets/sounds/98e221fee9f4930b018496fb3a266687.mp3
+  Drum Funky:
+    kind: sound
+    file: assets/sounds/c28fb91feabdce6f882cbe8a6130c9c8.mp3
+  Medieval2:
+    kind: sound
+    file: assets/sounds/26bc2918f3516ee760f6f31c23d61e11.mp3
+  Medieval1:
+    kind: sound
+    file: assets/sounds/3dc51a6cfa6c4078aeeafb5db54b0290.mp3
+  Lo Gliss Tabla:
+    kind: sound
+    file: assets/sounds/9a3d3c59ddb24028da478eb5f4fe3217.mp3
+  Low Conga:
+    kind: sound
+    file: assets/sounds/c8531feaf9e1e7342d1171961d8443aa.mp3
+  Lo Geh Tabla:
+    kind: sound
+    file: assets/sounds/579156750e1ce25b2a829780df2598e6.mp3
+  Gong:
+    kind: sound
+    file: assets/sounds/953ecfbb79d1974cf8a510922f3cc97d.mp3
+  Crowd Gasp:
+    kind: sound
+    file: assets/sounds/12e6c84f065d6a8b651e8fbb4b246e2a.mp3
+  Ocean Wave:
+    kind: sound
+    file: assets/sounds/9bdabd397aac6305ceb80899c7b2ae78.mp3
+  Xylo2:
+    kind: sound
+    file: assets/sounds/e4ee886bed15fe374cf8faf73ea423f4.mp3
+  Goal Cheer:
+    kind: sound
+    file: assets/sounds/72a029d02f38062e3d3eecc5605b2289.mp3
+  Clock Ticking:
+    kind: sound
+    file: assets/sounds/13561fa02a628ea56859f72a90a3bfab.mp3
+  Sewing Machine:
+    kind: sound
+    file: assets/sounds/cfc75b8ec10d522a49e754cee372fcb9.mp3
+  TextPlaceholder:
+    kind: costume
+    target: Narration
+    file: assets/images/b6c18d2f3df8b5d12e2b6a529109fec2.svg
+  PoseModel1:
+    kind: recognitionModel
+    delivery: remote
+    source:
+      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/pose-models/1and2/
+    loading: lazy
+  PoseModel2:
+    kind: recognitionModel
+    delivery: remote
+    source:
+      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/pose-models/3and4/
+    loading: lazy
+  PoseModel3:
+    kind: recognitionModel
+    delivery: remote
+    source:
+      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/pose-models/6and7/
+    loading: lazy
+actors:
+  Urashima: Urashima-walk-1
+  Turtle: Turtle
+  Princess: Princess
+  Fish: Fish1
+  Narration: TextPlaceholder
+cover:
+  backdrop: Beach1
+  bgm: Ocean Wave
+bubbleStyles:
+  Dialogue:
+    textStyle: default
+    visualStyle: NORMAL
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
+  Thought:
+    styles: [Dialogue]
+    visualStyle: THINKING
+textStyles:
+  default:
+    background: "#ffffff"
+    color: "#575e75"
+    font: Helvetica
+    size: 100
+    align: left
+  narration:
+    background: "#00000000"
+    color: "#ffffff"
+    font: Noto Sans JP
+    size: 200
+    align: center
+  ending:
+    background: "#00000000"
+    color: "#ffffff"
+    font: Noto Sans JP
+    size: 300
+    align: center
+variables:
+  startSceneIndex: 1
+loading:
+  backdrop: Stars
+  costumes:
+    - Fish1
+    - Fish2
+recognition:
+  idleSound: Clock Ticking
+  chargeSound: Sewing Machine
+  navigation:
+    allowSkip: true
+include:
+  - opening.k4.yml
+  - beach.k4.yml
+  - ocean.k4.yml
+  - welcome-to-dragon-castle.k4.yml
+  - goodby-dragon-castle.k4.yml
+  - home-village.k4.yml
+  - open-the-box.k4.yml
+  - regret.k4.yml
+  - curtain-call.k4.yml
+  - end-credit.k4.yml

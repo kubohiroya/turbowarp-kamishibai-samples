@@ -1,0 +1,145 @@
+kamishibai: '4.0'
+
+controls:
+  keymaps:
+    production:
+      Space: rehearsal.skipPose
+      ArrowRight: rehearsal.skipAction
+      ArrowDown: rehearsal.skipScene
+
+assets:
+  DialogueNextA: {kind: image, file: next-a.svg}
+  DialogueNextB: {kind: image, file: next-b.svg}
+  CameraMirrorToMirrored:
+    kind: image
+    file: camera-mirror-to-mirrored.svg
+  CameraMirrorToUnmirrored:
+    kind: image
+    file: camera-mirror-to-unmirrored.svg
+  CameraSelect:
+    kind: image
+    file: camera-select.svg
+  Classroom:
+    kind: backdrop
+    file: classroom.svg
+  StudentReady:
+    kind: costume
+    target: Student
+    file: student-ready.svg
+  EarthquakeClassroom:
+    kind: backdrop
+    file: earthquake-classroom.svg
+  ProtectHead:
+    kind: costume
+    target: Student
+    file: protect-head.svg
+  SafetyPose:
+    kind: recognitionModel
+    file: safety-pose
+    loading: lazy
+  SuccessSound:
+    kind: sound
+    file: success.mp3
+
+actors:
+  Student: StudentReady
+
+cover:
+  backdrop: Classroom
+
+recognition:
+  navigation:
+    allowSkip: true
+  preview:
+    mirroring: mirrored
+    controls:
+      mirroring:
+        position: top-right
+        opacity: 0.85
+        assets:
+          showMirrored: CameraMirrorToMirrored
+          showUnmirrored: CameraMirrorToUnmirrored
+      cameraMenu:
+        position: top-left
+        opacity: 0.85
+        buttonAsset: CameraSelect
+    overlay:
+      visible: true
+      jointStyles:
+        leftWrist:
+          color: '#ff00aa'
+          opacity: 0.8
+          radius: 6
+        rightWrist:
+          color: '#ff00aa'
+          opacity: 0.8
+          radius: 6
+      boneStyle:
+        color: '#00e5ff'
+        opacity: 0.9
+        width: 3
+      minimumConfidence: 0.5
+      confidenceScaling:
+        jointOpacity: true
+        boneOpacity: true
+
+bubbleStyles:
+  Dialogue:
+    textStyle: default
+    visualStyle: NORMAL
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
+
+scenes:
+  earthquake:
+    - stage: Classroom
+    - Student.show:
+        skin: StudentReady
+        x: -90
+        y: -55
+        scale: 58
+    - Student.say:
+        text: 地震だ！
+        seconds: 2
+        styles: [Dialogue]
+        waitFor: advance
+  instruction:
+    - stage: EarthquakeClassroom
+    - Student.say:
+        text: 自分の身を守るため、丈夫な机の下に入り、両手で頭を守ろう！
+        seconds: 4
+        styles: [Dialogue]
+        waitFor: advance
+  protect:
+    recognitionModel: SafetyPose
+    actions:
+      - stage: EarthquakeClassroom
+      - Student.show:
+          skin: ProtectHead
+          x: 0
+          y: -60
+          scale: 65
+      - Student.pose:
+          steps:
+            - pose: 頭を守る
+              skin: ProtectHead
+              sound: SuccessSound
+  success:
+    - stage: EarthquakeClassroom
+    - Student.show:
+        skin: ProtectHead
+        x: 0
+        y: -60
+        scale: 65
+    - Student.say:
+        text: できた！ 頭を守れたね。揺れがおさまるまで、そのまま待とう。
+        seconds: 5
+        styles: [Dialogue]
+        waitFor: advance
+    - wait: 1

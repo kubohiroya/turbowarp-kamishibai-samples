@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>まんじゅうこわい | TurboWarp紙芝居</title><link rel="icon" href="../../favicon.png">
+<link rel="stylesheet" href="../../site-shell.css"><style>body{margin:0;font-family:system-ui,sans-serif;background:#fbf1dd;color:#243247}main{max-width:900px;margin:auto;padding:40px 24px}a{color:#963f2f}img{max-width:100%;height:auto}</style></head><body>
+<a class="skip-link" href="#main-content">本文へ移動</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">
+      <img class="site-brand__symbol" src="../../favicon.png" width="40" height="40" alt="">
+      <span>TurboWarp紙芝居</span>
+    </a>
+    <nav class="site-nav" aria-label="サイトナビゲーション" data-navigation-contract-version="2.0.0">
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">トップ</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/">ドキュメント</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/workshops/">ワークショップ</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/" aria-current="page">作品</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/downloads/">ダウンロード</a>
+    </nav>
+    <a class="site-repository" href="https://github.com/kubohiroya/turbowarp-kamishibai-samples" target="_blank" rel="noopener" aria-label="turbowarp-kamishibai-samplesをGitHubで開く" title="turbowarp-kamishibai-samplesをGitHubで開く">
+      <svg class="site-repository__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+      </svg>
+    </a>
+  </div>
+</header>
+<main id="main-content">
+<h1>まんじゅうこわい</h1>
+<p>江戸の長屋を舞台にした、古典落語の6場面の紙芝居です。5つの字幕設定を選べ、カメラを使うと登場人物のポーズをまねて参加できます。 上演時間は約3分35秒です。</p>
+<img src="card-scenes/03.webp" alt="松つぁんが袖で顔を隠して身をすくめる告白の場面" width="480" height="360">
+<p><a href="web-blocks-4.0/">ブロック台本版で再生</a> ／ <a href="manju-kowai-blocks-4.0.sb3" download>ブロック台本版SB3をダウンロード</a></p>
+<p><a href="web-4.0/">YAML版で再生</a> ／ <a href="manju-kowai-source.zip" download>編集素材ZIP</a></p>
+<p>YAML版は親台本の include で、ブロック台本版は親台本の include ブロックで場面別の台本を読み込みます。親台本とシーン別YAMLは編集素材ZIPに入っています。</p>
+<p>字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、ポーズ認識中はカメラ映像を半透明でステージ全体に重ねます。ステージ上部の見本と手順をまねます。対象クラスが最上位で、スコアが60%以上の状態が0.3秒続くと上演が続きます。骨格による動作検出も表示します。認識の待ち時間は準備完了から最大45秒です。</p>
+<section class="work-formats">
+  <h4>提供形式</h4>
+  <ul>
+  <li><a href="manju-kowai.k4.yml">DSL4.0 YAML台本</a><span class="work-formats__note">親台本とシーン別YAMLは編集素材ZIPでまとめて取得できます。</span></li>
+  <li><a href="manju-kowai-4.0.sb3">台本埋め込みSB3</a><span class="work-formats__note">親台本から場面別YAMLを include します。</span><br><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples%2Fstories%2Fmanju-kowai%2Fmanju-kowai-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a><span class="work-formats__note">文書アイコンから原文YAML・共通YAMLブロック・台本ブロックを表示できます。</span></li>
+  <li><a href="manju-kowai-blocks-4.0.sb3">ブロック台本SB3</a><span class="work-formats__note">親台本の include ブロックから場面別のブロック台本を読み込みます。</span><br><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-kamishibai-samples%2Fstories%2Fmanju-kowai%2Fmanju-kowai-blocks-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a><span class="work-formats__note">「この部分を使う［オン／オフ］」も追加できます。<a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/block-author-guides/dsl-4.0-block-author-guide/#use-section">図版付きの使い方</a></span></li>
+  <li><a href="web-4.0/">Web版</a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="manju-music-heading">
+<h2 id="manju-music-heading">音楽</h2>
+<p>「<a href="https://pixabay.com/music/reggae-one-croquette-riddim-127848/">One Croquette Riddim</a>」 by <a href="https://pixabay.com/users/irieweb537-6305891/">irieweb537</a> via Pixabay</p>
+<p><a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a></p>
+</section>
+<p>対応App <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.69">4.0.69</a> ／ <a href="build-provenance.json">生成記録</a> ／ <a href="LICENSES.md">ライセンス</a></p>
+</main>
+<footer class="site-footer" data-site-footer-version="1">
+  <div class="site-footer__inner">
+    <a class="site-footer__brand" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">
+      <img class="site-footer__symbol" src="../../favicon.png" width="36" height="36" alt="">
+      <span>TurboWarp紙芝居</span>
+    </a>
+    <div class="site-footer__legal">
+      <p>© 2026 Hiroya Kubo</p>
+      <p class="site-footer__notice">各文書・作品・素材には個別の利用条件が適用されます。</p>
+      <a class="site-footer__rights" href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/licenses/">ライセンス・権利表示</a>
+    </div>
+  </div>
+</footer></body></html>

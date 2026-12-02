@@ -1,0 +1,596 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  gathering:
+    - forEach:
+        as: layout
+        items:
+          - mode: Bottom
+            backdrop: GatheringBottom
+            Hachi_x: 24.5
+            Hachi_y: 39.94166666666666
+            Hachi_scale: 31.465686274509803
+            Kichi_x: -4.083333333333333
+            Kichi_y: 30.958333333333332
+            Kichi_scale: 27.622549019607845
+            Kuma_x: 73.90833333333333
+            Kuma_y: 19.70360638845956
+            Kuma_scale: 21.962905718701702
+            Matsu_x: 133.525
+            Matsu_y: 13.808333333333334
+            Matsu_scale: 47.799019607843135
+            Sandal_x: 107.8
+            Sandal_y: -68.38916666666667
+            Sandal_scale: 8.166666666666666
+            HeldSandal_x: 135.15833333333333
+            HeldSandal_y: -13.387867647058826
+            HeldSandal_scale: 8.406862745098039
+          - mode: Left
+            backdrop: GatheringLeft
+            Hachi_x: 72
+            Hachi_y: 6.800000000000001
+            Hachi_scale: 30.82352941176471
+            Kichi_x: 44
+            Kichi_y: -2
+            Kichi_scale: 27.058823529411768
+            Kuma_x: 120.4
+            Kuma_y: -13.025038639876351
+            Kuma_scale: 21.514683153013912
+            Matsu_x: 178.8
+            Matsu_y: -18.8
+            Matsu_scale: 46.82352941176471
+            Sandal_x: 153.60000000000002
+            Sandal_y: -99.32000000000001
+            Sandal_scale: 8
+            HeldSandal_x: 180.4
+            HeldSandal_y: -45.44117647058824
+            HeldSandal_scale: 8.235294117647058
+          - mode: Full
+            backdrop: GatheringLayered
+            Hachi_x: 30
+            Hachi_y: 8.5
+            Hachi_scale: 38.529411764705884
+            Kichi_x: -5
+            Kichi_y: -2.5
+            Kichi_scale: 33.82352941176471
+            Kuma_x: 90.5
+            Kuma_y: -16.28129829984544
+            Kuma_scale: 26.89335394126739
+            Matsu_x: 163.5
+            Matsu_y: -23.5
+            Matsu_scale: 58.529411764705884
+            Sandal_x: 132
+            Sandal_y: -124.15
+            Sandal_scale: 10
+            HeldSandal_x: 165.5
+            HeldSandal_y: -56.8014705882353
+            HeldSandal_scale: 10.294117647058822
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+              then:
+                - stage: { ref: layout.backdrop }
+                - Hachi.show:
+                    skin: HachiGathering
+                    x: { ref: layout.Hachi_x }
+                    y: { ref: layout.Hachi_y }
+                    scale: { ref: layout.Hachi_scale }
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiGathering
+                    x: { ref: layout.Kichi_x }
+                    y: { ref: layout.Kichi_y }
+                    scale: { ref: layout.Kichi_scale }
+                - Kichi.setLayer: front
+                - Kuma.show:
+                    skin: KumaGathering
+                    x: { ref: layout.Kuma_x }
+                    y: { ref: layout.Kuma_y }
+                    scale: { ref: layout.Kuma_scale }
+                - Kuma.setLayer: front
+                - Matsu.show:
+                    skin: MatsuGathering
+                    x: { ref: layout.Matsu_x }
+                    y: { ref: layout.Matsu_y }
+                    scale: { ref: layout.Matsu_scale }
+                - Matsu.setLayer: front
+                - Sandal.show:
+                    skin: SandalGathering
+                    x: { ref: layout.Sandal_x }
+                    y: { ref: layout.Sandal_y }
+                    scale: { ref: layout.Sandal_scale }
+                - Sandal.setLayer: front
+                - HeldSandal.show:
+                    skin: HeldSandalGathering
+                    x: { ref: layout.HeldSandal_x }
+                    y: { ref: layout.HeldSandal_y }
+                    scale: { ref: layout.HeldSandal_scale }
+                - HeldSandal.setLayer: front
+    - wait: 2
+    - forEach:
+        as: cue
+        items:
+          - text: |-
+              江戸、深川。仕事あがりの夕暮れ。
+              裏長屋の井戸ばたに、涼しい風が通ります。
+            kind: narration
+            seconds: 8
+            verticalSkin: Vertical1Line2
+            cardSeconds: 3.4
+            remainingSeconds: 4.6
+            line1_text: |-
+              江戸、深川。仕事あがりの夕暮れ。
+              裏長屋の井戸ばたに、涼しい風が通ります。
+            line1_x: 0
+            line1_y: 0
+            line1_seconds: 8
+            line1_style: gatheringKichi
+          - text: |-
+              吉「松つぁん、こっちへお上がりよ。
+              四畳半でも、膝を寄せりゃ座れるさ」
+            kind: dialogue
+            seconds: 7
+            verticalSkin: Vertical1Line3
+            cardSeconds: 3.4
+            remainingSeconds: 3.6
+            line1_text: 松つぁん、こっちへお上がりよ。四畳半でも、膝を寄せりゃ座れるさ
+            line1_x: -7
+            line1_y: 59
+            line1_seconds: 7
+            line1_style: gatheringKichi
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+              then:
+                - if:
+                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 130
+                          scale: 100
+                      - Caption.setLayer: front
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: narration
+                      - wait: { ref: cue.seconds }
+                      - Caption.hide: {}
+                    else:
+                      - Voice.show:
+                          skin: VoiceBlank
+                          x: { ref: cue.line1_x }
+                          y: { ref: cue.line1_y }
+                          scale: 100
+                      - Voice.say:
+                          text: { ref: cue.line1_text }
+                          seconds: { ref: cue.line1_seconds }
+                          styles:
+                            - { ref: cue.line1_style }
+                          waitFor: advance
+                      - Voice.hide: {}
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+                    then:
+                      - Hachi.hide: {}
+                      - Kichi.hide: {}
+                      - Kuma.hide: {}
+                      - Matsu.hide: {}
+                      - Sandal.hide: {}
+                      - HeldSandal.hide: {}
+                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: intertitle
+                      - wait: { ref: cue.cardSeconds }
+                      - Caption.hide: {}
+                      - stage: GatheringLayered
+                      - Hachi.show:
+                          skin: HachiGathering
+                          x: 30
+                          y: 8.5
+                          scale: 38.529411764705884
+                      - Hachi.setLayer: front
+                      - Kichi.show:
+                          skin: KichiGathering
+                          x: -5
+                          y: -2.5
+                          scale: 33.82352941176471
+                      - Kichi.setLayer: front
+                      - Kuma.show:
+                          skin: KumaGathering
+                          x: 90.5
+                          y: -16.28129829984544
+                          scale: 26.89335394126739
+                      - Kuma.setLayer: front
+                      - Matsu.show:
+                          skin: MatsuGathering
+                          x: 163.5
+                          y: -23.5
+                          scale: 58.529411764705884
+                      - Matsu.setLayer: front
+                      - Sandal.show:
+                          skin: SandalGathering
+                          x: 132
+                          y: -124.15
+                          scale: 10
+                      - Sandal.setLayer: front
+                      - HeldSandal.show:
+                          skin: HeldSandalGathering
+                          x: 165.5
+                          y: -56.8014705882353
+                          scale: 10.294117647058822
+                      - HeldSandal.setLayer: front
+                      - wait: { ref: cue.remainingSeconds }
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                          then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: -146
+                                scale: 100
+                            - Caption.setText:
+                                text: { ref: cue.text }
+                                style: { ref: cue.kind }
+                          else:
+                            - if:
+                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                                then:
+                                  - Caption.show:
+                                      skin: { ref: cue.verticalSkin }
+                                      x: -192
+                                      y: 0
+                                      scale: 100
+                                else: []
+                      - wait: { ref: cue.seconds }
+                      - if:
+                          condition:
+                            any:
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.hide: {}
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: 130
+              scale: 100
+          - Caption.setLayer: front
+          - Caption.setText:
+              text: |-
+                松つぁんは土間で草鞋をぬぎ、
+                三人の輪に、するりと入りました。
+              style: narration
+          - Matsu.animate:
+              to:
+                y: -17.5
+              seconds: 0.16
+              easing: easeInOut
+              repeat: 3
+              alternate: true
+              background: true
+          - Sandal.animate:
+              to:
+                y: -118.15
+              seconds: 0.16
+              easing: easeInOut
+              repeat: 3
+              alternate: true
+              background: true
+          - HeldSandal.animate:
+              to:
+                y: -50.8014705882353
+              seconds: 0.16
+              easing: easeInOut
+              repeat: 3
+              alternate: true
+              background: true
+          - wait: 7
+          - Caption.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - Hachi.hide: {}
+                - Kichi.hide: {}
+                - Kuma.hide: {}
+                - Matsu.hide: {}
+                - Sandal.hide: {}
+                - HeldSandal.hide: {}
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    text: |-
+                      松つぁんは土間で草鞋をぬぎ、
+                      三人の輪に、するりと入りました。
+                    style: intertitle
+                - wait: 3.4
+                - Caption.hide: {}
+                - stage: GatheringLayered
+                - Hachi.show:
+                    skin: HachiGathering
+                    x: 30
+                    y: 8.5
+                    scale: 38.529411764705884
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiGathering
+                    x: -5
+                    y: -2.5
+                    scale: 33.82352941176471
+                - Kichi.setLayer: front
+                - Kuma.show:
+                    skin: KumaGathering
+                    x: 90.5
+                    y: -16.28129829984544
+                    scale: 26.89335394126739
+                - Kuma.setLayer: front
+                - Matsu.show:
+                    skin: MatsuGathering
+                    x: 163.5
+                    y: -23.5
+                    scale: 58.529411764705884
+                - Matsu.setLayer: front
+                - Sandal.show:
+                    skin: SandalGathering
+                    x: 132
+                    y: -124.15
+                    scale: 10
+                - Sandal.setLayer: front
+                - HeldSandal.show:
+                    skin: HeldSandalGathering
+                    x: 165.5
+                    y: -56.8014705882353
+                    scale: 10.294117647058822
+                - HeldSandal.setLayer: front
+                - Matsu.animate:
+                    to:
+                      y: -17.5
+                    seconds: 0.16
+                    easing: easeInOut
+                    repeat: 3
+                    alternate: true
+                    background: true
+                - Sandal.animate:
+                    to:
+                      y: -118.15
+                    seconds: 0.16
+                    easing: easeInOut
+                    repeat: 3
+                    alternate: true
+                    background: true
+                - HeldSandal.animate:
+                    to:
+                      y: -50.8014705882353
+                    seconds: 0.16
+                    easing: easeInOut
+                    repeat: 3
+                    alternate: true
+                    background: true
+                - wait: 3.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -146
+                          scale: 100
+                      - Caption.setText:
+                          text: |-
+                            松つぁんは土間で草鞋をぬぎ、
+                            三人の輪に、するりと入りました。
+                          style: narration
+                      - Matsu.animate:
+                          to:
+                            y: 18.708333333333336
+                          seconds: 0.16
+                          easing: easeInOut
+                          repeat: 3
+                          alternate: true
+                          background: true
+                      - Sandal.animate:
+                          to:
+                            y: -63.48916666666667
+                          seconds: 0.16
+                          easing: easeInOut
+                          repeat: 3
+                          alternate: true
+                          background: true
+                      - HeldSandal.animate:
+                          to:
+                            y: -8.487867647058826
+                          seconds: 0.16
+                          easing: easeInOut
+                          repeat: 3
+                          alternate: true
+                          background: true
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.show:
+                                skin: Vertical1Line4
+                                x: -192
+                                y: 0
+                                scale: 100
+                            - Matsu.animate:
+                                to:
+                                  y: -14
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                            - Sandal.animate:
+                                to:
+                                  y: -94.52000000000001
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                            - HeldSandal.animate:
+                                to:
+                                  y: -40.641176470588235
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                          else:
+                            - Matsu.animate:
+                                to:
+                                  y: -17.5
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                            - Sandal.animate:
+                                to:
+                                  y: -118.15
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                            - HeldSandal.animate:
+                                to:
+                                  y: -50.8014705882353
+                                seconds: 0.16
+                                easing: easeInOut
+                                repeat: 3
+                                alternate: true
+                                background: true
+                - wait: 7
+                - if:
+                    condition:
+                      any:
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                    then:
+                      - Caption.hide: {}
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Voice.show:
+              skin: VoiceBlank
+              x: 25
+              y: 79
+              scale: 100
+          - Voice.say:
+              text: 今日は井戸の桶を引いたらさ、縄の先から、するするっと蛇が……
+              seconds: 7
+              styles:
+                - gatheringHachi
+              waitFor: advance
+          - Voice.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - Hachi.hide: {}
+                - Kichi.hide: {}
+                - Kuma.hide: {}
+                - Matsu.hide: {}
+                - Sandal.hide: {}
+                - HeldSandal.hide: {}
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    text: |-
+                      八「今日は井戸の桶を引いたらさ、
+                      縄の先から、するするっと蛇が……」
+                    style: intertitle
+                - wait: 3.4
+                - Caption.hide: {}
+                - stage: GatheringLayered
+                - Hachi.show:
+                    skin: HachiGathering
+                    x: 30
+                    y: 8.5
+                    scale: 38.529411764705884
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiGathering
+                    x: -5
+                    y: -2.5
+                    scale: 33.82352941176471
+                - Kichi.setLayer: front
+                - Kuma.show:
+                    skin: KumaGathering
+                    x: 90.5
+                    y: -16.28129829984544
+                    scale: 26.89335394126739
+                - Kuma.setLayer: front
+                - Matsu.show:
+                    skin: MatsuGathering
+                    x: 163.5
+                    y: -23.5
+                    scale: 58.529411764705884
+                - Matsu.setLayer: front
+                - Sandal.show:
+                    skin: SandalGathering
+                    x: 132
+                    y: -124.15
+                    scale: 10
+                - Sandal.setLayer: front
+                - HeldSandal.show:
+                    skin: HeldSandalGathering
+                    x: 165.5
+                    y: -56.8014705882353
+                    scale: 10.294117647058822
+                - HeldSandal.setLayer: front
+                - wait: 3.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -146
+                          scale: 100
+                      - Caption.setText:
+                          text: |-
+                            八「今日は井戸の桶を引いたらさ、
+                            縄の先から、するするっと蛇が……」
+                          style: dialogue
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.show:
+                                skin: Vertical1Line5
+                                x: -192
+                                y: 0
+                                scale: 100
+                          else: []
+                - wait: 7
+                - if:
+                    condition:
+                      any:
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                    then:
+                      - Caption.hide: {}

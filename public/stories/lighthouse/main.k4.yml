@@ -1,0 +1,549 @@
+kamishibai: "4.0"
+localization:
+  default: ja
+  tracks:
+    ja: tracks/ja.k4.yml
+    en: tracks/en.k4.yml
+    fr: tracks/fr.k4.yml
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
+assets:
+  Junction:
+    kind: backdrop
+    name: junction
+  Stairs:
+    kind: backdrop
+    name: stairs
+  Shore:
+    kind: backdrop
+    name: shore
+  Beacon:
+    kind: backdrop
+    name: ending
+  MioBase:
+    kind: costume
+    target: Mio
+    name: mio-base
+  MioMouthClosed:
+    kind: costume
+    target: MioMouth
+    name: mouth-closed
+  MioMouthOpen:
+    kind: costume
+    target: MioMouth
+    name: mouth-open
+  MioEyesOpen:
+    kind: costume
+    target: MioEyes
+    name: eyes-open
+  MioEyesClosed:
+    kind: costume
+    target: MioEyes
+    name: eyes-closed
+  RenBase:
+    kind: costume
+    target: Ren
+    name: ren-base
+  RenMouthClosed:
+    kind: costume
+    target: RenMouth
+    name: mouth-closed
+  RenMouthOpen:
+    kind: costume
+    target: RenMouth
+    name: mouth-open
+  RenEyesOpen:
+    kind: costume
+    target: RenEyes
+    name: eyes-open
+  RenEyesClosed:
+    kind: costume
+    target: RenEyes
+    name: eyes-closed
+  StairsButton:
+    kind: costume
+    target: StairsChoice
+    file: assets/button.svg
+  ShoreButton:
+    kind: costume
+    target: ShoreChoice
+    file: assets/button.svg
+  MioFace:
+    kind: image
+    file: art/mio-face.svg
+  MioFaceBlink:
+    kind: image
+    file: art/mio-face-blink.svg
+  MioFaceTalk:
+    kind: image
+    file: art/mio-face-talk.svg
+  RenFace:
+    kind: image
+    file: art/ren-face.svg
+  RenFaceBlink:
+    kind: image
+    file: art/ren-face-blink.svg
+  RenFaceTalk:
+    kind: image
+    file: art/ren-face-talk.svg
+  NextA:
+    kind: image
+    file: art/next-a.svg
+  NextB:
+    kind: image
+    file: art/next-b.svg
+  MioArmPoint:
+    kind: costume
+    target: MioArm
+    name: 灯台を指差す
+  MioArmFist:
+    kind: costume
+    target: MioArm
+    name: 胸の前で握り拳
+  RenArmPalm:
+    kind: costume
+    target: RenArm
+    name: 手のひらを上に向ける
+  RenArmIndex:
+    kind: costume
+    target: RenArm
+    name: 人差し指を掲げる
+  StairsText:
+    kind: costume
+    target: StairsLabel
+    file: assets/label.svg
+  ShoreText:
+    kind: costume
+    target: ShoreLabel
+    file: assets/label.svg
+variables:
+  route: unchosen
+textStyles:
+  dialogue:
+    color: "#1A2638"
+    background: "#FFF7E6"
+    font: sans-serif
+    size: 120
+    align: left
+  ChoiceLabel:
+    background: transparent
+    color: "#ffffff"
+    font: sans-serif
+    size: 116
+    align: center
+actors:
+  Mio: MioBase
+  MioEyes: MioEyesOpen
+  MioMouth: MioMouthClosed
+  Ren: RenBase
+  RenEyes: RenEyesOpen
+  RenMouth: RenMouthClosed
+  StairsChoice: StairsButton
+  ShoreChoice: ShoreButton
+  MioArm: MioArmPoint
+  RenArm: RenArmPalm
+  StairsLabel: StairsText
+  ShoreLabel: ShoreText
+branches:
+  destination:
+    - if: route == "stairs"
+      goto: stoneSteps
+    - else: waterside
+bubbleStyles:
+  Novel:
+    textStyle: dialogue
+    placement: FOOTER_LIKE
+    visualStyle: NARRATION
+    maxWidth: 355
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.065
+    continueIndicator:
+      frames:
+        - NextA
+        - NextB
+      frameIntervalSeconds: 0.24
+  MioSpeech:
+    styles:
+      - Novel
+    portrait:
+      base: MioFace
+      placement: left
+      offset:
+        - 0
+        - 0
+        - 26
+      blink:
+        frames:
+          - MioFace
+          - MioFace
+          - MioFace
+          - MioFaceBlink
+        frameIntervalSeconds: 0.37
+      lipSync:
+        frames:
+          - MioFace
+          - MioFaceTalk
+        frameIntervalSeconds: 0.14
+  RenSpeech:
+    styles:
+      - Novel
+    portrait:
+      base: RenFace
+      placement: left
+      offset:
+        - 0
+        - 0
+        - 26
+      blink:
+        frames:
+          - RenFace
+          - RenFace
+          - RenFace
+          - RenFaceBlink
+        frameIntervalSeconds: 0.41
+      lipSync:
+        frames:
+          - RenFace
+          - RenFaceTalk
+        frameIntervalSeconds: 0.14
+scenes:
+  crossroads:
+    - stage: Junction
+    - Mio.show:
+        skin: MioBase
+        x: -125
+        y: 8
+        scale: 91
+    - MioEyes.show:
+        skin: MioEyesOpen
+        x: -125
+        y: 61.69
+        scale: 91
+    - MioEyes.setLayer: front
+    - MioMouth.show:
+        skin: MioMouthClosed
+        x: -125
+        y: 36.21
+        scale: 91
+    - MioMouth.setLayer: front
+    - Ren.show:
+        skin: RenBase
+        x: 125
+        y: 8
+        scale: 91
+    - RenEyes.show:
+        skin: RenEyesOpen
+        x: 125
+        y: 61.69
+        scale: 91
+    - RenEyes.setLayer: front
+    - RenMouth.show:
+        skin: RenMouthClosed
+        x: 125
+        y: 36.21
+        scale: 91
+    - RenMouth.setLayer: front
+    - MioEyes.loop:
+        steps:
+          - skin: MioEyesOpen
+            seconds: 2.1
+          - skin: MioEyesClosed
+            seconds: 0.23
+    - RenEyes.loop:
+        steps:
+          - skin: RenEyesOpen
+            seconds: 2.8
+          - skin: RenEyesClosed
+            seconds: 0.23
+    - MioArm.setLayer: back
+    - MioArm.show:
+        skin: MioArmPoint
+        x: -125
+        y: 8
+        scale: 91
+    - MioMouth.loop:
+        steps:
+          - skin: MioMouthOpen
+            seconds: 0.14
+          - skin: MioMouthClosed
+            seconds: 0.14
+    - Mio.say:
+        lineId: lightOut
+        styles:
+          - MioSpeech
+        waitFor: advance
+    - MioMouth.setSkin: MioMouthClosed
+    - MioArm.hide: {}
+    - RenArm.setLayer: back
+    - RenArm.show:
+        skin: RenArmPalm
+        x: 125
+        y: 8
+        scale: 91
+    - RenMouth.loop:
+        steps:
+          - skin: RenMouthOpen
+            seconds: 0.14
+          - skin: RenMouthClosed
+            seconds: 0.14
+    - Ren.say:
+        lineId: chooseRoute
+        styles:
+          - RenSpeech
+        waitFor: advance
+    - RenMouth.setSkin: RenMouthClosed
+    - RenArm.hide: {}
+    - StairsChoice.show:
+        skin: StairsButton
+        x: 0
+        y: -38
+        scale: 100
+    - ShoreChoice.show:
+        skin: ShoreButton
+        x: 0
+        y: -104
+        scale: 100
+    - StairsChoice.setLayer: front
+    - ShoreChoice.setLayer: front
+    - StairsLabel.show:
+        skin: StairsText
+        x: 0
+        y: -38
+        scale: 100
+    - StairsLabel.setLayer: front
+    - StairsLabel.setText:
+        labelId: takeStairs
+        style: ChoiceLabel
+    - ShoreLabel.show:
+        skin: ShoreText
+        x: 0
+        y: -104
+        scale: 100
+    - ShoreLabel.setLayer: front
+    - ShoreLabel.setText:
+        labelId: followShore
+        style: ChoiceLabel
+    - touchInputToChangeScene:
+        routes:
+          StairsChoice: chooseStairs
+          ShoreChoice: chooseShore
+  chooseStairs:
+    - setVariable:
+        name: route
+        value: stairs
+    - goto: resolveChoice
+  chooseShore:
+    - setVariable:
+        name: route
+        value: shore
+    - goto: resolveChoice
+  resolveChoice:
+    - StairsChoice.hide: {}
+    - ShoreChoice.hide: {}
+    - StairsLabel.hide: {}
+    - ShoreLabel.hide: {}
+    - branch: destination
+  stoneSteps:
+    - stage: Stairs
+    - Mio.show:
+        skin: MioBase
+        x: -125
+        y: 8
+        scale: 91
+    - MioEyes.show:
+        skin: MioEyesOpen
+        x: -125
+        y: 61.69
+        scale: 91
+    - MioEyes.setLayer: front
+    - MioMouth.show:
+        skin: MioMouthClosed
+        x: -125
+        y: 36.21
+        scale: 91
+    - MioMouth.setLayer: front
+    - Ren.show:
+        skin: RenBase
+        x: 125
+        y: 8
+        scale: 91
+    - RenEyes.show:
+        skin: RenEyesOpen
+        x: 125
+        y: 61.69
+        scale: 91
+    - RenEyes.setLayer: front
+    - RenMouth.show:
+        skin: RenMouthClosed
+        x: 125
+        y: 36.21
+        scale: 91
+    - RenMouth.setLayer: front
+    - MioEyes.loop:
+        steps:
+          - skin: MioEyesOpen
+            seconds: 2.1
+          - skin: MioEyesClosed
+            seconds: 0.23
+    - RenEyes.loop:
+        steps:
+          - skin: RenEyesOpen
+            seconds: 2.8
+          - skin: RenEyesClosed
+            seconds: 0.23
+    - MioArm.show:
+        skin: MioArmFist
+        x: -125
+        y: 8
+        scale: 91
+    - MioArm.setLayer: front
+    - MioMouth.loop:
+        steps:
+          - skin: MioMouthOpen
+            seconds: 0.14
+          - skin: MioMouthClosed
+            seconds: 0.14
+    - Mio.say:
+        lineId: spareLantern
+        styles:
+          - MioSpeech
+        waitFor: advance
+    - MioMouth.setSkin: MioMouthClosed
+    - goto: ending
+  waterside:
+    - stage: Shore
+    - Mio.show:
+        skin: MioBase
+        x: -125
+        y: 8
+        scale: 91
+    - MioEyes.show:
+        skin: MioEyesOpen
+        x: -125
+        y: 61.69
+        scale: 91
+    - MioEyes.setLayer: front
+    - MioMouth.show:
+        skin: MioMouthClosed
+        x: -125
+        y: 36.21
+        scale: 91
+    - MioMouth.setLayer: front
+    - Ren.show:
+        skin: RenBase
+        x: 125
+        y: 8
+        scale: 91
+    - RenEyes.show:
+        skin: RenEyesOpen
+        x: 125
+        y: 61.69
+        scale: 91
+    - RenEyes.setLayer: front
+    - RenMouth.show:
+        skin: RenMouthClosed
+        x: 125
+        y: 36.21
+        scale: 91
+    - RenMouth.setLayer: front
+    - MioEyes.loop:
+        steps:
+          - skin: MioEyesOpen
+            seconds: 2.1
+          - skin: MioEyesClosed
+            seconds: 0.23
+    - RenEyes.loop:
+        steps:
+          - skin: RenEyesOpen
+            seconds: 2.8
+          - skin: RenEyesClosed
+            seconds: 0.23
+    - RenArm.setLayer: back
+    - RenArm.show:
+        skin: RenArmIndex
+        x: 125
+        y: 8
+        scale: 91
+    - RenMouth.loop:
+        steps:
+          - skin: RenMouthOpen
+            seconds: 0.14
+          - skin: RenMouthClosed
+            seconds: 0.14
+    - Ren.say:
+        lineId: keeperBoat
+        styles:
+          - RenSpeech
+        waitFor: advance
+    - RenMouth.setSkin: RenMouthClosed
+    - goto: ending
+  ending:
+    - stage: Beacon
+    - MioArm.hide: {}
+    - RenArm.hide: {}
+    - Mio.show:
+        skin: MioBase
+        x: -125
+        y: 8
+        scale: 91
+    - MioEyes.show:
+        skin: MioEyesOpen
+        x: -125
+        y: 61.69
+        scale: 91
+    - MioEyes.setLayer: front
+    - MioMouth.show:
+        skin: MioMouthClosed
+        x: -125
+        y: 36.21
+        scale: 91
+    - MioMouth.setLayer: front
+    - Ren.show:
+        skin: RenBase
+        x: 125
+        y: 8
+        scale: 91
+    - RenEyes.show:
+        skin: RenEyesOpen
+        x: 125
+        y: 61.69
+        scale: 91
+    - RenEyes.setLayer: front
+    - RenMouth.show:
+        skin: RenMouthClosed
+        x: 125
+        y: 36.21
+        scale: 91
+    - RenMouth.setLayer: front
+    - MioEyes.loop:
+        steps:
+          - skin: MioEyesOpen
+            seconds: 2.1
+          - skin: MioEyesClosed
+            seconds: 0.23
+    - RenEyes.loop:
+        steps:
+          - skin: RenEyesOpen
+            seconds: 2.8
+          - skin: RenEyesClosed
+            seconds: 0.23
+    - MioMouth.loop:
+        steps:
+          - skin: MioMouthOpen
+            seconds: 0.14
+          - skin: MioMouthClosed
+            seconds: 0.14
+    - Mio.say:
+        lineId: answeringLight
+        styles:
+          - MioSpeech
+        waitFor: advance
+    - MioMouth.setSkin: MioMouthClosed
+cover:
+  backdrop: Junction

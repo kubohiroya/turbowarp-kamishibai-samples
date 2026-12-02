@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "builder": {
+    "package": "@kubohiroya/turbowarp-kamishibai-app",
+    "version": "3.2.5",
+    "source": "npm:@kubohiroya/turbowarp-kamishibai-app@3.2.5",
+    "commit": "6107ce0e62c32297337f4fde803aaec66c2cea14"
+  },
+  "sb3Toolchain": {
+    "package": "@kubohiroya/sb3-toolchain",
+    "version": "0.28.0",
+    "source": "^0.28.0"
+  },
+  "storyDate": {
+    "value": "2026-08-16",
+    "contentSha256": "9f475435aa3db67c7327543c0f47252e1233b3fe7c401444ce128360075bffb3"
+  },
+  "parentStory": {
+    "name": "urashima",
+    "config": {
+      "path": "../../packages/turbowarp-kamishibai-samples-urashima-3/sample.config.json",
+      "size": 2421,
+      "sha256": "f0a4f1317cf5a866aa1fa9b1eab118a39fa5448218d07f1c123b3474ffdf78c3"
+    },
+    "sourceScript": {
+      "path": "../../packages/turbowarp-kamishibai-samples-urashima-3/source.txt",
+      "size": 10379,
+      "sha256": "69fe790ef79233822d5b7d5ea023ffcf8c19bbbc8c4a8664b47af6b6837f9f6d"
+    },
+    "assetManifest": {
+      "path": "../../packages/turbowarp-kamishibai-samples-urashima-3/assets.lock.json",
+      "size": 22861,
+      "sha256": "6d4f3f246c6b8591baed457afa596d2bcf9cf06e0642e370180ac581bb1fc14e"
+    },
+    "baseSb3": {
+      "path": "../urashima/base/kamishibai.sb3",
+      "size": 915907,
+      "sha256": "117917bd4a1e2d16020500427655e4da8c166e77be9a748d88a23b880f443b9b"
+    }
+  },
+  "configuration": {
+    "path": "sample.config.json",
+    "size": 3387,
+    "sha256": "9348f5fbe2f87b4c646673c63b604a85323c48b088838e0812afb728bcae099a"
+  },
+  "projectAssets": {
+    "manifest": {
+      "path": "project-assets.yml",
+      "size": 428,
+      "sha256": "72b55d5fb150133e3261d55cbcc056df3a5abe4df8c6d34cf20983bc13416600"
+    },
+    "files": [
+      {
+        "id": "Princess",
+        "kind": "costume",
+        "target": "Princess",
+        "license": "CC-BY-SA-4.0: ../../resources/20260801/LICENSES.md",
+        "source": {
+          "path": "assets/Princess-720.png",
+          "size": 92889,
+          "sha256": "aefb045b41322faf9dc2c8117141362206ff5dcfcf6ef9b660c3f2709ab5a178"
+        }
+      }
+    ]
+  },
+  "output": {
+    "outputName": "my-urashima",
+    "sb3": {
+      "filename": "my-urashima.sb3",
+      "sha256": "467bed0e958e54a79674684b9745aaebbfb32f4ce298821a89618da1c42865e3",
+      "size": 9883609
+    },
+    "script": {
+      "filename": "my-urashima.txt",
+      "sha256": "c0f4e2b284df744f8e55fc01197cd19db45780400c8dcc824f300b7390d4129b",
+      "size": 8522
+    },
+    "manifest": {
+      "filename": "my-urashima.manifest.json",
+      "size": 30169,
+      "sha256": "fe88263475b65937cdf346b46285df4eb7cae5a0cfd9143633952ad015e37b5e"
+    }
+  }
+}

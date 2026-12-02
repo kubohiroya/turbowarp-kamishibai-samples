@@ -1,0 +1,621 @@
+# Generated from story-text.json by prepare.mjs.
+scenes:
+  tea:
+    - forEach:
+        as: layout
+        items:
+          - mode: Bottom
+            backdrop: TeaBottom
+            WallShadows_x: 0
+            WallShadows_y: 33
+            WallShadows_scale: 81.66666666666667
+            WallShadows_shadowX: 1.4
+            WallShadows_shadowY: 33.6
+            Andon_x: -26.133333333333333
+            Andon_y: -22.778165639972613
+            Andon_scale: 18.110882956878854
+            Hachi_x: -66.55833333333334
+            Hachi_y: 12.245117845117846
+            Hachi_scale: 44.95791245791246
+            Kichi_x: -124.13333333333333
+            Kichi_y: -7.9170200235571215
+            Kichi_scale: 39.823321554770324
+            Matsu_x: 28.175
+            Matsu_y: 2.783333333333335
+            Matsu_scale: 46.59803921568627
+            Kuma_x: 132.3
+            Kuma_y: -2.933333333333323
+            Kuma_scale: 44.6764705882353
+            EmptyTray_x: 95.14166666666667
+            EmptyTray_y: -97.25833333333333
+            EmptyTray_scale: 25.07309941520468
+          - mode: Left
+            backdrop: TeaLeft
+            WallShadows_x: 48
+            WallShadows_y: 0
+            WallShadows_scale: 80
+            WallShadows_shadowX: 49.4
+            WallShadows_shadowY: 0.6
+            Andon_x: 22.4
+            Andon_y: -54.63983572895277
+            Andon_scale: 17.74127310061602
+            Hachi_x: -17.200000000000003
+            Hachi_y: -20.33131313131313
+            Hachi_scale: 44.04040404040404
+            Kichi_x: -73.60000000000001
+            Kichi_y: -40.08197879858657
+            Kichi_scale: 39.01060070671379
+            Matsu_x: 75.6
+            Matsu_y: -29.6
+            Matsu_scale: 45.64705882352941
+            Kuma_x: 177.6
+            Kuma_y: -35.19999999999999
+            Kuma_scale: 43.76470588235295
+            EmptyTray_x: 141.2
+            EmptyTray_y: -127.60000000000001
+            EmptyTray_scale: 24.56140350877193
+          - mode: Full
+            backdrop: TeaLayered
+            WallShadows_x: 0
+            WallShadows_y: 0
+            WallShadows_scale: 100
+            WallShadows_shadowX: 1.4
+            WallShadows_shadowY: 0.6
+            Andon_x: -32
+            Andon_y: -68.29979466119096
+            Andon_scale: 22.176591375770023
+            Hachi_x: -81.5
+            Hachi_y: -25.41414141414141
+            Hachi_scale: 55.05050505050505
+            Kichi_x: -152
+            Kichi_y: -50.10247349823321
+            Kichi_scale: 48.76325088339223
+            Matsu_x: 34.5
+            Matsu_y: -37
+            Matsu_scale: 57.05882352941176
+            Kuma_x: 162
+            Kuma_y: -43.999999999999986
+            Kuma_scale: 54.70588235294118
+            EmptyTray_x: 116.5
+            EmptyTray_y: -159.5
+            EmptyTray_scale: 30.701754385964914
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+              then:
+                - stage: { ref: layout.backdrop }
+                - WallShadows.show:
+                    skin: WallShadowsTea
+                    x: { ref: layout.WallShadows_x }
+                    y: { ref: layout.WallShadows_y }
+                    scale: { ref: layout.WallShadows_scale }
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: { ref: layout.WallShadows_shadowX }
+                      y: { ref: layout.WallShadows_shadowY }
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonTea
+                    x: { ref: layout.Andon_x }
+                    y: { ref: layout.Andon_y }
+                    scale: { ref: layout.Andon_scale }
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiTea
+                    x: { ref: layout.Hachi_x }
+                    y: { ref: layout.Hachi_y }
+                    scale: { ref: layout.Hachi_scale }
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiTea
+                    x: { ref: layout.Kichi_x }
+                    y: { ref: layout.Kichi_y }
+                    scale: { ref: layout.Kichi_scale }
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuTea
+                    x: { ref: layout.Matsu_x }
+                    y: { ref: layout.Matsu_y }
+                    scale: { ref: layout.Matsu_scale }
+                - Matsu.setLayer: front
+                - Kuma.show:
+                    skin: KumaTea
+                    x: { ref: layout.Kuma_x }
+                    y: { ref: layout.Kuma_y }
+                    scale: { ref: layout.Kuma_scale }
+                - Kuma.setLayer: front
+                - EmptyTray.show:
+                    skin: EmptyTrayTea
+                    x: { ref: layout.EmptyTray_x }
+                    y: { ref: layout.EmptyTray_y }
+                    scale: { ref: layout.EmptyTray_scale }
+                - EmptyTray.setLayer: front
+    - wait: 2
+    - forEach:
+        as: cue
+        items:
+          - text: |-
+              松つぁんは、口のはしのあんこをぬぐい、
+              いかにも困った顔で、両手を広げます。
+            kind: narration
+            seconds: 8
+            verticalSkin: Vertical6Line2
+            cardSeconds: 3.4
+            remainingSeconds: 4.6
+            line1_text: |-
+              松つぁんは、口のはしのあんこをぬぐい、
+              いかにも困った顔で、両手を広げます。
+            line1_x: 0
+            line1_y: 0
+            line1_seconds: 8
+            line1_style: teaMatsu
+          - text: 松「そうさなあ。今はここらで……」
+            kind: dialogue
+            seconds: 5
+            verticalSkin: Vertical6Line3
+            cardSeconds: 2.4
+            remainingSeconds: 2.6
+            line1_text: そうさなあ。今はここらで……
+            line1_x: 52
+            line1_y: 66
+            line1_seconds: 5
+            line1_style: teaMatsu
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+              then:
+                - if:
+                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 130
+                          scale: 100
+                      - Caption.setLayer: front
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: narration
+                      - wait: { ref: cue.seconds }
+                      - Caption.hide: {}
+                    else:
+                      - Voice.show:
+                          skin: VoiceBlank
+                          x: { ref: cue.line1_x }
+                          y: { ref: cue.line1_y }
+                          scale: 100
+                      - Voice.say:
+                          text: { ref: cue.line1_text }
+                          seconds: { ref: cue.line1_seconds }
+                          styles:
+                            - { ref: cue.line1_style }
+                          waitFor: advance
+                      - Voice.hide: {}
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+                    then:
+                      - WallShadows.hide: {}
+                      - Andon.hide: {}
+                      - Hachi.hide: {}
+                      - Kichi.hide: {}
+                      - Matsu.hide: {}
+                      - Kuma.hide: {}
+                      - EmptyTray.hide: {}
+                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - Caption.setText:
+                          text: { ref: cue.text }
+                          style: intertitle
+                      - wait: { ref: cue.cardSeconds }
+                      - Caption.hide: {}
+                      - stage: TeaLayered
+                      - WallShadows.show:
+                          skin: WallShadowsTea
+                          x: 0
+                          y: 0
+                          scale: 100
+                      - WallShadows.setLayer: front
+                      - WallShadows.setTransparency: 0
+                      - WallShadows.animate:
+                          to:
+                            x: 1.4
+                            y: 0.6
+                            transparency: 22
+                          seconds: 3.2
+                          easing: easeInOut
+                          repeat: 20
+                          alternate: true
+                          background: true
+                      - Andon.show:
+                          skin: AndonTea
+                          x: -32
+                          y: -68.29979466119096
+                          scale: 22.176591375770023
+                      - Andon.setLayer: front
+                      - Hachi.show:
+                          skin: HachiTea
+                          x: -81.5
+                          y: -25.41414141414141
+                          scale: 55.05050505050505
+                      - Hachi.setLayer: front
+                      - Kichi.show:
+                          skin: KichiTea
+                          x: -152
+                          y: -50.10247349823321
+                          scale: 48.76325088339223
+                      - Kichi.setLayer: front
+                      - Matsu.show:
+                          skin: MatsuTea
+                          x: 34.5
+                          y: -37
+                          scale: 57.05882352941176
+                      - Matsu.setLayer: front
+                      - Kuma.show:
+                          skin: KumaTea
+                          x: 162
+                          y: -43.999999999999986
+                          scale: 54.70588235294118
+                      - Kuma.setLayer: front
+                      - EmptyTray.show:
+                          skin: EmptyTrayTea
+                          x: 116.5
+                          y: -159.5
+                          scale: 30.701754385964914
+                      - EmptyTray.setLayer: front
+                      - wait: { ref: cue.remainingSeconds }
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                          then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: -146
+                                scale: 100
+                            - Caption.setText:
+                                text: { ref: cue.text }
+                                style: { ref: cue.kind }
+                          else:
+                            - if:
+                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                                then:
+                                  - Caption.show:
+                                      skin: { ref: cue.verticalSkin }
+                                      x: -192
+                                      y: 0
+                                      scale: 100
+                                else: []
+                      - wait: { ref: cue.seconds }
+                      - if:
+                          condition:
+                            any:
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.hide: {}
+    - forEach:
+        as: layout
+        items:
+          - mode: Bottom
+            Tea_x: 11.433333333333334
+            Tea_y: -75.20833333333333
+            Tea_scale: 13.691176470588232
+          - mode: Left
+            Tea_x: 59.2
+            Tea_y: -106
+            Tea_scale: 13.411764705882351
+          - mode: Full
+            Tea_x: 14
+            Tea_y: -132.5
+            Tea_scale: 16.76470588235294
+        do:
+          - if:
+              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+              then:
+                - Tea.show:
+                    skin: TeaTea
+                    x: { ref: layout.Tea_x }
+                    y: { ref: layout.Tea_y }
+                    scale: { ref: layout.Tea_scale }
+                - Tea.setLayer: front
+    - wait: 0.2
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Voice.show:
+              skin: VoiceBlank
+              x: 52
+              y: 66
+              scale: 100
+          - Voice.say:
+              text: 熱いお茶が、一杯こわい
+              seconds: 8
+              styles:
+                - teaMatsu
+              waitFor: advance
+          - Voice.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - WallShadows.hide: {}
+                - Andon.hide: {}
+                - Hachi.hide: {}
+                - Kichi.hide: {}
+                - Matsu.hide: {}
+                - Kuma.hide: {}
+                - Tea.hide: {}
+                - EmptyTray.hide: {}
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    text: 松「熱いお茶が、一杯こわい」
+                    style: intertitle
+                - wait: 2.4
+                - Caption.hide: {}
+                - stage: TeaLayered
+                - WallShadows.show:
+                    skin: WallShadowsTea
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonTea
+                    x: -32
+                    y: -68.29979466119096
+                    scale: 22.176591375770023
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiTea
+                    x: -81.5
+                    y: -25.41414141414141
+                    scale: 55.05050505050505
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiTea
+                    x: -152
+                    y: -50.10247349823321
+                    scale: 48.76325088339223
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuTea
+                    x: 34.5
+                    y: -37
+                    scale: 57.05882352941176
+                - Matsu.setLayer: front
+                - Kuma.show:
+                    skin: KumaTea
+                    x: 162
+                    y: -43.999999999999986
+                    scale: 54.70588235294118
+                - Kuma.setLayer: front
+                - Tea.show:
+                    skin: TeaTea
+                    x: 14
+                    y: -132.5
+                    scale: 16.76470588235294
+                - Tea.setLayer: front
+                - EmptyTray.show:
+                    skin: EmptyTrayTea
+                    x: 116.5
+                    y: -159.5
+                    scale: 30.701754385964914
+                - EmptyTray.setLayer: front
+                - wait: 5.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -146
+                          scale: 100
+                      - Caption.setText:
+                          text: 松「熱いお茶が、一杯こわい」
+                          style: dialogue
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.show:
+                                skin: Vertical6Line4
+                                x: -192
+                                y: 0
+                                scale: 100
+                          else: []
+                - wait: 8
+                - if:
+                    condition:
+                      any:
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                    then:
+                      - Caption.hide: {}
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Caption.show:
+              skin: CaptionBlank
+              x: 0
+              y: 130
+              scale: 100
+          - Caption.setLayer: front
+          - Caption.setText:
+              text: |-
+                長屋に笑い声がひびいて、
+                湯のみの湯気が、ほそくのぼりました。
+              style: narration
+          - wait: 8
+          - Caption.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - WallShadows.hide: {}
+                - Andon.hide: {}
+                - Hachi.hide: {}
+                - Kichi.hide: {}
+                - Matsu.hide: {}
+                - Kuma.hide: {}
+                - Tea.hide: {}
+                - EmptyTray.hide: {}
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    text: |-
+                      長屋に笑い声がひびいて、
+                      湯のみの湯気が、ほそくのぼりました。
+                    style: intertitle
+                - wait: 3.4
+                - Caption.hide: {}
+                - stage: TeaLayered
+                - WallShadows.show:
+                    skin: WallShadowsTea
+                    x: 0
+                    y: 0
+                    scale: 100
+                - WallShadows.setLayer: front
+                - WallShadows.setTransparency: 0
+                - WallShadows.animate:
+                    to:
+                      x: 1.4
+                      y: 0.6
+                      transparency: 22
+                    seconds: 3.2
+                    easing: easeInOut
+                    repeat: 20
+                    alternate: true
+                    background: true
+                - Andon.show:
+                    skin: AndonTea
+                    x: -32
+                    y: -68.29979466119096
+                    scale: 22.176591375770023
+                - Andon.setLayer: front
+                - Hachi.show:
+                    skin: HachiTea
+                    x: -81.5
+                    y: -25.41414141414141
+                    scale: 55.05050505050505
+                - Hachi.setLayer: front
+                - Kichi.show:
+                    skin: KichiTea
+                    x: -152
+                    y: -50.10247349823321
+                    scale: 48.76325088339223
+                - Kichi.setLayer: front
+                - Matsu.show:
+                    skin: MatsuTea
+                    x: 34.5
+                    y: -37
+                    scale: 57.05882352941176
+                - Matsu.setLayer: front
+                - Kuma.show:
+                    skin: KumaTea
+                    x: 162
+                    y: -43.999999999999986
+                    scale: 54.70588235294118
+                - Kuma.setLayer: front
+                - Tea.show:
+                    skin: TeaTea
+                    x: 14
+                    y: -132.5
+                    scale: 16.76470588235294
+                - Tea.setLayer: front
+                - EmptyTray.show:
+                    skin: EmptyTrayTea
+                    x: 116.5
+                    y: -159.5
+                    scale: 30.701754385964914
+                - EmptyTray.setLayer: front
+                - wait: 4.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -146
+                          scale: 100
+                      - Caption.setText:
+                          text: |-
+                            長屋に笑い声がひびいて、
+                            湯のみの湯気が、ほそくのぼりました。
+                          style: narration
+                    else:
+                      - if:
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                          then:
+                            - Caption.show:
+                                skin: Vertical6Line5
+                                x: -192
+                                y: 0
+                                scale: 100
+                          else: []
+                - wait: 8
+                - if:
+                    condition:
+                      any:
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                    then:
+                      - Caption.hide: {}
+    - wait: 3
+    - broadcastMessageAndWait: manjuPoseFinish
+    - WallShadows.hide: {}
+    - Andon.hide: {}
+    - Hachi.hide: {}
+    - Kichi.hide: {}
+    - Matsu.hide: {}
+    - Kuma.hide: {}
+    - Tea.hide: {}
+    - EmptyTray.hide: {}
+    - stage: Intertitle
+    - Caption.show:
+        skin: CaptionBlank
+        x: 0
+        y: 0
+        scale: 100
+    - Caption.setText:
+        text: |-
+          音楽
+          One Croquette Riddim
+          by irieweb537 via Pixabay
+        style: credits
+    - wait: 3.2
+    - broadcastMessageAndWait: manjuMusicFinish
+    - Caption.hide: {}

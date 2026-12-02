@@ -1,0 +1,45 @@
+kamishibai: "4.0"
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
+assets:
+  DialogueNextA: {kind: image, file: next-a.svg}
+  DialogueNextB: {kind: image, file: next-b.svg}
+  Desk: {kind: backdrop, file: backdrop.svg}
+  GuideIdle: {kind: costume, target: ガイド, file: guide.svg}
+  Star: {kind: costume, target: ほし, file: practice.svg}
+actors:
+  ガイド: GuideIdle
+  ほし: Star
+bubbleStyles:
+  Dialogue:
+    textStyle: default
+    visualStyle: NORMAL
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
+
+scenes:
+  tour:
+    - stage: Desk
+    - ほし.show: {skin: Star, x: 170, y: -110, scale: 80}
+    - ガイド.show: {skin: GuideIdle, x: -150, y: -60, scale: 100}
+    - ガイド.say: {text: こんにちは！, seconds: 8, styles: [Dialogue], waitFor: advance}
+    - ガイド.say: {text: エディターをたんけんしよう, seconds: 8, styles: [Dialogue], waitFor: advance}
+    - ガイド.say: {text: Enterキーで、はやくすすむよ, seconds: 8, styles: [Dialogue], waitFor: advance}
+    - broadcastMessageAndWait: "案内:スプライト一覧"
+    - ガイド.say: {text: よくできたね！, seconds: 8, styles: [Dialogue], waitFor: advance}
+    - ガイド.say: {text: スプライトは、あそこにならぶよ, seconds: 8, styles: [Dialogue], waitFor: advance}
+    - broadcastMessageAndWait: "案内:コード"
+    - ガイド.say: {text: すごい！ブロックをうごかせたね, seconds: 8, styles: [Dialogue], waitFor: advance}
+    - ガイド.say: {text: コードは、あそこでつくるよ, seconds: 8, styles: [Dialogue], waitFor: advance}
+    - broadcastMessageAndWait: "案内:次の教材"
+    - ガイド.say: {text: みぎしたのボタンをおすと, seconds: 8, styles: [Dialogue], waitFor: advance}
+    - ガイド.say: {text: つぎのたんけんへすすめるよ, seconds: 8, styles: [Dialogue], waitFor: advance}

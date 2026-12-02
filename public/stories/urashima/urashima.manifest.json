@@ -1,0 +1,838 @@
+{
+  "formatVersion": 2,
+  "builder": {
+    "package": "@kubohiroya/turbowarp-kamishibai-app",
+    "version": "3.2.5"
+  },
+  "profile": "player",
+  "inputs": {
+    "assetManifest": {
+      "filename": "assets.lock.json",
+      "sha256": "6d4f3f246c6b8591baed457afa596d2bcf9cf06e0642e370180ac581bb1fc14e"
+    },
+    "baseSb3": {
+      "filename": "kamishibai.sb3",
+      "sha256": "117917bd4a1e2d16020500427655e4da8c166e77be9a748d88a23b880f443b9b"
+    },
+    "sourceScript": {
+      "filename": "source.txt",
+      "sha256": "69fe790ef79233822d5b7d5ea023ffcf8c19bbbc8c4a8664b47af6b6837f9f6d"
+    }
+  },
+  "outputName": "urashima",
+  "script": {
+    "mode": "embedded",
+    "embeddedVariableId": "tmposeEmbeddedScript",
+    "size": 8729,
+    "sha256": "584b84fc5550c401839002aed0f6fe2d0cc2ac41971926f36ed2589a8132f93a"
+  },
+  "assets": [
+    {
+      "name": "Urashima-walk-1",
+      "inputUri": "file:assets/images/9a8cf053f6169ea9b530a852ab62c5a0.png",
+      "resolvedUri": "file:assets/images/9a8cf053f6169ea9b530a852ab62c5a0.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-walk-1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 13593,
+      "sha256": "617bdabd94e214551ce06b32acc67e5fb3eeb77b84e1c56b9a445f79e79f2919",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "9a8cf053f6169ea9b530a852ab62c5a0",
+        "filename": "9a8cf053f6169ea9b530a852ab62c5a0.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-help-1",
+      "inputUri": "file:assets/images/5addf20c0b4eaaffaf25b43f89aacbe6.png",
+      "resolvedUri": "file:assets/images/5addf20c0b4eaaffaf25b43f89aacbe6.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-help-1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 10478,
+      "sha256": "25e456aa5cd6e9113957823ccee38860a599b3d74f226fde90f22b0e00abd8c0",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "5addf20c0b4eaaffaf25b43f89aacbe6",
+        "filename": "5addf20c0b4eaaffaf25b43f89aacbe6.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-dance-1",
+      "inputUri": "file:assets/images/d2823262fff990e461b9949e365d69e7.png",
+      "resolvedUri": "file:assets/images/d2823262fff990e461b9949e365d69e7.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-dance-1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 12239,
+      "sha256": "e6336bf7dbc733f116d93af5cafd0818f4aa30d9bb7c8ee967779f1d8c940389",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "d2823262fff990e461b9949e365d69e7",
+        "filename": "d2823262fff990e461b9949e365d69e7.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-dance-2",
+      "inputUri": "file:assets/images/6e5100ae8618327d33dd25283b9538f5.png",
+      "resolvedUri": "file:assets/images/6e5100ae8618327d33dd25283b9538f5.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-dance-2",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 15558,
+      "sha256": "45e616158d384f96c6412d2d562e043648c2708f718590a81e7639d70911b4b7",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "6e5100ae8618327d33dd25283b9538f5",
+        "filename": "6e5100ae8618327d33dd25283b9538f5.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-ride-1",
+      "inputUri": "file:assets/images/ce4422b05e0ecb3983a54bb7f6cff375.png",
+      "resolvedUri": "file:assets/images/ce4422b05e0ecb3983a54bb7f6cff375.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-ride-1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 12168,
+      "sha256": "10c13758106a7644d23d582b964077f8fa13701197c4035bd15a1ce756a0ae14",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "ce4422b05e0ecb3983a54bb7f6cff375",
+        "filename": "ce4422b05e0ecb3983a54bb7f6cff375.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-ride-2",
+      "inputUri": "file:assets/images/5d3b41e97d0e31d26ab923deafe6664d.png",
+      "resolvedUri": "file:assets/images/5d3b41e97d0e31d26ab923deafe6664d.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-ride-2",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 14602,
+      "sha256": "34c0369665944b8f1682ac20eac7af5af6f02b1c5c1b510b5fa0fe5cf44fc86f",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "5d3b41e97d0e31d26ab923deafe6664d",
+        "filename": "5d3b41e97d0e31d26ab923deafe6664d.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-box-1",
+      "inputUri": "file:assets/images/f937d1f9c7834e9523c54d4eb501eb34.png",
+      "resolvedUri": "file:assets/images/f937d1f9c7834e9523c54d4eb501eb34.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-box-1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 9324,
+      "sha256": "6c7287266f1bc13b681e8c9d584499c3d90cacb3c246658a127f6ca539ecee2b",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "f937d1f9c7834e9523c54d4eb501eb34",
+        "filename": "f937d1f9c7834e9523c54d4eb501eb34.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-box-2",
+      "inputUri": "file:assets/images/0ebda7a9a60220820caad99718852f63.png",
+      "resolvedUri": "file:assets/images/0ebda7a9a60220820caad99718852f63.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-box-2",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 9244,
+      "sha256": "098cae109cfa0d5558dd9c113b57d22e456cf7f6337400327dc9fa117695ac3c",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "0ebda7a9a60220820caad99718852f63",
+        "filename": "0ebda7a9a60220820caad99718852f63.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-surprised",
+      "inputUri": "file:assets/images/2f2c5e8a10a5e8ea162340c44d8c64cc.png",
+      "resolvedUri": "file:assets/images/2f2c5e8a10a5e8ea162340c44d8c64cc.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-surprised",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 10737,
+      "sha256": "a73266d1025547d4376cf52aeb60417bdd3bfd6403c3a66ff57ac1eb4b9b17f9",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "2f2c5e8a10a5e8ea162340c44d8c64cc",
+        "filename": "2f2c5e8a10a5e8ea162340c44d8c64cc.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-open-1",
+      "inputUri": "file:assets/images/34dc7c981812db18f26fae2d7c4a3032.png",
+      "resolvedUri": "file:assets/images/34dc7c981812db18f26fae2d7c4a3032.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-open-1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 9683,
+      "sha256": "7972c734cc8ea4ad311f27ac791db40b39b1e6f52fabc1aeac559649af5142bc",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "34dc7c981812db18f26fae2d7c4a3032",
+        "filename": "34dc7c981812db18f26fae2d7c4a3032.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-open-2",
+      "inputUri": "file:assets/images/5ce0a5f82c1a73d33c37ed75283799d9.png",
+      "resolvedUri": "file:assets/images/5ce0a5f82c1a73d33c37ed75283799d9.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-open-2",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 9620,
+      "sha256": "7b535a0150195b626f333adfe8d24f86241d8cea219a944709f1da0e9544859f",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "5ce0a5f82c1a73d33c37ed75283799d9",
+        "filename": "5ce0a5f82c1a73d33c37ed75283799d9.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-open-3",
+      "inputUri": "file:assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png",
+      "resolvedUri": "file:assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-open-3",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 13262,
+      "sha256": "f1fc1cc85ae6906be7ca012608271447e72c6f93261e3923680b95e2978688fc",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "3ee01b9e5d5cfa4c7a0962a787952539",
+        "filename": "3ee01b9e5d5cfa4c7a0962a787952539.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-old-1",
+      "inputUri": "file:assets/images/55e6e813b850dcdaa5048d1adf23445b.png",
+      "resolvedUri": "file:assets/images/55e6e813b850dcdaa5048d1adf23445b.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-old-1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 13793,
+      "sha256": "ba2bb29fd7bb878ba8263a2efaf8fcf135fb82e88291856ffe71b82c1f192c63",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "55e6e813b850dcdaa5048d1adf23445b",
+        "filename": "55e6e813b850dcdaa5048d1adf23445b.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Urashima-old-2",
+      "inputUri": "file:assets/images/04b206e9ecf2c990d9f440612578406c.png",
+      "resolvedUri": "file:assets/images/04b206e9ecf2c990d9f440612578406c.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Urashima-old-2",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 10885,
+      "sha256": "fc29da869e0f61649002eba831295ce2f5d58a9184f2a7045ab86f8ae3ec83e0",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "04b206e9ecf2c990d9f440612578406c",
+        "filename": "04b206e9ecf2c990d9f440612578406c.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Turtle",
+      "inputUri": "file:assets/images/b556a0d2cffad420a17b8ebecfae6548.png",
+      "resolvedUri": "file:assets/images/b556a0d2cffad420a17b8ebecfae6548.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Turtle",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 12971,
+      "sha256": "5a0453a5fa35ce55ad7ba06122e983432d8c796af6fb88860a76e46ef90d3cfa",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "b556a0d2cffad420a17b8ebecfae6548",
+        "filename": "b556a0d2cffad420a17b8ebecfae6548.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Princess",
+      "inputUri": "file:assets/images/93498a96129dbd581f52776ab23a0a46.png",
+      "resolvedUri": "file:assets/images/93498a96129dbd581f52776ab23a0a46.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Princess",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 19175,
+      "sha256": "32cdf83c7f1040828e3d44df10ddc84b6cad4ea67ade28772862c21b91f56311",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "93498a96129dbd581f52776ab23a0a46",
+        "filename": "93498a96129dbd581f52776ab23a0a46.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Fish1",
+      "inputUri": "file:assets/images/ecb9fee0c3fd0360315be4d364b7172a.png",
+      "resolvedUri": "file:assets/images/ecb9fee0c3fd0360315be4d364b7172a.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Fish1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 8374,
+      "sha256": "af282da46052d1c636c833e7e76c58f8db98faa0b2faa1db8e759d62a8426118",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "ecb9fee0c3fd0360315be4d364b7172a",
+        "filename": "ecb9fee0c3fd0360315be4d364b7172a.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Fish2",
+      "inputUri": "file:assets/images/ffacdc18383a2965ed75755fd74ace0e.png",
+      "resolvedUri": "file:assets/images/ffacdc18383a2965ed75755fd74ace0e.png",
+      "kind": "costume",
+      "target": "Actor",
+      "sb3Name": "Fish2",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 9971,
+      "sha256": "fb97ee812f53d0859af6bdd0a0989c047f8e00651b84f87ad895ff8c7939d3de",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "ffacdc18383a2965ed75755fd74ace0e",
+        "filename": "ffacdc18383a2965ed75755fd74ace0e.png",
+        "reference": "costume:Actor"
+      }
+    },
+    {
+      "name": "Beach1",
+      "inputUri": "file:assets/images/eb776c9010f3e8cb37c996ed28ced040.png",
+      "resolvedUri": "file:assets/images/eb776c9010f3e8cb37c996ed28ced040.png",
+      "kind": "backdrop",
+      "target": "@stage",
+      "sb3Name": "Beach1",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 1451811,
+      "sha256": "d16403cbed2b8d931dd7ad4cf2328cfdc0ad52e7ae888824ba7dd4d128438fe9",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "eb776c9010f3e8cb37c996ed28ced040",
+        "filename": "eb776c9010f3e8cb37c996ed28ced040.png",
+        "reference": "backdrop:Beach1"
+      }
+    },
+    {
+      "name": "Beach2",
+      "inputUri": "file:assets/images/a3989cb8ade50e902eca361fb039eb9e.png",
+      "resolvedUri": "file:assets/images/a3989cb8ade50e902eca361fb039eb9e.png",
+      "kind": "backdrop",
+      "target": "@stage",
+      "sb3Name": "Beach2",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 1237457,
+      "sha256": "224f2cf4d6a384bb6f48a3e0725536a2d329adc6c50d1c3573dc9555fbe6117c",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "a3989cb8ade50e902eca361fb039eb9e",
+        "filename": "a3989cb8ade50e902eca361fb039eb9e.png",
+        "reference": "backdrop:Beach2"
+      }
+    },
+    {
+      "name": "Ocean",
+      "inputUri": "file:assets/images/f17a928d2b84a862897355d764b27ea7.png",
+      "resolvedUri": "file:assets/images/f17a928d2b84a862897355d764b27ea7.png",
+      "kind": "backdrop",
+      "target": "@stage",
+      "sb3Name": "Ocean",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 1484573,
+      "sha256": "daee38b7bc3dc3ba24d336cd33b44443200e154f1546fd3332bd01871f5759b5",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "f17a928d2b84a862897355d764b27ea7",
+        "filename": "f17a928d2b84a862897355d764b27ea7.png",
+        "reference": "backdrop:Ocean"
+      }
+    },
+    {
+      "name": "Dragon Castle",
+      "inputUri": "file:assets/images/cb0680dde39f37183cf6a036c1ba9d84.png",
+      "resolvedUri": "file:assets/images/cb0680dde39f37183cf6a036c1ba9d84.png",
+      "kind": "backdrop",
+      "target": "@stage",
+      "sb3Name": "Dragon Castle",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 1611867,
+      "sha256": "5107c938d825f45d04a37943ae49b3767e6d26e80efc054eb1fe9423dde3ca29",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "cb0680dde39f37183cf6a036c1ba9d84",
+        "filename": "cb0680dde39f37183cf6a036c1ba9d84.png",
+        "reference": "backdrop:Dragon Castle"
+      }
+    },
+    {
+      "name": "Smoke",
+      "inputUri": "file:assets/images/93393d4256c7651095f509e7beede6f7.png",
+      "resolvedUri": "file:assets/images/93393d4256c7651095f509e7beede6f7.png",
+      "kind": "backdrop",
+      "target": "@stage",
+      "sb3Name": "Smoke",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 575791,
+      "sha256": "7227b4957a3bc3a67648fcfde4f390b1a9524c0d461bccdbfced0c7868d3e4c0",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "93393d4256c7651095f509e7beede6f7",
+        "filename": "93393d4256c7651095f509e7beede6f7.png",
+        "reference": "backdrop:Smoke"
+      }
+    },
+    {
+      "name": "End",
+      "inputUri": "file:assets/images/47a3f4dc8ef6daef91623e54ee109cd9.png",
+      "resolvedUri": "file:assets/images/47a3f4dc8ef6daef91623e54ee109cd9.png",
+      "kind": "backdrop",
+      "target": "@stage",
+      "sb3Name": "End",
+      "contentType": "image/png",
+      "dataFormat": "png",
+      "size": 972749,
+      "sha256": "728ac621230d821f2183815c89c391a8eb6a7c24ad250502ff5080e7b0c1f114",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "47a3f4dc8ef6daef91623e54ee109cd9",
+        "filename": "47a3f4dc8ef6daef91623e54ee109cd9.png",
+        "reference": "backdrop:End"
+      }
+    },
+    {
+      "name": "Guitar Chords2",
+      "inputUri": "file:assets/sounds/b3dde1b18eefc1b833889cfb0166347e.mp3",
+      "resolvedUri": "file:assets/sounds/b3dde1b18eefc1b833889cfb0166347e.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Guitar Chords2",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 117072,
+      "sha256": "2d952f8112d1a2320f5933f7450ac46f38a40341d4f79cd26f725ae5c390746a",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "b3dde1b18eefc1b833889cfb0166347e",
+        "filename": "b3dde1b18eefc1b833889cfb0166347e.mp3",
+        "reference": "sound:@stage:Guitar Chords2"
+      }
+    },
+    {
+      "name": "Rip",
+      "inputUri": "file:assets/sounds/edef7e21a863bd400323a8a84359724b.mp3",
+      "resolvedUri": "file:assets/sounds/edef7e21a863bd400323a8a84359724b.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Rip",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 10075,
+      "sha256": "b3d2d269e571ca28bb5a0130e6521423a1add7f6ca0abd0de44274a2db7fc297",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "edef7e21a863bd400323a8a84359724b",
+        "filename": "edef7e21a863bd400323a8a84359724b.mp3",
+        "reference": "sound:@stage:Rip"
+      }
+    },
+    {
+      "name": "Squish Pop",
+      "inputUri": "file:assets/sounds/ff3775a2cc22c7c87eb8b851ed650efe.mp3",
+      "resolvedUri": "file:assets/sounds/ff3775a2cc22c7c87eb8b851ed650efe.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Squish Pop",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 8403,
+      "sha256": "e0b8aea723012ae42ed88d1f28b2413dac4eeae8f074c8caf4f5dd05d38d08d2",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "ff3775a2cc22c7c87eb8b851ed650efe",
+        "filename": "ff3775a2cc22c7c87eb8b851ed650efe.mp3",
+        "reference": "sound:@stage:Squish Pop"
+      }
+    },
+    {
+      "name": "Squeaky Toy",
+      "inputUri": "file:assets/sounds/439f8657b1cb684019a48463e05efa8b.mp3",
+      "resolvedUri": "file:assets/sounds/439f8657b1cb684019a48463e05efa8b.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Squeaky Toy",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 8403,
+      "sha256": "1b90fdb3898da8828d28ac77aca24404901d074fc62ad250c98ca4d995ad16b2",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "439f8657b1cb684019a48463e05efa8b",
+        "filename": "439f8657b1cb684019a48463e05efa8b.mp3",
+        "reference": "sound:@stage:Squeaky Toy"
+      }
+    },
+    {
+      "name": "Jump",
+      "inputUri": "file:assets/sounds/02283e47a05e37d03a26eda444f331aa.mp3",
+      "resolvedUri": "file:assets/sounds/02283e47a05e37d03a26eda444f331aa.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Jump",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 6313,
+      "sha256": "ed9b0ce39b080a49f792de76774326a586676f67d0b180b4833ff79c09222935",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "02283e47a05e37d03a26eda444f331aa",
+        "filename": "02283e47a05e37d03a26eda444f331aa.mp3",
+        "reference": "sound:@stage:Jump"
+      }
+    },
+    {
+      "name": "Odesong",
+      "inputUri": "file:assets/sounds/94a18e35af30d118a139d0394d38f32d.mp3",
+      "resolvedUri": "file:assets/sounds/94a18e35af30d118a139d0394d38f32d.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Odesong",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 155524,
+      "sha256": "4e4ce55aa96a44893573cddb4a458b3513f8de1c336639c815469abca4c869b7",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "94a18e35af30d118a139d0394d38f32d",
+        "filename": "94a18e35af30d118a139d0394d38f32d.mp3",
+        "reference": "sound:@stage:Odesong"
+      }
+    },
+    {
+      "name": "Splash",
+      "inputUri": "file:assets/sounds/98e221fee9f4930b018496fb3a266687.mp3",
+      "resolvedUri": "file:assets/sounds/98e221fee9f4930b018496fb3a266687.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Splash",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 35152,
+      "sha256": "0514fa5ad43d69c39486f7ecc5d0cf3b2d2ec2f81904b499883b08d6b629a488",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "98e221fee9f4930b018496fb3a266687",
+        "filename": "98e221fee9f4930b018496fb3a266687.mp3",
+        "reference": "sound:@stage:Splash"
+      }
+    },
+    {
+      "name": "Drum Funky",
+      "inputUri": "file:assets/sounds/c28fb91feabdce6f882cbe8a6130c9c8.mp3",
+      "resolvedUri": "file:assets/sounds/c28fb91feabdce6f882cbe8a6130c9c8.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Drum Funky",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 33480,
+      "sha256": "b404131549c340da59660be3226131367031f1783a78a1f808f682713b05f819",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "c28fb91feabdce6f882cbe8a6130c9c8",
+        "filename": "c28fb91feabdce6f882cbe8a6130c9c8.mp3",
+        "reference": "sound:@stage:Drum Funky"
+      }
+    },
+    {
+      "name": "Medieval2",
+      "inputUri": "file:assets/sounds/26bc2918f3516ee760f6f31c23d61e11.mp3",
+      "resolvedUri": "file:assets/sounds/26bc2918f3516ee760f6f31c23d61e11.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Medieval2",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 236608,
+      "sha256": "bce7ea84b1e23e44d2df9f133581c0b02bb84c9ff84b8266f5749dcff7e7c82a",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "26bc2918f3516ee760f6f31c23d61e11",
+        "filename": "26bc2918f3516ee760f6f31c23d61e11.mp3",
+        "reference": "sound:@stage:Medieval2"
+      }
+    },
+    {
+      "name": "Medieval1",
+      "inputUri": "file:assets/sounds/3dc51a6cfa6c4078aeeafb5db54b0290.mp3",
+      "resolvedUri": "file:assets/sounds/3dc51a6cfa6c4078aeeafb5db54b0290.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Medieval1",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 155942,
+      "sha256": "0d600d7be53fc8b22d8e69f9495e8712e6c9b6e1949a0fc20ba1625d6ed3977f",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "3dc51a6cfa6c4078aeeafb5db54b0290",
+        "filename": "3dc51a6cfa6c4078aeeafb5db54b0290.mp3",
+        "reference": "sound:@stage:Medieval1"
+      }
+    },
+    {
+      "name": "Lo Gliss Tabla",
+      "inputUri": "file:assets/sounds/9a3d3c59ddb24028da478eb5f4fe3217.mp3",
+      "resolvedUri": "file:assets/sounds/9a3d3c59ddb24028da478eb5f4fe3217.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Lo Gliss Tabla",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 6313,
+      "sha256": "04333eaeba44ea7f7900b0e85e67c7e4b499e3ff4c5b2ad6b01f33a5dfbac119",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "9a3d3c59ddb24028da478eb5f4fe3217",
+        "filename": "9a3d3c59ddb24028da478eb5f4fe3217.mp3",
+        "reference": "sound:@stage:Lo Gliss Tabla"
+      }
+    },
+    {
+      "name": "Low Conga",
+      "inputUri": "file:assets/sounds/c8531feaf9e1e7342d1171961d8443aa.mp3",
+      "resolvedUri": "file:assets/sounds/c8531feaf9e1e7342d1171961d8443aa.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Low Conga",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 7149,
+      "sha256": "2180333d0c921f5fc65c32c98259a9e747fe124b11c7e4f3b3d77d20dfa62c0b",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "c8531feaf9e1e7342d1171961d8443aa",
+        "filename": "c8531feaf9e1e7342d1171961d8443aa.mp3",
+        "reference": "sound:@stage:Low Conga"
+      }
+    },
+    {
+      "name": "Lo Geh Tabla",
+      "inputUri": "file:assets/sounds/579156750e1ce25b2a829780df2598e6.mp3",
+      "resolvedUri": "file:assets/sounds/579156750e1ce25b2a829780df2598e6.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Lo Geh Tabla",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 23449,
+      "sha256": "2ff8c5dc94a492a70542b2d95a299f0d78dc3cf754e581e8843ad0cd14a9037d",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "579156750e1ce25b2a829780df2598e6",
+        "filename": "579156750e1ce25b2a829780df2598e6.mp3",
+        "reference": "sound:@stage:Lo Geh Tabla"
+      }
+    },
+    {
+      "name": "Gong",
+      "inputUri": "file:assets/sounds/953ecfbb79d1974cf8a510922f3cc97d.mp3",
+      "resolvedUri": "file:assets/sounds/953ecfbb79d1974cf8a510922f3cc97d.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Gong",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 77366,
+      "sha256": "2694f534a2b8c37747f242b9323ca81942191f2adcd1f5db5a4225b96c3c344a",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "953ecfbb79d1974cf8a510922f3cc97d",
+        "filename": "953ecfbb79d1974cf8a510922f3cc97d.mp3",
+        "reference": "sound:@stage:Gong"
+      }
+    },
+    {
+      "name": "Crowd Gasp",
+      "inputUri": "file:assets/sounds/12e6c84f065d6a8b651e8fbb4b246e2a.mp3",
+      "resolvedUri": "file:assets/sounds/12e6c84f065d6a8b651e8fbb4b246e2a.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Crowd Gasp",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 20942,
+      "sha256": "ebf0918dd69dab9ed323a2e75b8d9efe0e8f659aefc1ef7dda29abec1f5d9fb8",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "12e6c84f065d6a8b651e8fbb4b246e2a",
+        "filename": "12e6c84f065d6a8b651e8fbb4b246e2a.mp3",
+        "reference": "sound:@stage:Crowd Gasp"
+      }
+    },
+    {
+      "name": "Ocean Wave",
+      "inputUri": "file:assets/sounds/9bdabd397aac6305ceb80899c7b2ae78.mp3",
+      "resolvedUri": "file:assets/sounds/9bdabd397aac6305ceb80899c7b2ae78.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Ocean Wave",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 73604,
+      "sha256": "905d6f935ea6c48ef58d893115a4bc55c73d051f551f8d9215f74365c1fef4b3",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "9bdabd397aac6305ceb80899c7b2ae78",
+        "filename": "9bdabd397aac6305ceb80899c7b2ae78.mp3",
+        "reference": "sound:@stage:Ocean Wave"
+      }
+    },
+    {
+      "name": "Xylo2",
+      "inputUri": "file:assets/sounds/e4ee886bed15fe374cf8faf73ea423f4.mp3",
+      "resolvedUri": "file:assets/sounds/e4ee886bed15fe374cf8faf73ea423f4.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Xylo2",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 180602,
+      "sha256": "650bceafec172c7e845d5d531d658d64d10a9be2f5bdcd339f11adadcd997944",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "e4ee886bed15fe374cf8faf73ea423f4",
+        "filename": "e4ee886bed15fe374cf8faf73ea423f4.mp3",
+        "reference": "sound:@stage:Xylo2"
+      }
+    },
+    {
+      "name": "Goal Cheer",
+      "inputUri": "file:assets/sounds/72a029d02f38062e3d3eecc5605b2289.mp3",
+      "resolvedUri": "file:assets/sounds/72a029d02f38062e3d3eecc5605b2289.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Goal Cheer",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 62319,
+      "sha256": "cdc7e63421bd60c79e61e977a0889553be71d4540a6212972a49d161370c6d0d",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "72a029d02f38062e3d3eecc5605b2289",
+        "filename": "72a029d02f38062e3d3eecc5605b2289.mp3",
+        "reference": "sound:@stage:Goal Cheer"
+      }
+    },
+    {
+      "name": "Clock Ticking",
+      "inputUri": "file:assets/sounds/13561fa02a628ea56859f72a90a3bfab.mp3",
+      "resolvedUri": "file:assets/sounds/13561fa02a628ea56859f72a90a3bfab.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Clock Ticking",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 80710,
+      "sha256": "506e842289d2c3497ae148a1ab7ef9442109d5c079076e3528a38b79cd131585",
+      "license": "MPL-2.0: LICENSES.md",
+      "output": {
+        "assetId": "13561fa02a628ea56859f72a90a3bfab",
+        "filename": "13561fa02a628ea56859f72a90a3bfab.mp3",
+        "reference": "sound:@stage:Clock Ticking"
+      }
+    },
+    {
+      "name": "Sewing Machine",
+      "inputUri": "file:assets/sounds/cfc75b8ec10d522a49e754cee372fcb9.mp3",
+      "resolvedUri": "file:assets/sounds/cfc75b8ec10d522a49e754cee372fcb9.mp3",
+      "kind": "stageSound",
+      "target": "@stage",
+      "sb3Name": "Sewing Machine",
+      "contentType": "audio/mpeg",
+      "dataFormat": "mp3",
+      "size": 79874,
+      "sha256": "dd200be1df9bd82d62599c3e127e6f8867a63ba58d80c5a8375f61a798224cd5",
+      "license": "CC-BY-SA-2.0: LICENSES.md#scratch-sewing-machine",
+      "output": {
+        "assetId": "cfc75b8ec10d522a49e754cee372fcb9",
+        "filename": "cfc75b8ec10d522a49e754cee372fcb9.mp3",
+        "reference": "sound:@stage:Sewing Machine"
+      }
+    }
+  ],
+  "outputs": {
+    "sb3": {
+      "filename": "urashima.sb3",
+      "sha256": "58b84cbcf3a5e82bcfadaa1887b0b5ee7c327b94e6a95bc8b35b7971387c7260",
+      "size": 9812362
+    },
+    "script": {
+      "filename": "urashima.txt",
+      "sha256": "584b84fc5550c401839002aed0f6fe2d0cc2ac41971926f36ed2589a8132f93a",
+      "size": 8729
+    },
+    "manifest": {
+      "filename": "urashima.manifest.json"
+    }
+  }
+}
