@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import thumbnails from '../site/work-thumbnails.json' with {type: 'json'};
 import pages from '../site/independent-work-pages.json' with {type: 'json'};
 
 const detailPages = new Map([
@@ -23,4 +25,25 @@ export function independentWorkDetailHref(href: string): string {
   const [pathname = href] = href.split('#', 1);
   const detail = detailPages.get(pathname);
   return detail ? detail + href.slice(pathname.length) : independentWorkHref(href);
+}
+
+/** Resolve current gallery media independently from immutable work editions. */
+export function independentWorkThumbnailHref(href: string): string {
+  const entry = Object.entries(thumbnails).find(([prefix]) => href.startsWith(prefix));
+  if (!entry) return href;
+  const [prefix, media] = entry;
+  const filename = href.slice(prefix.length);
+  assert.match(filename, /^(?:card-scenes\.gif|card-scenes\/\d{2}\.webp)$/u);
+  assert.match(media.manifestSha256, /^[a-f0-9]{64}$/u);
+  assert.equal(media.publicUrl, `${detailPages.get(prefix)}media/card-scenes-${media.manifestSha256.slice(0, 16)}/`);
+  return new URL(filename, media.publicUrl).href;
+}
+
+/** Only allow media explicitly pinned to a work's own publication origin. */
+export function isIndependentWorkThumbnailHref(href: string): boolean {
+  return Object.keys(thumbnails).some(prefix => {
+    const filename = href.slice(href.lastIndexOf('/card-scenes') + 1);
+    if (!/^(?:card-scenes\.gif|card-scenes\/0[1-4]\.webp)$/u.test(filename)) return false;
+    return independentWorkThumbnailHref(prefix + filename) === href;
+  });
 }

@@ -172,7 +172,8 @@
       "properties": {
         "src": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "サイト相対画像、または外部作品のHTTPS画像。サイト内作品ではsite/work-thumbnails.jsonで固定した作品別media URLも使用できる。固定URLの照合はvalidateWorksCatalogで行う。"
         },
         "alt": {
           "type": "string"
@@ -206,7 +207,8 @@
       "properties": {
         "src": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "thumbnail.srcと同じ画像世代の静止画。サイト内作品の作品別media URLはsite/work-thumbnails.jsonの固定値と照合する。"
         },
         "alt": {
           "type": "string",

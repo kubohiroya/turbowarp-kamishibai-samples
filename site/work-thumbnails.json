@@ -1,0 +1,32 @@
+{
+  "stories/urashima/": {
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/media/card-scenes-a976b9baf9be52cf/",
+    "manifestSha256": "a976b9baf9be52cff93e3c539ca0b9aa0e9159fd8b4d758af0acaaaeaf864866",
+    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/web-4.0/"
+  },
+  "stories/my-urashima/": {
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/media/card-scenes-65f82b0500961815/",
+    "manifestSha256": "65f82b050096181589b208f8c94576e48d968d7ab852d52e8ac11272dd2054d5",
+    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.76-af3e5b3/web-blocks-4.0/"
+  },
+  "stories/tekona/": {
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/media/card-scenes-a2ba8a760151bc15/",
+    "manifestSha256": "a2ba8a760151bc1518cd7aaa7c8528bb7d16598a6819ca41e329833ac147cb30",
+    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/app-4.0.76-4f9ca2a/stories/tekona/web-4.0/"
+  },
+  "stories/lighthouse/": {
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/media/card-scenes-66f4652bba0c12da/",
+    "manifestSha256": "66f4652bba0c12dae481b4396cb2ed1e031449d051f87509bdb71629ee5629b8",
+    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/web/"
+  },
+  "stories/manju-kowai/": {
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/media/card-scenes-df195a6353c592a8/",
+    "manifestSha256": "df195a6353c592a8bda55fe4d03de0dfc73bb006ba51555d609f3f474a559c94",
+    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.76-91746f3d/stories/manju-kowai/web-blocks-4.0/"
+  },
+  "stories/tutorial/": {
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/media/card-scenes-9f501862692b55d6/",
+    "manifestSha256": "9f501862692b55d60e6d12250b5d78b52b1040cd152f2c0ccc319db753f56c74",
+    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.76-fe086d9/web-4.0/"
+  }
+}
