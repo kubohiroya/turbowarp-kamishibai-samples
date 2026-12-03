@@ -1,3 +1,4 @@
+import {independentWorkThumbnailHref, isIndependentWorkThumbnailHref} from '../scripts/independent-work-pages.ts';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {test} from 'vitest';
@@ -28,13 +29,13 @@ test('publishes the approved works-library categories and rights metadata', asyn
     assert(work.dslSeries.length > 0);
     assert.match(work.updatedAt, /^\d{4}-\d{2}-\d{2}$/u);
     assert(work.thumbnail);
-    assert.match(work.thumbnail.src, /^stories\/.+\/card-scenes\.gif$/u);
+    assert(/^stories\/.+\/card-scenes\.gif$/u.test(work.thumbnail.src) || isIndependentWorkThumbnailHref(work.thumbnail.src));
     assert(work.thumbnail.alt);
     assert(work.thumbnail.rightsHolder);
     assert.equal(work.thumbnail.licenseHref, 'CARD_SCENES.md');
     assert(work.thumbnail.slides.length >= 4 && work.thumbnail.slides.length <= 5);
     for (const slide of work.thumbnail.slides) {
-      assert.match(slide.src, /^stories\/.+\/card-scenes\/\d{2}\.webp$/u);
+      assert(/^stories\/.+\/card-scenes\/\d{2}\.webp$/u.test(slide.src) || isIndependentWorkThumbnailHref(slide.src));
       assert(slide.alt);
       assert(slide.caption);
     }
@@ -44,7 +45,7 @@ test('publishes the approved works-library categories and rights metadata', asyn
   assert.ok(urashima?.thumbnail, 'urashima must exist with a thumbnail');
   assert.equal(urashima.updatedAt, '2026-12-03');
   assert.equal(urashima.detailHref, 'stories/urashima/');
-  assert.equal(urashima.thumbnail.src, 'stories/urashima/card-scenes.gif');
+  assert.equal(urashima.thumbnail.src, independentWorkThumbnailHref('stories/urashima/card-scenes.gif'));
   assert.equal(urashima.thumbnail.slides.length, 4);
   assert.deepEqual(
     [...new Set(urashima.actions.map(({group}) => group))],
@@ -66,7 +67,7 @@ test('publishes the approved works-library categories and rights metadata', asyn
   const myUrashima = catalog.works.find(({id}) => id === 'my-urashima');
   assert.ok(myUrashima?.thumbnail, 'my-urashima must exist with a thumbnail');
   assert.equal(myUrashima.detailHref, 'stories/my-urashima/');
-  assert.equal(myUrashima.thumbnail.src, 'stories/my-urashima/card-scenes.gif');
+  assert.equal(myUrashima.thumbnail.src, independentWorkThumbnailHref('stories/my-urashima/card-scenes.gif'));
   assert.equal(myUrashima.thumbnail.slides.length, 4);
   assert.deepEqual(myUrashima.dslSeries, ['3.2', '4.0']);
   assert.deepEqual(
@@ -198,4 +199,24 @@ test('detects unavailable external work and terms links', async () => {
     verifyExternalWorkLinks(externalCatalog, fetchBroken),
     /https:\/\/example\.com\/work: HTTP 404/u,
   );
+});
+
+
+test('pins hosted thumbnails to verified independent-work media and rejects arbitrary URLs', async () => {
+  const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
+  const earthquake = catalog.works.find(({id}) => id === 'tutorial-earthquake-safety')!;
+  assert.equal(earthquake.thumbnail!.slides.length, 4);
+  assert(!JSON.stringify(earthquake.thumbnail).includes('rc.6'));
+  for (const prefix of ['urashima', 'my-urashima', 'tekona', 'lighthouse', 'manju-kowai', 'tutorial']) {
+    for (const file of ['card-scenes.gif', 'card-scenes/01.webp']) {
+      const url = independentWorkThumbnailHref(`stories/${prefix}/${file}`);
+      assert(isIndependentWorkThumbnailHref(url));
+      assert(!url.includes('/editions/'));
+      assert(!isIndependentWorkThumbnailHref(url.replace('github.io', 'example.com')));
+      assert(!isIndependentWorkThumbnailHref(url.replace(/card-scenes-[a-f0-9]{16}/u, 'card-scenes-0000000000000000')));
+    }
+  }
+  const invalid = structuredClone(catalog);
+  invalid.works[0]!.thumbnail!.src = 'https://example.com/stale.gif';
+  assert.throws(() => validateWorksCatalog(invalid), /site-relative or pinned work media/u);
 });

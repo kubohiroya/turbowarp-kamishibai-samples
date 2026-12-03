@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {isIndependentWorkThumbnailHref} from './independent-work-pages.ts';
 
 const categoryOrder = ['official', 'community', 'external'] as const;
 
@@ -426,14 +427,15 @@ export function validateWorksCatalog(catalog: unknown): WorksCatalog {
       if (thumbnail) {
         for (const key of ['src', 'licenseHref'] as const) {
           assert(
-            !/^(?:[a-z]+:|\/|\.\.)/iu.test(thumbnail[key]),
-            `${label}.thumbnail.${key} must be site-relative.`,
+            !/^(?:[a-z]+:|\/|\.\.)/iu.test(thumbnail[key])
+              || (key === 'src' && isIndependentWorkThumbnailHref(thumbnail[key])),
+            `${label}.thumbnail.${key} must be site-relative or pinned work media.`,
           );
         }
         for (const [slideIndex, slide] of thumbnail.slides.entries()) {
           assert(
-            !/^(?:[a-z]+:|\/|\.\.)/iu.test(slide.src),
-            `${label}.thumbnail.slides[${slideIndex}].src must be site-relative.`,
+            !/^(?:[a-z]+:|\/|\.\.)/iu.test(slide.src) || isIndependentWorkThumbnailHref(slide.src),
+            `${label}.thumbnail.slides[${slideIndex}].src must be site-relative or pinned work media.`,
           );
         }
       }

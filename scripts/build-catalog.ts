@@ -78,7 +78,7 @@ try {
   await cp(snapshot, stage, {recursive: true});
   await Promise.all([
     ...['favicon.png', 'favicon.source.json', 'works.schema.json', 'CARD_SCENES.md',
-      'independent-work-pages.json'].map(name => copyFile(path.join(site, name), path.join(stage, name))),
+      'independent-work-pages.json', 'work-thumbnails.json'].map(name => copyFile(path.join(site, name), path.join(stage, name))),
     ...['LICENSE', 'WORKS_POLICY.md'].map(name => copyFile(path.join(root, name), path.join(stage, name))),
     writeFile(path.join(stage, '.nojekyll'), ''),
     writeFile(path.join(stage, 'index.html'), renderRootIndex(features, works)),

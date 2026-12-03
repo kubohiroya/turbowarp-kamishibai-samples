@@ -41,28 +41,28 @@
         "href": "stories/urashima/LICENSES.md"
       },
       "thumbnail": {
-        "src": "stories/urashima/card-scenes.gif",
+        "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/media/card-scenes-a976b9baf9be52cf/card-scenes.gif",
         "alt": "浦島太郎が亀と出会う浜辺、海中、竜宮城、玉手箱の4場面が切り替わるアニメーション",
         "rightsHolder": "Hiroya Kuboおよび個別素材の権利者",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {
-            "src": "stories/urashima/card-scenes/01.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/media/card-scenes-a976b9baf9be52cf/card-scenes/01.webp",
             "alt": "浜辺で亀を見つけて近づく浦島太郎",
             "caption": "浜辺で亀を見つける"
           },
           {
-            "src": "stories/urashima/card-scenes/02.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/media/card-scenes-a976b9baf9be52cf/card-scenes/02.webp",
             "alt": "海中で亀の背中に乗って竜宮城へ向かう浦島太郎",
             "caption": "亀に乗って竜宮城へ"
           },
           {
-            "src": "stories/urashima/card-scenes/03.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/media/card-scenes-a976b9baf9be52cf/card-scenes/03.webp",
             "alt": "竜宮城で乙姫に歓迎される浦島太郎",
             "caption": "乙姫の歓迎"
           },
           {
-            "src": "stories/urashima/card-scenes/04.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/media/card-scenes-a976b9baf9be52cf/card-scenes/04.webp",
             "alt": "竜宮城で乙姫から玉手箱を受け取る浦島太郎",
             "caption": "玉手箱を受け取る"
           }
@@ -161,28 +161,28 @@
         "href": "stories/urashima/LICENSES.md"
       },
       "thumbnail": {
-        "src": "stories/my-urashima/card-scenes.gif",
+        "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/media/card-scenes-65f82b0500961815/card-scenes.gif",
         "alt": "my-urashimaの浜辺、海中、竜宮城、玉手箱の4場面が切り替わるアニメーション",
         "rightsHolder": "Hiroya Kuboおよび親作品に含まれる個別素材の権利者",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {
-            "src": "stories/my-urashima/card-scenes/01.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/media/card-scenes-65f82b0500961815/card-scenes/01.webp",
             "alt": "浜辺で亀に声をかける浦島太郎",
             "caption": "浜辺で亀に出会う"
           },
           {
-            "src": "stories/my-urashima/card-scenes/02.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/media/card-scenes-65f82b0500961815/card-scenes/02.webp",
             "alt": "海中で亀の背中に乗る浦島太郎",
             "caption": "海中を進む"
           },
           {
-            "src": "stories/my-urashima/card-scenes/03.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/media/card-scenes-65f82b0500961815/card-scenes/03.webp",
             "alt": "竜宮城で正規化後の乙姫に歓迎される浦島太郎",
             "caption": "乙姫が竜宮城へ歓迎"
           },
           {
-            "src": "stories/my-urashima/card-scenes/04.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/media/card-scenes-65f82b0500961815/card-scenes/04.webp",
             "alt": "竜宮城で乙姫から玉手箱を受け取る浦島太郎",
             "caption": "玉手箱を受け取る"
           }
@@ -275,28 +275,28 @@
         "href": "stories/tekona/LICENSES.md"
       },
       "thumbnail": {
-        "src": "stories/tekona/card-scenes.gif",
+        "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/media/card-scenes-a2ba8a760151bc15/card-scenes.gif",
         "alt": "月夜の真間の入江、井で水をくむ手児奈、求婚の決めポーズ、継橋",
         "rightsHolder": "Hiroya Kubo",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {
-            "src": "stories/tekona/card-scenes/01.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/media/card-scenes-a2ba8a760151bc15/card-scenes/01.webp",
             "alt": "月夜の真間の入江",
             "caption": "月夜の真間の入江"
           },
           {
-            "src": "stories/tekona/card-scenes/02.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/media/card-scenes-a2ba8a760151bc15/card-scenes/02.webp",
             "alt": "真間の井で水をくむ手児奈",
             "caption": "真間の井の手児奈"
           },
           {
-            "src": "stories/tekona/card-scenes/03.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/media/card-scenes-a2ba8a760151bc15/card-scenes/03.webp",
             "alt": "求婚の決めポーズをとる里の若者",
             "caption": "求婚の決めポーズ"
           },
           {
-            "src": "stories/tekona/card-scenes/04.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/media/card-scenes-a2ba8a760151bc15/card-scenes/04.webp",
             "alt": "入江にかかった継橋",
             "caption": "継橋"
           }
@@ -492,28 +492,28 @@
         "href": "stories/lighthouse/LICENSES.md"
       },
       "thumbnail": {
-        "src": "stories/lighthouse/card-scenes.gif",
+        "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/media/card-scenes-66f4652bba0c12da/card-scenes.gif",
         "alt": "ミオとレンが港で出会い、石段か水辺を通って灯台の火をともす",
         "rightsHolder": "Hiroya Kubo",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {
-            "src": "stories/lighthouse/card-scenes/01.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/media/card-scenes-66f4652bba0c12da/card-scenes/01.webp",
             "alt": "ミオが明かりの消えた灯台を指差す",
             "caption": "港の分かれ道"
           },
           {
-            "src": "stories/lighthouse/card-scenes/02.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/media/card-scenes-66f4652bba0c12da/card-scenes/02.webp",
             "alt": "石段の先で、ミオが胸の前で握り拳をつくる",
             "caption": "石段をのぼる"
           },
           {
-            "src": "stories/lighthouse/card-scenes/03.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/media/card-scenes-66f4652bba0c12da/card-scenes/03.webp",
             "alt": "水辺でレンが人差し指を掲げる",
             "caption": "水辺へ進む"
           },
           {
-            "src": "stories/lighthouse/card-scenes/04.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/media/card-scenes-66f4652bba0c12da/card-scenes/04.webp",
             "alt": "灯台の光を背に、ミオとレンが並ぶ",
             "caption": "灯台に火がともる"
           }
@@ -563,28 +563,28 @@
         "href": "stories/manju-kowai/LICENSES.md"
       },
       "thumbnail": {
-        "src": "stories/manju-kowai/card-scenes.gif",
+        "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/media/card-scenes-df195a6353c592a8/card-scenes.gif",
         "alt": "長屋の井戸端、怖いもの比べ、松つぁんの告白、まんじゅうの行方の4場面",
         "rightsHolder": "Hiroya Kubo",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {
-            "src": "stories/manju-kowai/card-scenes/01.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/media/card-scenes-df195a6353c592a8/card-scenes/01.webp",
             "alt": "長屋の井戸端に集まる四人",
             "caption": "長屋の井戸端"
           },
           {
-            "src": "stories/manju-kowai/card-scenes/02.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/media/card-scenes-df195a6353c592a8/card-scenes/02.webp",
             "alt": "四人が長屋で怖いものを語り合う",
             "caption": "怖いもの比べ"
           },
           {
-            "src": "stories/manju-kowai/card-scenes/03.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/media/card-scenes-df195a6353c592a8/card-scenes/03.webp",
             "alt": "松つぁんが袖で顔を隠して身をすくめる",
             "caption": "松つぁんの告白"
           },
           {
-            "src": "stories/manju-kowai/card-scenes/04.webp",
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/media/card-scenes-df195a6353c592a8/card-scenes/04.webp",
             "alt": "戸のすき間から三人が松つぁんをのぞく",
             "caption": "まんじゅうの行方"
           }
@@ -640,35 +640,30 @@
         "href": "stories/tutorial/LICENSES.md"
       },
       "thumbnail": {
-        "src": "stories/tutorial/card-scenes.gif",
-        "alt": "地震安全チュートリアルのタイトル、カメラ確認、ポーズ認識、成功、達成メッセージの5画面が切り替わるアニメーション",
+        "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/media/card-scenes-9f501862692b55d6/card-scenes.gif",
+        "alt": "地震安全チュートリアルのタイトル、授業中の教室、ゆれる教室、頭を守る行動の4画面が切り替わるアニメーション",
         "rightsHolder": "Hiroya Kubo",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
           {
-            "src": "stories/tutorial/card-scenes/01.webp",
-            "alt": "4.0.0-rc.6のタイトル画面",
-            "caption": "4.0.0-rc.6のタイトル"
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/media/card-scenes-9f501862692b55d6/card-scenes/01.webp",
+            "alt": "App 4.0.76のタイトル画面",
+            "caption": "App 4.0.76のタイトル"
           },
           {
-            "src": "stories/tutorial/card-scenes/02.webp",
-            "alt": "地震安全チュートリアルでカメラ使用の許可を確認する画面",
-            "caption": "カメラ使用を確認"
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/media/card-scenes-9f501862692b55d6/card-scenes/02.webp",
+            "alt": "教室で授業中の児童",
+            "caption": "授業中の教室"
           },
           {
-            "src": "stories/tutorial/card-scenes/03.webp",
-            "alt": "机の下で頭を守るポーズを認識している画面",
-            "caption": "頭を守るポーズを認識"
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/media/card-scenes-9f501862692b55d6/card-scenes/03.webp",
+            "alt": "ゆれ始めた教室の児童",
+            "caption": "地震の発生"
           },
           {
-            "src": "stories/tutorial/card-scenes/04.webp",
-            "alt": "頭を守るポーズの成功を表示する画面",
-            "caption": "ポーズ成功"
-          },
-          {
-            "src": "stories/tutorial/card-scenes/05.webp",
-            "alt": "頭を守れたことを伝える達成メッセージ画面",
-            "caption": "安全行動を達成"
+            "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/media/card-scenes-9f501862692b55d6/card-scenes/04.webp",
+            "alt": "丈夫な机の下で両手で頭を守る児童",
+            "caption": "机の下で頭を守る"
           }
         ]
       },
