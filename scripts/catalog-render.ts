@@ -16,15 +16,6 @@ function escapeHtml(value: string): string {
     .replaceAll('"', '&quot;');
 }
 
-function escapeInlineJson(value: unknown): string {
-  return JSON.stringify(value)
-    .replaceAll('<', '\\u003c')
-    .replaceAll('>', '\\u003e')
-    .replaceAll('&', '\\u0026')
-    .replaceAll('\u2028', '\\u2028')
-    .replaceAll('\u2029', '\\u2029');
-}
-
 function formatDisplayDate(value: string): string {
   const [year, month, day] = value.split('-').map(Number);
   return `${year}年${month}月${day}日`;
@@ -149,9 +140,10 @@ ${actions.map(({id, label, format, href, extra, icon}) => {
 }
 
 function renderWorkCard(work: WorkCard, features: SiteFeatures): string {
-  const titleHref = work.detailHref ?? work.actions.find(({external}) => external)?.href;
-  const title = titleHref
-    ? `<a class="work-card__title-link" href="${escapeHtml(independentWorkDetailHref(titleHref))}">${escapeHtml(work.title)}</a>`
+  const detailHref = work.detailHref ?? work.actions.find(({external}) => external)?.href;
+  const href = detailHref && escapeHtml(independentWorkDetailHref(detailHref));
+  const title = href
+    ? `<a class="work-card__title-link" href="${href}">${escapeHtml(work.title)}</a>`
     : escapeHtml(work.title);
   const imageRights = work.thumbnail && work.thumbnail.rightsHolder !== work.rightsHolder
     ? `／画像：${escapeHtml(work.thumbnail.rightsHolder)}`
@@ -168,9 +160,7 @@ function renderWorkCard(work: WorkCard, features: SiteFeatures): string {
   const thumbnail = work.thumbnail
     ? `        <figure class="work-card__scene">
           <div class="work-card__scene-frame">
-            <button class="work-card__scene-button" type="button" data-scene-gallery="${escapeHtml(work.id)}" aria-haspopup="dialog" aria-label="${escapeHtml(`${work.title}の場面画像を拡大`)}">
-              ${thumbnailImage}
-            </button>
+            ${href ? `<a class="work-card__scene-link" href="${href}" aria-label="${escapeHtml(`${work.title}の作品ページ`)}">${thumbnailImage}</a>` : thumbnailImage}
           </div>
         </figure>
 `
@@ -225,11 +215,6 @@ export function renderRootIndex(features: SiteFeatures, worksCatalog: WorksCatal
   const categories = worksCatalog.categories
     .map((category) => renderWorkCategory(category, listedWorks, features))
     .join('\n');
-  const galleries = Object.fromEntries(
-    listedWorks
-      .filter((work) => work.thumbnail?.slides)
-      .map((work) => [work.id, {title: work.title, slides: work.thumbnail!.slides}]),
-  );
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -251,11 +236,11 @@ export function renderRootIndex(features: SiteFeatures, worksCatalog: WorksCatal
     .work-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: .65rem; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 3px 12px rgb(89 61 43 / 7%); overflow-wrap: anywhere; }
     .work-card__scene { grid-row: 1; margin: -16px -16px 0; }
     .work-card__scene-frame { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px 14px 0 0; background: #111; }
-    .work-card__scene-button { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; background: #111; color: white; cursor: zoom-in; }
+    .work-card__scene-link { display: block; height: 100%; }
     .work-card__scene picture { display: block; width: 100%; height: 100%; }
     .work-card__scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transition: transform .2s ease; }
-    .work-card__scene-button:hover img { transform: scale(1.015); }
-    .work-card__scene-button:focus-visible { outline: 4px solid #f2a33a; outline-offset: -4px; }
+    .work-card__scene-link:hover img { transform: scale(1.015); }
+    .work-card__scene-link:focus-visible { position: relative; outline: 4px solid #f2a33a; outline-offset: -4px; }
     .work-card h3 { grid-row: 2; margin: 0; font-size: 1.15rem; line-height: 1.45; }
     .work-card__title-link { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .16em; }
     .work-card__title-link:hover { text-decoration-thickness: .12em; }
@@ -276,38 +261,7 @@ export function renderRootIndex(features: SiteFeatures, worksCatalog: WorksCatal
     .button { display: inline-block; padding: 10px 14px; border-radius: 8px; background: var(--accent); color: white; text-decoration: none; font-weight: 700; }
     .button.secondary { border: 1px solid var(--accent); background: white; color: var(--accent); }
     .button:disabled { cursor: not-allowed; opacity: .55; }
-${renderCapabilityLaunchStyles()}    .scene-gallery-dialog { width: min(1120px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; overflow: hidden; border: 1px solid rgb(255 255 255 / 22%); border-radius: 16px; background: #171311; color: white; box-shadow: 0 24px 80px rgb(0 0 0 / 55%); }
-    .scene-gallery-dialog::backdrop { background: rgb(20 13 10 / 82%); backdrop-filter: blur(3px); }
-    .scene-gallery-dialog__panel { display: grid; max-height: calc(100dvh - 32px); grid-template-rows: auto minmax(0, 1fr) auto; }
-    .scene-gallery-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 16px 18px 12px; }
-    .scene-gallery-dialog__eyebrow { margin: 0 0 .2rem; color: #d8c9bd; font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
-    .scene-gallery-dialog h2 { margin: 0; font-size: clamp(1rem, 3vw, 1.4rem); }
-    .scene-gallery-dialog__close { width: 42px; height: 42px; flex: 0 0 auto; border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%; background: rgb(255 255 255 / 10%); color: white; cursor: pointer; font-size: 1.6rem; line-height: 1; }
-    .scene-gallery-dialog__stage { position: relative; display: grid; min-height: 0; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; background: #050505; }
-    .scene-gallery-dialog__stage figure { display: grid; min-width: 0; min-height: 0; height: 100%; margin: 0; grid-template-rows: minmax(0, 1fr) auto; }
-    .scene-gallery-dialog__image { display: block; width: 100%; height: 100%; min-height: 0; max-height: calc(100dvh - 220px); object-fit: contain; }
-    .scene-gallery-dialog__caption { display: flex; justify-content: space-between; gap: 20px; padding: .7rem .25rem .8rem; color: #f4eee8; line-height: 1.5; }
-    .scene-gallery-dialog__counter { flex: 0 0 auto; color: #c8b8ac; font-variant-numeric: tabular-nums; }
-    .scene-gallery-dialog__nav { width: 42px; height: 58px; margin: 5px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 10px; background: rgb(255 255 255 / 10%); color: white; cursor: pointer; font-size: 2rem; line-height: 1; }
-    .scene-gallery-dialog__close:hover, .scene-gallery-dialog__nav:hover { background: rgb(255 255 255 / 20%); }
-    .scene-gallery-dialog__close:focus-visible, .scene-gallery-dialog__nav:focus-visible, .scene-gallery-dialog__dot:focus-visible { outline: 3px solid #f2a33a; outline-offset: 2px; }
-    .scene-gallery-dialog__dots { display: flex; gap: 8px; justify-content: center; padding: 12px 18px 16px; overflow-x: auto; }
-    .scene-gallery-dialog__dot { width: 96px; min-width: 64px; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 7px; background: #050505; cursor: pointer; opacity: .62; }
-    .scene-gallery-dialog__dot[aria-selected="true"] { border-color: #f2a33a; opacity: 1; }
-    .scene-gallery-dialog__dot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    @media (max-width: 640px) {
-      .scene-gallery-dialog { width: 100vw; max-height: 100dvh; border: 0; border-radius: 0; }
-      .scene-gallery-dialog__panel { max-height: 100dvh; }
-      .scene-gallery-dialog__header { padding: 12px; }
-      .scene-gallery-dialog__stage { grid-template-columns: 40px minmax(0, 1fr) 40px; }
-      .scene-gallery-dialog__nav { width: 34px; height: 48px; margin: 3px; }
-      .scene-gallery-dialog__image { max-height: calc(100dvh - 200px); }
-      .scene-gallery-dialog__caption { display: block; padding: .6rem .25rem; font-size: .9rem; }
-      .scene-gallery-dialog__counter { display: block; margin-top: .2rem; }
-      .scene-gallery-dialog__dots { justify-content: flex-start; padding: 9px 12px 12px; }
-      .scene-gallery-dialog__dot { width: 76px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
+${renderCapabilityLaunchStyles()}    @media (prefers-reduced-motion: reduce) {
       .work-card__scene img { transition: none; }
     }
     footer { margin-top: 40px; color: var(--muted); }
@@ -322,116 +276,9 @@ ${renderSiteHeader('')}
   <p>区分、ライセンス、外部作品の扱いについては<a href="WORKS_POLICY.md">作品掲載方針</a>をご確認ください。</p>
 ${categories}
   <aside class="catalog-rights">
-    <p>作品ごとの対応DSL・掲載形態・ライセンスは、作品タイトルから開く詳細画面で確認できます。サイト生成コードと個別表示のないファイルには<a href="LICENSE">Mozilla Public License 2.0</a>が適用されます。</p>
+    <p>作品ごとの対応DSL・掲載形態・ライセンスは、サムネイル画像や作品タイトルから開く作品ページで確認できます。サイト生成コードと個別表示のないファイルには<a href="LICENSE">Mozilla Public License 2.0</a>が適用されます。</p>
   </aside>
 </main>
-<dialog class="scene-gallery-dialog" id="scene-gallery-dialog" aria-labelledby="scene-gallery-title">
-  <div class="scene-gallery-dialog__panel">
-    <header class="scene-gallery-dialog__header">
-      <div>
-        <p class="scene-gallery-dialog__eyebrow">作品スクリーンショット</p>
-        <h2 id="scene-gallery-title" data-scene-gallery-title></h2>
-      </div>
-      <button class="scene-gallery-dialog__close" type="button" data-scene-gallery-close aria-label="カルーセルを閉じる">×</button>
-    </header>
-    <div class="scene-gallery-dialog__stage">
-      <button class="scene-gallery-dialog__nav" type="button" data-scene-gallery-previous aria-label="前の場面">‹</button>
-      <figure>
-        <img class="scene-gallery-dialog__image" data-scene-gallery-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
-        <figcaption class="scene-gallery-dialog__caption">
-          <span data-scene-gallery-caption></span>
-          <span class="scene-gallery-dialog__counter" data-scene-gallery-counter aria-live="polite"></span>
-        </figcaption>
-      </figure>
-      <button class="scene-gallery-dialog__nav" type="button" data-scene-gallery-next aria-label="次の場面">›</button>
-    </div>
-    <div class="scene-gallery-dialog__dots" data-scene-gallery-dots role="tablist" aria-label="場面を選択"></div>
-  </div>
-</dialog>
-<script type="application/json" id="scene-gallery-data">${escapeInlineJson(galleries)}</script>
-<script>
-  (() => {
-    const galleries = JSON.parse(document.querySelector('#scene-gallery-data').textContent);
-    const dialog = document.querySelector('#scene-gallery-dialog');
-    const title = dialog.querySelector('[data-scene-gallery-title]');
-    const image = dialog.querySelector('[data-scene-gallery-image]');
-    const caption = dialog.querySelector('[data-scene-gallery-caption]');
-    const counter = dialog.querySelector('[data-scene-gallery-counter]');
-    const dots = dialog.querySelector('[data-scene-gallery-dots]');
-    let activeGallery;
-    let activeIndex = 0;
-    let opener;
-
-    function renderSlide(index, focusDot = false) {
-      const slides = activeGallery.slides;
-      activeIndex = (index + slides.length) % slides.length;
-      const slide = slides[activeIndex];
-      image.src = slide.src;
-      image.alt = slide.alt;
-      caption.textContent = slide.caption;
-      counter.textContent = String(activeIndex + 1) + ' / ' + String(slides.length);
-      for (const [dotIndex, dot] of [...dots.children].entries()) {
-        const selected = dotIndex === activeIndex;
-        dot.setAttribute('aria-selected', String(selected));
-        dot.tabIndex = selected ? 0 : -1;
-        if (selected && focusDot) dot.focus();
-      }
-    }
-
-    function openGallery(button) {
-      activeGallery = galleries[button.dataset.sceneGallery];
-      if (!activeGallery) return;
-      opener = button;
-      title.textContent = activeGallery.title;
-      dots.replaceChildren();
-      for (const [index, slide] of activeGallery.slides.entries()) {
-        const dot = document.createElement('button');
-        dot.className = 'scene-gallery-dialog__dot';
-        dot.type = 'button';
-        dot.setAttribute('role', 'tab');
-        dot.setAttribute('aria-label', String(index + 1) + '枚目：' + slide.caption);
-        const thumbnail = document.createElement('img');
-        thumbnail.src = slide.src;
-        thumbnail.alt = '';
-        dot.append(thumbnail);
-        dot.addEventListener('click', () => renderSlide(index));
-        dots.append(dot);
-      }
-      renderSlide(0);
-      dialog.showModal();
-    }
-
-    for (const button of document.querySelectorAll('[data-scene-gallery]')) {
-      button.addEventListener('click', () => openGallery(button));
-    }
-    dialog.querySelector('[data-scene-gallery-close]').addEventListener('click', () => dialog.close());
-    dialog.querySelector('[data-scene-gallery-previous]').addEventListener('click', () => renderSlide(activeIndex - 1));
-    dialog.querySelector('[data-scene-gallery-next]').addEventListener('click', () => renderSlide(activeIndex + 1));
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener('keydown', (event) => {
-      if (!activeGallery) return;
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        renderSlide(activeIndex - 1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        renderSlide(activeIndex + 1);
-      } else if (event.key === 'Home') {
-        event.preventDefault();
-        renderSlide(0, true);
-      } else if (event.key === 'End') {
-        event.preventDefault();
-        renderSlide(activeGallery.slides.length - 1, true);
-      } else if (event.key === 'Escape') {
-        event.preventDefault();
-        dialog.close();
-      }
-    });
-    dialog.addEventListener('close', () => opener?.focus());
-  })();
-</script>
 ${renderCapabilityLaunchScript()}
 ${renderSiteFooter('')}
 </body>

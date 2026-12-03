@@ -2,6 +2,8 @@ import pages from '../site/independent-work-pages.json' with {type: 'json'};
 
 const detailPages = new Map([
   ['stories/urashima/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/'],
+  ['stories/my-urashima/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/'],
+  ['stories/tutorial/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/'],
   ['stories/tekona/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/'],
   ['stories/lighthouse/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/'],
   ['stories/manju-kowai/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/'],
