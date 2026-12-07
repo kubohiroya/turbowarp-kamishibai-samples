@@ -239,6 +239,7 @@ export function renderRootIndex(features: SiteFeatures, worksCatalog: WorksCatal
     .work-card__scene-link { display: block; height: 100%; }
     .work-card__scene picture { display: block; width: 100%; height: 100%; }
     .work-card__scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transition: transform .2s ease; }
+    .work-card[data-work-id='lighthouse'] .work-card__scene img { object-fit: contain; }
     .work-card__scene-link:hover img { transform: scale(1.015); }
     .work-card__scene-link:focus-visible { position: relative; outline: 4px solid #f2a33a; outline-offset: -4px; }
     .work-card h3 { grid-row: 2; margin: 0; font-size: 1.15rem; line-height: 1.45; }
