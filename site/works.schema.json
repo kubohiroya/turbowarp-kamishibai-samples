@@ -109,17 +109,6 @@
         "external": {
           "type": "boolean"
         },
-        "requires": {
-          "enum": [
-            "urashimaWeb",
-            "urashimaDsl4Web",
-            "myUrashimaDsl4Web"
-          ]
-        },
-        "unavailableLabel": {
-          "type": "string",
-          "minLength": 1
-        },
         "group": {
           "type": "string",
           "minLength": 1
@@ -152,12 +141,7 @@
             ]
           }
         }
-      ],
-      "dependentRequired": {
-        "requires": [
-          "unavailableLabel"
-        ]
-      }
+      ]
     },
     "thumbnail": {
       "type": "object",
@@ -374,13 +358,6 @@
         "note": {
           "type": "string",
           "minLength": 1
-        },
-        "requires": {
-          "enum": [
-            "urashimaWeb",
-            "urashimaDsl4Web",
-            "myUrashimaDsl4Web"
-          ]
         }
       },
       "oneOf": [

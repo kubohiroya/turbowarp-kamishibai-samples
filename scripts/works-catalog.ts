@@ -7,7 +7,6 @@ const categoryOrder = ['official', 'community', 'external'] as const;
 export type WorkCategoryId = (typeof categoryOrder)[number];
 export type WorkDistribution = 'hosted' | 'link-only';
 export type WorkActionStyle = 'primary' | 'secondary';
-export type WorkActionRequirement = 'urashimaWeb' | 'urashimaDsl4Web' | 'myUrashimaDsl4Web';
 
 export interface WorkAction {
   label: string;
@@ -16,8 +15,6 @@ export interface WorkAction {
   href?: string;
   download?: boolean;
   external?: boolean;
-  requires?: WorkActionRequirement;
-  unavailableLabel?: string;
   group?: string;
   disabled?: true;
   /** ブラウザで作品を開始するアクション。capabilities の確認段を挟む対象になる。 */
@@ -52,8 +49,6 @@ export type ArtifactFormatId = (typeof artifactFormatOrder)[number];
 export interface WorkArtifactFormat {
   href?: string;
   unavailableReason?: string;
-  /** ビルド時フィーチャフラグ。無効なあいだは準備中として扱い、リンクを出さない。 */
-  requires?: WorkActionRequirement;
   /** 提供はしているが前提がある場合の補足。 */
   note?: string;
 }
@@ -147,8 +142,6 @@ function validateAction(action: unknown, label: string): asserts action is WorkA
       'style',
       'download',
       'external',
-      'requires',
-      'unavailableLabel',
       'group',
       'disabled',
       'launch',
@@ -157,9 +150,6 @@ function validateAction(action: unknown, label: string): asserts action is WorkA
     label,
   );
   assertString(action.label, `${label}.label`);
-  if (Object.hasOwn(action, 'unavailableLabel')) {
-    assertString(action.unavailableLabel, `${label}.unavailableLabel`);
-  }
   assert(
     (['primary', 'secondary'] as unknown[]).includes(action.style),
     `${label}.style is invalid.`,
@@ -169,7 +159,7 @@ function validateAction(action: unknown, label: string): asserts action is WorkA
     assert.equal(action.disabled, true, `${label}.disabled must be true when present.`);
   }
   if (action.disabled) {
-    for (const key of ['href', 'download', 'external', 'requires', 'launch']) {
+    for (const key of ['href', 'download', 'external', 'launch']) {
       assert(!Object.hasOwn(action, key), `${label}.${key} is not allowed when disabled.`);
     }
   } else {
@@ -180,18 +170,6 @@ function validateAction(action: unknown, label: string): asserts action is WorkA
   }
   if (Object.hasOwn(action, 'download')) assert.equal(typeof action.download, 'boolean');
   if (Object.hasOwn(action, 'external')) assert.equal(typeof action.external, 'boolean');
-  if (Object.hasOwn(action, 'requires')) {
-    assert(
-      (['urashimaWeb', 'urashimaDsl4Web', 'myUrashimaDsl4Web'] as unknown[]).includes(
-        action.requires,
-      ),
-      `${label}.requires is invalid.`,
-    );
-    assert(
-      Object.hasOwn(action, 'unavailableLabel'),
-      `${label}.unavailableLabel is required with requires.`,
-    );
-  }
 }
 
 function validateCapabilities(
@@ -212,7 +190,7 @@ function validateArtifacts(artifacts: unknown, label: string): asserts artifacts
     const formatLabel = `${label}.${format}`;
     assertKeys(
       artifacts[format],
-      ['href', 'unavailableReason', 'note', 'requires'],
+      ['href', 'unavailableReason', 'note'],
       [],
       formatLabel,
     );
@@ -232,15 +210,6 @@ function validateArtifacts(artifacts: unknown, label: string): asserts artifacts
       assertString(entry.unavailableReason, `${formatLabel}.unavailableReason`);
     }
     if (Object.hasOwn(entry, 'note')) assertString(entry.note, `${formatLabel}.note`);
-    if (Object.hasOwn(entry, 'requires')) {
-      assert(
-        (['urashimaWeb', 'urashimaDsl4Web', 'myUrashimaDsl4Web'] as unknown[]).includes(
-          entry.requires,
-        ),
-        `${formatLabel}.requires is invalid.`,
-      );
-      assert(Object.hasOwn(entry, 'href'), `${formatLabel}.requires needs href.`);
-    }
   }
 }
 
@@ -407,7 +376,6 @@ export function validateWorksCatalog(catalog: unknown): WorksCatalog {
       assert(action.href?.startsWith('https://'), `${label} action must use HTTPS.`);
       assert.equal(action.external, true, `${label} action must be marked external.`);
       assert.notEqual(action.download, true, `${label} must not offer a download.`);
-      assert(!action.requires, `${label} must not depend on a local build feature.`);
     } else {
       assert.equal(work.distribution, 'hosted', `${label} must be hosted.`);
       if (work.detailHref) {

@@ -108,11 +108,10 @@ function renderCapabilityLaunchScript(): string {
 
 type WorkCard = WorkEntry & { dsl32?: WorkDelivery };
 
-function renderWorkCardActions(work: WorkCard, features: SiteFeatures): string {
-  const availableHref = (format: WorkArtifactFormat | undefined) =>
-    format && (!format.requires || features[format.requires] === true) ? format.href : undefined;
+function renderWorkCardActions(work: WorkCard): string {
+  const availableHref = (format: WorkArtifactFormat | undefined) => format?.href;
   const localPlayHref = work.dsl32
-    ? availableHref(work.actions.find(({launch, href}) => launch === 'web' && href === work.dsl32?.web))
+    ? work.actions.find(({launch, href}) => launch === 'web' && href === work.dsl32?.web)?.href
     : availableHref(work.artifacts?.html);
   const localProjectHref = work.dsl32?.sb3 ?? availableHref(work.artifacts?.['sb3-blocks']);
   const playHref = localPlayHref && independentWorkHref(localPlayHref);
@@ -139,7 +138,7 @@ ${actions.map(({id, label, format, href, extra, icon}) => {
         </div>`;
 }
 
-function renderWorkCard(work: WorkCard, features: SiteFeatures): string {
+function renderWorkCard(work: WorkCard): string {
   const detailHref = work.detailHref ?? work.actions.find(({external}) => external)?.href;
   const href = detailHref && escapeHtml(independentWorkDetailHref(detailHref));
   const title = href
@@ -172,18 +171,14 @@ ${thumbnail}        <h3>${title}</h3>
           <div><dt>更新日</dt><dd><time datetime="${work.updatedAt}">${formatDisplayDate(work.updatedAt)}</time></dd></div>
           <div><dt>著作権者</dt><dd>${escapeHtml(work.rightsHolder)}${imageRights}${imageTerms}</dd></div>
         </dl>
-        ${renderWorkCardActions(work, features)}
+        ${renderWorkCardActions(work)}
       </article>`;
 }
 
-function renderWorkCategory(
-  category: WorkCategory,
-  works: readonly WorkCard[],
-  features: SiteFeatures,
-): string {
+function renderWorkCategory(category: WorkCategory, works: readonly WorkCard[]): string {
   const categoryWorks = works.filter((work) => work.category === category.id);
   const contents = categoryWorks.length
-    ? `<div class="work-list">\n${categoryWorks.map((work) => renderWorkCard(work, features)).join('\n')}\n      </div>`
+    ? `<div class="work-list">\n${categoryWorks.map((work) => renderWorkCard(work)).join('\n')}\n      </div>`
     : `<p class="empty-state">${escapeHtml(category.emptyMessage)}</p>`;
   return `    <section class="work-category" aria-labelledby="category-${escapeHtml(category.id)}">
       <h2 id="category-${escapeHtml(category.id)}">${escapeHtml(category.title)}</h2>
@@ -192,13 +187,7 @@ function renderWorkCategory(
     </section>`;
 }
 
-export interface SiteFeatures {
-  urashimaWeb: boolean;
-  urashimaDsl4Web: boolean;
-  myUrashimaDsl4Web: boolean;
-}
-
-export function renderRootIndex(features: SiteFeatures, worksCatalog: WorksCatalog): string {
+export function renderRootIndex(worksCatalog: WorksCatalog): string {
   const listedWorks = worksCatalog.works
     .filter(({id}) => !['audio-playback', 'three-visits'].includes(id))
     .flatMap((work): WorkCard[] => {
@@ -213,7 +202,7 @@ export function renderRootIndex(features: SiteFeatures, worksCatalog: WorksCatal
       ];
     });
   const categories = worksCatalog.categories
-    .map((category) => renderWorkCategory(category, listedWorks, features))
+    .map((category) => renderWorkCategory(category, listedWorks))
     .join('\n');
   return `<!doctype html>
 <html lang="ja">
