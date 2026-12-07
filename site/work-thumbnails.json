@@ -10,13 +10,13 @@
     "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.76-af3e5b3/web-blocks-4.0/"
   },
   "stories/tekona/": {
-    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/media/card-scenes-a56d8fea48367f9e/",
-    "manifestSha256": "a56d8fea48367f9e1b41c02eea055c43e05a0d7eae78184febd75e4672b0108a",
-    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/app-4.0.77-fc2e2f4/stories/tekona/web-4.0/"
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/media/card-scenes-f7536b01faa311e5/",
+    "manifestSha256": "f7536b01faa311e5943363730f5f2f6a0d8ebf1780853affcc297d30d9954c62",
+    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/app-4.0.77-5626d0d/stories/tekona/web-4.0/"
   },
   "stories/lighthouse/": {
-    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/media/card-scenes-66f4652bba0c12da/",
-    "manifestSha256": "66f4652bba0c12dae481b4396cb2ed1e031449d051f87509bdb71629ee5629b8",
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/media/card-scenes-65d88d3fa5ff68cc/",
+    "manifestSha256": "65d88d3fa5ff68cc5d1df5fde3e337908b5f7e91500c5b87ebfa95938ee26fe1",
     "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/web/"
   },
   "stories/manju-kowai/": {
