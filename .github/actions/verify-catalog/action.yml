@@ -1,5 +1,5 @@
 name: Verify and build the Samples catalog
-description: Validate catalog metadata and stage the pinned legacy publication.
+description: Validate catalog metadata and build the published site.
 runs:
   using: composite
   steps:
@@ -10,12 +10,5 @@ runs:
         cache: pnpm
     - shell: bash
       run: pnpm install --frozen-lockfile
-    - id: legacy
-      shell: bash
-      run: printf 'commit=%s\n' "$(node -p 'require("./site/legacy-publication.json").commit')" >> "$GITHUB_OUTPUT"
-    - uses: actions/checkout@v7
-      with:
-        ref: ${{ steps.legacy.outputs.commit }}
-        path: .tmp/legacy-publication
     - shell: bash
       run: pnpm run check

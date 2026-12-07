@@ -7,7 +7,7 @@ import {independentWorkHref} from '../scripts/independent-work-pages.ts';
 
 test('links to the work’s independent play, edit and download formats', async () => {
   const catalog = await readWorksCatalog('site/works.json');
-  const html = renderRootIndex({urashimaWeb: true, urashimaDsl4Web: true, myUrashimaDsl4Web: true}, catalog);
+  const html = renderRootIndex(catalog);
   for (const id of ['urashima', 'urashima-dsl32', 'my-urashima', 'manju-kowai', 'tutorial-earthquake-safety']) {
     const work = catalog.works.find((entry) => entry.id === (id === 'urashima-dsl32' ? 'urashima' : id))!;
     const row = id === 'urashima-dsl32'

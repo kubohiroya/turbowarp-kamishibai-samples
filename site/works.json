@@ -83,8 +83,7 @@
           "note": "台本をTurboWarpのブロックとして編集・再生できます。Stage上の名前が空の台本をルートとして読み込み、タイトルを閉じると物語を開始します。編集後に開始し直すと変更が反映されます。"
         },
         "html": {
-          "href": "stories/urashima/web-4.0/",
-          "requires": "urashimaDsl4Web"
+          "href": "stories/urashima/web-4.0/"
         }
       },
       "actions": [
@@ -92,8 +91,6 @@
           "label": "Web版を開く",
           "href": "stories/urashima/web/",
           "style": "primary",
-          "requires": "urashimaWeb",
-          "unavailableLabel": "Web版（準備中）",
           "group": "DSL 3.2 実行版",
           "launch": "web"
         },
@@ -114,8 +111,6 @@
           "label": "Web版を開く",
           "href": "stories/urashima/web-4.0/",
           "style": "primary",
-          "requires": "urashimaDsl4Web",
-          "unavailableLabel": "Web版（準備中）",
           "group": "DSL 4.0 実行版",
           "launch": "web"
         },
@@ -204,8 +199,7 @@
         },
         "html": {
           "href": "stories/my-urashima/web-blocks-4.0/",
-          "note": "台本と吹き出しの▼を同梱した再生版です。",
-          "requires": "myUrashimaDsl4Web"
+          "note": "台本と吹き出しの▼を同梱した再生版です。"
         }
       },
       "actions": [
@@ -227,8 +221,6 @@
           "label": "Web版で再生",
           "href": "stories/my-urashima/web-blocks-4.0/",
           "style": "primary",
-          "requires": "myUrashimaDsl4Web",
-          "unavailableLabel": "Web版（準備中）",
           "group": "DSL 4.0 再生版",
           "launch": "web"
         },
@@ -236,8 +228,6 @@
           "label": "YAMLを開くWeb版",
           "href": "stories/my-urashima/web-4.0/",
           "style": "primary",
-          "requires": "myUrashimaDsl4Web",
-          "unavailableLabel": "Web版（準備中）",
           "group": "DSL 4.0 作業版",
           "launch": "web"
         },

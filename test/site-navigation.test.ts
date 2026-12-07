@@ -12,10 +12,7 @@ const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 
 test('the catalog retains native navigation without Plus header injection', async () => {
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
-  const html = renderRootIndex(
-    {urashimaWeb: true, urashimaDsl4Web: true, myUrashimaDsl4Web: true},
-    catalog,
-  );
+  const html = renderRootIndex(catalog);
   assert.match(html, /<header class="site-header">/u);
   assert(/<footer class="site-footer"(?:\s|>)/u.test(html), "Native catalog footer is missing.");
   assert.doesNotMatch(html, /turbowarp-plus-(?:site-header|header)/u);
@@ -25,10 +22,7 @@ test('the catalog retains native navigation without Plus header injection', asyn
 
 test('lists the standardized detail pages while retaining edition-specific actions', async () => {
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
-  const html = renderRootIndex(
-    {urashimaWeb: true, urashimaDsl4Web: true, myUrashimaDsl4Web: true},
-    catalog,
-  );
+  const html = renderRootIndex(catalog);
   for (const slug of ['urashima', 'tekona', 'lighthouse', 'manju-kowai', 'audio-playback', 'three-visits', 'editor-guide']) {
     const path = `stories/${slug}/`;
     const detail = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
