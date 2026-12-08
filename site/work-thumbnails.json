@@ -20,9 +20,9 @@
     "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.74-181e14e/stories/lighthouse/web/"
   },
   "stories/manju-kowai/": {
-    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/media/card-scenes-df195a6353c592a8/",
-    "manifestSha256": "df195a6353c592a8bda55fe4d03de0dfc73bb006ba51555d609f3f474a559c94",
-    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.76-91746f3d/stories/manju-kowai/web-blocks-4.0/"
+    "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/media/card-scenes-c0323cf0edfdeba3/",
+    "manifestSha256": "c0323cf0edfdeba3028d834e90219af4babeb76e933d41864fbcaefe55b9e7c9",
+    "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.81-ddb3d8d5/stories/manju-kowai/web-blocks-4.0/"
   },
   "stories/tutorial/": {
     "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/media/card-scenes-9f501862692b55d6/",
