@@ -123,7 +123,7 @@ TurboWarp Plus Editorでは、ブロック台本に新しい素材（コスチ�
    * 外部YAML版（予備）：`tekona-workshop-4.0.sb3`、台本`tekona.k4.yml`
    * 補助ページ`resources/tekona-workshop/assistant/compose.html`
 4. **Appの対応版を確かめる**：モデルURLの書き換えは4.0.11以降で対応済みです。今回は専用`invalidate`の対応版も必要です。
-   専用無効化にはApp 4.0.15以降を使います。正本の`app-release.json`と生成lockで、CLI・ベース・成果物の対応版を確かめます。
+   専用無効化にはApp 4.0.15以降を使います。作品リポジトリ（`turbowarp-kamishibai-samples-tekona`）の`app-release.json`と生成lockで、CLI・ベース・成果物の対応版を確かめます。
    本編8人の実モデルはこれから作成します。モデルなしの試演では認識をオフにし、実URLを設定した人物だけ2つのポーズ区間をオンにします。
 5. 5章の手順を、見本の提出（`scripts/build-tekona.ts`の`sampleSubmission`と同じ形）で通しで練習し、1人あたりの所要時間を測る。
 6. 掲示板に次の投稿を用意する。
@@ -215,7 +215,7 @@ TurboWarp Plus Editorでは、ブロック台本に新しい素材（コスチ�
 席ごとの実モデルを`slotModelUrls`に登録して再生成すると、その席は有効なポーズ処理になる。
 代替URLのまま内側をオンにすると`kime`・`rejected`が存在せず失敗するため、オンにしない。
 オフ区間は専用の`invalidate: {condition: false, then: […]}`としてYAMLへ保存する。
-App 4.0.15以降では編集・反映・保存後も本体を保持する。現在の生成元は共有の`app-release.json`と作品の生成lockで確認する。
+App 4.0.15以降では編集・反映・保存後も本体を保持する。現在の生成元は作品リポジトリの`app-release.json`と生成lockで確認する。
 
 ## 5.3 共有作品への組み込み（外部YAML版・予備）
 

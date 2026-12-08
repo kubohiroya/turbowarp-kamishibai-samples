@@ -22,6 +22,8 @@ Node.js と pnpm の版は `.nvmrc` と `package.json` に記録しています�
 
 作品のファイルは、作品別リポジトリが公開する版付き URL だけで配布します。移転前にこのサイトが `stories/<作品>/` で配っていた複製は配信しません。各作品の公開先は [site/independent-work-pages.json](site/independent-work-pages.json) に記録し、カタログのリンクはそこで解決します。
 
-このリポジトリが旧 URL のまま公開し続けるのは、カタログ自身の資料です。[ライセンス・権利表示](site/licenses/index.html)、[資料](site/resources/)、`app-release.json` は `site/` に置き、`dist/` へそのまま配置します。
+このリポジトリが旧 URL のまま公開し続けるのは、カタログ自身の資料です。[ライセンス・権利表示](site/licenses/index.html)と[資料](site/resources/)を `site/` に置き、`dist/` へそのまま配置します。
+
+App の公開版を固定するのは各作品のリポジトリです。カタログは App の版を固定せず、`app-release.json` も公開しません。どの App 版でその作品が作られたかは、作品リポジトリの `app-release.json` と生成 lock で確認します。
 
 サイトのコードと個別のライセンス表示がない資料には [MPL-2.0](LICENSE) が適用されます。

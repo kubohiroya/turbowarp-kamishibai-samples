@@ -72,7 +72,7 @@ YAMLでは`invalidate: {condition: false, then: […]}`、ブロック台本で�
 ポーズ用のオン/オフとセリフは担当のシーン文書から別々に反映します。
 既に生成済みのブロックを手で有効にする場合も、実モデルへの差し替え・再生成を先に行ってください。
 
-専用書式にはApp 4.0.15以降が必要です。生成に用いる公開版は共有の`app-release.json`、成果物の生成記録は作品の`dsl4-artifacts.lock.json`を参照します。
+専用書式にはApp 4.0.15以降が必要です。生成に用いる公開版と成果物の生成記録は、作品リポジトリ（`turbowarp-kamishibai-samples-tekona`）の`app-release.json`と`dsl4-artifacts.lock.json`を参照します。
 対応版ではオフの本体もYAMLに保持し、編集・反映・保存・再読み込みの往復で復元します。
 汎用`if`を生成後だけ専用ブロックへ差し替える旧処理は使用しません。
 
@@ -143,7 +143,7 @@ YAMLでは`invalidate: {condition: false, then: […]}`、ブロック台本で�
 
 リンクの書き換えは、**App 4.0.11以降**が必要です。4.0.10までの公開Appでは、台本への反映が
 `Remote asset source does not match: PoseNN`で拒否されます（kubohiroya/turbowarp-kamishibai-app#1184）。
-現在の固定版は`app-release.json`を参照してください。ダミー認識の専用無効化には`invalidate-source-v1`対応のApp 4.0.15以降が必要です。
+現在の固定版は作品リポジトリの`app-release.json`を参照してください。ダミー認識の専用無効化には`invalidate-source-v1`対応のApp 4.0.15以降が必要です。
 無効区間だけが参照するモデルの先読み抑止は、公開App 4.0.21で対応しました。
 モデルの宣言とオフ本体を残したまま、認識も先読みも行わずに試演できます。
 未公開候補を検証する場合は、正式なpin・配布物を更新しない明示的なプレビューモードを使います。
