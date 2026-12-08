@@ -36,7 +36,7 @@ try {
   await Promise.all([
     cp(path.join(site, 'resources'), path.join(stage, 'resources'), {recursive: true}),
     ...['favicon.png', 'favicon.source.json', 'works.schema.json', 'CARD_SCENES.md',
-      'independent-work-pages.json', 'work-thumbnails.json', 'app-release.json'].map(name =>
+      'independent-work-pages.json', 'work-thumbnails.json'].map(name =>
       copyFile(path.join(site, name), path.join(stage, name))),
     ...['LICENSE', 'WORKS_POLICY.md'].map(name =>
       copyFile(path.join(root, name), path.join(stage, name))),

@@ -13,7 +13,9 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-The check runs the catalog tests and type checker and builds the site in `dist/`. The build publishes the catalog together with the site's own documents in `site/`: the rights listing in `site/licenses/`, the material in `site/resources/`, and `app-release.json`.
+The check runs the catalog tests and type checker and builds the site in `dist/`. The build publishes the catalog together with the site's own documents in `site/`: the rights listing in `site/licenses/` and the material in `site/resources/`.
+
+Each work's own repository pins the app release it was built from. The catalog pins no app version and publishes no `app-release.json`; read the `app-release.json` and the build lock in the work's repository instead.
 
 Update catalog entries in [site/works.json](site/works.json) and distribution metadata in [site/work-delivery.json](site/work-delivery.json). [WORKS_POLICY.md](WORKS_POLICY.md) describes listing and rights requirements.
 
