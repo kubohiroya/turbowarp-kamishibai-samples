@@ -30,21 +30,27 @@ test('links to the work’s independent play, edit and download formats', async 
   }
 });
 
-test('keeps external workshop YAML distinct from the embedded story Web build', async () => {
+test('lists the workshop block and TXT editions while retaining embedded YAML for Urashima', async () => {
   const catalog = await readWorksCatalog('site/works.json');
-  for (const id of ['urashima', 'my-urashima']) {
-    const work = catalog.works.find((entry) => entry.id === id)!;
-    const rows = workDelivery(work)!;
-    const yaml = rows.find(({script}) => script.format === 'dsl4-yaml')!;
-    const blocks = rows.find(({script}) => script.format === 'dsl4-blocks')!;
-    assert.equal(yaml.script.mode, id === 'my-urashima' ? 'external' : 'embedded');
-    assert.equal(yaml.sb3, `stories/${id}/${id}-4.0.sb3`);
-    assert.equal(yaml.web, `stories/${id}/web-4.0/`);
-    assert.equal(blocks.script.mode, 'embedded');
-    assert.equal(blocks.web, id === 'my-urashima' ? 'stories/my-urashima/web-blocks-4.0/' : undefined);
-    assert.equal(work.artifacts?.html.href, blocks.web ?? yaml.web);
-    assert(blocks.assets.length >= 2);
+  const urashima = catalog.works.find(({id}) => id === 'urashima')!;
+  const urashimaYaml = workDelivery(urashima)!.find(({script}) => script.format === 'dsl4-yaml');
+  assert.equal(urashimaYaml?.script.mode, 'embedded');
+  assert.equal(urashimaYaml?.sb3, 'stories/urashima/urashima-4.0.sb3');
+  assert.equal(urashimaYaml?.web, 'stories/urashima/web-4.0/');
+
+  const work = catalog.works.find(({id}) => id === 'my-urashima')!;
+  const rows = workDelivery(work)!;
+  assert.deepEqual(rows.map(({script}) => script.format), ['dsl4-blocks', 'dsl32-txt']);
+  assert.equal(rows[0]?.script.mode, 'embedded');
+  assert.equal(rows[0]?.web, work.artifacts?.html.href);
+  assert.equal(rows[0]?.web, 'stories/my-urashima/web-blocks-4.0/');
+  assert.equal(rows[1]?.source, 'stories/my-urashima/my-urashima.txt');
+  for (const name of ['my-urashima.k4.yml', 'my-urashima-4.0.sb3', 'web-4.0/']) {
+    assert(!JSON.stringify(work).includes(`stories/my-urashima/${name}`), name);
   }
+  const card = renderRootIndex(catalog).match(/<article[^>]*data-work-id="my-urashima"[^>]*>[\s\S]*?<\/article>/u)?.[0];
+  assert(card);
+  assert.match(card, /DSL 4\.0のブロック台本版と、DSL 3\.2の作業用SB3・TXT台本/u);
 });
 
 test('rejects undeclared artifacts, external block scripts, and another configuration Web build', async () => {
@@ -54,7 +60,7 @@ test('rejects undeclared artifacts, external block scripts, and another configur
   badArtifact[0]!.sb3 = 'stories/my-urashima/not-built.sb3';
   assert.throws(() => validateWorkDelivery(badArtifact, work), /unknown SB3/u);
   const badScript = structuredClone(original);
-  badScript[1]!.script.mode = 'external';
+  badScript[0]!.script.mode = 'external';
   assert.throws(() => validateWorkDelivery(badScript, work), /Block scripts must be embedded/u);
   const badWeb = structuredClone(original);
   badWeb[1]!.web = original[0]!.web;
