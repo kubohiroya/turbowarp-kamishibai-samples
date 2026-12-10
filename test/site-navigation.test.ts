@@ -20,7 +20,7 @@ test('the catalog retains native navigation without Plus header injection', asyn
   assert.match(html, /data-work-id="tutorial-earthquake-safety"/u);
 });
 
-test('lists the standardized detail pages while retaining edition-specific actions', async () => {
+test('links the Tekona title and playback actions to the published edition', async () => {
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
   const html = renderRootIndex(catalog);
   for (const slug of ['urashima', 'tekona', 'lighthouse', 'manju-kowai', 'audio-playback', 'three-visits', 'editor-guide']) {
@@ -41,11 +41,12 @@ test('lists the standardized detail pages while retaining edition-specific actio
     assert(card, id);
     const detail = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
     assert(card.includes(`class="work-card__scene-link" href="${detail}${fragment}"`), id);
-    assert(card.includes(`class="work-card__title-link" href="${detail}${fragment}"`), id);
     const play = card.match(/data-work-action="play"[^>]* href="([^"]+)"/u)?.[1];
     const editor = card.match(/data-work-action="edit"[^>]* href="([^"]+)"/u)?.[1];
     const download = card.match(/data-work-action="download"[^>]* href="([^"]+)"/u)?.[1];
     const edition = independentWorkHref(`stories/${slug === 'earthquake' ? 'tutorial' : slug}/`);
+    const titleHref = id === 'tekona' ? edition : `${detail}${fragment}`;
+    assert(card.includes(`class="work-card__title-link" href="${titleHref}"`), id);
     assert(play?.startsWith(edition), id);
     assert(download?.startsWith(edition), id);
     assert(editor, id);
