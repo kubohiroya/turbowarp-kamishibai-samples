@@ -68,18 +68,16 @@ test('publishes the approved works-library categories and rights metadata', asyn
   assert.deepEqual(myUrashima.dslSeries, ['3.2', '4.0']);
   assert.deepEqual(
     [...new Set(myUrashima.actions.map(({group}) => group))],
-    ['DSL 3.2 作業版', 'DSL 4.0 再生版', 'DSL 4.0 作業版'],
+    ['DSL 3.2 作業版', 'DSL 4.0 再生版'],
   );
   assert.equal(myUrashima.artifacts?.html.href, 'stories/my-urashima/web-blocks-4.0/');
   assert.equal(myUrashima.actions.some(({group}) => group === '作品情報'), false);
   assert.deepEqual(
-    myUrashima.actions
-      .filter(({group}) => group === 'DSL 4.0 作業版')
-      .map(({label, disabled = false}) => [label, disabled]),
+    myUrashima.actions.map(({href}) => href),
     [
-      ['YAMLを開くWeb版', false],
-      ['DSL 4.0 YAMLをダウンロード', false],
-      ['作業用SB3をダウンロード', false],
+      'stories/my-urashima/my-urashima.sb3',
+      'stories/my-urashima/my-urashima.txt',
+      'stories/my-urashima/web-blocks-4.0/',
     ],
   );
   const partiallyGrouped = structuredClone(catalog);
