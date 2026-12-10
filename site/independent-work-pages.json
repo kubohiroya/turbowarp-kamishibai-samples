@@ -1,11 +1,11 @@
 {
-  "stories/tutorial/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.76-fe086d9/",
-  "stories/my-urashima/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.76-af3e5b3/",
-  "stories/tekona/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/app-4.0.85-32a59c7/stories/tekona/",
-  "stories/urashima/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/",
-  "stories/lighthouse/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.85-1534f70/stories/lighthouse/",
+  "stories/tutorial/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-earthquake/editions/app-4.0.86-1cd6fe6/",
+  "stories/my-urashima/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/editions/app-4.0.86-77aebad/",
+  "stories/tekona/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/editions/app-4.0.86-6765898/stories/tekona/",
+  "stories/urashima/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.86-aa3b268/stories/urashima/",
+  "stories/lighthouse/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/editions/app-4.0.86-52d1d8f/stories/lighthouse/",
   "stories/manju-kowai/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.85-d82daeed/stories/manju-kowai/",
-  "stories/audio-playback/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-audio-playback/editions/app-4.0.74-cbbecda/stories/audio-playback/",
-  "stories/three-visits/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/app-4.0.74-afe1562/stories/three-visits/",
-  "stories/editor-guide/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-editor-guide/editions/app-4.0.74-38eeae8/stories/editor-guide/"
+  "stories/audio-playback/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-audio-playback/editions/app-4.0.86-7a65b8c/stories/audio-playback/",
+  "stories/three-visits/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/editions/app-4.0.86-aae3937/stories/three-visits/",
+  "stories/editor-guide/": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-editor-guide/editions/app-4.0.86-70df474/stories/editor-guide/"
 }
