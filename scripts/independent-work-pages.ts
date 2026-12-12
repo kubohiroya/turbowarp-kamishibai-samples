@@ -23,6 +23,8 @@ export function independentWorkHref(href: string): string {
 /** Resolve catalog titles to the work's detail page, preserving section links. */
 export function independentWorkDetailHref(href: string): string {
   const [pathname = href] = href.split('#', 1);
+  const delivery = pages[pathname as keyof typeof pages];
+  if (delivery?.endsWith('/latest/')) return delivery + href.slice(pathname.length);
   const detail = detailPages.get(pathname);
   return detail ? detail + href.slice(pathname.length) : independentWorkHref(href);
 }
@@ -34,8 +36,15 @@ export function independentWorkThumbnailHref(href: string): string {
   const [prefix, media] = entry;
   const filename = href.slice(prefix.length);
   assert.match(filename, /^(?:card-scenes\.gif|card-scenes\/\d{2}\.webp)$/u);
-  assert.match(media.manifestSha256, /^[a-f0-9]{64}$/u);
-  assert.equal(media.publicUrl, `${detailPages.get(prefix)}media/card-scenes-${media.manifestSha256.slice(0, 16)}/`);
+  if ('manifestSha256' in media) {
+    assert.match(media.manifestSha256, /^[a-f0-9]{64}$/u);
+    assert.equal(media.publicUrl, `${detailPages.get(prefix)}media/card-scenes-${media.manifestSha256.slice(0, 16)}/`);
+  } else {
+    const latest = independentWorkHref(prefix);
+    assert(latest.endsWith('/latest/'), 'Moving gallery URLs require a latest work page.');
+    assert.equal(media.publicUrl, new URL('gallery/', latest).href);
+    assert.equal(media.captureUrl, new URL('web/', latest).href);
+  }
   return new URL(filename, media.publicUrl).href;
 }
 
