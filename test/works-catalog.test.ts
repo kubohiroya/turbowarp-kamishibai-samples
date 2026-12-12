@@ -192,7 +192,7 @@ test('detects unavailable external work and terms links', async () => {
 });
 
 
-test('pins hosted thumbnails to verified independent-work media and rejects arbitrary URLs', async () => {
+test('accepts only configured independent-work media paths', async () => {
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
   const earthquake = catalog.works.find(({id}) => id === 'tutorial-earthquake-safety')!;
   assert.equal(earthquake.thumbnail!.slides.length, 4);
@@ -203,7 +203,11 @@ test('pins hosted thumbnails to verified independent-work media and rejects arbi
       assert(isIndependentWorkThumbnailHref(url));
       assert(!url.includes('/editions/'));
       assert(!isIndependentWorkThumbnailHref(url.replace('github.io', 'example.com')));
-      assert(!isIndependentWorkThumbnailHref(url.replace(/card-scenes-[a-f0-9]{16}/u, 'card-scenes-0000000000000000')));
+      const wrongPath = prefix === 'tekona'
+        ? url.replace('/latest/gallery/', '/gallery/')
+        : url.replace(/card-scenes-[a-f0-9]{16}/u, 'card-scenes-0000000000000000');
+      assert.notEqual(wrongPath, url);
+      assert(!isIndependentWorkThumbnailHref(wrongPath));
     }
   }
   const invalid = structuredClone(catalog);

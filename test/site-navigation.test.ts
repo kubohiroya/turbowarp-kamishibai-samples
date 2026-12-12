@@ -20,10 +20,12 @@ test('the catalog retains native navigation without Plus header injection', asyn
   assert.match(html, /data-work-id="tutorial-earthquake-safety"/u);
 });
 
-test('links the Tekona title and playback actions to the published edition', async () => {
+test('links Tekona through latest and other work cards to their existing publications', async () => {
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
   const html = renderRootIndex(catalog);
-  for (const slug of ['urashima', 'tekona', 'lighthouse', 'manju-kowai', 'audio-playback', 'three-visits', 'editor-guide']) {
+  const tekonaLatest = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/latest/';
+  assert.equal(independentWorkDetailHref('stories/tekona/'), tekonaLatest);
+  for (const slug of ['urashima', 'lighthouse', 'manju-kowai', 'audio-playback', 'three-visits', 'editor-guide']) {
     const path = `stories/${slug}/`;
     const detail = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
     assert.equal(independentWorkDetailHref(path), detail);
@@ -39,18 +41,23 @@ test('links the Tekona title and playback actions to the published edition', asy
   ] as const) {
     const card = html.match(new RegExp(`data-work-id="${id}"[^>]*>([\\s\\S]*?)</article>`, 'u'))?.[1];
     assert(card, id);
-    const detail = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
+    const detail = id === 'tekona' ? tekonaLatest : `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
     assert(card.includes(`class="work-card__scene-link" href="${detail}${fragment}"`), id);
     const play = card.match(/data-work-action="play"[^>]* href="([^"]+)"/u)?.[1];
     const editor = card.match(/data-work-action="edit"[^>]* href="([^"]+)"/u)?.[1];
     const download = card.match(/data-work-action="download"[^>]* href="([^"]+)"/u)?.[1];
     const edition = independentWorkHref(`stories/${slug === 'earthquake' ? 'tutorial' : slug}/`);
-    const titleHref = id === 'tekona' ? edition : `${detail}${fragment}`;
-    assert(card.includes(`class="work-card__title-link" href="${titleHref}"`), id);
+    assert(card.includes(`class="work-card__title-link" href="${detail}${fragment}"`), id);
     assert(play?.startsWith(edition), id);
     assert(download?.startsWith(edition), id);
     assert(editor, id);
     assert.equal(new URL(editor.replaceAll('&amp;', '&')).searchParams.get('project_url'), download, id);
+    if (id === 'tekona') {
+      assert.equal(play, tekonaLatest + 'web/');
+      assert.equal(download, tekonaLatest + 'downloads/blocks.sb3');
+      assert(card.includes(tekonaLatest + 'gallery/card-scenes.gif'));
+      assert(card.includes(tekonaLatest + 'gallery/card-scenes/01.webp'));
+    }
   }
   assert.doesNotMatch(html, /scene-gallery-dialog|data-scene-gallery/u);
   assert.equal(independentWorkDetailHref('https://example.org/story'), 'https://example.org/story');

@@ -141,11 +141,8 @@ ${actions.map(({id, label, format, href, extra, icon}) => {
 function renderWorkCard(work: WorkCard): string {
   const detailHref = work.detailHref ?? work.actions.find(({external}) => external)?.href;
   const href = detailHref && escapeHtml(independentWorkDetailHref(detailHref));
-  const titleHref = work.id === 'tekona' && work.detailHref
-    ? escapeHtml(independentWorkHref(work.detailHref))
-    : href;
-  const title = titleHref
-    ? `<a class="work-card__title-link" href="${titleHref}">${escapeHtml(work.title)}</a>`
+  const title = href
+    ? `<a class="work-card__title-link" href="${href}">${escapeHtml(work.title)}</a>`
     : escapeHtml(work.title);
   const imageRights = work.thumbnail && work.thumbnail.rightsHolder !== work.rightsHolder
     ? `／画像：${escapeHtml(work.thumbnail.rightsHolder)}`
