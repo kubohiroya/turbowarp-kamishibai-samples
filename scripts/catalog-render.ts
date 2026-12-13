@@ -147,9 +147,6 @@ function renderWorkCard(work: WorkCard): string {
   const imageRights = work.thumbnail && work.thumbnail.rightsHolder !== work.rightsHolder
     ? `／画像：${escapeHtml(work.thumbnail.rightsHolder)}`
     : '';
-  const imageTerms = work.thumbnail
-    ? `（<a href="${escapeHtml(work.thumbnail.licenseHref)}">利用条件</a>）`
-    : '';
   const thumbnailImage = work.thumbnail
     ? `<picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="${escapeHtml(work.thumbnail!.slides[0]!.src)}">
@@ -169,7 +166,7 @@ ${thumbnail}        <h3>${title}</h3>
         <p class="work-card__summary">${escapeHtml(work.summary.replaceAll('DSL 4.0実行版', 'DSL4.0実行版'))}</p>
         <dl class="work-meta">
           <div><dt>更新日</dt><dd><time datetime="${work.updatedAt}">${formatDisplayDate(work.updatedAt)}</time></dd></div>
-          <div><dt>著作権者</dt><dd>${escapeHtml(work.rightsHolder)}${imageRights}${imageTerms}</dd></div>
+          <div><dt>著作権者</dt><dd>${escapeHtml(work.rightsHolder)}${imageRights}</dd></div>
         </dl>
         ${renderWorkCardActions(work)}
       </article>`;
