@@ -198,14 +198,17 @@ test('accepts only configured independent-work media paths', async () => {
   assert.equal(earthquake.thumbnail!.slides.length, 4);
   assert(!JSON.stringify(earthquake.thumbnail).includes('rc.6'));
   for (const prefix of ['urashima', 'my-urashima', 'tekona', 'lighthouse', 'manju-kowai', 'tutorial']) {
-    for (const file of ['card-scenes.gif', 'card-scenes/01.webp']) {
-      const url = independentWorkThumbnailHref(`stories/${prefix}/${file}`);
+    const detail = `stories/${prefix}/`;
+    const thumbnail = catalog.works.find(work => work.detailHref === detail)!.thumbnail!;
+    const files = ['card-scenes.gif', ...['01', '02', '03', '04'].map(n => `card-scenes/${n}.webp`)];
+    assert.deepEqual([thumbnail.src, ...thumbnail.slides.map(slide => slide.src)],
+      files.map(file => independentWorkThumbnailHref(detail + file)));
+    for (const file of files) {
+      const url = independentWorkThumbnailHref(detail + file);
       assert(isIndependentWorkThumbnailHref(url));
-      assert(!url.includes('/editions/'));
+      assert(url.endsWith('/latest/gallery/' + file));
       assert(!isIndependentWorkThumbnailHref(url.replace('github.io', 'example.com')));
-      const wrongPath = prefix === 'tekona'
-        ? url.replace('/latest/gallery/', '/gallery/')
-        : url.replace(/card-scenes-[a-f0-9]{16}/u, 'card-scenes-0000000000000000');
+      const wrongPath = url.replace('/latest/gallery/', '/media/card-scenes-0123456789abcdef/');
       assert.notEqual(wrongPath, url);
       assert(!isIndependentWorkThumbnailHref(wrongPath));
     }

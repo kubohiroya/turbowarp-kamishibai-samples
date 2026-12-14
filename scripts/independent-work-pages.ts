@@ -35,16 +35,11 @@ export function independentWorkThumbnailHref(href: string): string {
   if (!entry) return href;
   const [prefix, media] = entry;
   const filename = href.slice(prefix.length);
-  assert.match(filename, /^(?:card-scenes\.gif|card-scenes\/\d{2}\.webp)$/u);
-  if ('manifestSha256' in media) {
-    assert.match(media.manifestSha256, /^[a-f0-9]{64}$/u);
-    assert.equal(media.publicUrl, `${detailPages.get(prefix)}media/card-scenes-${media.manifestSha256.slice(0, 16)}/`);
-  } else {
-    const latest = independentWorkHref(prefix);
-    assert(latest.endsWith('/latest/'), 'Moving gallery URLs require a latest work page.');
-    assert.equal(media.publicUrl, new URL('gallery/', latest).href);
-    assert.equal(media.captureUrl, new URL('web/', latest).href);
-  }
+  assert.match(filename, /^(?:card-scenes\.gif|card-scenes\/0[1-4]\.webp)$/u);
+  const root = detailPages.get(prefix);
+  assert(root, `Unknown gallery owner: ${prefix}`);
+  assert.equal(media.publicUrl, new URL('latest/gallery/', root).href);
+  if ('captureUrl' in media) assert.equal(media.captureUrl, new URL('latest/web/', root).href);
   return new URL(filename, media.publicUrl).href;
 }
 
