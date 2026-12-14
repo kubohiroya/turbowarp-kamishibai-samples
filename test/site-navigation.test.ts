@@ -52,11 +52,12 @@ test('links Tekona through latest and other work cards to their existing publica
     assert(download?.startsWith(edition), id);
     assert(editor, id);
     assert.equal(new URL(editor.replaceAll('&amp;', '&')).searchParams.get('project_url'), download, id);
+    const gallery = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/latest/gallery/`;
+    assert(card.includes(`src="${gallery}card-scenes.gif"`), id);
+    assert(card.includes(`srcset="${gallery}card-scenes/01.webp"`), id);
     if (id === 'tekona') {
       assert.equal(play, tekonaLatest + 'web/');
       assert.equal(download, tekonaLatest + 'downloads/blocks.sb3');
-      assert(card.includes(tekonaLatest + 'gallery/card-scenes.gif'));
-      assert(card.includes(tekonaLatest + 'gallery/card-scenes/01.webp'));
     }
   }
   assert.doesNotMatch(html, /scene-gallery-dialog|data-scene-gallery/u);
