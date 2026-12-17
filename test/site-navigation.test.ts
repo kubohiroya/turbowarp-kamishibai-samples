@@ -20,12 +20,11 @@ test('the catalog retains native navigation without Plus header injection', asyn
   assert.match(html, /data-work-id="tutorial-earthquake-safety"/u);
 });
 
-test('links Tekona through latest and other work cards to their existing publications', async () => {
+test('links work titles to their detail pages and their files to latest/', async () => {
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
   const html = renderRootIndex(catalog);
   const tekonaLatest = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/latest/';
-  assert.equal(independentWorkDetailHref('stories/tekona/'), tekonaLatest);
-  for (const slug of ['urashima', 'lighthouse', 'manju-kowai', 'audio-playback', 'three-visits', 'editor-guide']) {
+  for (const slug of ['urashima', 'my-urashima', 'tekona', 'lighthouse', 'manju-kowai', 'audio-playback', 'three-visits', 'editor-guide']) {
     const path = `stories/${slug}/`;
     const detail = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
     assert.equal(independentWorkDetailHref(path), detail);
@@ -41,13 +40,14 @@ test('links Tekona through latest and other work cards to their existing publica
   ] as const) {
     const card = html.match(new RegExp(`data-work-id="${id}"[^>]*>([\\s\\S]*?)</article>`, 'u'))?.[1];
     assert(card, id);
-    const detail = id === 'tekona' ? tekonaLatest : `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
+    const detail = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
     assert(card.includes(`class="work-card__scene-link" href="${detail}${fragment}"`), id);
     const play = card.match(/data-work-action="play"[^>]* href="([^"]+)"/u)?.[1];
     const editor = card.match(/data-work-action="edit"[^>]* href="([^"]+)"/u)?.[1];
     const download = card.match(/data-work-action="download"[^>]* href="([^"]+)"/u)?.[1];
     const edition = independentWorkHref(`stories/${slug === 'earthquake' ? 'tutorial' : slug}/`);
     assert(card.includes(`class="work-card__title-link" href="${detail}${fragment}"`), id);
+    assert.equal(edition, `${detail}latest/`, id);
     assert(play?.startsWith(edition), id);
     assert(download?.startsWith(edition), id);
     assert(editor, id);

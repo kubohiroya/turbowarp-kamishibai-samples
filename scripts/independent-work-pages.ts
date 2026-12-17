@@ -20,11 +20,12 @@ export function independentWorkHref(href: string): string {
   return entry ? new URL(href.slice(entry[0].length), entry[1]).href : href;
 }
 
-/** Resolve catalog titles to the work's detail page, preserving section links. */
+/**
+ * Resolve catalog titles to the work's detail page, preserving section links. latest/ only
+ * redirects there and would drop the fragment, so link the detail page directly.
+ */
 export function independentWorkDetailHref(href: string): string {
   const [pathname = href] = href.split('#', 1);
-  const delivery = pages[pathname as keyof typeof pages];
-  if (delivery?.endsWith('/latest/')) return delivery + href.slice(pathname.length);
   const detail = detailPages.get(pathname);
   return detail ? detail + href.slice(pathname.length) : independentWorkHref(href);
 }
