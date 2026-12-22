@@ -5,6 +5,7 @@ import path from 'node:path';
 import {SITE_SHELL_CSS_URL} from '@kubohiroya/turbowarp-kamishibai-site-navigation';
 import {renderRootIndex} from './catalog-render.ts';
 import {independentWorkHref} from './independent-work-pages.ts';
+import {publishUrashimaModels} from './urashima-compat.ts';
 import {readWorksCatalog} from './works-catalog.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -16,7 +17,7 @@ const output = path.join(root, 'dist');
  * Point the site's own documents at the works' publications.
  *
  * The catalog kept the works' files at their old paths until each work moved to its own
- * repository. Those copies are gone, so a `../stories/…` link in a document this repository still
+ * repository. Only legacy pose assets remain, so a `../stories/…` link in a document this repository still
  * publishes resolves through the same pin the catalog's links use.
  */
 function resolveWorkLinks(document: string): string {
@@ -34,6 +35,7 @@ const stage = await mkdtemp(path.join(temporaryRoot, 'catalog-'));
 try {
   await mkdir(path.join(stage, 'licenses'), {recursive: true});
   await Promise.all([
+    publishUrashimaModels(site, stage),
     cp(path.join(site, 'resources'), path.join(stage, 'resources'), {recursive: true}),
     ...['favicon.png', 'favicon.source.json', 'works.schema.json', 'CARD_SCENES.md',
       'independent-work-pages.json', 'work-thumbnails.json'].map(name =>
