@@ -6,7 +6,7 @@
 <img src=".github/readme/figure.en.png" alt="The work library's catalogue of official sample works, each with a scene and its title (Japanese only)" width="1168">
 <!-- /readme-figure -->
 
-This repository maintains the Samples catalog, its listings, and the site's own documents. Each work maintains its source, build, and publication in its own repository, and the catalog links to the versioned URLs recorded in [the published work destinations](site/independent-work-pages.json). The copies this site used to serve at `stories/<work>/` are gone.
+This repository maintains the Samples catalog, its listings, and the site's own documents. Each work maintains its source, build, and publication in its own repository, and the catalog links to the versioned URLs recorded in [the published work destinations](site/independent-work-pages.json). For previously distributed Urashima players, the catalog still serves the nine MPL-2.0 files at `stories/urashima/pose-models/`. The build checks their names and SHA-256 digests against the [original publication](https://github.com/kubohiroya/turbowarp-kamishibai-samples/blob/fbf5354654c2ab129d7f8368cea0d68c8cb16873/snapshot.json).
 
 ## Develop and verify
 

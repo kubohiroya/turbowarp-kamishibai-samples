@@ -24,7 +24,7 @@ Node.js と pnpm の版は `.nvmrc` と `package.json` に記録しています�
 
 ## 作品ファイルの公開先
 
-作品のファイルは、作品別リポジトリが公開する版付き URL だけで配布します。移転前にこのサイトが `stories/<作品>/` で配っていた複製は配信しません。各作品の公開先は [site/independent-work-pages.json](site/independent-work-pages.json) に記録し、カタログのリンクはそこで解決します。
+作品のファイルは、作品別リポジトリが公開する版付き URL だけで配布します。配布済みの浦島太郎が参照する `stories/urashima/pose-models/` の9ファイルだけは例外です。旧版の [スナップショット](https://github.com/kubohiroya/turbowarp-kamishibai-samples/blob/fbf5354654c2ab129d7f8368cea0d68c8cb16873/snapshot.json) と同一のモデルを [MPL-2.0](LICENSE) で配信し、ビルドでファイル名と SHA-256 を検査します。各作品の公開先は [site/independent-work-pages.json](site/independent-work-pages.json) に記録し、カタログのリンクはそこで解決します。
 
 このリポジトリが旧 URL のまま公開し続けるのは、カタログ自身の資料です。[ライセンス・権利表示](site/licenses/index.html)と[資料](site/resources/)を `site/` に置き、`dist/` へそのまま配置します。
 
