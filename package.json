@@ -25,7 +25,7 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "@kubohiroya/turbowarp-plus-site-header": "0.2.2",
+    "@kubohiroya/turbowarp-plus-site-header": "0.3.0",
     "@types/node": "26.6.11",
     "typescript": "6.0.3",
     "vite": "8.4.0",

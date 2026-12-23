@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@kubohiroya/turbowarp-plus-site-header':
-        specifier: 0.2.2
-        version: 0.2.2
+        specifier: 0.3.0
+        version: 0.3.0
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -45,8 +45,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubohiroya/turbowarp-plus-site-header@0.2.2':
-    resolution: {integrity: sha512-cj21QL+1L1AKVZDmY2wADCpJPOZZEtg2MFIyO/c+aSM4bvNRfIiF5o6GLQK5Tez/fJUJceinKHLeGNrrYeRUTg==}
+  '@kubohiroya/turbowarp-plus-site-header@0.3.0':
+    resolution: {integrity: sha512-GA5SjhWkBRUaB5sgOdAo/lUZDMww52MCK/AyWAFzquVYQqhBdxrbOvq7/yrEtCKR2BBsVoZTS65hgnQ55NE3Kw==}
     engines: {node: '>=22.18.0'}
 
   '@napi-rs/wasm-runtime@1.2.6':
@@ -487,7 +487,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubohiroya/turbowarp-plus-site-header@0.2.2': {}
+  '@kubohiroya/turbowarp-plus-site-header@0.3.0': {}
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:
