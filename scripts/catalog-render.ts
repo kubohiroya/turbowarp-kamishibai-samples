@@ -106,7 +106,7 @@ function renderCapabilityLaunchScript(): string {
   </script>`;
 }
 
-type WorkCard = WorkEntry & { dsl32?: WorkDelivery };
+type WorkCard = WorkEntry & { dsl32?: WorkDelivery; practiceHref?: string };
 
 function renderWorkCardActions(work: WorkCard): string {
   const availableHref = (format: WorkArtifactFormat | undefined) => format?.href;
@@ -144,6 +144,9 @@ function renderWorkCard(work: WorkCard): string {
   const title = href
     ? `<a class="work-card__title-link" href="${href}">${escapeHtml(work.title)}</a>`
     : escapeHtml(work.title);
+  const practice = work.practiceHref
+    ? `<br>実習用ファイル · <a href="${escapeHtml(work.practiceHref)}">my-urashima</a>`
+    : '';
   const imageRights = work.thumbnail && work.thumbnail.rightsHolder !== work.rightsHolder
     ? `／画像：${escapeHtml(work.thumbnail.rightsHolder)}`
     : '';
@@ -163,7 +166,7 @@ function renderWorkCard(work: WorkCard): string {
     : '';
   return `      <article class="work-card" data-work-id="${escapeHtml(work.id)}" data-distribution="${escapeHtml(work.distribution)}">
 ${thumbnail}        <h3>${title}</h3>
-        <p class="work-card__summary">${escapeHtml(work.summary.replaceAll('DSL 4.0実行版', 'DSL4.0実行版'))}</p>
+        <p class="work-card__summary">${escapeHtml(work.summary.replaceAll('DSL 4.0実行版', 'DSL4.0実行版'))}${practice}</p>
         <dl class="work-meta">
           <div><dt>更新日</dt><dd><time datetime="${work.updatedAt}">${formatDisplayDate(work.updatedAt)}</time></dd></div>
           <div><dt>著作権者</dt><dd>${escapeHtml(work.rightsHolder)}${imageRights}</dd></div>
@@ -185,16 +188,18 @@ function renderWorkCategory(category: WorkCategory, works: readonly WorkCard[]):
 }
 
 export function renderRootIndex(worksCatalog: WorksCatalog): string {
+  const practice = worksCatalog.works.find(({id}) => id === 'my-urashima');
+  const practicePage = practice?.detailHref && independentWorkDetailHref(practice.detailHref);
   const listedWorks = worksCatalog.works
-    .filter(({id}) => !['audio-playback', 'three-visits'].includes(id))
+    .filter(({id}) => !['audio-playback', 'three-visits', 'my-urashima'].includes(id))
     .flatMap((work): WorkCard[] => {
       if (work.id !== 'urashima') return [work];
       const dsl32 = workDelivery(work)?.find(({script}) => script.format === 'dsl32-txt');
       assert(dsl32 && work.detailHref, 'Urashima must provide a DSL 3.2 delivery and a detail page.');
       return [
-        {...work, title: `${work.title}（DSL4.0）`, detailHref: `${work.detailHref}#dsl4`,
+        {...work, practiceHref: practicePage && `${practicePage}#dsl4`, title: `${work.title}（DSL4.0）`, detailHref: `${work.detailHref}#dsl4`,
           summary: 'DSL 4.0の紙芝居です。台本・画像・音声を組み込み、ポーズ認識用のモデルは再生時に読み込みます。'},
-        {...work, id: 'urashima-dsl32', title: `${work.title}（DSL3.2）`, detailHref: `${work.detailHref}#dsl32`,
+        {...work, id: 'urashima-dsl32', practiceHref: practicePage && `${practicePage}#dsl32`, title: `${work.title}（DSL3.2）`, detailHref: `${work.detailHref}#dsl32`,
           summary: 'DSL 3.2のTXT台本で動く紙芝居です。カメラでポーズを取ると物語が進みます。', dsl32},
       ];
     });

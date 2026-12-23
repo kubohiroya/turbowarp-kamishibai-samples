@@ -140,10 +140,10 @@
     {
       "id": "my-urashima",
       "category": "official",
-      "title": "my-urashima（ワークショップにおける作業用）",
+      "title": "my-urashima",
       "updatedAt": "2026-12-03",
       "detailHref": "stories/my-urashima/",
-      "summary": "2026年8月1日のワークショップで、ポーズと物語を変更するために使用した公式サンプルです。DSL 4.0のブロック台本版と、DSL 3.2の作業用SB3・TXT台本を配布しています。",
+      "summary": "浦島太郎のポーズや物語を変更する実習用ファイルです。DSL 4.0のブロック台本版と、DSL 3.2の作業用SB3・TXT台本を配布しています。",
       "creator": "Hiroya Kubo",
       "rightsHolder": "Hiroya Kuboおよび親作品に含まれる個別素材の権利者",
       "dslSeries": [
