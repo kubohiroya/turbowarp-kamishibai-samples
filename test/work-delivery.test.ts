@@ -8,7 +8,7 @@ import {independentWorkHref} from '../scripts/independent-work-pages.ts';
 test('links to the work’s independent play, edit and download formats', async () => {
   const catalog = await readWorksCatalog('site/works.json');
   const html = renderRootIndex(catalog);
-  for (const id of ['urashima', 'urashima-dsl32', 'my-urashima', 'manju-kowai', 'tutorial-earthquake-safety']) {
+  for (const id of ['urashima', 'urashima-dsl32', 'manju-kowai', 'tutorial-earthquake-safety']) {
     const work = catalog.works.find((entry) => entry.id === (id === 'urashima-dsl32' ? 'urashima' : id))!;
     const row = id === 'urashima-dsl32'
       ? workDelivery(work)?.find(({script}) => script.format === 'dsl32-txt')
@@ -48,9 +48,9 @@ test('lists the workshop block and TXT editions while retaining embedded YAML fo
   for (const name of ['my-urashima.k4.yml', 'my-urashima-4.0.sb3', 'web-4.0/']) {
     assert(!JSON.stringify(work).includes(`stories/my-urashima/${name}`), name);
   }
-  const card = renderRootIndex(catalog).match(/<article[^>]*data-work-id="my-urashima"[^>]*>[\s\S]*?<\/article>/u)?.[0];
-  assert(card);
-  assert.match(card, /DSL 4\.0のブロック台本版と、DSL 3\.2の作業用SB3・TXT台本/u);
+  const html = renderRootIndex(catalog);
+  assert.doesNotMatch(html, /data-work-id="my-urashima"/u);
+  assert.equal(html.match(/>my-urashima<\/a>/gu)?.length, 2);
 });
 
 test('rejects undeclared artifacts, external block scripts, and another configuration Web build', async () => {

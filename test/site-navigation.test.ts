@@ -32,7 +32,6 @@ test('links work titles to their detail pages and their files to latest/', async
   for (const [id, slug, fragment] of [
     ['urashima', 'urashima', '#dsl4'],
     ['urashima-dsl32', 'urashima', '#dsl32'],
-    ['my-urashima', 'my-urashima', ''],
     ['tekona', 'tekona', ''],
     ['lighthouse', 'lighthouse', ''],
     ['manju-kowai', 'manju-kowai', ''],
@@ -40,6 +39,9 @@ test('links work titles to their detail pages and their files to latest/', async
   ] as const) {
     const card = html.match(new RegExp(`data-work-id="${id}"[^>]*>([\\s\\S]*?)</article>`, 'u'))?.[1];
     assert(card, id);
+    if (slug === 'urashima') {
+      assert(card.includes(`href="https://kubohiroya.github.io/turbowarp-kamishibai-samples-my-urashima/${fragment}">my-urashima</a>`));
+    }
     const detail = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
     assert(card.includes(`class="work-card__scene-link" href="${detail}${fragment}"`), id);
     const play = card.match(/data-work-action="play"[^>]* href="([^"]+)"/u)?.[1];
