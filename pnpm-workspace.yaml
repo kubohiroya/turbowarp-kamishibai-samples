@@ -1,3 +1,3 @@
 minimumReleaseAgeExclude:
-  - "@kubohiroya/turbowarp-kamishibai-site-navigation@0.4.0"
+  - "@kubohiroya/turbowarp-plus-site-header@0.2.0"
   - vite@8.4.0

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import {renderSiteHeader as renderContractSiteHeader} from '@kubohiroya/turbowarp-kamishibai-site-navigation';
+import {renderSiteHeader as renderContractSiteHeader} from '@kubohiroya/turbowarp-plus-site-header/kamishibai';
 import {editorProjectUrl} from './editor-button.ts';
 import {independentWorkDetailHref, independentWorkHref} from './independent-work-pages.ts';
 import {workDelivery, type WorkDelivery} from './work-delivery.ts';

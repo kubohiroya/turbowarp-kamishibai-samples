@@ -8,9 +8,9 @@ importers:
 
   .:
     devDependencies:
-      '@kubohiroya/turbowarp-kamishibai-site-navigation':
-        specifier: ^0.4.0
-        version: 0.4.0
+      '@kubohiroya/turbowarp-plus-site-header':
+        specifier: 0.2.0
+        version: 0.2.0
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -45,9 +45,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubohiroya/turbowarp-kamishibai-site-navigation@0.4.0':
-    resolution: {integrity: sha512-ATrksLsKzxPAUUs/T6oYAK3Mqqg4TH3XlhH288fK09jpMhsvseOScrd9xslhfF9eYjTLJ5xmBN6sB02c7LWNmg==}
-    engines: {node: '>=24'}
+  '@kubohiroya/turbowarp-plus-site-header@0.2.0':
+    resolution: {integrity: sha512-eRoqiYTkP67UI+RMzmBb6vNvKjFm3CMjGP8qkXgJevvL9n6f6VxLNSu7guxhUjRl6RBpujgL2NeGGeBGfDl3gg==}
+    engines: {node: '>=22.18.0'}
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -487,7 +487,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubohiroya/turbowarp-kamishibai-site-navigation@0.4.0': {}
+  '@kubohiroya/turbowarp-plus-site-header@0.2.0': {}
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:
