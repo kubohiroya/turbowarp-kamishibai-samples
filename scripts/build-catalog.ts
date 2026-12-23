@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {copyFile, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-import {SITE_SHELL_CSS_URL} from '@kubohiroya/turbowarp-kamishibai-site-navigation';
+import {replaceSiteHeader, SITE_SHELL_CSS_URL} from '@kubohiroya/turbowarp-plus-site-header/kamishibai';
 import {renderRootIndex} from './catalog-render.ts';
 import {independentWorkHref} from './independent-work-pages.ts';
 import {publishUrashimaModels} from './urashima-compat.ts';
@@ -43,7 +43,9 @@ try {
     ...['LICENSE', 'WORKS_POLICY.md'].map(name =>
       copyFile(path.join(root, name), path.join(stage, name))),
     readFile(path.join(site, 'licenses/index.html'), 'utf8').then(document =>
-      writeFile(path.join(stage, 'licenses/index.html'), resolveWorkLinks(document))),
+      writeFile(path.join(stage, 'licenses/index.html'), replaceSiteHeader(resolveWorkLinks(document), {
+        site: 'turbowarp-kamishibai-samples', pathname: '/turbowarp-kamishibai-samples/licenses/', assetBase: '../',
+      }))),
     writeFile(path.join(stage, '.nojekyll'), ''),
     writeFile(path.join(stage, 'index.html'), renderRootIndex(works)),
     writeFile(path.join(stage, 'works.json'), `${JSON.stringify(works, null, 2)}\n`),

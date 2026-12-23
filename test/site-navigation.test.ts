@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {test} from 'vitest';
-import {SITE_SHELL_CSS_URL} from '@kubohiroya/turbowarp-kamishibai-site-navigation';
+import {SITE_SHELL_CSS_URL} from '@kubohiroya/turbowarp-plus-site-header/kamishibai';
 import {fileURLToPath} from 'node:url';
 import {renderRootIndex} from '../scripts/catalog-render.ts';
 import {independentWorkDetailHref, independentWorkHref} from '../scripts/independent-work-pages.ts';
@@ -10,9 +10,11 @@ import {readWorksCatalog} from '../scripts/works-catalog.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 
-test('the catalog retains native navigation without Plus header injection', async () => {
+test('the catalog renders both menus inside one static header', async () => {
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
   const html = renderRootIndex(catalog);
+  assert.equal(html.match(/class="twp-header__menu"/gu)?.length, 1);
+  assert.equal(html.match(/class="site-nav"/gu)?.length, 1);
   assert.match(html, /<header class="site-header">/u);
   assert(/<footer class="site-footer"(?:\s|>)/u.test(html), "Native catalog footer is missing.");
   assert.doesNotMatch(html, /turbowarp-plus-(?:site-header|header)/u);
