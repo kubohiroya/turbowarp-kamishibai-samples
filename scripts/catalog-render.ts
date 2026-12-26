@@ -113,10 +113,13 @@ function renderWorkCardActions(work: WorkCard): string {
   const localPlayHref = work.dsl32
     ? work.actions.find(({launch, href}) => launch === 'web' && href === work.dsl32?.web)?.href
     : availableHref(work.artifacts?.html);
-  const localProjectHref = work.dsl32?.sb3 ?? availableHref(work.artifacts?.['sb3-blocks']);
+  // The editor shows one embedded script as blocks or YAML, so offer the project the work page offers.
+  // Works that only distribute the block project keep it.
+  const localProjectHref = work.dsl32?.sb3 ?? availableHref(work.artifacts?.['sb3-yaml'])
+    ?? availableHref(work.artifacts?.['sb3-blocks']);
   const playHref = localPlayHref && independentWorkHref(localPlayHref);
   const projectHref = localProjectHref && independentWorkHref(localProjectHref);
-  const projectFormat = work.dsl32 ? 'DSL3.2 TXT台本入りSB3' : 'ブロック台本版';
+  const projectFormat = work.dsl32 ? 'DSL3.2 TXT台本入りSB3' : 'SB3';
   const editorHref = projectHref ? editorProjectUrl(new URL(projectHref, publicUrl).href) : undefined;
   const actions = [
     {id: 'play', label: '再生', format: 'HTML版', href: playHref, extra: work.capabilities?.camera ? ' data-capability-launch="camera"' : '',
