@@ -61,9 +61,11 @@ test('links work titles to their detail pages and their files to latest/', async
     assert(card.includes(`srcset="${gallery}card-scenes/01.webp"`), id);
     if (id === 'tekona') {
       assert.equal(play, tekonaLatest + 'web/');
-      assert.equal(download, tekonaLatest + 'downloads/blocks.sb3');
+      assert.equal(download, tekonaLatest + 'tekona-4.0.sb3');
     }
+    assert(!download?.includes('blocks'), id);
   }
+  assert.doesNotMatch(html, /ブロック台本版/u);
   assert.doesNotMatch(html, /scene-gallery-dialog|data-scene-gallery/u);
   assert.equal(independentWorkDetailHref('https://example.org/story'), 'https://example.org/story');
 });

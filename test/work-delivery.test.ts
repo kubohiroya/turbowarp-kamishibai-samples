@@ -19,7 +19,7 @@ test('links to the work’s independent play, edit and download formats', async 
       /<a[^>]*data-work-action="(play|edit|download)"[^>]*href="([^"]+)"/gu,
     )].map(([, action, href]) => [action, href!.replaceAll('&amp;', '&')]));
     const player = row?.web ?? work.artifacts?.html.href;
-    const project = row?.sb3 ?? work.artifacts?.['sb3-blocks'].href;
+    const project = row?.sb3 ?? work.artifacts?.['sb3-yaml'].href ?? work.artifacts?.['sb3-blocks'].href;
     assert(player && project);
     assert.equal(actions.play, independentWorkHref(player), id);
     assert.equal(actions.download, independentWorkHref(project), id);
