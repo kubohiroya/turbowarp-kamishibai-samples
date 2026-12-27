@@ -245,7 +245,7 @@
       },
       "thumbnail": {
         "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/latest/gallery/card-scenes.gif",
-        "alt": "夜明け前の入江から飛び立つコウノトリ、井で水をくむ手児奈、国府の役人の求婚、継橋",
+        "alt": "夜明け前の入江から飛び立つコウノトリ、井戸のそばに立つ手児奈の足もと、国府の役人の求婚、防人と父母の別れ",
         "rightsHolder": "Hiroya Kubo",
         "licenseHref": "CARD_SCENES.md",
         "slides": [
@@ -256,8 +256,8 @@
           },
           {
             "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/latest/gallery/card-scenes/02.webp",
-            "alt": "真間の井で水をくむ手児奈",
-            "caption": "真間の井の手児奈"
+            "alt": "井戸のそばに裸足で立つ手児奈の足もと",
+            "caption": "手児奈の足と井戸"
           },
           {
             "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/latest/gallery/card-scenes/03.webp",
@@ -266,8 +266,8 @@
           },
           {
             "src": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/latest/gallery/card-scenes/04.webp",
-            "alt": "入江にかかった継橋",
-            "caption": "継橋"
+            "alt": "旅立つ防人にすがって泣く母と、涙を流す父",
+            "caption": "防人と父母の別れ"
           }
         ]
       },
