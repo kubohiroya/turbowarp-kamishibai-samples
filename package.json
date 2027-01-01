@@ -11,7 +11,7 @@
     "url": "https://github.com/kubohiroya"
   },
   "license": "MPL-2.0",
-  "packageManager": "pnpm@11.28.8",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "node scripts/build-catalog.ts",
     "check": "pnpm run typecheck && pnpm test && pnpm run build",
