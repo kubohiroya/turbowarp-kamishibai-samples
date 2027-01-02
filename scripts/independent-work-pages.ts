@@ -9,9 +9,6 @@ const detailPages = new Map([
   ['stories/tekona/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/'],
   ['stories/lighthouse/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-lighthouse/'],
   ['stories/manju-kowai/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/'],
-  ['stories/audio-playback/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-audio-playback/'],
-  ['stories/three-visits/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-three-visits/'],
-  ['stories/editor-guide/', 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-editor-guide/'],
 ]);
 
 /** Resolve distribution links while keeping the old Samples paths available. */

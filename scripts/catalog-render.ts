@@ -194,7 +194,7 @@ export function renderRootIndex(worksCatalog: WorksCatalog): string {
   const practice = worksCatalog.works.find(({id}) => id === 'my-urashima');
   const practicePage = practice?.detailHref && independentWorkDetailHref(practice.detailHref);
   const listedWorks = worksCatalog.works
-    .filter(({id}) => !['audio-playback', 'three-visits', 'my-urashima'].includes(id))
+    .filter(({id}) => id !== 'my-urashima')
     .flatMap((work): WorkCard[] => {
       if (work.id !== 'urashima') return [work];
       const dsl32 = workDelivery(work)?.find(({script}) => script.format === 'dsl32-txt');

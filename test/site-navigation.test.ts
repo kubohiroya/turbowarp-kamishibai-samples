@@ -26,7 +26,7 @@ test('links work titles to their detail pages and their files to latest/', async
   const catalog = await readWorksCatalog(path.join(projectRoot, 'site/works.json'));
   const html = renderRootIndex(catalog);
   const tekonaLatest = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-tekona/latest/';
-  for (const slug of ['urashima', 'my-urashima', 'tekona', 'lighthouse', 'manju-kowai', 'audio-playback', 'three-visits', 'editor-guide']) {
+  for (const slug of ['urashima', 'my-urashima', 'tekona', 'lighthouse', 'manju-kowai']) {
     const path = `stories/${slug}/`;
     const detail = `https://kubohiroya.github.io/turbowarp-kamishibai-samples-${slug}/`;
     assert.equal(independentWorkDetailHref(path), detail);
